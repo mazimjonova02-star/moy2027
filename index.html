@@ -16,12 +16,13 @@
 <link id="fontcss" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;
---main:#2b3cff;--acc:#c6f432;--on:#fff;--fh:Unbounded;--fb:Manrope;--hs:1;
+--mL:#2b3cff;--mD:#6a76ff;--hL:#2b3cff;--hD:#1a2290;--acc:#c6f432;--onL:#fff;--onD:#fff;--onhL:#fff;--onhD:#fff;--fh:Unbounded;--fb:Manrope;--hs:1;
+--main:light-dark(var(--mL),var(--mD));--on:light-dark(var(--onL),var(--onD));--hdr:light-dark(var(--hL),var(--hD));--onh:light-dark(var(--onhL),var(--onhD));
 --bg:light-dark(#ffffff,#0b0c17);--card:light-dark(#f3f3f8,#161931);--ink:light-dark(#0d0e1a,#eef0ff);--mute:light-dark(#5b5e72,#a5a9c8);--line:light-dark(#e2e2ea,#272b49);
---soft:light-dark(color-mix(in srgb,var(--main) 13%,#fff),color-mix(in srgb,var(--main) 30%,#0b0c17));
---softink:light-dark(color-mix(in srgb,var(--main) 65%,#000),color-mix(in srgb,var(--main) 25%,#fff));
---fill:light-dark(var(--main),color-mix(in srgb,var(--main) 80%,#fff));
---bad:#ff5a36;--nav:light-dark(#ffffffee,#0f1122ee);--r:18px}
+--soft:light-dark(color-mix(in srgb,var(--mL) 13%,#fff),color-mix(in srgb,var(--mD) 26%,#0b0c17));
+--softink:light-dark(color-mix(in srgb,var(--mL) 65%,#000),color-mix(in srgb,var(--mD) 25%,#fff));
+--fill:var(--main);
+--bad:#d63a12;--nav:light-dark(#ffffffee,#0f1122ee);--r:18px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -30,35 +31,48 @@ h1,h2,h3{font-family:var(--fh),var(--fb),system-ui,sans-serif;font-weight:700;li
 h1{font-size:calc(clamp(30px,6vw,48px)*var(--hs))}h2{font-size:calc(19px*var(--hs))}h3{font-size:16px;font-family:var(--fb),system-ui,sans-serif;font-weight:800}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
+a,button,input,select,textarea,label{touch-action:manipulation}
 input,select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.datef:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.top :focus-visible,.hero :focus-visible{outline-color:var(--onh)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:800;text-decoration:none}
+.skip:focus{top:12px}
+#app:focus{outline:0}
+html.lock{overflow:hidden}
 input[type=color]{padding:4px;width:52px;flex:none;cursor:pointer}
 button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
 .scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw,env(safe-area-inset-left,0px))}
-.top{background:var(--main);color:var(--on);padding-top:env(safe-area-inset-top,0px)}
+.top,.hero{--on:var(--onh)}
+.top{background:var(--hdr);color:var(--on);padding-top:env(safe-area-inset-top,0px)}
 .bar{display:flex;align-items:center;gap:10px;min-height:60px}
 .brand{font-family:var(--fh),system-ui,sans-serif;font-weight:700;font-size:calc(18px*var(--hs));flex:1;white-space:nowrap}
 .sync{font-size:13px;opacity:.85;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .sync::before{content:"";width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--on) 50%,transparent)}
 .sync.ok::before{background:var(--acc)}.sync.err::before{background:var(--bad)}
 .lang{display:flex;background:color-mix(in srgb,var(--on) 14%,transparent);border-radius:999px;padding:3px}
-.lang button{min-height:34px;min-width:40px;padding:0 10px;border-radius:999px;font-weight:800;font-size:13px;color:var(--on)}
-.lang button.on{background:var(--on);color:var(--main)}
+.lang button{min-height:40px;min-width:44px;padding:0 10px;border-radius:999px;font-weight:800;font-size:13px;color:var(--on)}
+.lang button.on{background:var(--on);color:var(--hdr)}
 .icon{width:44px;display:grid;place-items:center;color:inherit}
 .icon svg{width:22px;height:22px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;font-size:12px;font-weight:700;color:var(--mute);text-decoration:none;min-height:60px;text-align:center}
-nav a svg{width:24px;height:24px;flex:none}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 8px;font-size:12px;font-weight:700;color:var(--mute);text-decoration:none;min-height:60px;text-align:center}
+nav a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:2px}
+nav a svg{width:24px;height:24px;flex:none;box-sizing:content-box;padding:3px 14px;border-radius:999px}
 nav a[aria-current=page]{color:var(--fill)}
+nav a[aria-current=page] svg{background:color-mix(in srgb,var(--fill) 16%,transparent)}
+@media(max-width:360px){nav a{font-size:11px}nav a svg{padding-inline:10px}.bar{gap:6px}.brand.brand{font-size:calc(14px*var(--hs))}.heroin h1{font-size:calc(25px*var(--hs))}}
 @media(min-width:960px){body{padding-bottom:40px}
 nav{position:static;display:flex;gap:4px;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
-nav a{flex-direction:row;gap:8px;color:color-mix(in srgb,var(--on) 78%,transparent);font-size:15px;min-height:44px;padding:0 14px;border-radius:999px}
-nav a svg{width:18px;height:18px}
-nav a[aria-current=page]{background:var(--on);color:var(--main)}
+nav a{flex-direction:row;gap:8px;color:color-mix(in srgb,var(--on) 92%,transparent);font-size:15px;min-height:44px;padding:0 14px;border-radius:999px}
+nav a svg{width:18px;height:18px;padding:0;background:none!important}
+nav a span{padding:0}
+nav a:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}
+nav a[aria-current=page]{background:var(--on);color:var(--hdr)}
 .bar{min-height:72px}}
 @media(max-width:420px){.sync{display:none}}
-.hero{background:var(--main);color:var(--on);padding:8px 0 22px}
+.hero{background:var(--hdr);color:var(--on);padding:8px 0 22px}
 .hero p.sub{opacity:.88;margin-top:8px;max-width:62ch}
 .heroin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
 .yb{height:10px;border-radius:99px;background:color-mix(in srgb,var(--on) 20%,transparent);margin-top:14px;overflow:hidden;max-width:520px}
@@ -70,17 +84,19 @@ nav a[aria-current=page]{background:var(--on);color:var(--main)}
 .days{display:flex;gap:8px;margin-top:20px;padding-bottom:4px;scroll-snap-type:x proximity}
 .day{flex:none;width:54px;min-height:68px;border-radius:16px;background:color-mix(in srgb,var(--on) 11%,transparent);color:var(--on);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;scroll-snap-align:center;position:relative}
 .day small{font-size:12px;opacity:.8}.day b{font:700 18px var(--fh),system-ui,sans-serif}
-.day.on{background:var(--on);color:var(--main)}
+.day.on{background:var(--on);color:var(--hdr)}
 .day.now:not(.on){box-shadow:inset 0 0 0 2px var(--acc)}
 .day i{position:absolute;bottom:7px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
-.day.on i{background:var(--main)}
+.day.on i{background:var(--hdr)}
 .chips{display:flex;gap:8px;margin-top:16px}
 .chip{flex:none;padding:0 14px;border-radius:999px;background:color-mix(in srgb,var(--on) 13%,transparent);color:var(--on);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
-.chip.on{background:var(--on);color:var(--main)}
+.chip.on{background:var(--on);color:var(--hdr)}
 .chips.light .chip{background:var(--card);color:var(--ink)}
 .chips.light .chip.on{background:var(--ink);color:var(--bg)}
 .chips.light .chip.pri{background:var(--main);color:var(--on)}
 .grid{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+@media(min-width:760px){.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card>h2{flex-wrap:wrap}
 .card{background:var(--card);border-radius:var(--r);padding:18px}
 .card>h2{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .card>h2 span{margin-left:auto;font:700 14px var(--fb),system-ui,sans-serif;color:var(--mute)}
@@ -88,22 +104,26 @@ nav a[aria-current=page]{background:var(--on);color:var(--main)}
 .add input{flex:1 1 180px}.add select{flex:0 1 150px;width:auto}
 .btn{background:var(--main);color:var(--on);font-weight:800;padding:0 18px;white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.btn.wh{background:var(--on);color:var(--main)}
+.btn.wh{background:var(--on);color:var(--hdr)}
+.btn.long{white-space:normal;line-height:1.3;padding-block:10px;text-wrap:balance}
 .btn.danger{background:var(--bad);color:#fff}
 a.btn{display:inline-grid;place-items:center;min-height:44px;text-decoration:none;border-radius:12px}
 ul.list{list-style:none;margin:0;padding:0}
 .it{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
 .it:first-child{border-top:0}
-.it .t{flex:1;overflow-wrap:anywhere}
+.it .t{flex:1;overflow-wrap:break-word;hyphens:auto}
+.mv{display:inline-flex;align-items:center;gap:4px}.mv svg{width:16px;height:16px;flex:none}
+@media(max-width:420px){.mv span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.card,.goal{padding:16px 14px}.it{gap:6px}.ms .m{width:30px}.brand{font-size:calc(16px*var(--hs));overflow:hidden;text-overflow:ellipsis}}
 .it.done .t{text-decoration:line-through;color:var(--mute)}
 .it.done .t.keep{text-decoration:none;color:var(--ink)}
 .ck{width:44px;height:44px;flex:none;display:grid;place-items:center}
 .ck span{width:26px;height:26px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--mute);display:grid;place-items:center}
-.ck.on span{background:var(--fill);box-shadow:none;color:var(--bg)}
+.ck.on span{background:var(--fill);box-shadow:none;color:var(--on)}
 .ck svg{width:16px;height:16px}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
-.tag{font-size:13px;font-weight:700;color:var(--mute);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.mini{min-height:36px;min-width:44px;padding:0 10px;font-size:13px;font-weight:700;color:var(--mute);border-radius:10px}
+.tag{font-size:13px;font-weight:700;color:var(--mute);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.it .t .tag{white-space:normal}
+.mini{min-height:44px;min-width:44px;padding:0 10px;font-size:13px;font-weight:700;color:var(--mute);border-radius:10px}
 .mini:hover{background:var(--line)}
 .empty{color:var(--mute);padding:10px 0}
 .es{display:flex;gap:16px;align-items:center;padding:12px 4px;flex-wrap:wrap}
@@ -118,22 +138,26 @@ ul.list{list-style:none;margin:0;padding:0}
 .note p{flex:1 1 220px}
 .goal{background:var(--card);border-radius:var(--r);padding:18px}
 .gh{display:flex;gap:10px;align-items:flex-start}
-.gh h3{flex:1;font-size:18px;overflow-wrap:anywhere}
+.gh h2{flex:1;font:800 18px/1.2 var(--fb),system-ui,sans-serif;overflow-wrap:anywhere}
 .pbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 4px}
 .pbar i{display:block;height:100%;border-radius:99px;background:var(--fill)}
 .pct{font:700 15px var(--fh),system-ui,sans-serif}
 .tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:12px 0 6px}
-.tl div{height:24px;border-radius:6px;background:var(--line);font-size:10px;color:var(--mute);display:grid;place-items:center;font-weight:700}
+.tl div{height:26px;border-radius:6px;background:var(--line);font-size:11px;color:var(--mute);display:grid;place-items:center;font-weight:700;overflow:hidden}
+.goal{container-type:inline-size}
+@container (max-width:420px){.tl{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .tl div.has{background:color-mix(in srgb,var(--fill) 25%,var(--card));color:var(--ink)}
-.tl div.full{background:var(--fill);color:var(--bg)}
+.tl div.full{background:var(--fill);color:var(--on)}
 .tl div.cur{box-shadow:0 0 0 2px var(--ink)}
 .ms .m{font-size:12px;font-weight:800;color:var(--mute);width:38px;flex:none;text-transform:lowercase}
-.msadd{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.msadd select{width:auto;flex:0 0 104px}.msadd input{flex:1 1 160px}
+.msadd{display:flex;gap:8px;margin-top:10px}
+.msadd select{width:auto;flex:0 0 88px;padding-inline:8px}.msadd input{flex:1 1 0}.msadd .btn{flex:none;width:44px;padding:0;font-size:20px}
+.gacts{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:8px}
 .hab .row7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
 .hd{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mute);font-weight:700;padding:4px 0;border-radius:12px}
 .hd span{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center}
-.hd.on span{background:var(--fill);box-shadow:none;color:var(--bg)}
+.hd.on span{background:var(--fill);box-shadow:none;color:var(--on)}
+.hd small{font-size:11px;font-weight:600;line-height:1}
 .hd.today{color:var(--ink)}
 .hd svg{width:16px;height:16px}
 .stk{display:flex;gap:18px;margin-top:10px;flex-wrap:wrap}
@@ -149,33 +173,38 @@ ul.list{list-style:none;margin:0;padding:0}
 .bars .br>b{text-align:right;font-size:14px;grid-row:span 2}
 .bars .track{height:12px;border-radius:99px;background:var(--line);overflow:hidden;grid-column:1;position:relative}
 .bars .track i{display:block;height:100%;border-radius:99px}
-.cols{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:12px}
-.cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mute);font-weight:700;text-align:center}
-.cols i{display:block;width:100%;max-width:38px;border-radius:8px 8px 4px 4px;background:var(--fill);min-height:3px}
-.cols div.cur i{background:var(--acc)}
-.cols b{color:var(--ink);font-size:13px}
-.heat{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px}
+.cols{display:flex;gap:6px;margin-top:12px}
+.cols>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mute);font-weight:700;text-align:center;line-height:1.2}
+.cols .cb{height:120px;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.cols i{display:block;width:100%;max-width:38px;border-radius:8px 8px 4px 4px;background:color-mix(in srgb,var(--fill) 38%,var(--card));min-height:3px}
+.cols div.cur i{background:var(--fill)}
+.cols div.cur{color:var(--ink)}
+.cols b{color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.card.hcard{--cs:13px}
+@media(min-width:1100px){.card.hcard{--cs:17px}}
+.heat{display:grid;grid-template-rows:repeat(7,var(--cs));grid-auto-flow:column;grid-auto-columns:var(--cs);gap:3px}
 .heat i,.legend i{border-radius:3px;background:var(--line)}
 .heat i.l1,.legend i.l1{background:color-mix(in srgb,var(--fill) 30%,var(--card))}
 .heat i.l2,.legend i.l2{background:color-mix(in srgb,var(--fill) 55%,var(--card))}
 .heat i.l3,.legend i.l3{background:color-mix(in srgb,var(--fill) 80%,var(--card))}
 .heat i.l4,.legend i.l4{background:var(--fill)}
 .heat i.fut{background:transparent}
-.hm{display:grid;grid-auto-flow:column;grid-auto-columns:13px;gap:3px;font-size:11px;color:var(--mute);height:16px;margin-bottom:4px;white-space:nowrap}
+.hm{display:grid;grid-auto-flow:column;grid-auto-columns:var(--cs);gap:3px;font-size:11px;color:var(--mute);height:16px;margin-bottom:4px;white-space:nowrap}
 .legend{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mute);margin-top:10px}
 .legend i{width:13px;height:13px;display:inline-block}
 .hwrap{display:flex;gap:6px}
-.hwd{display:grid;grid-template-rows:repeat(7,13px);gap:3px;font-size:10px;color:var(--mute);margin-top:20px}
+.hwd{display:grid;grid-template-rows:repeat(7,var(--cs));align-items:center;gap:3px;font-size:10px;color:var(--mute);margin-top:20px}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:20px}
 .bd{background:color-mix(in srgb,var(--on) 11%,transparent);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .bd svg{width:46px;height:46px}
 .bd b{font-weight:800;line-height:1.2}
 .bd small{font-size:13px;opacity:.88}
-.bd.lock{opacity:.6}
+.bd.lock{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--on) 28%,transparent)}
+.bd .lk{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;opacity:.9}.bd .lk svg{width:12px;height:12px}
 .bd .pbar{background:color-mix(in srgb,var(--on) 20%,transparent);margin:4px 0 0;height:6px}.bd .pbar i{background:var(--acc)}
 .sheet{position:fixed;inset:0;z-index:50;background:#05061299;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
-.sheet form{background:var(--bg);width:100%;max-width:580px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet form{background:var(--bg);width:100%;max-width:580px;max-height:92%;overflow:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
 @media(min-width:620px){.sheet{align-items:center}.sheet form{border-radius:22px}}
 .sheet header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .sheet header h2{flex:1}
@@ -191,6 +220,10 @@ ul.list{list-style:none;margin:0;padding:0}
 .th{border-radius:14px;padding:8px;min-height:76px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-weight:800;font-size:13px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .th i{display:flex;gap:4px}.th i span{width:22px;height:22px;border-radius:50%}
 .th.on{box-shadow:inset 0 0 0 3px var(--ink)}
+.datef{position:relative;flex:0 1 170px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600;white-space:nowrap;cursor:pointer}
+.datef svg{width:18px;height:18px;flex:none;color:var(--mute)}
+.datef input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;border:0;cursor:pointer}
+.datef input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .seg button{padding:0 14px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700}
 .seg button.on{background:var(--ink);color:var(--bg);box-shadow:none}
@@ -205,9 +238,11 @@ ul.list{list-style:none;margin:0;padding:0}
 .hint{font-size:14px;color:var(--mute);margin-top:6px;font-weight:600}
 @media(max-width:520px){.ring{width:96px;height:96px}.ring b{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.pbar i,.yb i,.bars .track i,.cols i{transition:width .3s,height .3s}}
+@media(hover:hover){.btn:hover{filter:brightness(1.08)}.btn.ghost:hover,.chips.light .chip:not(.on):hover{background:var(--line)}}
 </style>
 </head>
 <body>
+<a class="skip" href="#app" data-act="skip" id="skip">Перейти к содержимому</a>
 <header class="top">
   <div class="wrap bar">
     <div class="brand" id="brand">Мой 2027</div>
@@ -223,10 +258,10 @@ ul.list{list-style:none;margin:0;padding:0}
     <button id="gear" class="icon" type="button" data-act="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
 </header>
-<main id="app"><div class="hero"><div class="wrap"><h1>Мой 2027</h1></div></div></main>
+<main id="app" tabindex="-1"><div class="hero"><div class="wrap"><h1>Мой 2027</h1></div></div></main>
 
 <div id="sheet" class="sheet" hidden>
-  <form id="shF" novalidate>
+  <form id="shF" novalidate role="dialog" aria-modal="true" aria-labelledby="shT">
     <header><h2 id="shT"></h2><button type="button" class="icon" data-act="close" id="shX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
     <div id="shB"></div>
     <div class="acts" id="shA"><button type="button" class="btn ghost" data-act="close" id="shC"></button><button type="submit" class="btn" id="shOk"></button></div>
@@ -252,16 +287,16 @@ ru:{
  settings:'Настройки',close:'Закрыть',save:'Сохранить',cancel:'Отмена',undo:'Отменить',del:'Удалить',edit:'Изменить',add:'Добавить',
  hello:'Привет, {n}',today:'Сегодня',
  y_before:'До 2027 осталось {n} {d}. Самое время разложить год по полочкам.',y_after:'2027 позади. Загляни в «Успехи».',y_in:'День {n} из 365 · прошло {p}% года',
- tasks:'Задачи',task_ph:'Что нужно сделать?',task_do:'Выполнить',task_undo:'Вернуть',plus1:'+1 день',plus1_t:'Перенести на следующий день',pull:'Перенести на сегодня просроченные: {n}',
+ tasks:'Задачи',task_ph:'Что нужно сделать?',task_do:'Выполнить',task_undo:'Вернуть',plus1:'+1 день',plus1_t:'Перенести на следующий день',pull:'Просроченные на сегодня ({n})',
  habits:'Привычки',streak_n:'серия {n} {d}',ms_t:'Вехи: {m}',
  e_tasks:'День пока свободен',e_tasks_h:'Запиши 1–3 главных дела. Мелочи подождут.',
  e_habits:'Привычек пока нет',e_habits_h:'Начни с одной маленькой: стакан воды утром или 10 страниц книги.',add_hab:'Добавить привычку',
  e_ms:'На этот месяц вех нет',e_ms_h:'Разбей большую цель на шаги по месяцам — так её реально дожать.',to_goals:'К целям',
  e_goals:'Цели на 2027 ещё впереди',e_goals_h:'Не обязательно знать всё сразу. Выбери одну сферу и запиши первую мечту — уточнишь по ходу.',ideas:'Идеи для старта:',
- e_wins:'Здесь будут твои победы',e_wins_h:'Записывай даже маленькое: сдержала слово, выспалась, не сорвалась.',
+ e_wins:'Здесь будут твои победы',e_wins_h:'Записывай даже маленькое: слово сдержано, сон 8 часов, день без срывов.',
  e_stats:'Начни отмечать привычки — тут появится картина года',
  goals_t:'Цели на 2027',goals_sum:'{g} · {m} · средний прогресс {p}%',all_year:'Весь год',all_cats:'Все сферы',add_goal:'+ Цель',
- no_ms_m:'На {m} вех нет.',no_ms:'Вех пока нет.',new_ms:'Новая веха',month:'Месяц',del_goal:'Удалить цель',no_goals_cat:'В этой сфере целей пока нет.',by_month:'Вехи по месяцам',
+ no_ms_m:'На {m} вех нет.',no_ms:'Вех пока нет.',new_ms:'Новая веха',add_ms:'+ Веха',locked:'Закрыто',skip:'Перейти к содержимому',d_left:'{n} {d} до старта',month:'Месяц',del_goal:'Удалить цель',no_goals_cat:'В этой сфере целей пока нет.',by_month:'Вехи по месяцам',
  habits_t:'Привычки',habits_sub:'За 30 дней выполнено {p}%. Отмечай каждый день — серии и рекорды считаются сами.',habits_none:'Добавь первую привычку и отмечай её каждый день.',add_hab2:'+ Привычка',
  streak:'серия',record:'рекорд',d30:'за 30 дней',
  f_has:'Привычки держатся на {p}% за последние 30 дней',k_week:'задач за эту неделю',k_vs:'к прошлой',k_hab:'привычек выполнено за 30 дней',k_streak:'текущая лучшая серия',k_streak_of:'дней подряд: {h}',k_goal:'средний прогресс целей',
@@ -269,7 +304,7 @@ ru:{
  goal_prog:'Прогресс целей',streaks:'Серии',cur_rec:'текущая / рекорд',per_week:'Задачи по неделям',by_cat:'По сферам',closed:'закрыто задач',goals_p:'цели {p}%',no_goals:'Целей пока нет.',no_habits:'Привычек пока нет.',
  wins_t:'Успехи',wins_sub:'Открыто {a} из {b} достижений. Они считаются сами по задачам, привычкам и целям.',got:'Получено',journal:'Дневник побед',journal_sub:'Всё, чем гордишься: большое и маленькое.',win_ph:'Что получилось?',write:'Записать',date:'Дата',
  badges:[['Первый шаг','Закрыть первую задачу'],['Полсотни','Закрыть 50 задач'],['Машина продуктивности','Закрыть 300 задач'],['Неделя без пропусков','Серия 7 дней в привычке'],['Месяц силы воли','Серия 30 дней в привычке'],['Сотня','Серия 100 дней в привычке'],['Десять вех','Закрыть 10 вех целей'],['Цель взята','Довести цель до 100%'],['Есть чем гордиться','Записать 5 побед']],
- sample:'Сейчас тут примеры, чтобы было видно, как всё работает. Удали их, когда будешь готова начать.',clear:'Начать с чистого листа',
+ sample:'Сейчас тут примеры, чтобы было видно, как всё работает. Удали их, когда захочешь начать.',clear:'Начать с чистого листа',
  new_goal:'Новая цель',edit_goal:'Изменить цель',goal_l:'Цель',goal_ph:'Например, выучить испанский',sphere:'Сфера',ms_l:'Вехи по месяцам (необязательно, по одной на строку: «март: первые 10 км»)',ms_ph:'январь: выбрать курс\nиюнь: пробный тест',
  new_hab:'Новая привычка',edit_hab:'Изменить привычку',hab_l:'Привычка',hab_ph:'Например, зарядка 10 минут',del_hab:'Удалить привычку',
  st_lang:'Язык',st_look:'Внешний вид',st_theme:'Цветовая тема',st_own:'Свои цвета',st_main:'Основной',st_acc:'Акцент',st_font:'Шрифт',st_mode:'Режим',m_auto:'Как в системе',m_light:'Светлый',m_dark:'Тёмный',st_name:'Как тебя звать',name_ph:'Имя для приветствия',
@@ -292,46 +327,47 @@ uz:{
  wdl:['yakshanba','dushanba','seshanba','chorshanba','payshanba','juma','shanba'],
  p_day:'kun',p_goal:'maqsad',p_ms:'bosqich',
  brand:'Mening 2027',nav_today:'Bugun',nav_goals:'Maqsadlar',nav_habits:'Odatlar',nav_stats:'Tahlil',nav_wins:'Yutuqlar',
- s_local:'Brauzerda',s_saving:'Saqlanmoqda…',s_ok:'Sinxronlandi',s_err:'Sinxronlash yo‘q',s_nosave:'Saqlanmayapti',
- settings:'Sozlamalar',close:'Yopish',save:'Saqlash',cancel:'Bekor qilish',undo:'Qaytarish',del:'O‘chirish',edit:'Tahrirlash',add:'Qo‘shish',
+ s_local:'Brauzerda',s_saving:'Saqlanmoqda…',s_ok:'Sinxronlandi',s_err:'Sinxronlash yoʻq',s_nosave:'Saqlanmayapti',
+ settings:'Sozlamalar',close:'Yopish',save:'Saqlash',cancel:'Bekor qilish',undo:'Qaytarish',del:'Oʻchirish',edit:'Tahrirlash',add:'Qoʻshish',
  hello:'Salom, {n}',today:'Bugun',
- y_before:'2027-yilgacha {n} {d} qoldi. Yilni rejalashtirish uchun eng zo‘r payt.',y_after:'2027-yil ortda qoldi. «Yutuqlar»ga qarang.',y_in:'365 kundan {n}-kun · yilning {p}% o‘tdi',
- tasks:'Vazifalar',task_ph:'Nima qilish kerak?',task_do:'Bajarish',task_undo:'Qaytarish',plus1:'+1 kun',plus1_t:'Keyingi kunga ko‘chirish',pull:'Muddati o‘tganlarni bugunga ko‘chirish: {n}',
+ y_before:'2027-yilgacha {n} {d} qoldi. Yilni rejalashtirish uchun eng zoʻr payt.',y_after:'2027-yil ortda qoldi. «Yutuqlar»ga qarang.',y_in:'365 kundan {n}-kun · yilning {p}% oʻtdi',
+ tasks:'Vazifalar',task_ph:'Nima qilish kerak?',task_do:'Bajarish',task_undo:'Qaytarish',plus1:'+1 kun',plus1_t:'Keyingi kunga koʻchirish',pull:'Muddati oʻtganlarni bugunga ({n})',
  habits:'Odatlar',streak_n:'{n} {d}lik seriya',ms_t:'Bosqichlar: {m}',
- e_tasks:'Kun hozircha bo‘sh',e_tasks_h:'1–3 ta asosiy ishni yozing. Mayda ishlar kutib turadi.',
- e_habits:'Hozircha odatlar yo‘q',e_habits_h:'Bitta kichik odatdan boshlang: ertalab bir stakan suv yoki kitobdan 10 bet.',add_hab:'Odat qo‘shish',
- e_ms:'Bu oy uchun bosqichlar yo‘q',e_ms_h:'Katta maqsadni oylik qadamlarga bo‘ling — shunda unga yetish osonroq.',to_goals:'Maqsadlarga',
- e_goals:'2027-yil maqsadlari hali oldinda',e_goals_h:'Hammasini birdan bilish shart emas. Bitta sohani tanlang va birinchi orzuingizni yozing — keyin aniqlashtirasiz.',ideas:'Boshlash uchun g‘oyalar:',
- e_wins:'Bu yerda g‘alabalaringiz bo‘ladi',e_wins_h:'Kichik narsalarni ham yozing: so‘zingizda turdingiz, yaxshi uxladingiz, o‘zingizni tutdingiz.',
- e_stats:'Odatlarni belgilashni boshlang — bu yerda yil manzarasi paydo bo‘ladi',
- goals_t:'2027-yil maqsadlari',goals_sum:'{g} · {m} · o‘rtacha progress {p}%',all_year:'Butun yil',all_cats:'Barcha sohalar',add_goal:'+ Maqsad',
- no_ms_m:'{m} uchun bosqich yo‘q.',no_ms:'Hozircha bosqichlar yo‘q.',new_ms:'Yangi bosqich',month:'Oy',del_goal:'Maqsadni o‘chirish',no_goals_cat:'Bu sohada hozircha maqsad yo‘q.',by_month:'Oylar bo‘yicha bosqichlar',
- habits_t:'Odatlar',habits_sub:'30 kunda {p}% bajarildi. Har kuni belgilang — seriya va rekordlar o‘zi hisoblanadi.',habits_none:'Birinchi odatingizni qo‘shing va har kuni belgilang.',add_hab2:'+ Odat',
+ e_tasks:'Kun hozircha boʻsh',e_tasks_h:'1–3 ta asosiy ishni yozing. Mayda ishlar kutib turadi.',
+ e_habits:'Hozircha odatlar yoʻq',e_habits_h:'Bitta kichik odatdan boshlang: ertalab bir stakan suv yoki kitobdan 10 bet.',add_hab:'Odat qoʻshish',
+ e_ms:'Bu oy uchun bosqichlar yoʻq',e_ms_h:'Katta maqsadni oylik qadamlarga boʻling — shunda unga yetish osonroq.',to_goals:'Maqsadlarga',
+ e_goals:'2027-yil maqsadlari hali oldinda',e_goals_h:'Hammasini birdan bilish shart emas. Bitta sohani tanlang va birinchi orzuingizni yozing — keyin aniqlashtirasiz.',ideas:'Boshlash uchun gʻoyalar:',
+ e_wins:'Bu yerda gʻalabalaringiz boʻladi',e_wins_h:'Kichik narsalarni ham yozing: soʻzingizda turdingiz, yaxshi uxladingiz, oʻzingizni tutdingiz.',
+ e_stats:'Odatlarni belgilashni boshlang — bu yerda yil manzarasi paydo boʻladi',
+ goals_t:'2027-yil maqsadlari',goals_sum:'{g} · {m} · oʻrtacha progress {p}%',all_year:'Butun yil',all_cats:'Barcha sohalar',add_goal:'+ Maqsad',
+ no_ms_m:'{m} uchun bosqich yoʻq.',no_ms:'Hozircha bosqichlar yoʻq.',new_ms:'Yangi bosqich',add_ms:'+ Bosqich',locked:'Yopiq',skip:'Asosiy qismga oʻtish',d_left:'Boshlanishiga {n} {d}',month:'Oy',del_goal:'Maqsadni oʻchirish',no_goals_cat:'Bu sohada hozircha maqsad yoʻq.',by_month:'Oylar boʻyicha bosqichlar',
+ habits_t:'Odatlar',habits_sub:'30 kunda {p}% bajarildi. Har kuni belgilang — seriya va rekordlar oʻzi hisoblanadi.',habits_none:'Birinchi odatingizni qoʻshing va har kuni belgilang.',add_hab2:'+ Odat',
  streak:'seriya',record:'rekord',d30:'30 kunda',
- f_has:'So‘nggi 30 kunda odatlar {p}% bajarildi',k_week:'bu haftadagi vazifalar',k_vs:'o‘tgan haftaga',k_hab:'30 kunda bajarilgan odatlar',k_streak:'eng yaxshi joriy seriya',k_streak_of:'kun ketma-ket: {h}',k_goal:'maqsadlarning o‘rtacha progressi',
- heat:'Odatlar xaritasi',heat_sub:'Har bir katak — bir kun. Qanchalik yorqin bo‘lsa, shuncha ko‘p odat bajarilgan.',all_habits:'Barcha odatlar',less:'kam',more:'ko‘p',heat_aria:'Bir yillik odatlar xaritasi',
- goal_prog:'Maqsadlar progressi',streaks:'Seriyalar',cur_rec:'joriy / rekord',per_week:'Haftalik vazifalar',by_cat:'Sohalar bo‘yicha',closed:'bajarilgan vazifalar',goals_p:'maqsadlar {p}%',no_goals:'Hozircha maqsadlar yo‘q.',no_habits:'Hozircha odatlar yo‘q.',
- wins_t:'Yutuqlar',wins_sub:'{b} ta yutuqdan {a} tasi ochildi. Ular vazifalar, odatlar va maqsadlar bo‘yicha o‘zi hisoblanadi.',got:'Olindi',journal:'G‘alabalar kundaligi',journal_sub:'Faxrlanadigan hamma narsa: katta-yu kichik.',win_ph:'Nimaga erishdingiz?',write:'Yozish',date:'Sana',
- badges:[['Birinchi qadam','Birinchi vazifani bajarish'],['Ellikta','50 ta vazifani bajarish'],['Samaradorlik mashinasi','300 ta vazifani bajarish'],['Bir hafta uzluksiz','Odatda 7 kunlik seriya'],['Iroda oyi','Odatda 30 kunlik seriya'],['Yuzlik','Odatda 100 kunlik seriya'],['O‘nta bosqich','Maqsadlarning 10 ta bosqichini bajarish'],['Maqsad zabt etildi','Maqsadni 100% ga yetkazish'],['Faxrlanishga arziydi','5 ta g‘alabani yozish']],
- sample:'Hozir bu yerda hammasi qanday ishlashini ko‘rsatish uchun namunalar bor. Tayyor bo‘lganingizda ularni o‘chiring.',clear:'Toza varaqdan boshlash',
- new_goal:'Yangi maqsad',edit_goal:'Maqsadni tahrirlash',goal_l:'Maqsad',goal_ph:'Masalan, ispan tilini o‘rganish',sphere:'Soha',ms_l:'Oylik bosqichlar (ixtiyoriy, har qatorda bittadan: «mart: birinchi 10 km»)',ms_ph:'yanvar: kurs tanlash\niyun: sinov testi',
- new_hab:'Yangi odat',edit_hab:'Odatni tahrirlash',hab_l:'Odat',hab_ph:'Masalan, 10 daqiqa badantarbiya',del_hab:'Odatni o‘chirish',
- st_lang:'Til',st_look:'Ko‘rinish',st_theme:'Rang mavzusi',st_own:'O‘z ranglaringiz',st_main:'Asosiy',st_acc:'Urg‘u',st_font:'Shrift',st_mode:'Rejim',m_auto:'Tizim bo‘yicha',m_light:'Yorug‘',m_dark:'Qorong‘i',st_name:'Ismingiz',name_ph:'Salomlashish uchun ism',
- st_cats:'Hayot sohalari',st_cats_h:'Nomini o‘zgartiring, rang bering yoki o‘zingiznikini qo‘shing.',new_cat:'Yangi soha, masalan «Oila»',
- st_data:'Ma’lumotlar',data_cloud:'Ma’lumotlar akkauntingizda va shu brauzerda saqlanadi.',data_local:'Ma’lumotlar faqat shu brauzerda saqlanadi. Yo‘qotmaslik uchun nusxa oling.',export:'Zaxira nusxasini olish',import_l:'Nusxadan tiklash',import_ph:'Zaxira nusxasi matnini shu yerga qo‘ying',restore:'Tiklash',wipe:'Hammasini o‘chirish',
- st_install:'Telefonga',install_h:'Bu sahifani telefon brauzerida oching. iPhone: «Ulashish» → «Bosh ekranga». Android: ⋮ menyu → «Bosh ekranga qo‘shish».',install_btn:'Ilovani o‘rnatish',
- t_moved:'Keyingi kunga ko‘chirildi',t_pulled:'Muddati o‘tganlar bugunga ko‘chirildi',t_task_del:'Vazifa o‘chirildi',t_ms_del:'Bosqich o‘chirildi',t_goal_add:'Maqsad qo‘shildi',t_goal_del:'Maqsad o‘chirildi',t_hab_add:'Odat qo‘shildi',t_hab_del:'Odat o‘chirildi',t_win_add:'G‘alaba yozildi',t_win_del:'Yozuv o‘chirildi',t_sample:'Namunalar o‘chirildi',t_need_cat:'Kamida bitta soha kerak',t_cat_del:'Soha o‘chirildi',t_copied:'Nusxa buferda. Uni eslatmalarga saqlang',t_manual:'Belgilangan matnni qo‘lda nusxalang',t_bad:'Bu rejalashtiruvchi nusxasiga o‘xshamaydi',t_restored:'Ma’lumotlar tiklandi',t_wiped:'Hammasi o‘chirildi',
+ f_has:'Soʻnggi 30 kunda odatlar {p}% bajarildi',k_week:'bu haftadagi vazifalar',k_vs:'oʻtgan haftaga',k_hab:'30 kunda bajarilgan odatlar',k_streak:'eng yaxshi joriy seriya',k_streak_of:'kun ketma-ket: {h}',k_goal:'maqsadlarning oʻrtacha progressi',
+ heat:'Odatlar xaritasi',heat_sub:'Har bir katak — bir kun. Qanchalik yorqin boʻlsa, shuncha koʻp odat bajarilgan.',all_habits:'Barcha odatlar',less:'kam',more:'koʻp',heat_aria:'Bir yillik odatlar xaritasi',
+ goal_prog:'Maqsadlar progressi',streaks:'Seriyalar',cur_rec:'joriy / rekord',per_week:'Haftalik vazifalar',by_cat:'Sohalar boʻyicha',closed:'bajarilgan vazifalar',goals_p:'maqsadlar {p}%',no_goals:'Hozircha maqsadlar yoʻq.',no_habits:'Hozircha odatlar yoʻq.',
+ wins_t:'Yutuqlar',wins_sub:'{b} ta yutuqdan {a} tasi ochildi. Ular vazifalar, odatlar va maqsadlar boʻyicha oʻzi hisoblanadi.',got:'Olindi',journal:'Gʻalabalar kundaligi',journal_sub:'Faxrlanadigan hamma narsa: katta-yu kichik.',win_ph:'Nimaga erishdingiz?',write:'Yozish',date:'Sana',
+ badges:[['Birinchi qadam','Birinchi vazifani bajarish'],['Ellikta','50 ta vazifani bajarish'],['Samaradorlik mashinasi','300 ta vazifani bajarish'],['Bir hafta uzluksiz','Odatda 7 kunlik seriya'],['Iroda oyi','Odatda 30 kunlik seriya'],['Yuzlik','Odatda 100 kunlik seriya'],['Oʻnta bosqich','Maqsadlarning 10 ta bosqichini bajarish'],['Maqsad zabt etildi','Maqsadni 100% ga yetkazish'],['Faxrlanishga arziydi','5 ta gʻalabani yozish']],
+ sample:'Hozir bu yerda hammasi qanday ishlashini koʻrsatish uchun namunalar bor. Tayyor boʻlganingizda ularni oʻchiring.',clear:'Toza varaqdan boshlash',
+ new_goal:'Yangi maqsad',edit_goal:'Maqsadni tahrirlash',goal_l:'Maqsad',goal_ph:'Masalan, ispan tilini oʻrganish',sphere:'Soha',ms_l:'Oylik bosqichlar (ixtiyoriy, har qatorda bittadan: «mart: birinchi 10 km»)',ms_ph:'yanvar: kurs tanlash\niyun: sinov testi',
+ new_hab:'Yangi odat',edit_hab:'Odatni tahrirlash',hab_l:'Odat',hab_ph:'Masalan, 10 daqiqa badantarbiya',del_hab:'Odatni oʻchirish',
+ st_lang:'Til',st_look:'Koʻrinish',st_theme:'Rang mavzusi',st_own:'Oʻz ranglaringiz',st_main:'Asosiy',st_acc:'Urgʻu',st_font:'Shrift',st_mode:'Rejim',m_auto:'Tizim boʻyicha',m_light:'Yorugʻ',m_dark:'Qorongʻi',st_name:'Ismingiz',name_ph:'Salomlashish uchun ism',
+ st_cats:'Hayot sohalari',st_cats_h:'Nomini oʻzgartiring, rang bering yoki oʻzingiznikini qoʻshing.',new_cat:'Yangi soha, masalan «Oila»',
+ st_data:'Maʼlumotlar',data_cloud:'Maʼlumotlar akkauntingizda va shu brauzerda saqlanadi.',data_local:'Maʼlumotlar faqat shu brauzerda saqlanadi. Yoʻqotmaslik uchun nusxa oling.',export:'Zaxira nusxasini olish',import_l:'Nusxadan tiklash',import_ph:'Zaxira nusxasi matnini shu yerga qoʻying',restore:'Tiklash',wipe:'Hammasini oʻchirish',
+ st_install:'Telefonga',install_h:'Bu sahifani telefon brauzerida oching. iPhone: «Ulashish» → «Bosh ekranga». Android: ⋮ menyu → «Bosh ekranga qoʻshish».',install_btn:'Ilovani oʻrnatish',
+ t_moved:'Keyingi kunga koʻchirildi',t_pulled:'Muddati oʻtganlar bugunga koʻchirildi',t_task_del:'Vazifa oʻchirildi',t_ms_del:'Bosqich oʻchirildi',t_goal_add:'Maqsad qoʻshildi',t_goal_del:'Maqsad oʻchirildi',t_hab_add:'Odat qoʻshildi',t_hab_del:'Odat oʻchirildi',t_win_add:'Gʻalaba yozildi',t_win_del:'Yozuv oʻchirildi',t_sample:'Namunalar oʻchirildi',t_need_cat:'Kamida bitta soha kerak',t_cat_del:'Soha oʻchirildi',t_copied:'Nusxa buferda. Uni eslatmalarga saqlang',t_manual:'Belgilangan matnni qoʻlda nusxalang',t_bad:'Bu rejalashtiruvchi nusxasiga oʻxshamaydi',t_restored:'Maʼlumotlar tiklandi',t_wiped:'Hammasi oʻchirildi',
  no_cat:'Sohasiz',
- folder_t:'Kompyuterdagi papka',folder_h:'Kompyuterdagi Chrome yoki Edge ma’lumotlarni tanlangan papkaga o‘zi saqlaydi, har kun uchun nusxa ham.',folder_pick:'Papkani tanlash',folder_on:'«{n}» papkasiga saqlanmoqda',folder_re:'Papkaga yana ruxsat berish',folder_off:'O‘chirish',folder_na:'Bu oynada papkaga saqlab bo‘lmaydi. Saytni o‘z havolangiz orqali kompyuterdagi Chrome’da oching.',t_folder:'Papka ulandi',
- cat:{health:'Salomatlik',study:'O‘qish',money:'Moliya',work:'Ish',life:'Shaxsiy'},
- themes:{ultra:'Ultramarin',sakura:'Sakura',emerald:'Zumrad',sunset:'Shafaq',plum:'Olxo‘ri',ocean:'Okean',ink:'Siyoh'},
- fonts:{modern:'Zamonaviy',soft:'Yumshoq',diary:'Kundalik',hand:'Qo‘lyozma',strict:'Qat’iy'},
- idea:{health:'10 km yugurish',study:'Ingliz tili B2',money:'3 oylik zaxira',work:'O‘z mahsulotimni boshlash',life:'24 ta kitob o‘qish'}
+ folder_t:'Kompyuterdagi papka',folder_h:'Kompyuterdagi Chrome yoki Edge maʼlumotlarni tanlangan papkaga oʻzi saqlaydi, har kun uchun nusxa ham.',folder_pick:'Papkani tanlash',folder_on:'«{n}» papkasiga saqlanmoqda',folder_re:'Papkaga yana ruxsat berish',folder_off:'Oʻchirish',folder_na:'Bu oynada papkaga saqlab boʻlmaydi. Saytni oʻz havolangiz orqali kompyuterdagi Chromeʼda oching.',t_folder:'Papka ulandi',
+ cat:{health:'Salomatlik',study:'Oʻqish',money:'Moliya',work:'Ish',life:'Shaxsiy'},
+ themes:{ultra:'Ultramarin',sakura:'Sakura',emerald:'Zumrad',sunset:'Shafaq',plum:'Olxoʻri',ocean:'Okean',ink:'Siyoh'},
+ fonts:{modern:'Zamonaviy',soft:'Yumshoq',diary:'Kundalik',hand:'Qoʻlyozma',strict:'Qatʼiy'},
+ idea:{health:'10 km yugurish',study:'Ingliz tili B2',money:'3 oylik zaxira',work:'Oʻz mahsulotimni boshlash',life:'24 ta kitob oʻqish'}
 }};
 let LANG='ru';
 const D=()=>I18N[LANG];
 const t=(k,p)=>{let s=D()[k];if(s==null)s=I18N.ru[k]??k;if(p)for(const x in p)s=s.split('{'+x+'}').join(p[x]);return s};
 const pw=(n,k)=>{const f=D()['p_'+k];if(typeof f==='string')return f;const m=n%10,h=n%100;return f[m===1&&h!==11?0:m>=2&&m<=4&&(h<10||h>=20)?1:2]};
+const fmtDate=k=>{const d=parse(k);return fmtDay(d)+' '+d.getFullYear()};
 const fmtDay=d=>LANG==='uz'?`${d.getDate()}-${D().mgen[d.getMonth()]}`:`${d.getDate()} ${D().mgen[d.getMonth()]}`;
 
 /* ================= utils ================= */
@@ -361,20 +397,20 @@ function seed(lang){
   const cats=[['health','#19b26b'],['study','#2b3cff'],['money','#e09a00'],['work','#ff5a36'],['life','#e84fa1']].map(([id,color])=>({id,name:null,color}));
   const g=(title,cat,ms)=>({id:uid(),title,cat,ms:ms.map(([m,title,done])=>({id:uid(),m,title,done:!!done}))});
   const goals=[
-    g(L('Пробежать полумарафон','Yarim marafon yugurish'),'health',[[1,L('Бегать 3 раза в неделю','Haftada 3 marta yugurish')],[3,L('10 км без остановки','To‘xtamasdan 10 km')],[6,L('Забег на 15 км','15 km yugurish')],[9,L('Полумарафон 21,1 км','Yarim marafon 21,1 km')]]),
-    g(L('Английский до B2','Ingliz tili B2 darajasigacha'),'study',[[1,L('Выбрать курс и преподавателя','Kurs va o‘qituvchi tanlash'),1],[3,L('Закрыть уровень B1+','B1+ darajasini yopish')],[6,L('Пробный тест','Sinov testi')],[12,L('Сертификат B2','B2 sertifikati')]]),
-    g(L('Подушка безопасности на 6 месяцев','6 oylik moliyaviy zaxira'),'money',[[1,L('Посчитать реальные расходы','Haqiqiy xarajatlarni hisoblash'),1],[1,L('Автоперевод 15% дохода','Daromadning 15% ini avtomatik o‘tkazish'),1],[6,L('Накоплено 3 месяца','3 oylik jamg‘arildi')],[12,L('Накоплено 6 месяцев','6 oylik jamg‘arildi')]]),
-    g(L('Запустить свой продукт','O‘z mahsulotimni ishga tushirish'),'work',[[1,L('Прототип для себя','O‘zim uchun prototip'),1],[4,L('Первые 10 пользователей','Birinchi 10 foydalanuvchi')],[8,L('Публичный запуск','Ommaviy ishga tushirish')],[11,L('Первая выручка','Birinchi daromad')]]),
-    g(L('Прочитать 24 книги','24 ta kitob o‘qish'),'life',[[1,L('2 книги','2 ta kitob')],[3,L('6 книг','6 ta kitob')],[6,L('12 книг','12 ta kitob')],[9,L('18 книг','18 ta kitob')],[12,L('24 книги','24 ta kitob')]])
+    g(L('Пробежать полумарафон','Yarim marafon yugurish'),'health',[[1,L('Бегать 3 раза в неделю','Haftada 3 marta yugurish')],[3,L('10 км без остановки','Toʻxtamasdan 10 km')],[6,L('Забег на 15 км','15 km yugurish')],[9,L('Полумарафон 21,1 км','Yarim marafon 21,1 km')]]),
+    g(L('Английский до B2','Ingliz tili B2 darajasigacha'),'study',[[1,L('Выбрать курс и преподавателя','Kurs va oʻqituvchi tanlash'),1],[3,L('Закрыть уровень B1+','B1+ darajasini yopish')],[6,L('Пробный тест','Sinov testi')],[12,L('Сертификат B2','B2 sertifikati')]]),
+    g(L('Подушка безопасности на 6 месяцев','6 oylik moliyaviy zaxira'),'money',[[1,L('Посчитать реальные расходы','Haqiqiy xarajatlarni hisoblash'),1],[1,L('Автоперевод 15% дохода','Daromadning 15% ini avtomatik oʻtkazish'),1],[6,L('Накоплено 3 месяца','3 oylik jamgʻarildi')],[12,L('Накоплено 6 месяцев','6 oylik jamgʻarildi')]]),
+    g(L('Запустить свой продукт','Oʻz mahsulotimni ishga tushirish'),'work',[[1,L('Прототип для себя','Oʻzim uchun prototip'),1],[4,L('Первые 10 пользователей','Birinchi 10 foydalanuvchi')],[8,L('Публичный запуск','Ommaviy ishga tushirish')],[11,L('Первая выручка','Birinchi daromad')]]),
+    g(L('Прочитать 24 книги','24 ta kitob oʻqish'),'life',[[1,L('2 книги','2 ta kitob')],[3,L('6 книг','6 ta kitob')],[6,L('12 книг','12 ta kitob')],[9,L('18 книг','18 ta kitob')],[12,L('24 книги','24 ta kitob')]])
   ];
   const hab=(title,cat,rate,sure)=>{const log={};for(let i=1;i<=75;i++){const r=((i*53+title.length*29)%97)/97;if(i<=sure||r<rate)log[key(addDays(tt,-i))]=1}return{id:uid(),title,cat,log,created:key(addDays(tt,-80))}};
   const habits=[hab(L('Вода 2 литра','2 litr suv'),'health',.8,9),hab(L('Английский 20 минут','Ingliz tili 20 daqiqa'),'study',.7,4),hab(L('Записать расходы','Xarajatlarni yozish'),'money',.6,2),hab(L('10 страниц книги','Kitobdan 10 bet'),'life',.75,12)];
   habits[0].log[key(tt)]=1;
-  const pool=lang==='uz'?['Pochtani ko‘rib chiqish','Mashg‘ulot','Jamoa bilan qo‘ng‘iroq','Ingliz tili darsi','Hisoblarni to‘lash','Bir bob o‘qish','Haftani rejalash','Oziq-ovqat xarid qilish','Ekran maketi','Onamga qo‘ng‘iroq','20 daqiqa yoga','Byudjetni yangilash']:['Разобрать почту','Тренировка','Созвон с командой','Урок английского','Оплатить счета','Прочитать главу','Спланировать неделю','Купить продукты','Сделать макет экрана','Позвонить маме','Йога 20 минут','Обновить бюджет'];
+  const pool=lang==='uz'?['Pochtani koʻrib chiqish','Mashgʻulot','Jamoa bilan qoʻngʻiroq','Ingliz tili darsi','Hisoblarni toʻlash','Bir bob oʻqish','Haftani rejalash','Oziq-ovqat xarid qilish','Ekran maketi','Onamga qoʻngʻiroq','20 daqiqa yoga','Byudjetni yangilash']:['Разобрать почту','Тренировка','Созвон с командой','Урок английского','Оплатить счета','Прочитать главу','Спланировать неделю','Купить продукты','Сделать макет экрана','Позвонить маме','Йога 20 минут','Обновить бюджет'];
   const tasks=[];
   for(let i=1;i<=56;i++){const n=(i*7)%4;for(let j=0;j<n;j++){const d=key(addDays(tt,-i));tasks.push({id:uid(),title:pool[(i+j*5)%pool.length],date:d,cat:cats[(i+j)%5].id,done:(i+j)%6!==0,doneAt:d})}}
-  [[L('Спланировать цели на 2027','2027-yil maqsadlarini rejalash'),'life',1],[L('Тренировка','Mashg‘ulot'),'health',0],[L('Сделать макет экрана','Ekran maketi'),'work',0],[L('Перевести 15% в копилку','15% ni jamg‘armaga o‘tkazish'),'money',0]].forEach(([title,cat,done])=>tasks.push({id:uid(),title,cat,date:key(tt),done:!!done,doneAt:done?key(tt):null}));
-  const wins=[{id:uid(),title:L('Первый раз пробежала 5 км','Birinchi marta 5 km yugurdim'),date:key(addDays(tt,-12)),cat:'health'},{id:uid(),title:L('Закрыла долг по кредитке','Kredit karta qarzini yopdim'),date:key(addDays(tt,-30)),cat:'money'}];
+  [[L('Спланировать цели на 2027','2027-yil maqsadlarini rejalash'),'life',1],[L('Тренировка','Mashgʻulot'),'health',0],[L('Сделать макет экрана','Ekran maketi'),'work',0],[L('Перевести 15% в копилку','15% ni jamgʻarmaga oʻtkazish'),'money',0]].forEach(([title,cat,done])=>tasks.push({id:uid(),title,cat,date:key(tt),done:!!done,doneAt:done?key(tt):null}));
+  const wins=[{id:uid(),title:L('Первые 5 км без остановки','Birinchi marta 5 km yugurdim'),date:key(addDays(tt,-12)),cat:'health'},{id:uid(),title:L('Долг по кредитке закрыт','Kredit karta qarzi yopildi'),date:key(addDays(tt,-30)),cat:'money'}];
   return{cats,goals,habits,tasks,wins};
 }
 
@@ -470,15 +506,35 @@ function hideToast(){$('#toast').hidden=true}
 
 /* ================= look & feel ================= */
 function lum(hex){const n=parseInt(String(hex).slice(1),16)||0,c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
-const onColor=hex=>lum(hex)>.42?'#111322':'#ffffff';
+const rgb=h=>{const n=parseInt(String(h).slice(1),16)||0;return[n>>16&255,n>>8&255,n&255]};
+const hex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,w)=>{const x=rgb(a),y=rgb(b);return hex(x.map((v,i)=>v*w+y[i]*(1-w)))};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const DARK_BG='#0b0c17',DARK_CARD='#161931',INK='#111322';
+/* best of white / ink text on a colour */
+const onColor=h=>cr(h,'#ffffff')>=cr(h,INK)?'#ffffff':INK;
+/* push colour toward black/white until it reaches ratio r against bg */
+function reach(h,bg,r,to){let c=h;for(let i=1;i<=20&&cr(c,bg)<r;i++)c=mix(h,to,1-i*.05);return c}
+function tokens(main,acc){
+  /* light: text-on-main must hit 4.5:1; darken a too-bright main (Sunset, Sakura...) */
+  const mL=cr(main,'#ffffff')>=4.5||cr(main,INK)>=7?main:reach(main,'#ffffff',4.5,'#000000');
+  /* dark: main must stand out from cards; too-dark mains (Ink) borrow the accent */
+  let mD=main;if(cr(main,DARK_CARD)<3.5)mD=cr(main,DARK_CARD)<1.8&&cr(acc,DARK_CARD)>=3.5?acc:reach(main,DARK_CARD,3.5,'#ffffff');
+  /* dark header: muted main instead of a full-brightness slab */
+  let hD=mix(main,DARK_BG,.55);if(cr(hD,DARK_BG)<1.4)hD=reach(hD,DARK_BG,1.4,'#ffffff');
+  return{mL,mD,hL:mL,hD,onL:onColor(mL),onD:onColor(mD),onhL:onColor(mL),onhD:onColor(hD)};
+}
+function setTokens(main,acc){const r=document.documentElement,tk=tokens(main,acc);for(const k in tk)r.style.setProperty('--'+k,tk[k]);r.style.setProperty('--acc',acc);return tk}
+const darkNow=()=>S.prefs.mode==='dark'||(S.prefs.mode==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
 function applyPrefs(){
   const p=S.prefs,r=document.documentElement,f=FONTS[p.font]||FONTS.modern;
-  r.style.setProperty('--main',p.main);r.style.setProperty('--acc',p.acc);r.style.setProperty('--on',onColor(p.main));
+  const tk=setTokens(p.main,p.acc);
   r.style.setProperty('--fh',`"${f[0]}"`);r.style.setProperty('--fb',`"${f[1]}"`);r.style.setProperty('--hs',f[2]);
   const href=`https://fonts.googleapis.com/css2?family=${f[0].replace(/ /g,'+')}:wght@600;700&family=${f[1].replace(/ /g,'+')}:wght@400;600;700;800&display=swap`;
   const fl=$('#fontcss');if(fl.getAttribute('href')!==href)fl.setAttribute('href',href);
   r.style.colorScheme=p.mode==='auto'?'':p.mode;
-  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=p.main;
+  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=darkNow()?tk.hD:tk.hL;
+  $('#skip').textContent=t('skip');
   r.lang=LANG;document.title=t('brand');$('#brand').textContent=t('brand');
   document.querySelectorAll('#nav a').forEach(a=>a.querySelector('span').textContent=t('nav_'+a.dataset.v));
   document.querySelectorAll('.lang [data-act=lang]').forEach(b=>{b.classList.toggle('on',b.dataset.l===LANG);b.setAttribute('aria-pressed',b.dataset.l===LANG)});
@@ -520,7 +576,7 @@ const es=(ill,title,hint,extra='')=>`<div class="es">${ILL[ill]}<div><b>${esc(ti
 
 /* ================= view state ================= */
 const now0=new Date();
-const V={sel:todayK(),gm:now0.getFullYear()===YEAR?now0.getMonth()+1:0,cf:'',hsel:'',lastCat:''};
+const V={sel:todayK(),gm:now0.getFullYear()===YEAR?now0.getMonth()+1:0,cf:'',hsel:'',lastCat:'',msOpen:''};
 const VIEWS_LIST=['today','goals','habits','stats','wins'];
 const view=()=>{const h=location.hash.slice(1);return VIEWS_LIST.includes(h)?h:'today'};
 const sampleNote=()=>S.meta.sample?`<div class="note"><p>${esc(t('sample'))}</p><button class="btn" type="button" data-act="clearSample">${esc(t('clear'))}</button></div>`:'';
@@ -544,7 +600,7 @@ function vToday(){
       <p class="sub" style="margin:0">${top}</p>
       <h1>${esc(fmtDay(sel))}${sel.getFullYear()!==now0.getFullYear()?' '+sel.getFullYear():''}</h1>
       <p class="sub">${esc(yi.line)}</p>
-      <div class="yb" aria-hidden="true"><i style="width:${yi.pct}%"></i></div>
+      ${yi.pct>0?`<div class="yb" aria-hidden="true"><i style="width:${yi.pct}%"></i></div>`:''}
     </div>
     <div class="ring" role="img" aria-label="${done}/${tot}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="color-mix(in srgb,var(--on) 20%,transparent)" stroke-width="10"/><circle cx="50" cy="50" r="44" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg><b>${Math.round(p*100)}%<small>${done}/${tot}</small></b></div>
     </div>
@@ -554,8 +610,8 @@ function vToday(){
   <div class="grid">
     <section class="card"><h2>${esc(t('tasks'))}<span>${td}/${tasks.length}</span></h2>
       <form class="add" id="fTask"><input id="tTitle" name="title" placeholder="${esc(t('task_ph'))}" autocomplete="off" aria-label="${esc(t('task_ph'))}"><select id="tCat" name="cat" aria-label="${esc(t('sphere'))}">${catOpts(curCat)}</select><button class="btn" type="submit">${esc(t('add'))}</button></form>
-      ${tasks.length?`<ul class="list">${tasks.map(x=>`<li class="it${x.done?' done':''}">${ck(x.done,`data-act="task" data-id="${x.id}"`,(x.done?t('task_undo'):t('task_do'))+': '+x.title)}<div class="t">${esc(x.title)}<br>${tagH(x.cat)}</div>${!x.done?`<button type="button" class="mini" data-act="tmr" data-id="${x.id}" title="${esc(t('plus1_t'))}">${esc(t('plus1'))}</button>`:''}<button type="button" class="mini" data-act="delTask" data-id="${x.id}" aria-label="${esc(t('del'))}">✕</button></li>`).join('')}</ul>`:es('tasks',t('e_tasks'),t('e_tasks_h'))}
-      ${isT&&overdue?`<button type="button" class="btn ghost" style="margin-top:10px;width:100%" data-act="pullOver">${esc(t('pull',{n:overdue}))}</button>`:''}
+      ${tasks.length?`<ul class="list">${tasks.map(x=>`<li class="it${x.done?' done':''}">${ck(x.done,`data-act="task" data-id="${x.id}"`,(x.done?t('task_undo'):t('task_do'))+': '+x.title)}<div class="t">${esc(x.title)}<br>${tagH(x.cat)}</div>${!x.done?`<button type="button" class="mini mv" data-act="tmr" data-id="${x.id}" title="${esc(t('plus1_t'))}" aria-label="${esc(t('plus1_t'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg><span>${esc(t('plus1'))}</span></button>`:''}<button type="button" class="mini" data-act="delTask" data-id="${x.id}" aria-label="${esc(t('del'))}">✕</button></li>`).join('')}</ul>`:es('tasks',t('e_tasks'),t('e_tasks_h'))}
+      ${isT&&overdue?`<button type="button" class="btn ghost long" style="margin-top:10px;width:100%" data-act="pullOver">${esc(t('pull',{n:overdue}))}</button>`:''}
     </section>
     <section class="card"><h2>${esc(t('habits'))}<span>${hd}/${S.habits.length}</span></h2>
       ${S.habits.length?`<ul class="list">${S.habits.map(h=>{const on=!!h.log[V.sel],s=streak(h);return `<li class="it${on?' done':''}">${ck(on,`data-act="hab" data-id="${h.id}" data-k="${V.sel}"`,h.title)}<div class="t keep">${esc(h.title)}<br>${tagH(h.cat)}</div><span class="tag">${s?esc(t('streak_n',{n:s,d:pw(s,'day')})):''}</span></li>`}).join('')}</ul>`:es('habits',t('e_habits'),t('e_habits_h'),`<button type="button" class="btn" data-act="addHab">${esc(t('add_hab'))}</button>`)}
@@ -574,14 +630,14 @@ function vGoals(){
   const body=!S.goals.length?`<div class="card" style="margin-top:20px">${es('goals',t('e_goals'),t('e_goals_h'),`<button type="button" class="btn" data-act="addGoal">${esc(t('add_goal'))}</button>`)}${ideasH()}</div>`:
   `<div class="grid">${list.map(g=>{
       const p=gProg(g),ms=g.ms.filter(m=>!V.gm||m.m===V.gm).sort((a,b)=>a.m-b.m);
-      const tl=M.months.map((mn,i)=>{const x=g.ms.filter(y=>y.m===i+1),d=x.filter(y=>y.done).length;return `<div class="${x.length?(d===x.length?'full':'has'):''}${cm===i+1?' cur':''}" title="${esc(mn)}: ${d}/${x.length}">${esc(mn[0])}</div>`}).join('');
-      return `<article class="goal"><div class="gh"><h3>${esc(g.title)}</h3><span class="pct">${Math.round(p*100)}%</span></div>
+      const tl=M.months.map((mn,i)=>{const x=g.ms.filter(y=>y.m===i+1),d=x.filter(y=>y.done).length;return `<div class="${x.length?(d===x.length?'full':'has'):''}${cm===i+1?' cur':''}" title="${esc(mn)}: ${d}/${x.length}" aria-label="${esc(mn)}: ${d}/${x.length}">${esc(M.mshort[i])}</div>`}).join('');
+      return `<article class="goal"><div class="gh"><h2>${esc(g.title)}</h2><span class="pct">${Math.round(p*100)}%</span></div>
       ${tagH(g.cat)}
       <div class="pbar"><i style="width:${p*100}%;background:${esc(cat(g.cat).color)}"></i></div>
       <div class="tl" aria-label="${esc(t('by_month'))}">${tl}</div>
       <ul class="list ms">${ms.map(m=>`<li class="it${m.done?' done':''}">${ck(m.done,`data-act="ms" data-g="${g.id}" data-id="${m.id}"`,m.title)}<span class="m">${esc(M.mshort[m.m-1])}</span><div class="t">${esc(m.title)}</div><button type="button" class="mini" data-act="delMs" data-g="${g.id}" data-id="${m.id}" aria-label="${esc(t('del'))}">✕</button></li>`).join('')||`<li class="empty">${esc(V.gm?t('no_ms_m',{m:M.months[V.gm-1].toLowerCase()}):t('no_ms'))}</li>`}</ul>
-      <form class="msadd" data-g="${g.id}"><select name="m" aria-label="${esc(t('month'))}">${M.mshort.map((m,i)=>`<option value="${i+1}"${(V.gm||cm||1)===i+1?' selected':''}>${esc(m)}</option>`).join('')}</select><input name="title" placeholder="${esc(t('new_ms'))}" autocomplete="off" aria-label="${esc(t('new_ms'))}"><button class="btn" type="submit" aria-label="${esc(t('add'))}">+</button></form>
-      <div class="acts" style="margin-top:8px"><button type="button" class="mini" data-act="editGoal" data-id="${g.id}">${esc(t('edit'))}</button><button type="button" class="mini" data-act="delGoal" data-id="${g.id}">${esc(t('del_goal'))}</button></div>
+      ${V.msOpen===g.id?`<form class="msadd" data-g="${g.id}"><select name="m" aria-label="${esc(t('month'))}">${M.mshort.map((m,i)=>`<option value="${i+1}"${(V.gm||cm||1)===i+1?' selected':''}>${esc(m)}</option>`).join('')}</select><input name="title" id="msIn" placeholder="${esc(t('new_ms'))}" autocomplete="off" aria-label="${esc(t('new_ms'))}"><button class="btn" type="submit" aria-label="${esc(t('add'))}">+</button></form>`:''}
+      <div class="gacts">${V.msOpen===g.id?'':`<button type="button" class="mini" data-act="msOpen" data-id="${g.id}">${esc(t('add_ms'))}</button>`}<button type="button" class="mini" data-act="editGoal" data-id="${g.id}">${esc(t('edit'))}</button><button type="button" class="mini" data-act="delGoal" data-id="${g.id}">${esc(t('del_goal'))}</button></div>
       </article>`}).join('')||`<div class="card">${es('goals',t('no_goals_cat'),t('e_goals_h'),`<button type="button" class="btn" data-act="addGoal">${esc(t('add_goal'))}</button>`)}</div>`}</div>`;
   return `<section class="hero"><div class="wrap">
     <h1>${esc(t('goals_t'))}</h1>
@@ -603,9 +659,9 @@ function vHabits(){
     <div class="acts"><button type="button" class="btn wh" data-act="addHab">${esc(t('add_hab2'))}</button></div>
   </div></section>
   <div class="wrap">${sampleNote()}<div class="grid">${S.habits.map(h=>{
-    const r=[];for(let i=6;i>=0;i--){const d=addDays(tt,-i),k=key(d),on=!!h.log[k];r.push(`<button type="button" class="hd${on?' on':''}${k===tk?' today':''}" data-act="hab" data-id="${h.id}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(h.title)}, ${esc(fmtDay(d))}">${esc(M.wd[d.getDay()])}<span>${on?CHECK:d.getDate()}</span></button>`)}
+    const r=[];for(let i=6;i>=0;i--){const d=addDays(tt,-i),k=key(d),on=!!h.log[k];r.push(`<button type="button" class="hd${on?' on':''}${k===tk?' today':''}" data-act="hab" data-id="${h.id}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(h.title)}, ${esc(fmtDay(d))}">${esc(M.wd[d.getDay()])}<span>${on?CHECK:''}</span><small>${d.getDate()}</small></button>`)}
     const s=streak(h),b=best(h);
-    return `<article class="card hab"><div class="gh"><h3>${esc(h.title)}</h3><button type="button" class="mini" data-act="editHab" data-id="${h.id}">${esc(t('edit'))}</button></div>${tagH(h.cat)}
+    return `<article class="card hab"><div class="gh"><h2>${esc(h.title)}</h2><button type="button" class="mini" data-act="editHab" data-id="${h.id}">${esc(t('edit'))}</button></div>${tagH(h.cat)}
     <div class="row7">${r.join('')}</div>
     <div class="stk"><div><b>${s}</b>${esc(t('streak'))}</div><div><b>${b}</b>${esc(t('record'))}</div><div><b>${Math.round(rate(h)*100)}%</b>${esc(t('d30'))}</div></div></article>`}).join('')||`<div class="card">${es('habits',t('e_habits'),t('e_habits_h'),`<button type="button" class="btn" data-act="addHab">${esc(t('add_hab'))}</button>`)}</div>`}</div></div>`;
 }
@@ -647,31 +703,32 @@ function vStats(){
   <div class="wrap">
     <section class="sec"><h2>${esc(t('heat'))}</h2><p>${esc(t('heat_sub'))}</p>
       ${S.habits.length?`<div class="chips light scroll" style="margin:0 0 12px"><button type="button" class="chip${!V.hsel?' on':''}" data-act="hsel" data-id="">${esc(t('all_habits'))}</button>${S.habits.map(h=>`<button type="button" class="chip${V.hsel===h.id?' on':''}" data-act="hsel" data-id="${h.id}">${esc(h.title)}</button>`).join('')}</div>`:''}
-      <div class="card">${heatHTML()}</div>
+      <div class="card hcard">${heatHTML()}</div>
     </section>
-    <div class="grid">
+    <div class="grid g2">
       <section class="card bars"><h2>${esc(t('goal_prog'))}</h2>${S.goals.map(g=>{const p=gProg(g);return `<div class="br"><span>${esc(g.title)}</span><b>${Math.round(p*100)}%</b><div class="track"><i style="width:${p*100}%;background:${esc(cat(g.cat).color)}"></i></div></div>`}).join('')||`<p class="empty">${esc(t('no_goals'))}</p>`}</section>
       <section class="card bars"><h2>${esc(t('streaks'))}<span>${esc(t('cur_rec'))}</span></h2>${S.habits.map(h=>{const s=streak(h),b=best(h);return `<div class="br"><span>${esc(h.title)}</span><b>${s} / ${b}</b><div class="track"><i style="width:${b/maxB*100}%;background:color-mix(in srgb,var(--fill) 25%,var(--card));position:absolute;inset:0 auto 0 0"></i><i style="width:${s/maxB*100}%;background:var(--fill);position:relative"></i></div></div>`}).join('')||`<p class="empty">${esc(t('no_habits'))}</p>`}</section>
-      <section class="card"><h2>${esc(t('per_week'))}</h2><div class="cols">${weeks.map(([ws,n],i)=>`<div class="${i===7?'cur':''}"><b>${n}</b><i style="height:${n/wmax*100}%"></i>${ws.getDate()} ${esc(M.mshort[ws.getMonth()])}</div>`).join('')}</div></section>
+      <section class="card"><h2>${esc(t('per_week'))}</h2><div class="cols">${weeks.map(([ws,n],i)=>`<div class="${i===7?'cur':''}"><div class="cb"><b>${n}</b><i style="height:${n/wmax*100}%"></i></div><span>${ws.getDate()} ${esc(M.mshort[ws.getMonth()])}</span></div>`).join('')}</div></section>
       <section class="card bars"><h2>${esc(t('by_cat'))}<span>${esc(t('closed'))}</span></h2>${byCat.map(([c,n,g])=>`<div class="br"><span>${esc(catName(c))}${g!==null?' · '+esc(t('goals_p',{p:Math.round(g*100)})):''}</span><b>${n}</b><div class="track"><i style="width:${n/cmax*100}%;background:${esc(c.color)}"></i></div></div>`).join('')}</section>
     </div>
   </div>`;
 }
 
-function medal(on){const dim='color-mix(in srgb,var(--on) 40%,transparent)';return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 4h6l4 12h-6zM32 4h-6l-4 12h6z" fill="${on?'var(--on)':dim}"/><circle cx="24" cy="30" r="14" fill="${on?'var(--acc)':dim}"/><circle cx="24" cy="30" r="9" fill="none" stroke="${on?'#111322':'var(--main)'}" stroke-width="2.5"/><path d="M24 24.5l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="${on?'#111322':'var(--main)'}"/></svg>`}
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function medal(on){const dim='color-mix(in srgb,var(--on) 30%,transparent)';return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 4h6l4 12h-6zM32 4h-6l-4 12h6z" fill="${on?'var(--on)':dim}"/><circle cx="24" cy="30" r="14" fill="${on?'var(--acc)':dim}"/><circle cx="24" cy="30" r="9" fill="none" stroke="${on?'#111322':'var(--hdr)'}" stroke-width="2.5"/><path d="M24 24.5l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="${on?'#111322':'var(--hdr)'}"/></svg>`}
 function vWins(){
   const M=D(),b=BADGES.map(([f,n],i)=>{const v=f();return{t:M.badges[i][0],d:M.badges[i][1],v,n,on:v>=n}});
   const got=b.filter(x=>x.on).length,ws=[...S.wins].sort((a,c)=>c.date.localeCompare(a.date));
   return `<section class="hero"><div class="wrap">
     <h1>${esc(t('wins_t'))}</h1>
     <p class="sub">${esc(t('wins_sub',{a:got,b:b.length}))}</p>
-    <div class="badges">${b.map(x=>`<div class="bd${x.on?'':' lock'}">${medal(x.on)}<b>${esc(x.t)}</b><small>${esc(x.d)}</small>${x.on?`<small><strong>${esc(t('got'))}</strong></small>`:`<div class="pbar"><i style="width:${Math.min(100,x.v/x.n*100)}%"></i></div><small>${Math.min(x.v,x.n)} / ${x.n}</small>`}</div>`).join('')}</div>
+    <div class="badges">${b.map(x=>`<div class="bd${x.on?'':' lock'}">${medal(x.on)}<b>${esc(x.t)}</b><small>${esc(x.d)}</small>${x.on?`<small><strong>${esc(t('got'))}</strong></small>`:`<div class="pbar"><i style="width:${Math.min(100,x.v/x.n*100)}%"></i></div><small><span class="lk">${LOCK}${esc(t('locked'))}</span> · ${Math.min(x.v,x.n)} / ${x.n}</small>`}</div>`).join('')}</div>
   </div></section>
   <div class="wrap">${sampleNote()}
     <section class="sec"><h2>${esc(t('journal'))}</h2><p>${esc(t('journal_sub'))}</p>
       <div class="card">
-        <form class="add" id="fWin"><input name="title" id="wTitle" placeholder="${esc(t('win_ph'))}" autocomplete="off" aria-label="${esc(t('win_ph'))}"><input type="date" name="date" id="wDate" value="${todayK()}" style="flex:0 1 170px" aria-label="${esc(t('date'))}"><select name="cat" id="wCat" aria-label="${esc(t('sphere'))}">${catOpts(S.cats[0]&&S.cats[0].id)}</select><button class="btn" type="submit">${esc(t('write'))}</button></form>
-        ${ws.length?`<ul class="list">${ws.map(w=>{const d=parse(w.date);return `<li class="it"><div class="t"><b>${esc(w.title)}</b><br><span class="tag">${esc(fmtDay(d))} ${d.getFullYear()}</span> · ${tagH(w.cat)}</div><button type="button" class="mini" data-act="delWin" data-id="${w.id}" aria-label="${esc(t('del'))}">✕</button></li>`}).join('')}</ul>`:es('wins',t('e_wins'),t('e_wins_h'))}
+        <form class="add" id="fWin"><input name="title" id="wTitle" placeholder="${esc(t('win_ph'))}" autocomplete="off" aria-label="${esc(t('win_ph'))}"><label class="datef"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="wDateT">${esc(fmtDate(todayK()))}</span><input type="date" name="date" id="wDate" value="${todayK()}" aria-label="${esc(t('date'))}" data-ch="wDate"></label><select name="cat" id="wCat" aria-label="${esc(t('sphere'))}">${catOpts(S.cats[0]&&S.cats[0].id)}</select><button class="btn" type="submit">${esc(t('write'))}</button></form>
+        ${ws.length?`<ul class="list">${ws.map(w=>{const d=parse(w.date);return `<li class="it"><div class="t"><b>${esc(w.title)}</b><br><span class="tag">${esc(fmtDate(w.date))}</span> · ${tagH(w.cat)}</div><button type="button" class="mini" data-act="delWin" data-id="${w.id}" aria-label="${esc(t('del'))}">✕</button></li>`}).join('')}</ul>`:es('wins',t('e_wins'),t('e_wins_h'))}
       </div>
     </section>
   </div>`;
@@ -690,13 +747,17 @@ function render(){
 
 /* ================= sheets ================= */
 function sheet(title,html,onOk,okLabel){
+  const ae=document.activeElement,keep=ae&&$('#shB').contains(ae)&&ae.dataset.act?'[data-act="'+ae.dataset.act+'"]'+Object.entries(ae.dataset).filter(([k])=>k!=='act').map(([k,v])=>'[data-'+k+'="'+v+'"]').join(''):'';
   $('#shT').textContent=title;$('#shB').innerHTML=html;
+  if(keep){const x=$('#shB').querySelector(keep);if(x)x.focus()}
   $('#shA').hidden=!onOk;$('#shOk').textContent=okLabel||t('save');
   $('#shF').onsubmit=e=>{e.preventDefault();if(!onOk)return;if(onOk(new FormData($('#shF')))!==false)closeSheet()};
-  $('#sheet').hidden=false;
-  const f=$('#shB input:not([type=color]),#shB textarea');if(f&&onOk)setTimeout(()=>f.focus(),30);
+  if($('#sheet').hidden){sheetRet=document.activeElement;$('#sheet').hidden=false;document.documentElement.classList.add('lock')}
+  const f=$('#shB input:not([type=color]),#shB textarea');setTimeout(()=>{if(f&&onOk)f.focus();else if(!$('#shF').contains(document.activeElement))$('#shX').focus()},30);
 }
-function closeSheet(){$('#sheet').hidden=true;$('#shB').innerHTML=''}
+let sheetRet=null;
+function closeSheet(){if($('#sheet').hidden)return;$('#sheet').hidden=true;$('#shB').innerHTML='';document.documentElement.classList.remove('lock');const r=sheetRet;sheetRet=null;if(r&&document.contains(r))r.focus();else if(r&&r.id){const x=document.getElementById(r.id);if(x)x.focus()}}
+const focusables=()=>[...$('#shF').querySelectorAll('button,input,select,textarea,a[href]')].filter(el=>!el.disabled&&el.offsetParent!==null);
 const field=(label,inner)=>`<label class="fl">${esc(label)}${inner}</label>`;
 function monthIdx(w){w=w.toLowerCase();if(w.startsWith('мая'))return 4;for(const l of LANGS){const i=I18N[l].months.findIndex(m=>m.toLowerCase().slice(0,3)===w.slice(0,3));if(i>=0)return i}return -1}
 
@@ -726,7 +787,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e}
 function settingsSheet(){
   const p=S.prefs,M=D();
   sheet(t('settings'),
-    `<div class="sh"><h3>${esc(t('st_lang'))}</h3><div class="seg">${[['uz','O‘zbekcha'],['ru','Русский']].map(([l,n])=>`<button type="button" class="${LANG===l?'on':''}" data-act="lang" data-l="${l}" aria-pressed="${LANG===l}">${n}</button>`).join('')}</div></div>
+    `<div class="sh"><h3>${esc(t('st_lang'))}</h3><div class="seg">${[['uz','Oʻzbekcha'],['ru','Русский']].map(([l,n])=>`<button type="button" class="${LANG===l?'on':''}" data-act="lang" data-l="${l}" aria-pressed="${LANG===l}">${n}</button>`).join('')}</div></div>
     <div class="sh"><h3>${esc(t('st_look'))}</h3>
       <p class="fl">${esc(t('st_theme'))}</p>
       <div class="themes">${Object.entries(THEMES).map(([k,[m,a]])=>`<button type="button" class="th${p.theme===k?' on':''}" data-act="theme" data-t="${k}" aria-pressed="${p.theme===k}"><i><span style="background:${m}"></span><span style="background:${a}"></span></i>${esc(M.themes[k])}</button>`).join('')}</div>
@@ -776,6 +837,8 @@ document.addEventListener('click',e=>{
     case 'ms':commit(['goals'],()=>{const m=find(find(S.goals,b.dataset.g).ms,id);m.done=!m.done});break;
     case 'delMs':commit(['goals'],()=>{const g=find(S.goals,b.dataset.g);g.ms=g.ms.filter(m=>m.id!==id)},'t_ms_del');break;
     case 'gm':V.gm=+b.dataset.m;render();break;
+    case 'msOpen':V.msOpen=id;render();{const i=$('#msIn');if(i)i.focus()}break;
+    case 'skip':e.preventDefault();$('#app').focus();break;
     case 'cf':V.cf=b.dataset.c;render();break;
     case 'hsel':V.hsel=id;render();break;
     case 'addGoal':goalSheet();break;
@@ -814,14 +877,20 @@ document.addEventListener('click',e=>{
   }
 });
 $('#sheet').addEventListener('click',e=>{if(e.target===$('#sheet'))closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+document.addEventListener('keydown',e=>{if($('#sheet').hidden)return;
+  if(e.key==='Escape'){closeSheet();return}
+  if(e.key==='Tab'){const f=focusables();if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===a||!$('#shF').contains(document.activeElement))){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&(document.activeElement===z||!$('#shF').contains(document.activeElement))){e.preventDefault();a.focus()}}});
 document.addEventListener('input',e=>{const el=e.target,ch=el.dataset&&el.dataset.ch,r=document.documentElement;
-  if(ch==='pMain'){r.style.setProperty('--main',el.value);r.style.setProperty('--on',onColor(el.value))}
-  else if(ch==='pAcc')r.style.setProperty('--acc',el.value)});
+  if(ch==='pMain')setTokens(el.value,S.prefs.acc);
+  else if(ch==='pAcc')setTokens(S.prefs.main,el.value)});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.prefs.mode==='auto')applyPrefs()})}catch(e){}
 document.addEventListener('change',e=>{
   const el=e.target,ch=el.dataset&&el.dataset.ch;if(!ch)return;
   if(ch==='pMain'){setPrefs({main:el.value,theme:'custom'});hideToast();return}
   if(ch==='pAcc'){setPrefs({acc:el.value,theme:'custom'});hideToast();return}
+  if(ch==='wDate'){const s=$('#wDateT');if(s&&el.value)s.textContent=fmtDate(el.value);return}
   if(ch==='pName'){const v=el.value.trim().slice(0,40);if(v!==S.prefs.name){setPrefs({name:v},false);hideToast()}return}
   const c=find(S.cats,el.dataset.id);if(!c)return;
   if(ch==='catName'){const v=el.value.trim();if(v&&v!==catName(c))commit(['cats'],()=>{c.name=v})}
