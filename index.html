@@ -5,21 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Мой 2027</title>
 <meta name="claude:search" content="Личный планер на 2027 год на русском и узбекском: цели с разбивкой по месяцам, трекер привычек, ежедневные задачи, достижения и аналитика. Отмечаешь задачи и привычки по дням, ведёшь вехи целей, смотришь тепловую карту привычек и серии. Можно менять цветовую тему, шрифт, светлый и тёмный режим, ставить на телефон как приложение. Похоже на habit tracker, bullet journal и личный дневник-планировщик.">
-<meta name="theme-color" content="#060b15">
+<meta name="theme-color" content="#0d0f33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Мой 2027">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>(function(){var w='space';try{w=localStorage.getItem('moy2027.w')||w}catch(e){}if(!/^(space|diary|forest|romance|calm)$/.test(w))w='space';document.documentElement.setAttribute('data-w',w);var s=document.createElement('script');s.src='w/'+w+'.js';s.id='wjs';s.async=true;document.head.appendChild(s)})()</script>
+<script>(function(){var w='space';try{w=localStorage.getItem('moy2027.w')||w}catch(e){}if(!/^(space|diary|forest|romance|calm|prince|bloom)$/.test(w))w='space';document.documentElement.setAttribute('data-w',w);var s=document.createElement('script');s.src='w/'+w+'.js';s.id='wjs';s.async=true;document.head.appendChild(s)})()</script>
 <style>
 :root{--fb:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--fh:var(--fb);--hs:1;--dw:600;--r:18px;--bad:#d63a12;
---bg:#060b15;--card:#0f1828;--ink:#eef1ff;--mute:#9aa4c8;--line:#1f2b44;--main:#ffd7c2;--onm:#1b1324;--fill:#ffa9b8;--onf:#1b1324;--acc:#ffd7c2;--hdr:#060b15;--onh:#eef1ff;color-scheme:dark}
+--bg:#07071a;--card:#131433;--ink:#eef0ff;--mute:#a4a8d4;--line:#25275a;--main:#ffd3ea;--onm:#1b1030;--fill:#ff8fc8;--onf:#1b1030;--acc:#8fdcff;--hdr:#0d0f33;--onh:#eef1ff;color-scheme:dark}
 :root[data-w=space]{--fh:Unbounded,var(--fb);--dw:400;--hs:.88}
 :root[data-w=diary]{color-scheme:light;--bg:#f3ecdd;--card:#fbf6ea;--ink:#262a3a;--mute:#5d6274;--line:#ddd3bf;--main:#2b3f8f;--onm:#fff;--fill:#2b3f8f;--onf:#fff;--acc:#c0504d;--hdr:#f3ecdd;--onh:#262a3a;--fh:Neucha,"Comic Sans MS",var(--fb);--dw:400;--hs:1.12;--r:6px}
 :root[data-w=forest]{color-scheme:light;--bg:#e6eadb;--card:#f6f7ef;--ink:#1f3328;--mute:#53655a;--line:#cdd6c3;--main:#3f6b37;--onm:#fff;--fill:#4f7d43;--onf:#fff;--acc:#b8902a;--hdr:#e6eadb;--onh:#1f3328;--fh:Lora,Georgia,serif;--dw:500;--r:22px}
 :root[data-w=romance]{color-scheme:dark;--bg:#1d070d;--card:#2a0e16;--ink:#fbe9e4;--mute:#cfa7a2;--line:#4a222c;--main:#f2a7b3;--onm:#2a0a12;--fill:#b23a4f;--onf:#fff;--acc:#e2b77a;--hdr:#1d070d;--onh:#fbe9e4;--fh:"Cormorant Garamond",Georgia,serif;--dw:600;--hs:1.18;--r:8px}
+:root[data-w=prince]{color-scheme:light;--bg:#f6eedf;--card:#fdf8ee;--ink:#26324a;--mute:#5f6274;--line:#e7d9c0;--main:#2f6b6a;--onm:#fff;--fill:#2f6b6a;--onf:#fff;--acc:#e58a3a;--hdr:#c3d9e2;--onh:#26324a;--fh:"Marck Script","Segoe Script",cursive;--soft:#f5dfc0;--dw:400;--hs:1.22;--r:16px}
+:root[data-w=bloom]{color-scheme:light;--bg:#fff3f7;--card:#fff;--ink:#33082c;--mute:#7a4467;--line:#ffd3e4;--main:#d4157f;--onm:#fff;--fill:#ff3d8b;--onf:#fff;--acc:#ff7a00;--hdr:#ffe36e;--onh:#33082c;--fh:"Yeseva One",Georgia,serif;--dw:400;--hs:1.08;--r:20px}
 :root[data-w=calm]{color-scheme:light;--bg:#f5f2ec;--card:#efebe3;--ink:#1d1b18;--mute:#6a645b;--line:#e0dbd1;--main:#1d1b18;--onm:#f5f2ec;--fill:#1d1b18;--onf:#f5f2ec;--acc:#d9774c;--hdr:#f5f2ec;--onh:#1d1b18;--dw:500;--r:6px}
 :root{--on:var(--onm);--nav:color-mix(in srgb,var(--bg) 90%,transparent);--soft:color-mix(in srgb,var(--fill) 15%,var(--bg));--softink:var(--ink);--chip:color-mix(in srgb,var(--bg) 58%,transparent)}
 *{box-sizing:border-box;min-width:0}
@@ -122,10 +124,12 @@ ul.list{list-style:none;margin:0;padding:0}
 .ck.on .s,.ck.on .v,.ck.on .e,.ck.on .c{opacity:1}
 .ck.pop .s{animation:pop .35s cubic-bezier(.2,.8,.2,1.2)}
 @keyframes pop{from{transform:scale(.3)}}
-[data-w=space] .ck .s{fill:#ffd7c2}[data-w=space] .ck.on .o{opacity:.25}
+[data-w=space] .ck .s{fill:#ffd3ea}[data-w=space] .ck.on .o{opacity:.25}
 [data-w=diary] .ck{color:#2b3f8f}[data-w=diary] .ck .s{fill:none;stroke:#2b3f8f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 [data-w=forest] .ck .s{fill:#4f7d43}[data-w=forest] .ck .v{fill:none;stroke:#e6eadb;stroke-width:1.2}[data-w=forest] .ck.on .o{opacity:0}
 [data-w=romance] .ck{color:#e2b77a}[data-w=romance] .ck .s{fill:#9e2a3d}[data-w=romance] .ck .e{fill:none;stroke:#e2b77a;stroke-width:1}[data-w=romance] .ck.on .o{opacity:0}
+[data-w=prince] .ck{color:#b9a487}[data-w=prince] .ck .s{fill:#e9a93b}[data-w=prince] .ck .e{fill:#f2b33d}[data-w=prince] .ck.on .o{opacity:.2}
+[data-w=bloom] .ck{color:#e7a0c0}[data-w=bloom] .ck .s{fill:#ff3d8b}[data-w=bloom] .ck .e{fill:#ffd23f}[data-w=bloom] .ck.on .o{opacity:0}
 [data-w=calm] .ck{color:#b5aea3}[data-w=calm] .ck .s{fill:#1d1b18}[data-w=calm] .ck .c{fill:none;stroke:#f5f2ec;stroke-width:1.8;stroke-linecap:round}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
 .tag{font-size:13px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
@@ -394,7 +398,7 @@ ru:{
  t_moved:'Перенесено на следующий день',t_pulled:'Просроченные перенесены на сегодня',t_task_del:'Задача удалена',t_ms_del:'Веха удалена',t_goal_add:'Цель добавлена',t_goal_del:'Цель удалена',t_hab_add:'Привычка добавлена',t_hab_del:'Привычка удалена',t_win_add:'Победа записана',t_win_del:'Запись удалена',t_sample:'Примеры удалены',t_need_cat:'Нужна хотя бы одна сфера',t_cat_del:'Сфера удалена',t_copied:'Копия в буфере обмена. Сохрани её в заметки',t_manual:'Скопируй выделенный текст вручную',t_bad:'Не похоже на резервную копию планера',t_restored:'Данные восстановлены',t_wiped:'Всё стёрто',
  no_cat:'Без категории',
  nav_year:'Год',st_world:'Мир',ritual_btn:'Пройти ритуал «Открыть 2027»',
- worlds:{space:['Орбита','Тёмный космос'],diary:['Тетрадь','Дневник на бумаге'],forest:['Чаща','Лес в утреннем тумане'],romance:['Письмо','Романтика при свечах'],calm:['Тишина','Мягкий минимализм']},
+ worlds:{space:['Орбита','Тёмный космос'],diary:['Тетрадь','Дневник на бумаге'],forest:['Чаща','Лес в утреннем тумане'],romance:['Письмо','Романтика при свечах'],calm:['Тишина','Мягкий минимализм'],prince:['Маленький принц','Закат на крошечной планете'],bloom:['Цветение','Сад, где всё в цвету']},
  r_later:'Позже',r_next:'Дальше',r_back:'Назад',r_open:'Открыть 2027',r_skip:'Пропустить',r_step:'Шаг {n} из 6',
  r0_t:'Открой свой 2027',r0_p:'Шесть коротких шагов, и год будет готов. Начнём с мира: он будет рядом весь год, поменять можно в настройках.',
  r1_t:'Как тебя зовут?',r1_name:'Имя',r1_birth:'Дата рождения',r1_h:'Дата нужна только для аркана года по матрице судьбы и хранится у тебя в браузере. Можно пропустить.',
@@ -453,7 +457,7 @@ uz:{
  t_moved:'Keyingi kunga koʻchirildi',t_pulled:'Muddati oʻtganlar bugunga koʻchirildi',t_task_del:'Vazifa oʻchirildi',t_ms_del:'Bosqich oʻchirildi',t_goal_add:'Maqsad qoʻshildi',t_goal_del:'Maqsad oʻchirildi',t_hab_add:'Odat qoʻshildi',t_hab_del:'Odat oʻchirildi',t_win_add:'Gʻalaba yozildi',t_win_del:'Yozuv oʻchirildi',t_sample:'Namunalar oʻchirildi',t_need_cat:'Kamida bitta soha kerak',t_cat_del:'Soha oʻchirildi',t_copied:'Nusxa buferda. Uni eslatmalarga saqlang',t_manual:'Belgilangan matnni qoʻlda nusxalang',t_bad:'Bu rejalashtiruvchi nusxasiga oʻxshamaydi',t_restored:'Maʼlumotlar tiklandi',t_wiped:'Hammasi oʻchirildi',
  no_cat:'Sohasiz',
  nav_year:'Yil',st_world:'Dunyo',ritual_btn:'«2027-ni ochish» marosimidan oʻtish',
- worlds:{space:['Orbita','Qorongʻi koinot'],diary:['Daftar','Qogʻozdagi kundalik'],forest:['Changalzor','Tongi tumanli oʻrmon'],romance:['Maktub','Sham yorugʻidagi romantika'],calm:['Sukunat','Yumshoq minimalizm']},
+ worlds:{space:['Orbita','Qorongʻi koinot'],diary:['Daftar','Qogʻozdagi kundalik'],forest:['Changalzor','Tongi tumanli oʻrmon'],romance:['Maktub','Sham yorugʻidagi romantika'],calm:['Sukunat','Yumshoq minimalizm'],prince:['Kichkina shahzoda','Kichkina sayyoradagi shafaq'],bloom:['Gullash','Hamma joyi gulga burkangan bogʻ']},
  r_later:'Keyinroq',r_next:'Davom',r_back:'Orqaga',r_open:'2027-ni ochish',r_skip:'Oʻtkazib yuborish',r_step:'{n}/6-qadam',
  r0_t:'2027-yilingizni oching',r0_p:'Oltita qisqa qadam va yil tayyor. Dunyodan boshlaymiz: u butun yil yoningizda boʻladi, sozlamalarda almashtirish mumkin.',
  r1_t:'Ismingiz nima?',r1_name:'Ism',r1_birth:'Tugʻilgan sana',r1_h:'Sana faqat taqdir matritsasi boʻyicha yil arkani uchun kerak va brauzeringizda saqlanadi. Oʻtkazib yuborish mumkin.',
@@ -616,12 +620,14 @@ function hideToast(){$('#toast').hidden=true}
 
 /* ================= worlds =================
    Each world lives in w/<id>.js (scene, extra css, year-map cells, font) and loads only when chosen. */
-const WORLDS=['space','diary','forest','romance','calm'];
-const WMETA={space:['#060b15','radial-gradient(circle at 70% 30%,#ffd7c2 0 14%,#d76f78 15% 24%,transparent 25%),linear-gradient(160deg,#0c2236,#050b14)'],diary:['#f3ecdd','repeating-linear-gradient(180deg,#f3ecdd 0 6px,#c9d3ea 6px 7px)'],forest:['#e6eadb','linear-gradient(180deg,#f4efdc 0 40%,#8fa996 40% 62%,#2f4b3d 62%)'],romance:['#1d070d','radial-gradient(circle at 65% 35%,#e2b77a 0 8%,transparent 9%),radial-gradient(circle at 40% 70%,#f2a7b3 0 10%,transparent 11%),linear-gradient(160deg,#4a1426,#22080f)'],calm:['#f5f2ec','radial-gradient(circle at 60% 100%,#f0b18e 0 34%,#f5f2ec 35%)']};
+const WORLDS=['prince','bloom','space','diary','forest','romance','calm'];
+const WMETA={space:['#0d0f33','radial-gradient(circle at 18% 110%,#3b2f9a 0 36%,#5fd0ff 37% 39%,transparent 40%),radial-gradient(circle at 72% 26%,#ff8fc8 0 6%,rgba(255,79,163,.5) 18%,transparent 42%),radial-gradient(circle at 40% 40%,rgba(123,92,255,.6),transparent 60%),linear-gradient(160deg,#0d0f33,#06060f)'],diary:['#f3ecdd','repeating-linear-gradient(180deg,#f3ecdd 0 6px,#c9d3ea 6px 7px)'],forest:['#e6eadb','linear-gradient(180deg,#f4efdc 0 40%,#8fa996 40% 62%,#2f4b3d 62%)'],romance:['#1d070d','radial-gradient(circle at 65% 35%,#e2b77a 0 8%,transparent 9%),radial-gradient(circle at 40% 70%,#f2a7b3 0 10%,transparent 11%),linear-gradient(160deg,#4a1426,#22080f)'],calm:['#f5f2ec','radial-gradient(circle at 60% 100%,#f0b18e 0 34%,#f5f2ec 35%)'],prince:['#c3d9e2','radial-gradient(circle at 42% 66%,#e5a878 0 17%,transparent 18%),radial-gradient(circle at 42% 66%,#ffe0a8 0 30%,transparent 46%),radial-gradient(circle at 74% 24%,#e9a93b 0 3%,transparent 4%),linear-gradient(180deg,#c3d9e2,#f6d0ae)'],bloom:['#ffe36e','radial-gradient(circle at 28% 36%,#ffd23f 0 7%,#ff3d8b 8% 22%,transparent 23%),radial-gradient(circle at 74% 70%,#fff 0 6%,#8b3dff 7% 20%,transparent 21%),radial-gradient(circle at 80% 18%,#ff7a00 0 12%,transparent 13%),linear-gradient(160deg,#ffe36e,#ff9cc4)']};
 const CHK={space:'<circle class="o" cx="14" cy="14" r="10"/><path class="s" d="M14 1C15.2 10 18 12.8 27 14 18 15.2 15.2 18 14 27 12.8 18 10 15.2 1 14 10 12.8 12.8 10 14 1Z"/>',
  diary:'<path class="o" d="M6 5.5C11 4.6 17 5.2 22.6 5.8 23 11 22.4 17 22.8 22.4 17 23 11 22.6 5.4 22.8 5 17 5.6 11 6 5.5Z"/><path class="s" d="M8.5 14.5 13 19.5 25 4"/>',
  forest:'<path class="o" d="M5 23C5 12 12 5 23 5 23 16 16 23 5 23Z"/><path class="s" d="M5 23C5 12 12 5 23 5 23 16 16 23 5 23Z"/><path class="v" d="M5 23 17 11M11 17V12M14 14H18"/>',
  romance:'<circle class="o" cx="14" cy="14" r="10"/><path class="s" d="M26.6 14L24.9 16.9 25.2 20.3 22.3 22 21 25.1 17.6 25.2 14.9 27.3 12 25.5 8.6 25.8 7 22.8 3.9 21.4 4.1 18 2 15.3 3.8 12.5 3.5 9.1 6.6 7.6 8 4.5 11.4 4.4 14 2.2 16.9 4 20.3 3.7 21.9 6.8 25 8.2 24.8 11.6Z"/><g class="e"><circle cx="14" cy="14" r="7.4"/><path d="M14 9.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3Z" fill="#e2b77a"/></g>',
+ prince:'<circle class="o" cx="14" cy="14" r="10"/><path class="s" d="M14 2.5 16.7 10.3 24.9 10.4 18.4 15.4 20.8 23.3 14 18.6 7.2 23.3 9.6 15.4 3.1 10.4 11.3 10.3Z"/><g class="e"><circle cx="14" cy="0" r="1.3"/><circle cx="27" cy="9" r="1"/><circle cx="24" cy="26" r="1.2"/><circle cx="3" cy="25" r="1"/><circle cx="1" cy="8" r="1.2"/></g>',
+ bloom:'<circle class="o" cx="14" cy="14" r="10"/><path class="s" d="M14 14C10 9 10 2 14 2 18 2 18 9 14 14 19 10 26 10 26 14 26 18 19 18 14 14 18 19 18 26 14 26 10 26 10 19 14 14 9 18 2 18 2 14 2 10 9 10 14 14Z"/><circle class="e" cx="14" cy="14" r="3.4"/>',
  calm:'<circle class="o" cx="14" cy="14" r="10"/><circle class="s" cx="14" cy="14" r="10.8"/><path class="c" d="M9.5 14.3 12.6 17.3 18.6 11"/>'};
 const WH={rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},f:n=>Math.round(n*10)/10};
 const world=()=>WORLDS.includes(S.prefs.world)?S.prefs.world:'space';
