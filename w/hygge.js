@@ -8,7 +8,7 @@ css:`[data-w=hygge]{--soft:#f3e0cb;--softink:#3a2a22;--inbg:#fffaf3;--fn:"Bad Sc
 [data-w=hygge] .hero{padding-top:118px}@media(min-width:960px){[data-w=hygge] .hero{padding-top:130px}}
 [data-w=hygge] h1,[data-w=hygge] h2,[data-w=hygge] .brand,[data-w=hygge] .word{text-transform:uppercase;letter-spacing:.03em}
 [data-w=hygge] .hero h1{color:#b4532a}
-[data-w=hygge] .card,[data-w=hygge] .goal,[data-w=hygge] .qt,[data-w=hygge] .bed,[data-w=hygge] .sp,[data-w=hygge] .tree,[data-w=hygge] .mo{position:relative;background:#fbf5ec var(--grain);box-shadow:0 1px 0 #e5d4bf,0 14px 26px -18px #7a4a2a88}
+[data-w=hygge] .card,[data-w=hygge] .goal,[data-w=hygge] .qt,[data-w=hygge] .bed,[data-w=hygge] .tree,[data-w=hygge] .mo{position:relative;background:#fbf5ec var(--grain);box-shadow:0 1px 0 #e5d4bf,0 14px 26px -18px #7a4a2a88}
 [data-w=hygge] .grid{counter-reset:n}[data-w=hygge] .grid>*{counter-increment:n}
 [data-w=hygge] .grid>.card>h2::before,[data-w=hygge] .grid>.goal>.gh>h2::before{content:"0" counter(n);display:block;flex-basis:100%;font:13px/1 Forum,serif;letter-spacing:.12em;color:#c4663b;margin-bottom:6px}
 [data-w=hygge] .card::after,[data-w=hygge] .goal::after{content:"";position:absolute;right:-6px;top:-14px;width:46px;height:46px;pointer-events:none;transform:rotate(18deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 48 48'%3E%3Cpath d='M0-20 3.6-11.4 9-14.4 7.8-6 15.6-7.2 11.4-1.2 18 1.8 9.6 5.4 11.4 10.2 3 8.4 1.2 20H-1.2L-3 8.4-11.4 10.2-9.6 5.4-18 1.8-11.4-1.2-15.6-7.2-7.8-6-9-14.4-3.6-11.4Z' fill='%23c4663b'/%3E%3Cpath d='M0 20V-14M0 2 9 -6M0 2-9-6M0 9 8 6M0 9-8 6' stroke='%237d3316' stroke-width='.9' fill='none' opacity='.6'/%3E%3C/svg%3E") no-repeat}

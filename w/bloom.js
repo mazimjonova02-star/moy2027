@@ -7,7 +7,7 @@ css:`[data-w=bloom]{--soft:#e4e1cc;--softink:#2c3529;--inbg:#fffdf7;--fn:"Cormor
 [data-w=bloom] #sky{background:transparent}
 [data-w=bloom] .hero{padding-top:118px}@media(min-width:960px){[data-w=bloom] .hero{padding-top:130px}}
 [data-w=bloom] h1,[data-w=bloom] h2,[data-w=bloom] .brand,[data-w=bloom] .word,[data-w=bloom] .qt blockquote,[data-w=bloom] .dci h3,[data-w=bloom] .dcf b{font-style:italic}
-[data-w=bloom] .card,[data-w=bloom] .goal,[data-w=bloom] .qt,[data-w=bloom] .bed,[data-w=bloom] .sp,[data-w=bloom] .tree,[data-w=bloom] .mo{position:relative;background:#faf7f0 var(--grain);box-shadow:0 0 0 1px #e3dccb,0 10px 22px -16px #4e5a3f88}
+[data-w=bloom] .card,[data-w=bloom] .goal,[data-w=bloom] .qt,[data-w=bloom] .bed,[data-w=bloom] .tree,[data-w=bloom] .mo{position:relative;background:#faf7f0 var(--grain);box-shadow:0 0 0 1px #e3dccb,0 10px 22px -16px #4e5a3f88}
 [data-w=bloom] .card::before,[data-w=bloom] .goal::before,[data-w=bloom] .qt::before{content:"";position:absolute;left:50%;top:-9px;width:86px;height:20px;transform:translateX(-50%) rotate(-2deg);pointer-events:none;background:repeating-linear-gradient(135deg,#a9bd9a 0 4px,#bccdae 4px 8px);opacity:.85;clip-path:polygon(0 8%,4% 0,96% 6%,100% 0,98% 50%,100% 100%,3% 92%,0 100%,2% 50%)}
 [data-w=bloom] .grid>:nth-child(2n)::before{background:repeating-linear-gradient(90deg,#e2b9a6 0 5px,#ecc9b8 5px 10px);transform:translateX(-50%) rotate(3deg);left:30%}
 [data-w=bloom] .grid>:nth-child(3n)::before{background:#d9cfa8;left:70%}
