@@ -1,5 +1,35 @@
 /* Мир «Письмо»: романтика при свечах. */
-(self.MW=self.MW||{}).romance={
+(()=>{
+const POS=(W,H,h)=>{const wide=W>560,tall=!wide&&!!h.rit;return wide?{x:W*.665,y:H*.44,s:Math.min(1.1,H/250)}:tall?{x:W*.5,y:H*.42,s:Math.min(1.5,W/230)}:{x:W*.6,y:122,s:Math.min(1.08,W/330)}};
+let HERO,EXTRA;
+HERO=(W,H,h)=>{const f=h.f,p=POS(W,H,h),r=h.rng(5),uz=h.L==='uz';
+const heart=(x,y,s,c)=>`<path transform="translate(${f(x)} ${f(y)}) scale(${f(s)})" d="M0 6C-10-2-10-10-4-10-1-10 0-7 0-6 0-7 1-10 4-10 10-10 10-2 0 6Z" fill="${c}"/>`;
+let hs='';for(let i=0;i<9;i++)hs+=`<g class="hrH" style="animation-delay:-${f(r()*8)}s;animation-duration:${f(6+r()*4)}s">${heart(-90+r()*190,40-r()*30,.6+r()*.7,r()<.5?'#f2a7b3':'#e2b77a')}</g>`;
+return `<defs><linearGradient id="hrE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e4d4"/><stop offset="1" stop-color="#e3c6ad"/></linearGradient>
+<radialGradient id="hrW" cx=".35" cy=".35"><stop offset="0" stop-color="#e0485e"/><stop offset="1" stop-color="#8e1730"/></radialGradient>
+<radialGradient id="hrC"><stop offset="0" stop-color="#ffd98a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb86b" stop-opacity="0"/></radialGradient></defs>
+<g transform="translate(${f(p.x)} ${f(p.y)}) scale(${f(p.s)})">
+<circle cx="92" cy="-14" r="46" fill="url(#hrC)" class="hrG"/>
+<g transform="rotate(-6)">
+<path d="M-70-6 0-52 70-6Z" fill="#d9b89a"/>
+<g class="hrL"><rect x="-56" y="-64" width="112" height="86" rx="2" fill="#fffaf2"/><text x="-44" y="-40" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="15" fill="#6a1a2a">${uz?'Aziz 2027-yil,':'Дорогой 2027,'}</text>
+<path d="M-44-28H40M-44-18H32M-44-8H38" stroke="#c9a2a2" stroke-width="1"/></g>
+<path d="M-70-6V50H70V-6L0 26Z" fill="url(#hrE)"/><path d="M-70 50 -8 16M70 50 8 16" stroke="#cfa98a" stroke-width="1.2"/><path d="M-70-6 0 26 70-6" fill="none" stroke="#cfa98a" stroke-width="1.2"/>
+<circle cy="24" r="13" fill="url(#hrW)"/><circle cy="24" r="13" fill="none" stroke="#6e0f22" stroke-width="1.4" stroke-dasharray="2 2.4"/>${heart(0,22,.9,'#f6c7cf')}
+</g>
+<g transform="translate(-92 58) rotate(-24)"><path d="M0 0C14-2 30-6 44-12" stroke="#3f6b47" stroke-width="2.4" fill="none"/><path d="M22-6C26-14 34-14 36-10 30-8 26-6 22-6Z" fill="#4f7d55"/>
+<circle cx="-4" cy="0" r="10" fill="#b23a4f"/><path d="M-10-2C-8-8 0-8 2-2-2 2-6 2-10-2Z" fill="#e0485e"/><path d="M-6-4C-4-6 0-6 0-3" stroke="#7a1428" stroke-width="1" fill="none"/></g>
+<g transform="translate(96 54)"><rect x="-8" y="-30" width="16" height="34" rx="2" fill="#f6e4d4"/><path d="M-8-30C-4-27 4-27 8-30" stroke="#e3c6ad" stroke-width="2" fill="none"/><path d="M0-30V-36" stroke="#3a2a22" stroke-width="1.4"/>
+<path class="hrF" d="M0-37C-5-43-2-50 0-56 3-50 6-43 0-37Z" fill="#ffc46b"/><path d="M0-39C-2-42-1-46 0-49 1-46 2-42 0-39Z" fill="#fff4d0"/><ellipse cy="5" rx="16" ry="3.6" fill="#000" opacity=".25"/></g>
+${hs}
+</g>`};
+EXTRA=`.hrH{animation:hrH 8s linear infinite}@keyframes hrH{0%{transform:translateY(10px);opacity:0}15%{opacity:.9}100%{transform:translateY(-110px);opacity:0}}
+.hrF{transform-box:fill-box;transform-origin:50% 100%;animation:hrF .9s ease-in-out infinite alternate}@keyframes hrF{from{transform:scale(1,1) skewX(-3deg)}to{transform:scale(.9,1.08) skewX(4deg)}}
+.hrG{animation:hrG 1.6s ease-in-out infinite alternate}@keyframes hrG{to{opacity:.6}}
+.hrL{animation:hrL 5s ease-in-out infinite alternate}@keyframes hrL{to{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.hrH,.hrF,.hrG,.hrL{animation:none}}`;
+
+const M={
 font:'Cormorant+Garamond:wght@500;600',
 css:`[data-w=romance] .card,[data-w=romance] .goal{box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(226,183,122,.16)}
 [data-w=romance] .yb{height:1px;overflow:visible;background:rgba(226,183,122,.4)}
@@ -20,3 +50,8 @@ cells:`<symbol id="yc0" viewBox="0 0 20 20"><path d="M10 15.5C6.5 13 4.5 11 4.5 
 <symbol id="yc3" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#b23a4f"/><circle cx="10" cy="10" r="6" fill="none" stroke="#e2b77a" stroke-width=".9"/><path d="M10 13.2C8 11.8 7 10.8 7 9.6 7 8.8 7.6 8.2 8.4 8.2 9 8.2 9.6 8.6 10 9.1 10.4 8.6 11 8.2 11.6 8.2 12.4 8.2 13 8.8 13 9.6 13 10.8 12 11.8 10 13.2Z" fill="#e2b77a"/></symbol>
 <symbol id="ycf" viewBox="0 0 20 20"><circle cx="10" cy="10" r="1" fill="#e2b77a" opacity=".3"/></symbol>`
 };
+const s0=M.scene;M.scene=(W,H,h)=>s0(W,H,h)+HERO(W,H,h);M.css+='\n'+EXTRA+'\n'+`[data-w=romance]{--emp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cpath d='M0 16C-18 2-18-12-8-12-3-12 0-7 0-5 0-7 3-12 8-12 18-12 18 2 0 16Z'/%3E%3C/svg%3E")}[data-w=romance] .hero{padding-top:204px}@media(min-width:960px){[data-w=romance] .hero{padding-top:110px}}`;
+M.css+=`
+[data-w=romance] .card,[data-w=romance] .goal,[data-w=romance] .qt{position:relative;background:linear-gradient(170deg,#331019,#24090f);box-shadow:inset 0 0 0 4px #24090f,inset 0 0 0 5px #e2b77a88,0 18px 30px -18px #000}
+[data-w=romance] .card::after,[data-w=romance] .goal::after,[data-w=romance] .qt::after{content:"";position:absolute;right:12px;bottom:-12px;width:30px;height:30px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -15 30 30'%3E%3Ccircle r='13' fill='%23a3203a'/%3E%3Ccircle r='13' fill='none' stroke='%236e0f22' stroke-width='1.4' stroke-dasharray='2 2'/%3E%3Cpath d='M0 6C-8 0-8-6-3-6-1-6 0-4 0-3 0-4 1-6 3-6 8-6 8 0 0 6Z' fill='%23f6c7cf'/%3E%3C/svg%3E") no-repeat}`;
+(self.MW=self.MW||{}).romance=M})();

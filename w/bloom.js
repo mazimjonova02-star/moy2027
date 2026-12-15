@@ -2,7 +2,8 @@
    Приглушённые цвета, как у настоящего гербария. Всё нарисовано SVG-кодом. */
 (self.MW=self.MW||{}).bloom={
 font:'Cormorant+Garamond:ital,wght@1,500;1,600&family=Bad+Script',
-css:`[data-w=bloom]{--soft:#e4e1cc;--softink:#2c3529;--inbg:#fffdf7;--fn:"Cormorant Garamond",Georgia,serif;--fns:1.2}
+css:`[data-w=bloom]{--emp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg%3E%3Ccircle cy='-9' r='7'/%3E%3Ccircle cx='9' cy='-1' r='7'/%3E%3Ccircle cx='-9' cy='-1' r='7'/%3E%3Ccircle cx='5' cy='9' r='7'/%3E%3Ccircle cx='-5' cy='9' r='7'/%3E%3C/g%3E%3C/svg%3E")}
+[data-w=bloom]{--soft:#e4e1cc;--softink:#2c3529;--inbg:#fffdf7;--fn:"Cormorant Garamond",Georgia,serif;--fns:1.2}
 [data-w=bloom] body{background:#eee8dc var(--grain)}
 [data-w=bloom] #sky{background:transparent}
 [data-w=bloom] .hero{padding-top:118px}@media(min-width:960px){[data-w=bloom] .hero{padding-top:130px}}
