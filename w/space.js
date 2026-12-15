@@ -1,5 +1,36 @@
 /* Мир «Орбита»: глубокий космос, туманность, Млечный Путь, планета на горизонте. Грузится только если выбран. */
-(self.MW=self.MW||{}).space={
+(()=>{
+const POS=(W,H,h)=>{const wide=W>560,tall=!wide&&!!h.rit;return wide?{x:W*.665,y:H*.44,s:Math.min(1.1,H/250)}:tall?{x:W*.5,y:H*.42,s:Math.min(1.5,W/230)}:{x:W*.6,y:122,s:Math.min(1.08,W/330)}};
+let HERO,EXTRA;
+HERO=(W,H,h)=>{const f=h.f,p=POS(W,H,h),a=!h.rm;
+const orbit='M-62 10A92 22 0 1 0 122 10A92 22 0 1 0-62 10';
+return `<defs><linearGradient id="hsP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe3ff"/><stop offset=".35" stop-color="#4a6cf0"/><stop offset=".7" stop-color="#3b2a8f"/><stop offset="1" stop-color="#1a1240"/></linearGradient>
+<radialGradient id="hsSh" cx=".3" cy=".25" r=".9"><stop offset=".45" stop-color="#05040f" stop-opacity="0"/><stop offset="1" stop-color="#05040f" stop-opacity=".75"/></radialGradient>
+<radialGradient id="hsGl"><stop offset=".55" stop-color="#6fd6ff" stop-opacity=".35"/><stop offset="1" stop-color="#6fd6ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="hsV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2a6"/><stop offset=".5" stop-color="#ff9fc8"/><stop offset="1" stop-color="#6a4ad0"/></linearGradient>
+<clipPath id="hsC"><circle cx="30" cy="10" r="54"/></clipPath></defs>
+<g transform="translate(${f(p.x)} ${f(p.y)}) scale(${f(p.s)})">
+<circle cx="30" cy="10" r="74" fill="url(#hsGl)"/>
+<path d="M-62 10A92 22 0 0 1 122 10" fill="none" stroke="#ffd7a8" stroke-width="5" opacity=".55" transform="rotate(-16 30 10)"/>
+<circle cx="30" cy="10" r="54" fill="url(#hsP)"/>
+<g clip-path="url(#hsC)" opacity=".5"><path d="M-30-14C0-6 40-22 90-10M-30 6C10 14 50 0 90 10M-30 26C10 34 50 22 90 30" stroke="#b9f0ff" stroke-width="5" fill="none" opacity=".45"/><path d="M-30-30C10-22 50-36 90-26" stroke="#ff9fc8" stroke-width="7" fill="none" opacity=".35"/></g>
+<circle cx="30" cy="10" r="54" fill="url(#hsSh)"/>
+<path d="M-62 10A92 22 0 0 0 122 10" fill="none" stroke="#ffe3bf" stroke-width="5" opacity=".9" transform="rotate(-16 30 10)"/><path d="M-50 10A80 16 0 0 0 110 10" fill="none" stroke="#ff9fc8" stroke-width="1.6" opacity=".7" transform="rotate(-16 30 10)"/>
+<g transform="rotate(-16 30 10)"><circle r="7" fill="#ffe7cf">${a?`<animateMotion dur="16s" repeatCount="indefinite" path="${orbit}"/>`:''}</circle></g>
+<path d="M-38-6C-20 10-2 4 6-8" fill="none" stroke="#e8ecff" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>
+<g class="hsA"><g transform="translate(-70 -14) rotate(-14)">
+<rect x="-17" y="-4" width="12" height="24" rx="4" fill="#cfd6ea"/>
+<path d="M-10 0C-10-8 10-8 10 0V20C10 26-10 26-10 20Z" fill="#f4f6ff"/><path d="M-8 22-12 34M8 22 12 34" stroke="#f4f6ff" stroke-width="7" stroke-linecap="round"/><path d="M-12 34h-3M12 34h3" stroke="#9aa6c8" stroke-width="7" stroke-linecap="round"/>
+<path d="M-9 4C-18 6-22 12-22 18M9 4C18 2 26-2 30-8" stroke="#f4f6ff" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="31" cy="-10" r="4" fill="#ffd36a"/>
+<rect x="-5" y="6" width="10" height="7" rx="1.5" fill="#8fa0d8"/><circle cx="-2" cy="9.5" r="1.2" fill="#ff8fc8"/><circle cx="2" cy="9.5" r="1.2" fill="#6fd6ff"/>
+<circle cy="-14" r="13" fill="#f4f6ff"/><ellipse cy="-14" rx="9.5" ry="8" fill="url(#hsV)"/><path d="M-6-18C-4-20-1-21 2-20" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/>
+</g></g>
+<g class="sx" style="animation-delay:-1s"><path d="M78-60C79-54 80-53 86-52 80-51 79-50 78-44 77-50 76-51 70-52 76-53 77-54 78-60Z" fill="#fff4d6"/></g>
+<g class="sx" style="animation-delay:-2.4s"><path d="M-92 40C-91.4 44-91 44.4-87 45-91 45.6-91.4 46-92 50-92.6 46-93 45.6-97 45-93 44.4-92.6 44-92 40Z" fill="#cfe0ff"/></g>
+</g>`};
+EXTRA=`.hsA{animation:hsA 7s ease-in-out infinite alternate}@keyframes hsA{from{transform:translate(0,-4px) rotate(-2deg)}to{transform:translate(4px,6px) rotate(3deg)}}@media(prefers-reduced-motion:reduce){.hsA{animation:none}}`;
+
+const M={
 font:'Unbounded:wght@400;500',
 css:`[data-w=space] .yb{height:2px;overflow:visible;background:rgba(190,200,255,.2)}
 [data-w=space] .yb i{position:relative;background:linear-gradient(90deg,#6fd6ff,#b78cff,#ff8fc8);overflow:visible}
@@ -43,3 +74,10 @@ cells:`<symbol id="yc0" viewBox="0 0 20 20"><circle cx="10" cy="10" r="1.6" fill
 <symbol id="yc3" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#ff8fc8" opacity=".22"/><path d="M10 .8C11 8.4 11.6 9 19.2 10 11.6 11 11 11.6 10 19.2 9 11.6 8.4 11 .8 10 8.4 9 9 8.4 10 .8Z" fill="#fff4fb"/></symbol>
 <symbol id="ycf" viewBox="0 0 20 20"><circle cx="10" cy="10" r="1.1" fill="#8f8fc8" opacity=".3"/></symbol>`
 };
+const s0=M.scene;M.scene=(W,H,h)=>s0(W,H,h)+HERO(W,H,h);M.css+='\n'+EXTRA+'\n'+`[data-w=space]{--emp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='9'/%3E%3Cellipse rx='18' ry='5' fill='none' stroke='%23000' stroke-width='2.4' transform='rotate(-18)'/%3E%3C/svg%3E")}[data-w=space] .hero{padding-top:204px}@media(min-width:960px){[data-w=space] .hero{padding-top:110px}}`;
+M.css+=`
+[data-w=space] .card,[data-w=space] .goal,[data-w=space] .note,[data-w=space] .mo,[data-w=space] .sec .bd{background:linear-gradient(160deg,#241c4ccc,#120f2ecc);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px #8fd8ff33,inset 0 1px 0 #ffffff22,0 18px 40px -22px #ff8fc855;border-radius:20px}
+[data-w=space] .card::after,[data-w=space] .goal::after{content:"";position:absolute;right:14px;top:12px;width:6px;height:6px;border-radius:50%;background:#bff0ff;box-shadow:0 0 10px 3px #6fd6ff88;animation:mwTw 3s ease-in-out infinite;pointer-events:none}
+[data-w=space] .card,[data-w=space] .goal{position:relative}
+[data-w=space] .qt{background:linear-gradient(120deg,#2a1f5c,#3a1f4f 50%,#1f3a5c);box-shadow:inset 0 0 0 1px #ff9fc855,0 0 30px -10px #ff8fc8}`;
+(self.MW=self.MW||{}).space=M})();

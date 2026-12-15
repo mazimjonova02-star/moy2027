@@ -2,7 +2,8 @@
    Всё нарисовано SVG-кодом. Шрифты Forum и Bad Script (Google Fonts, OFL). */
 (self.MW=self.MW||{}).hygge={
 font:'Forum&family=Bad+Script',
-css:`[data-w=hygge]{--soft:#f3e0cb;--softink:#3a2a22;--inbg:#fffaf3;--fn:"Bad Script",cursive;--fns:1.02}
+css:`[data-w=hygge]{--emp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cpath d='M0 18V6M0 6-13-2-8-4-14-12-6-11-6-18 0-12 6-18 6-11 14-12 8-4 13-2Z'/%3E%3C/svg%3E")}
+[data-w=hygge]{--soft:#f3e0cb;--softink:#3a2a22;--inbg:#fffaf3;--fn:"Bad Script",cursive;--fns:1.02}
 [data-w=hygge] body{background:#eee3d2 var(--grain)}
 [data-w=hygge] #sky{background:transparent}
 [data-w=hygge] .hero{padding-top:118px}@media(min-width:960px){[data-w=hygge] .hero{padding-top:130px}}
