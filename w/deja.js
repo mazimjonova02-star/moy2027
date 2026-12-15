@@ -6,7 +6,7 @@ css:`[data-w=deja]{--soft:#56677f;--softink:#eef0f4;--ib:#eef0f4;--mb:#c5cbd8;--
 [data-w=deja] body{background:#44546b var(--grain)}
 [data-w=deja] .hero{padding-top:112px}@media(min-width:960px){[data-w=deja] .hero{padding-top:130px}}
 [data-w=deja] h1{letter-spacing:-.01em}
-[data-w=deja] .card,[data-w=deja] .goal,[data-w=deja] .qt,[data-w=deja] .bed,[data-w=deja] .sp,[data-w=deja] .tree,[data-w=deja] .mo{position:relative;background:#d9dbe2 var(--grain);clip-path:polygon(0 3px,7% 0,22% 4px,41% 1px,63% 5px,82% 0,100% 3px,99.5% 38%,100% 71%,99.4% 100%,74% calc(100% - 4px),51% 100%,28% calc(100% - 3px),9% 100%,0 calc(100% - 4px),.6% 52%)}
+[data-w=deja] .card,[data-w=deja] .goal,[data-w=deja] .qt,[data-w=deja] .bed,[data-w=deja] .tree,[data-w=deja] .mo{position:relative;background:#d9dbe2 var(--grain);clip-path:polygon(0 3px,7% 0,22% 4px,41% 1px,63% 5px,82% 0,100% 3px,99.5% 38%,100% 71%,99.4% 100%,74% calc(100% - 4px),51% 100%,28% calc(100% - 3px),9% 100%,0 calc(100% - 4px),.6% 52%)}
 [data-w=deja] .card,[data-w=deja] .goal{padding:22px 18px}
 [data-w=deja] .grid>.card:nth-child(3n+1),[data-w=deja] .qt{background-color:#e6e2d8}
 [data-w=deja] .grid>.card:nth-child(3n+2){background-color:#c9ced9}
