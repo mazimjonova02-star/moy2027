@@ -667,6 +667,7 @@ Object.assign(I18N.ru,{nav_more:'Ещё',more_t:'Все разделы',m_board_
  fc_p0:'Самое важное сегодня',fc_p1:'Второе по важности',fc_p2:'И ещё одно',fc_pd:'Книга, урок, практика',fc_pm:'Прогулка, кино, тишина',fc_pw:'Чем ты сегодня гордишься?',fc_do:'Отметить',
  q_fav:'В избранное',q_unfav:'Убрать из избранного',q_lib:'Мои цитаты',q_add:'Добавить',q_text:'Цитата',q_auth:'Автор (можно пусто)',q_favs:'Избранные',q_own:'Свои',q_none:'Пока пусто. Отметь звёздочкой цитату, которая отзывается, или добавь свою.',t_q_add:'Цитата добавлена',t_q_del:'Цитата удалена',q_me:'я',
  edit_task:'Задача',task_l:'Что сделать',date_l:'Дата',goal_l2:'Цель',no_goal:'Без цели',prio_l:'Важная задача',del_task:'Удалить задачу',t_saved:'Сохранено',
+ nav_mem:'Дневник',nav_capsule:'Капсула времени',nav_letters:'Письма в будущее',m_mem_s:'Календарь воспоминаний',m_cap_s:'Моменты года',m_let_s:'Откроются в свой день',
  pj_t:'Дневник растений',pj_p:'Каждый цветок вырос из твоих шагов. Открой его, чтобы подписать и вспомнить, что помогло.',pj_cap_e:'без подписи',pj_more:'Показать ещё {n}',pj_when:'Расцвёл {d}',pj_help:'Что помогло вырасти',pj_help_n:'С {d}: задач {a}, отметок привычек {b}, шагов целей {c}.',pj_cap:'Подпись',pj_cap_ph:'Например: неделя, когда снова начались пробежки',
  yt_all:'Обзор',yt_q:'Кварталы',yt_m:'Месяц',yt_w:'Неделя',ld:'Загружаю…',t_offline:'Раздел не загрузился. Проверь интернет и попробуй ещё раз.'});
 Object.assign(I18N.uz,{nav_more:'Yana',more_t:'Barcha boʻlimlar',m_board_s:'Orzular bitta tuvalda',m_stats_s:'Grafiklar va natijalar',m_wins_s:'Qadamlaringiz uchun gullar',m_set:'Sozlamalar',m_set_s:'Til, dunyo, maʼlumotlar',
@@ -677,6 +678,7 @@ Object.assign(I18N.uz,{nav_more:'Yana',more_t:'Barcha boʻlimlar',m_board_s:'Orz
  fc_p0:'Bugungi eng muhim ish',fc_p1:'Ikkinchi muhim ish',fc_p2:'Yana bittasi',fc_pd:'Kitob, dars, mashq',fc_pm:'Sayr, kino, sokinlik',fc_pw:'Bugun nimadan faxrlanasiz?',fc_do:'Belgilash',
  q_fav:'Sevimlilarga',q_unfav:'Sevimlilardan olib tashlash',q_lib:'Mening iqtiboslarim',q_add:'Qoʻshish',q_text:'Iqtibos',q_auth:'Muallif (boʻsh boʻlishi mumkin)',q_favs:'Sevimlilar',q_own:'Oʻzimniki',q_none:'Hozircha boʻsh. Yoqqan iqtibosni yulduzcha bilan belgilang yoki oʻzingiznikini qoʻshing.',t_q_add:'Iqtibos qoʻshildi',t_q_del:'Iqtibos oʻchirildi',q_me:'men',
  edit_task:'Vazifa',task_l:'Nima qilish kerak',date_l:'Sana',goal_l2:'Maqsad',no_goal:'Maqsadsiz',prio_l:'Muhim vazifa',del_task:'Vazifani oʻchirish',t_saved:'Saqlandi',
+ nav_mem:'Kundalik',nav_capsule:'Vaqt kapsulasi',nav_letters:'Kelajakka maktublar',m_mem_s:'Xotiralar kalendari',m_cap_s:'Yil lahzalari',m_let_s:'Oʻz kunida ochiladi',
  pj_t:'Oʻsimliklar kundaligi',pj_p:'Har bir gul qadamlaringizdan oʻsgan. Imzo qoʻyish va nima yordam berganini eslash uchun oching.',pj_cap_e:'imzosiz',pj_more:'Yana {n} tasini koʻrsatish',pj_when:'{d} da gulladi',pj_help:'Oʻsishga nima yordam berdi',pj_help_n:'{d} dan beri: vazifalar {a}, odat belgilari {b}, maqsad qadamlari {c}.',pj_cap:'Imzo',pj_cap_ph:'Masalan: yana yugurishni boshlagan hafta',
  yt_all:'Umumiy',yt_q:'Choraklar',yt_m:'Oy',yt_w:'Hafta',ld:'Yuklanmoqda…',t_offline:'Boʻlim yuklanmadi. Internetni tekshirib, qayta urinib koʻring.'});
 const D=()=>I18N[LANG];
@@ -697,8 +699,8 @@ const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slic
 const weekStart=d=>addDays(d,-((d.getDay()+6)%7));
 const YEAR=2027;
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const SECTIONS=['cats','goals','habits','tasks','wins','prefs','year','game','board','plan','days','lib'];
-const OBJS=['prefs','year','game','board','plan','days','lib'];
+const SECTIONS=['cats','goals','habits','tasks','wins','prefs','year','game','board','plan','days','lib','diary'];
+const OBJS=['prefs','year','game','board','plan','days','lib','diary'];
 const LISTS=['cats','goals','habits','tasks','wins'];
 const LKEY='moy2027.state.v1';
 const SCHEMA=3;
@@ -985,7 +987,7 @@ function migrate(s){
 }
 /* схема 3: plan {q:{1..4},m:{1..12},w:{пн-ключ}} · days {YYYY-MM-DD:{f:[3],dev,me,win,fd:{}}} · lib {qown:[{id,t,a}],qfav:[]} */
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
-function fix3(s){if(!isObj(s.plan))s.plan={};['q','m','w'].forEach(k=>{if(!isObj(s.plan[k]))s.plan[k]={}});if(!isObj(s.days))s.days={};if(!isObj(s.lib))s.lib={};if(!Array.isArray(s.lib.qown))s.lib.qown=[];if(!Array.isArray(s.lib.qfav))s.lib.qfav=[]}
+function fix3(s){if(!isObj(s.plan))s.plan={};['q','m','w'].forEach(k=>{if(!isObj(s.plan[k]))s.plan[k]={}});if(!isObj(s.days))s.days={};if(!isObj(s.lib))s.lib={};if(!Array.isArray(s.lib.qown))s.lib.qown=[];if(!Array.isArray(s.lib.qfav))s.lib.qfav=[];if(!isObj(s.diary))s.diary={};['caps','letters'].forEach(k=>{if(!Array.isArray(s.diary[k]))s.diary[k]=[]})}
 function fixGame(s){fix3(s);fixBoard(s);const g=s.game;if(!g||typeof g!=='object'||Array.isArray(g)||!g.plant||!FL[g.plant.sp]){s.game=freshGame(s);return}if(!Array.isArray(g.garden))g.garden=[];g.garden=g.garden.filter(x=>x&&FL[x.sp]&&x.at);g.spent=+g.spent||0;g.plant.w=+g.plant.w||0;if(!g.start)g.start=todayK()}
 function fresh(){const p=defPrefs(),s=Object.assign({schema:SCHEMA,stamp:{},meta:{sample:true},prefs:p,year:{}},seed(p.lang));s.game=freshGame(s);s.board={items:[]};fix3(s);return s}
 let S=Local.load()||fresh();
@@ -1555,7 +1557,8 @@ function bAct(a,b){const x=S.board.items.find(q=>q.id===V.bsel);
     case 'bDel':V.bsel='';commit(['board'],()=>{S.board.items=S.board.items.filter(q=>q.id!==x.id)});toast(TB('Удалено','Oʻchirildi'));break;
     case 'bCap':sheet(TB('Подпись','Imzo'),`<label class="fl">${esc(TB('Подпись','Imzo'))}<input name="c" maxlength="60" value="${esc(x.cap||'')}"></label><label class="fl">${esc(TB('Связать с целью','Maqsad bilan bogʻlash'))}<select name="g"><option value="">—</option>${S.goals.map(g=>`<option value="${g.id}"${x.g===g.id?' selected':''}>${esc(g.title)}</option>`).join('')}</select></label>`,fd=>{commit(['board'],()=>{x.cap=(fd.get('c')||'').trim();x.g=fd.get('g')||''})});break;
   }}
-const VIEWS={today:vToday,year:vYear2,goals:()=>{const m=need('goals');return m?m.goals():vGoals()},habits:()=>{const m=need('goals');return m?m.habits():vHabits()},stats:()=>{const m=need('stats');return m?m.view():vStats()},wins:vWins,board:vBoard};
+const dView=n=>{const m=need('diary');return m?m.views[n]():`<section class="hero"><div class="wrap"><h1>${esc(t('nav_'+n))}</h1></div></section>${loadH()}`};
+const VIEWS={mem:()=>dView('mem'),capsule:()=>dView('capsule'),letters:()=>dView('letters'),today:vToday,year:vYear2,goals:()=>{const m=need('goals');return m?m.goals():vGoals()},habits:()=>{const m=need('goals');return m?m.habits():vHabits()},stats:()=>{const m=need('stats');return m?m.view():vStats()},wins:vWins,board:vBoard};
 let vinT=0;
 /* искры при отметке: частицы цвета мира разлетаются от галочки */
 function burst(el){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='burst';d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height/2+'px';
@@ -1578,8 +1581,10 @@ function vYear2(){const p=need('plan'),tab=V.yt||'all';
   if(tab==='all'){const h=vYear(),i=h.indexOf('</section>')+10;return h.slice(0,i)+ytabsH()+(p&&p.overview?p.overview():'')+h.slice(i)}
   return p?p.view(tab,ytabsH()):`<section class="hero"><div class="wrap"><h1>${YEAR}</h1></div></section>${ytabsH()}${loadH()}`}
 /* меню «Ещё»: [вид, иконка, подпись, только на мобиле] — новые разделы добавляются сюда */
-const MI={stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',wins:'<circle cx="12" cy="8" r="2.4"/><path d="M12 10.4V21M12 16c-2.6-2.6-5-2.4-6-2 .6 2.6 3 3.6 6 2M12 14c2-2.4 4.4-2.6 5.6-2.2-.4 2.4-2.8 3.4-5.6 2.2"/>',board:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'};
-const MORE=[['stats','stats','nav_stats',1,'m_stats_s'],['wins','wins','nav_wins',1,'m_wins_s'],['board','board',null,0,'m_board_s']];
+const MI={stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',wins:'<circle cx="12" cy="8" r="2.4"/><path d="M12 10.4V21M12 16c-2.6-2.6-5-2.4-6-2 .6 2.6 3 3.6 6 2M12 14c2-2.4 4.4-2.6 5.6-2.2-.4 2.4-2.8 3.4-5.6 2.2"/>',board:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',mem:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.5c-1-1.6-3.6-1-3 1 .4 1.3 3 3 3 3s2.6-1.7 3-3c.6-2-2-2.6-3-1z"/>',cap:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',let:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'};
+const MORE=[['stats','stats','nav_stats',1,'m_stats_s'],['wins','wins','nav_wins',1,'m_wins_s'],['board','board',null,0,'m_board_s'],['mem','mem','nav_mem',0,'m_mem_s'],['capsule','cap','nav_capsule',0,'m_cap_s'],['letters','let','nav_letters',0,'m_let_s']];
+/* разделы дневника из m/diary.js: свои адреса добавляются в список видов здесь, а не в строке VIEWS_LIST */
+VIEWS_LIST.push('mem','capsule','letters');
 function moreSheet(){const v=view(),ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
   sheet(t('more_t'),`<div class="mg">${MORE.map(([vw,i,lab,mob,sub])=>`<a href="#${vw}" class="${mob?'mob':''}" data-act="close"${v===vw?' aria-current="page"':''}>${ic(i)}<span>${esc(lab?t(lab):TB('Карта желаний','Orzular xaritasi'))}<br><small>${esc(t(sub))}</small></span></a>`).join('')}<a href="#${v}" data-act="settings">${ic('set')}<span>${esc(t('m_set'))}<br><small>${esc(t('m_set_s'))}</small></span></a></div>`)}
 function render(){
@@ -1725,9 +1730,9 @@ document.addEventListener('click',e=>{
       const fail=()=>{const ta=$('#imp');ta.value=txt;ta.focus();ta.select();toast(t('t_manual'),false)};
       try{navigator.clipboard.writeText(txt).then(ok,fail)}catch(err){fail()}break}
     case 'import':{try{const j=JSON.parse($('#imp').value);const d=j.data||j;if(!LISTS.every(s=>Array.isArray(d[s])))throw 0;
-        closeSheet();commit(SECTIONS,()=>{LISTS.forEach(s=>S[s]=d[s]);if(d.prefs)S.prefs=Object.assign(defPrefs(),d.prefs);if(d.year&&typeof d.year==='object')S.year=d.year;if(d.game&&typeof d.game==='object')S.game=d.game;if(d.board&&typeof d.board==='object')S.board=d.board;['plan','days','lib'].forEach(k=>{if(isObj(d[k]))S[k]=d[k]});fixGame(S);S.meta.sample=false},'t_restored');LANG=S.prefs.lang;applyPrefs();render()}
+        closeSheet();commit(SECTIONS,()=>{LISTS.forEach(s=>S[s]=d[s]);if(d.prefs)S.prefs=Object.assign(defPrefs(),d.prefs);if(d.year&&typeof d.year==='object')S.year=d.year;if(d.game&&typeof d.game==='object')S.game=d.game;if(d.board&&typeof d.board==='object')S.board=d.board;['plan','days','lib','diary'].forEach(k=>{if(isObj(d[k]))S[k]=d[k]});fixGame(S);S.meta.sample=false},'t_restored');LANG=S.prefs.lang;applyPrefs();render()}
       catch(err){toast(t('t_bad'),false)}break}
-    case 'wipe':closeSheet();commit(['goals','habits','tasks','wins','game','board','plan','days','lib'],()=>{Object.assign(S,emptyLists());S.meta.sample=false;S.game=freshGame(S);S.board={items:[]};S.plan={};S.days={};S.lib={};fix3(S)},'t_wiped');break;
+    case 'wipe':closeSheet();commit(['goals','habits','tasks','wins','game','board','plan','days','lib','diary'],()=>{Object.assign(S,emptyLists());S.meta.sample=false;S.game=freshGame(S);S.board={items:[]};S.plan={};S.days={};S.lib={};S.diary={};fix3(S)},'t_wiped');break;
     case 'more':e.preventDefault();moreSheet();break;
     case 'plOpen':plantSheet(+b.dataset.i);break;
     case 'plMore':V.pll=(V.pll||8)+24;render();break;
