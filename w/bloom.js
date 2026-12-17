@@ -36,6 +36,14 @@ function sheet(w,c,r){/* гербарный лист: бумага, засуше
 <rect x="${f(w*.3)}" y="-4" width="${f(w*.4)}" height="10" fill="${PK}" opacity=".75" transform="rotate(-4 ${f(w*.5)} 0)"/>`}
 
 /* ---- сцена ---- */
+const b_robin=()=>`<path d="M-10-6C-12-14-6-20 2-20 8-20 12-16 12-10 12-2 4 2-4 0L-14 2Z" fill="#8a6a4a"/><path d="M2-18C8-16 10-10 8-4 4 0-2 0-4-4-2-10-2-16 2-18Z" fill="#e46a3a"/><circle cx="5" cy="-15" r="1.3" fill="#1a1010"/><path d="M11-14l5 1.4-5 1.4Z" fill="#3a2a1a"/><path d="M-12 0l-6 2 4-5Z" fill="#6a4a30"/><path d="M-2 0v4M2 0v4" stroke="#5a3a20" stroke-width=".8"/><path d="M-8-10q6-4 10 2" stroke="#6a4a30" stroke-width="1.4" fill="none"/>`;;
+/* герои «Таинственного сада» (книга 1911, общественное достояние): девочка с ключом, мальчик с лопатой, малиновка */
+const mary=()=>{const [x,y]=K.hand(-1,50,60);return K.kid({skin:'#f1d3bd',hair:'#4a3024',hs:'bob',body:'coat',c:'#8a5a3e',c2:'#6a4230',collar:'#f2e6d0',leg:'#4a3a36',shoe:'#2a2020',aL:[50,60],aR:[20,10],look:.5,
+ front:`<g transform="translate(${x} ${y}) rotate(-30)"><circle cx="0" cy="-6" r="3.6" fill="none" stroke="#c99a3a" stroke-width="1.8"/><path d="M0-2.4V10M0 7h3.4M0 10h2.4" stroke="#c99a3a" stroke-width="1.8"/></g>`})};
+const dickon=()=>{const [x,y]=K.hand(-1,30,-50);return K.kid({skin:'#e8c0a0',hair:'#b5642e',hs:'spik',body:'shirt',c:'#d8c49a',c2:'#b8a478',leg:'#5a6a4a',lw:6,shoe:'#4a3424',belt:'#6a4a30',aL:[30,-50],aR:[15,20],slv:.6,look:-.4,
+ front:`<g transform="translate(${x} ${y})"><path d="M0-14V36" stroke="#8a6034" stroke-width="2.4"/><path d="M-4-16h8" stroke="#8a6034" stroke-width="2.4" stroke-linecap="round"/><path d="M-5 34h10l-1 10q-4 4-8 0Z" fill="#9aa4a8"/></g>`})};
+const at=(x,y,sc,body,cl='kSw')=>`<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc)})"><g class="${cl}">${body}</g></g>`;
+const sh=(x,y,w)=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(w)}" ry="${f(w*.22)}" fill="#4c5530" opacity=".22"/>`;
 function bloom(W,H,h){const r=K.rng(41),wide=W>560,u=Math.max(.8,Math.min(1.25,Math.min(W,H*.9)/400));
  const hz=wide?H*.4:Math.min(H*.35,256*u),wt=hz-(wide?150:150)*u;
  let s=`<defs><linearGradient id="bmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f0e2"/><stop offset=".5" stop-color="#e7e8d6"/><stop offset="1" stop-color="#d9dec8"/></linearGradient>
@@ -97,6 +105,10 @@ function bloom(W,H,h){const r=K.rng(41),wide=W>560,u=Math.max(.8,Math.min(1.25,M
  const BF=[[PK,TC],[GD,TC],[IV,SG2],['#b49ccc','#8a73a8']];
  for(let i=0;i<(wide?6:4);i++){const x=W*(.1+r()*.8),y=hz-(30+r()*120)*u,c=BF[i%4];fx+=`<g transform="translate(${f(x)} ${f(y)})"><g class="bmFly" style="animation-delay:-${f(r()*14)}s;animation-duration:${f(12+r()*8)}s">${butterfly(.5*u,c[0],c[1],'bmWg','animation-delay:-'+f(r())+'s')}</g></g>`}
  for(let i=0;i<(wide?16:10);i++){const x=r()*W;fx+=`<g transform="translate(${f(x)} -20)"><path class="bmPt" style="animation-delay:-${f(r()*16)}s;animation-duration:${f(14+r()*8)}s" d="M0 0C4-5 10-4 10 0 7 5 3 5 0 0Z" fill="${i%3?PK:IV}" opacity=".85"/></g>`}
+ /* герои у двери: девочка с ключом, мальчик с лопатой, малиновка на арке */
+ {const my=hz+(wide?26:20)*u,mx=wide?W*.64:W*.47,ms=(wide?1.25:1.06)*u,kx2=wide?W*.76:W*.2,ks=(wide?1.25:1.02)*u;
+ fx+=sh(mx,my,16*ms)+sh(kx2,my+4*u,16*ks)+at(kx2,my+4*u,ks,dickon())+at(mx,my,ms,mary());
+ fx+=`<g transform="translate(${f(lx+8*u)} ${f(ly-27*u)}) scale(${f(.85*u)})"><g class="kBb">${b_robin()}</g></g>`}
  return [s,h.rm?fx.replace(/class="bm\w+"/g,''):fx]}
 
 /* ---- интерфейс ---- */

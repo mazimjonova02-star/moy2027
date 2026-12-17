@@ -7,12 +7,12 @@ const A=self.MWapi;if(!A)return;
 const T={ru:{k:'Шесть миров',t:'В какой мир ты хочешь попасть сегодня?',s:'Меняется всё оформление. Цели, привычки и фото остаются на месте.',open:'Открыть мир',here:'Ты здесь',home:'Домашний мир',other:'Другие темы',close:'Закрыть',pal:'Палитра'},
  uz:{k:'Olti dunyo',t:'Bugun qaysi dunyoga kirmoqchisiz?',s:'Butun koʻrinish oʻzgaradi. Maqsadlar, odatlar va suratlar joyida qoladi.',open:'Dunyoni ochish',here:'Siz shu yerdasiz',home:'Uy dunyosi',other:'Boshqa mavzular',close:'Yopish',pal:'Ranglar'}};
 const DS={
- deja:{ru:'Старинная сказка, где часы идут назад, а чай всегда в шесть. Розы, карты и двери, которые ведут не туда, куда ждёшь.',uz:'Soatlar orqaga yuradigan, choy esa doim oltida boʻladigan eski ertak. Atirgullar, kartalar va kutilmagan joyga olib boradigan eshiklar.'},
- bloom:{ru:'За старой садовой дверью заросший сад, который оживает вместе с твоими делами. Засушенные цветы, ключ и бабочки.',uz:'Eski bogʻ eshigi ortida ishlaring bilan birga jonlanadigan chakalakzor bogʻ. Quritilgan gullar, kalit va kapalaklar.'},
- forest:{ru:'Тихая долина у реки: лодка, мостик, грибные поляны и светлячки над тропинкой. Место, где можно выдохнуть.',uz:'Daryo boʻyidagi sokin vodiy: qayiq, koʻprikcha, qoʻziqorinli yalangliklar va soʻqmoq ustida yaltiroq qoʻngʻizlar.'},
- nora:{ru:'Круглая дверь в холме, камин, книги и карта на столе. Дом, куда возвращаешься после большого пути.',uz:'Tepalikdagi dumaloq eshik, kamin, kitoblar va stoldagi xarita. Katta yoʻldan keyin qaytadigan uy.'},
- never:{ru:'Ночное небо, большая луна и острова, которые летают. Мир, где ещё можно всё.',uz:'Tungi osmon, katta oy va uchib yuradigan orollar. Hali hammasi mumkin boʻlgan dunyo.'},
- emerald:{ru:'Дорога из золотого кирпича ведёт к изумрудному городу. Мир смелости и пути к жизни, которую ты строишь.',uz:'Oltin gʻisht yoʻl zumrad shaharga olib boradi. Jasorat va oʻzingiz qurayotgan hayotga yoʻl dunyosi.'},
+ deja:{ru:'Девочка, Белый Кролик с часами и Чеширский кот. Часы идут назад, чай всегда в шесть, а двери ведут не туда, куда ждёшь.',uz:'Qizcha, soatli Oq quyon va Cheshir mushugi. Soatlar orqaga yuradi, choy doim oltida, eshiklar esa kutilmagan joyga olib boradi.'},
+ bloom:{ru:'Девочка с ключом, мальчик с лопатой и малиновка у старой двери. Заросший сад оживает вместе с твоими делами.',uz:'Kalitli qizcha, belkurakli bola va eski eshik oldidagi qizilkoʻkrak. Chakalakzor bogʻ ishlaring bilan birga jonlanadi.'},
+ forest:{ru:'Тихая долина у реки. Здесь живут Шуршик с фонариком, ёжик с корзинкой и грибной рыбак. Место, где можно выдохнуть.',uz:'Daryo boʻyidagi sokin vodiy. Bu yerda fonusli Shurshik, savatli tipratikan va qoʻziqorin baliqchi yashaydi. Nafas rostlaydigan joy.'},
+ nora:{ru:'Круглая дверь в холме, хозяин с кружкой на пороге и волшебник с дороги. На крыше греется дракончик.',uz:'Tepalikdagi dumaloq eshik, ostonada krujkali uy egasi va yoʻldan kelgan sehrgar. Tomda kichkina ajdar isinib yotibdi.'},
+ never:{ru:'Мальчик, который не хочет взрослеть, девочка в ночной рубашке и фея-огонёк летят мимо огромной луны. Внизу лагуна, корабль и крокодил.',uz:'Ulgʻayishni istamaydigan bola, tungi koʻylakdagi qizcha va uchqun-pari ulkan oy yonidan uchib oʻtadi. Pastda laguna, kema va timsoh.'},
+ emerald:{ru:'Девочка с собачкой, Страшила, Железный Дровосек и Лев идут по дороге из жёлтого кирпича к Изумрудному городу.',uz:'Itchali qizcha, Qoʻrqinchoq, Temir odam va Sher sariq gʻisht yoʻldan Zumrad shaharga ketmoqda.'},
  prince:{ru:'Ночное небо, золотые звёзды и маленькая планета с розой.',uz:'Tungi osmon, oltin yulduzlar va atirgulli kichkina sayyora.'}};
 /* фон карточки, текст, акцент, шрифт названия, палитра */
 const C={
@@ -60,8 +60,6 @@ const css=`.wcat{position:fixed;inset:0;z-index:45;overflow:auto;overscroll-beha
 .wci.cur::before{content:attr(data-here);position:absolute;z-index:3;top:22px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:99px;background:var(--a);color:var(--b);white-space:nowrap}
 .wchome{margin-top:22px}.wchome .wci{flex-direction:row;gap:16px;align-items:stretch}.wchome .wca{width:38%;flex:none;aspect-ratio:auto;min-height:200px;border-radius:999px 999px 16px 16px/44% 44% 16px 16px}
 @media(max-width:520px){.wchome .wci{flex-direction:column}.wchome .wca{width:auto;aspect-ratio:16/10;min-height:0}}
-.wcoth{margin-top:30px}.wcoth h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#bdb2a3;margin:0 0 10px;font-weight:600}
-.wcl{display:flex;flex-wrap:wrap;gap:8px}.wcl button{min-height:44px;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff22;color:inherit;font-size:14px}.wcl button i{width:32px;height:32px;border-radius:50%}.wcl button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #f4ecdf}
 .wcat :focus-visible{outline:3px solid #f4ecdf;outline-offset:3px}.wcat #wcT:focus{outline:0}
 .wcveil{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .28s}
 html.wvt::view-transition-old(root){animation:none}
@@ -78,12 +76,12 @@ function cardH(w,i,home){const c=C[w],n=A.names()[w],cur=A.get()===w,d=DS[w][A.l
  <h3>${esc(n[0])}</h3><p>${esc(d)}</p>
  <div class="wcp" role="img" aria-label="${esc(l.pal)}">${c[4].map(x=>`<i style="background:${x}"></i>`).join('')}</div>
  <button type="button" class="wco" data-go="${w}">${cur?esc(l.here):esc(l.open)+ARR}</button></div></article>`}
-function build(){const l=L(),others=A.list.filter(w=>!A.fairy.includes(w)&&w!=='prince');
+function build(){const l=L();
  el.innerHTML=`<div class="wcw"><div class="wctop"><button type="button" class="wcx" data-x="1" aria-label="${esc(l.close)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <header class="wch"><p class="wck">${esc(l.k)}</p><h2 id="wcT" tabindex="-1">${esc(l.t)}</h2><p>${esc(l.s)}</p></header>
  <div class="wcg">${A.fairy.map((w,i)=>cardH(w,i)).join('')}</div>
  <div class="wchome">${cardH('prince',0,1)}</div>
- <div class="wcoth"><h4>${esc(l.other)}</h4><div class="wcl">${others.map(w=>`<button type="button" data-go="${w}" aria-pressed="${A.get()===w}"><i style="background:${A.meta[w][1]}"></i>${esc(A.names()[w][0])}</button>`).join('')}</div></div></div>`;
+ </div>`;
  el.setAttribute('aria-labelledby','wcT');
  if(io)io.disconnect();
  io='IntersectionObserver' in self?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)),{rootMargin:'40px'}):null;
@@ -92,11 +90,11 @@ function build(){const l=L(),others=A.list.filter(w=>!A.fairy.includes(w)&&w!=='
 /* сцена мира в арке: статичный слой + живой слой */
 function paint(w){const m=self.MW&&MW[w];if(!m||!el)return;
  if(!cssIn[w]&&m.css){cssIn[w]=1;const st=document.createElement('style');st.textContent=m.css;document.head.appendChild(st)}
- el.querySelectorAll(`.wci[data-k="${w}"] .wca`).forEach(box=>{const home=!!box.closest('.wchome'),W=home?420:360,H=home?300:400;
+ el.querySelectorAll(`.wci[data-k="${w}"] .wca`).forEach(box=>{const home=!!box.closest('.wchome'),W=home?420:300,H=home?300:800,vb=home?`0 0 ${W} ${H}`:'0 36 300 334';
   const h={rng:K0.rng,f:K0.f,L:A.lang(),rit:false,rm:rm()};let r;
   try{r=m.card?m.card(W,H,h):m.bg?m.bg(W,H,h):m.scene(W,H,h)}catch(e){r=''}
   if(!Array.isArray(r))r=[r,''];
-  const sv=(c,cl)=>c?`<div class="${cl}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice">${c}</svg></div>`:'';
+  const sv=(c,cl)=>c?`<div class="${cl}"><svg viewBox="${vb}" preserveAspectRatio="xMidYMin slice">${c}</svg></div>`:'';
   box.innerHTML=sv(r[0],'wst')+sv(r[1],'wfx')})}
 const K0={rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},f:n=>Math.round(n*10)/10};
 function need(w){if(got[w])return;got[w]=1;if(self.MW&&MW[w]){paint(w);return}

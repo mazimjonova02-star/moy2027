@@ -1,4 +1,4 @@
-/* Мир «Неверленд» — ночь, луна и полёт: мир, где ещё можно всё (по настроению «Питера Пэна», без персонажей).
+/* Мир «Неверленд» — ночь, луна и полёт: мир, где ещё можно всё (по повести Барри: мальчик, девочка, фея, крокодил).
    Десять рисунков-мотивов: ночное небо, большая луна, сказочный остров, летающие острова, звёздная пыль,
    волшебная пыльца, ночной город, облака, силуэты летящих, карта острова. Всё SVG-кодом. */
 (self.MWQ=self.MWQ||[]).push(K=>{
@@ -35,44 +35,69 @@ function mapIsle(w,h){return `<rect width="${w}" height="${h}" rx="4" fill="#e9e
 <path d="M${f(w*.42)} ${f(h*.36)}l4-7 4 7Z" fill="#5a6a8a"/><g transform="translate(${f(w*.86)} ${f(h*.2)})">${K.star(0,0,6,'#d8a840')}</g>`}
 
 /* ---- сцена ---- */
-function never(W,H,h){const r=K.rng(19),wide=W>560,u=Math.max(.8,Math.min(1.25,Math.min(W,H*.9)/400));
- const hz=wide?H*.42:Math.min(H*.36,264*u);
- let s=`<defs><linearGradient id="nvS" x1="0" y1="0" x2="0" y2="${f(hz)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#070e26"/><stop offset=".5" stop-color="#14224f"/><stop offset=".85" stop-color="#3a3f86"/><stop offset="1" stop-color="#6b5aa8"/></linearGradient>
-<linearGradient id="nvSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f6e"/><stop offset=".3" stop-color="#121c45"/><stop offset="1" stop-color="#070d22"/></linearGradient>
-<radialGradient id="nvMo" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fbfaf2"/><stop offset=".7" stop-color="#e3e6f2"/><stop offset="1" stop-color="#bfc4dc"/></radialGradient>
-<radialGradient id="nvHa" r=".5"><stop offset="0" stop-color="${LV}" stop-opacity=".55"/><stop offset=".5" stop-color="${LV2}" stop-opacity=".18"/><stop offset="1" stop-color="${LV2}" stop-opacity="0"/></radialGradient>
-<linearGradient id="nvWf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CB}" stop-opacity=".9"/><stop offset="1" stop-color="${CB}" stop-opacity="0"/></linearGradient></defs>
-<rect width="${W}" height="${H}" fill="url(#nvSea)"/><rect width="${W}" height="${f(hz)}" fill="url(#nvS)"/>`;
- /* звёзды */
- for(let i=0;i<Math.round(W*H/900);i++){const y=r()*hz;s+=`<circle cx="${f(r()*W)}" cy="${f(y)}" r="${f(.35+r()*.9)}" fill="${r()<.15?GD:INK}" opacity="${f(.35+r()*.6)}"/>`}
- /* млечная полоса */
- s+=`<path d="M${f(-20)} ${f(hz*.75)}C${f(W*.3)} ${f(hz*.3)} ${f(W*.6)} ${f(hz*.4)} ${f(W+20)} ${f(-10)}" stroke="${LV}" stroke-width="${f(46*u)}" fill="none" opacity=".08" stroke-linecap="round"/><path d="M${f(-20)} ${f(hz*.75)}C${f(W*.3)} ${f(hz*.3)} ${f(W*.6)} ${f(hz*.4)} ${f(W+20)} ${f(-10)}" stroke="${CB}" stroke-width="${f(16*u)}" fill="none" opacity=".08" stroke-linecap="round"/>`;
- /* луна */
- const mx=wide?W*.7:W-86*u,my=wide?H*.2:126*u,mR=(wide?58:62)*u;
- s+=`<circle cx="${f(mx)}" cy="${f(my)}" r="${f(mR*3.2)}" fill="url(#nvHa)"/><g transform="translate(${f(mx)} ${f(my)})">${moon(mR)}</g>`;
- /* далёкий остров в море и корабль */
- const ix=wide?W*.18:W*.2;s+=`<path d="M${f(ix-90*u)} ${f(hz+2)}C${f(ix-60*u)} ${f(hz-20*u)} ${f(ix-30*u)} ${f(hz-50*u)} ${f(ix-6*u)} ${f(hz-56*u)}C${f(ix+10*u)} ${f(hz-40*u)} ${f(ix+30*u)} ${f(hz-30*u)} ${f(ix+50*u)} ${f(hz-22*u)}C${f(ix+70*u)} ${f(hz-14*u)} ${f(ix+90*u)} ${f(hz-6*u)} ${f(ix+110*u)} ${f(hz+2)}Z" fill="#1a2350"/>${palm(26*u,ix+40*u,hz-24*u)}${palm(20*u,ix+60*u,hz-16*u)}`;
- s+=`<g transform="translate(${f(wide?W*.44:W*.6)} ${f(hz+4*u)})">${ship(.7*u)}</g>`;
- /* лунная дорожка на воде */
- for(let i=0;i<18;i++){const y=hz+6+i*i*1.4*u,w=(8+i*5)*u*(.6+r()*.6);s+=`<path d="M${f(mx-w/2+(r()-.5)*10)} ${f(y)}h${f(w)}" stroke="#e3e6f2" stroke-width="${f(1+i*.08)}" opacity="${f(.55-i*.025)}" stroke-linecap="round"/>`}
- /* ночной город внизу */
- const cy0=wide?H*.88:H*.92;s+=city(W,cy0,H,r);
- s+=`<g transform="translate(${f(wide?W*.82:W*.78)} ${f(cy0+6)})">${tower(110*u)}</g>`;
- /* облака: дальние слоем */
- for(let i=0;i<(wide?6:4);i++)s+=K.cloud(r()*W,hz*(.45+r()*.4),(80+r()*120)*u,i%2?'#5a5aa0':'#3e4486',.35);
- /* ---- живой слой: летающие острова, облака, полёт, пыльца ---- */
- let fx=`<defs><linearGradient id="nvWf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CB}" stop-opacity=".9"/><stop offset="1" stop-color="${CB}" stop-opacity="0"/></linearGradient><radialGradient id="nvFy"><stop offset="0" stop-color="#fff6c8"/><stop offset=".3" stop-color="${GD}" stop-opacity=".8"/><stop offset="1" stop-color="${GD}" stop-opacity="0"/></radialGradient></defs>`;
- const isl=[[wide?W*.14:W*.18,wide?H*.18:96*u,(wide?110:90)*u,{palm:1}],[wide?W*.42:W*.44,wide?H*.12:182*u,(wide?70:54)*u,{hut:1}]];
- if(wide)isl.push([W*.9,H*.32,60*u,{palm:1}]);
- isl.forEach(([x,y,w,o],i)=>{fx+=`<g transform="translate(${f(x)} ${f(y)})"><g class="nvBob" style="animation-delay:-${i*2.3}s">${island(w,r,o)}<path d="M${f(w*.34)} 2v${f(w*.9)}" stroke="url(#nvWf2)" stroke-width="${f(w*.05)}" class="nvWf"/></g></g>`});
- for(let i=0;i<(wide?4:3);i++){const y=hz*(.25+r()*.5);fx+=`<g class="nvCl" style="animation-delay:-${f(r()*60)}s;animation-duration:${f(70+r()*50)}s">${K.cloud(r()*W,y,(70+r()*90)*u,'#c9c6ea',.16)}</g>`}
- /* летящие на фоне луны и фея-огонёк со шлейфом пыльцы */
- fx+=`<g transform="translate(${f(mx-mR*.6)} ${f(my+mR*.2)})"><g class="nvFl">${flyers(.9*u)}</g></g>`;
- fx+=`<g class="nvFy"><circle cx="${f(W*.3)}" cy="${f(hz*.5)}" r="${f(10*u)}" fill="url(#nvFy)"/><circle cx="${f(W*.3)}" cy="${f(hz*.5)}" r="${f(2*u)}" fill="#fff"/></g>`;
+const b_croc=()=>`<path d="M-40 0C-36-6-30-6-26 0M-20 0C-16-6-10-6-6 0" fill="#4a7a52"/><path d="M-6 0C-4-10 4-12 10-10 14-14 20-14 22-10 34-10 46-8 52-4L54 0Z" fill="#4e8a5a"/><path d="M10-10C14-14 20-14 22-10Z" fill="#3e6e48"/>
+<circle cx="14" cy="-11" r="3" fill="#f2e6a0"/><circle cx="20" cy="-11" r="3" fill="#f2e6a0"/><g class="kBl"><ellipse cx="14.6" cy="-11" rx=".9" ry="2.2" fill="#1a2a1a"/><ellipse cx="20.6" cy="-11" rx=".9" ry="2.2" fill="#1a2a1a"/></g>
+<path d="M26-5l3 3 3-3 3 3 3-3 3 3 3-3 3 3" stroke="#f4f4ea" stroke-width="1.2" fill="none"/><circle cx="48" cy="-6" r="1" fill="#2a4a2a"/>
+<path d="M-50 2H60" stroke="#cfe0ff" stroke-width="1.2" opacity=".5"/>`;;
+const b_fairy=()=>`<circle r="22" fill="url(#kFy)"/><path d="M-1-2C-10-16-20-12-16-4-12 2-4 0-1-2ZM1-2C10-16 20-12 16-4 12 2 4 0 1-2Z" fill="#e8f4ff" opacity=".75"/><path d="M0-6C3-6 3 0 2 6L0 12-2 6C-3 0-3-6 0-6Z" fill="#c8f0b0"/><circle cy="-9" r="3.2" fill="#fbe6c8"/><path d="M-3-10C-3-14 3-14 3-10 2-12-2-12-3-10Z" fill="#f2d070"/>`;;
+/* герои Барри (пьеса 1904 / повесть 1911): мальчик в листьях и шапочке с пером, девочка в ночной рубашке, фея-огонёк, крокодил */
+const peter=()=>K.kid({skin:'#f2cfae',hair:'#a85a2a',hs:'spik',body:'tunic',c:'#5f9a52',c2:'#457a40',leg:'#4e8442',shoe:'#6a4a2a',hat:'cap',hatC:'#4f8a44',legs:'fly',aL:[160,10],aR:[95,10],belt:'#7a5232',look:.6,
+ mid:'<path d="M-6-60q3 4 0 8m6-6q3 4 0 8m-8 6q3 4 0 8m8-6q3 4 0 8" stroke="#8cc27a" stroke-width="1.1" fill="none" opacity=".8"/>'});
+const wendy=()=>K.kid({skin:'#f6d6bd',hair:'#7a4a2c',hs:'long',body:'gown',c:'#e6eefa',c2:'#b9c6e2',leg:'#f6d6bd',shoe:'#f6d6bd',legs:'fly',aL:[140,20],aR:[100,0],hat:'band',hatC:'#7aa0d8',look:.6});
+/* светящееся облако: тёмное тело и подсвеченная луной кромка */
+function gcloud(x,y,w,c,e,o=1){return `<g opacity="${o}">${K.cloud(x,y+2,w,c,1)}${K.cloud(x-w*.03,y-2,w*.94,e,.55)}${K.cloud(x,y+3,w*.9,c,1)}</g>`}
+/* остров Нетинебудет: две вершины, лес, водопад, лагуна */
+function isle(w,r){const h=w*.5;let s=`<path d="M${f(-w/2)} 0C${f(-w*.38)} ${f(-h*.3)} ${f(-w*.3)} ${f(-h*.55)} ${f(-w*.2)} ${f(-h*.95)}C${f(-w*.14)} ${f(-h*1.05)} ${f(-w*.08)} ${f(-h*.8)} ${f(-w*.02)} ${f(-h*.62)}C${f(w*.06)} ${f(-h*.75)} ${f(w*.12)} ${f(-h*.82)} ${f(w*.18)} ${f(-h*.6)}C${f(w*.28)} ${f(-h*.3)} ${f(w*.4)} ${f(-h*.12)} ${f(w/2)} 0Z" fill="url(#nvI)"/>`;
+ s+=`<path d="M${f(-w*.2)} ${f(-h*.95)}C${f(-w*.17)} ${f(-h*.7)} ${f(-w*.1)} ${f(-h*.5)} ${f(-w*.02)} ${f(-h*.62)}" stroke="#c9b6ee" stroke-width="1.2" fill="none" opacity=".5"/>`;
+ for(let i=0;i<14;i++){const x=-w*.42+i*w*.06+r()*6,y=-h*(.06+Math.sin((i/13)*3.1)*.32)+r()*6,R=w*(.035+r()*.03);s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(R)}" fill="${i%2?'#1d3b4a':'#244a52'}"/>`}
+ s+=`<path d="M${f(w*.05)} ${f(-h*.6)}C${f(w*.06)} ${f(-h*.4)} ${f(w*.04)} ${f(-h*.2)} ${f(w*.06)} 0" stroke="#bfe2ff" stroke-width="${f(w*.018)}" fill="none" opacity=".8" class="nvWf"/>`;
+ s+=palm(w*.16,-w*.36,-h*.08)+palm(w*.13,-w*.28,-h*.12)+palm(w*.15,w*.3,-h*.1);
+ return s}
+function never(W,H,h){const r=K.rng(23),wide=W>560,u=Math.max(.8,Math.min(1.25,Math.min(W,H*.9)/400));
+ const hz=wide?H*.37:Math.min(H*.34,246*u);
+ let s=`<defs><linearGradient id="nvS" x1="0" y1="0" x2="0" y2="${f(hz)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#070c2a"/><stop offset=".38" stop-color="#16205a"/><stop offset=".66" stop-color="#3b3a8a"/><stop offset=".86" stop-color="#8a6aac"/><stop offset="1" stop-color="#e6a68e"/></linearGradient>
+<linearGradient id="nvSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3f84"/><stop offset=".12" stop-color="#1c2258"/><stop offset=".5" stop-color="#0c1236"/><stop offset="1" stop-color="#060a20"/></linearGradient>
+<radialGradient id="nvMo" cx=".38" cy=".34" r=".72"><stop offset="0" stop-color="#fffdf4"/><stop offset=".6" stop-color="#f1efe6"/><stop offset="1" stop-color="#cfd0e6"/></radialGradient>
+<radialGradient id="nvHa" r=".5"><stop offset=".3" stop-color="#e9dcff" stop-opacity=".5"/><stop offset=".55" stop-color="${LV}" stop-opacity=".2"/><stop offset="1" stop-color="${LV2}" stop-opacity="0"/></radialGradient>
+<linearGradient id="nvI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a78"/><stop offset="1" stop-color="#151a44"/></linearGradient>
+<radialGradient id="nvLg" r=".5"><stop offset="0" stop-color="#7fd6d0" stop-opacity=".55"/><stop offset="1" stop-color="#2a6a8a" stop-opacity="0"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#nvSea)"/><rect width="${W}" height="${f(hz+1)}" fill="url(#nvS)"/>`;
+ for(let i=0;i<Math.round(W*hz/700);i++){const y=Math.pow(r(),1.4)*hz*.85;s+=`<circle cx="${f(r()*W)}" cy="${f(y)}" r="${f(.35+r()*.9)}" fill="${r()<.15?GD:INK}" opacity="${f(.3+r()*.6)}"/>`}
+ s+=`<path d="M${f(-20)} ${f(hz*.85)}C${f(W*.3)} ${f(hz*.35)} ${f(W*.6)} ${f(hz*.45)} ${f(W+20)} ${f(-10)}" stroke="${LV}" stroke-width="${f(60*u)}" fill="none" opacity=".07" stroke-linecap="round"/>`;
+ /* огромная луна */
+ const mx=wide?W*.66:W*.62,my=wide?H*.2:132*u,mR=(wide?92:72)*u;
+ s+=`<circle cx="${f(mx)}" cy="${f(my)}" r="${f(mR*3)}" fill="url(#nvHa)"/><circle cx="${f(mx)}" cy="${f(my)}" r="${f(mR*1.18)}" fill="#f4eefe" opacity=".12"/><g transform="translate(${f(mx)} ${f(my)})">${moon(mR)}</g>`;
+ /* светящиеся облака: одно перерезает луну снизу, другие по небу */
+ s+=gcloud(mx-mR*.05,my+mR*1.02,mR*1.9,'#463f8c','#f6d2c8',.92)+gcloud(wide?W*.2:W*.12,hz*.42,(wide?150:110)*u,'#26286a','#c9b6ee',.9)+gcloud(wide?W*.94:W*.98,hz*.72,(wide?140:90)*u,'#3a3478','#f0b8a8',.9);
+ /* остров с лагуной на горизонте */
+ const ix=wide?W*.9:W*.2,iw=(wide?210:200)*u;
+ s+=`<ellipse cx="${f(ix)}" cy="${f(hz+8*u)}" rx="${f(iw*.62)}" ry="${f(12*u)}" fill="url(#nvLg)"/><g transform="translate(${f(ix)} ${f(hz+2)})">${isle(iw,r)}</g>`;
+ s+=`<path d="M${f(ix-iw*.5)} ${f(hz+2)}Q${f(ix)} ${f(hz+16*u)} ${f(ix+iw*.5)} ${f(hz+2)}" stroke="#9fd8e0" stroke-width="1" fill="none" opacity=".35"/>`;
+ /* пиратский корабль с огоньками */
+ const sx=wide?W*.56:W*.86;s+=`<g transform="translate(${f(sx)} ${f(hz+3*u)})">${ship((wide?.95:.72)*u)}<g fill="${GD}"><circle cx="${f(-14*u)}" cy="${f(4*u)}" r="${f(1.3*u)}"/><circle cx="${f(-4*u)}" cy="${f(4*u)}" r="${f(1.3*u)}"/><circle cx="${f(6*u)}" cy="${f(4*u)}" r="${f(1.3*u)}"/></g></g>`;
+ /* лунная дорожка */
+ for(let i=0;i<20;i++){const y=hz+5+i*i*1.3*u,w=(10+i*6)*u*(.5+r()*.7);s+=`<path d="M${f(mx-w/2+(r()-.5)*12)} ${f(y)}h${f(w)}" stroke="#f4eefe" stroke-width="${f(1+i*.08)}" opacity="${f(.6-i*.026)}" stroke-linecap="round"/>`}
+ /* Лондон внизу, откуда всё начинается */
+ const cy0=wide?H*.9:H*.93;s+=city(W,cy0,H,r)+`<g transform="translate(${f(wide?W*.84:W*.8)} ${f(cy0+6)})">${tower(110*u)}</g>`;
+ /* ---- живой слой ---- */
+ let fx=`<defs><radialGradient id="kFy"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="${GD}" stop-opacity=".6"/><stop offset="1" stop-color="${GD}" stop-opacity="0"/></radialGradient></defs>`;
+ /* крокодил в лагуне */
+ fx+=`<g transform="translate(${f(wide?W*.7:W*.08)} ${f(hz+(wide?26:22)*u)}) scale(${f((wide?1:.72)*u)})"><g class="kBb">${b_croc()}</g></g>`;
+ /* летят на фоне луны: мальчик впереди, девочка следом, за ними звёздная пыль */
+ const ps=(wide?1.05:.92)*u,px=mx-mR*.5,py=my+mR*.3;
+ let trail='';for(let i=0;i<22;i++){const t=i/21,x=px-t*mR*1.9,y=py-6*u+Math.sin(t*5)*10*u+t*mR*.5;trail+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f((1.8-t*1.2)*u)}" fill="${i%3?GD:INK}" opacity="${f(.9-t*.7)}"/>`}
+ fx+=`<g class="nvTr">${trail}</g>`;
+ fx+=`<g transform="translate(${f(mx+mR*.4)} ${f(my+mR*.02)}) scale(${f(ps*.92)})"><g class="nvB2"><g transform="rotate(-62)">${wendy()}</g></g></g>`;
+ fx+=`<g transform="translate(${f(px)} ${f(py)}) scale(${f(ps)})"><g class="nvB1"><g transform="rotate(-58)">${peter()}</g></g></g>`;
+ /* маленькие силуэты вдали */
+ fx+=`<g transform="translate(${f(mx+mR*.25)} ${f(my-mR*.62)})"><g class="kBb">${flyers(.5*u)}</g></g>`;
+ /* фея-огонёк */
+ fx+=`<g transform="translate(${f(px-mR*.9)} ${f(py-mR*.75)}) scale(${f((wide?1.1:.9)*u)})"><g class="nvFy">${b_fairy()}</g></g>`;
  for(let i=0;i<(wide?26:16);i++){const x=r()*W,y=r()*hz;fx+=K.spark(x,y,(1.4+r()*2.6)*u,i%3?INK:GD,'nvTw" style="animation-delay:-'+f(r()*5)+'s;animation-duration:'+f(2.4+r()*3)+'s')}
  for(let i=0;i<(wide?14:9);i++){const x=r()*W,y=hz*.3+r()*(H-hz*.3);fx+=`<circle class="nvDu" style="animation-delay:-${f(r()*10)}s" cx="${f(x)}" cy="${f(y)}" r="${f((1+r())*u)}" fill="${GD}"/>`}
- fx+=`<path class="nvSh" d="M${f(W*.1)} ${f(hz*.2)}l${f(80*u)} ${f(26*u)}" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" opacity="0"/>`;
+ fx+=`<path class="nvSh" d="M${f(W*.08)} ${f(hz*.18)}l${f(80*u)} ${f(26*u)}" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" opacity="0"/>`;
  return [s,h.rm?fx.replace(/class="nv\w+"/g,''):fx]}
+
 
 /* ---- интерфейс ---- */
 const uMoon=K.uri(`<path d='M40 8A24 24 0 1 0 56 46 20 20 0 0 1 40 8Z' fill='${SV}'/>${K.star(16,14,6,GD)}${K.spark(52,14,4,INK)}${K.spark(10,44,3,GD)}`,'0 0 64 64');
@@ -117,7 +142,8 @@ css:K.skin('never',{
 [data-w=never] .tag{color:#c4c8e6}
 [data-w=never] .empty{color:#c4c8e6}
 @media(max-width:420px){[data-w=never] .qt{padding-right:86px}[data-w=never] .qt::after{width:70px;height:56px}}`,
- anim:`.nvBob{animation:nvBob 7s ease-in-out infinite alternate}@keyframes nvBob{to{transform:translateY(-8px)}}
+ anim:`.nvB1,.nvB2{animation:nvB 5s ease-in-out infinite alternate}.nvB2{animation-delay:-2.2s}@keyframes nvB{from{transform:translate(0,3px) rotate(-2deg)}to{transform:translate(4px,-6px) rotate(2deg)}}
+.nvTr{animation:nvTr 2.6s ease-in-out infinite alternate}@keyframes nvTr{to{opacity:.45}}
 .nvWf{animation:nvWf 1.6s linear infinite;stroke-dasharray:6 4}@keyframes nvWf{to{stroke-dashoffset:-20}}
 .nvCl{animation:nvCl 90s linear infinite}@keyframes nvCl{from{transform:translateX(-30%)}to{transform:translateX(30%)}}
 .nvFl{animation:nvFl 16s ease-in-out infinite}@keyframes nvFl{0%{transform:translate(-120px,30px);opacity:0}15%{opacity:1}50%{transform:translate(0,0)}85%{opacity:1}100%{transform:translate(140px,-40px);opacity:0}}
@@ -125,7 +151,7 @@ css:K.skin('never',{
 .nvTw{transform-box:fill-box;transform-origin:center;animation:nvTw 3s ease-in-out infinite}@keyframes nvTw{50%{opacity:.15;transform:scale(.5)}}
 .nvDu{animation:nvDu 9s linear infinite}@keyframes nvDu{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translate(10px,-90px)}}
 .nvSh{animation:nvSh 9s ease-in infinite}@keyframes nvSh{0%,86%{opacity:0;stroke-dasharray:0 200}90%{opacity:1;stroke-dasharray:40 200}100%{opacity:0;stroke-dasharray:40 200;transform:translate(120px,40px)}}
-@media(prefers-reduced-motion:reduce){.nvBob,.nvWf,.nvCl,.nvFl,.nvFy,.nvTw,.nvDu,.nvSh{animation:none}.nvFl,.nvSh{opacity:0}}`
+@media(prefers-reduced-motion:reduce){.nvB1,.nvB2,.nvTr,.nvWf,.nvCl,.nvFl,.nvFy,.nvTw,.nvDu,.nvSh{animation:none}.nvFl,.nvSh{opacity:0}}`
 }),
 scene(W,H,h){return h.rit?never(W,H,h)[0]:''},
 bg(W,H,h){return never(W,H,h)},

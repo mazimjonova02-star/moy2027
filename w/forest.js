@@ -36,6 +36,22 @@ function critter(s){/* Шуршик: круглый пушистый лесно�
 <path d="M-2-8Q0-6 2-8" stroke="#2a2420" fill="none" stroke-width=".9"/><path d="M8-6L16-12" stroke="#8c7a6a" stroke-width="3" stroke-linecap="round"/><g transform="translate(17 -6) scale(.42)">${lantern(1)}</g></g>`}
 
 /* ---- сцена ---- */
+const b_hedge=()=>`<path d="M-18 0C-22-14-14-26 0-26 12-26 20-18 20-8L22 0Z" fill="#7a5a44"/>${[...Array(9)].map((_,i)=>`<path d="M${-16+i*4}-${f(14+Math.sin(i/8*3.1)*10)}l${-4} -7 6 4Z" fill="#5a4030"/>`).join('')}
+<path d="M10-22C20-22 28-14 30-8L34-6 30-2H12Z" fill="#e8c8a4"/><circle cx="34" cy="-6" r="2" fill="#3a2a2a"/><g class="kBl"><circle cx="22" cy="-14" r="1.6" fill="#2a1a1a"/></g><circle cx="20" cy="-9" r="2.2" fill="#ef8f8f" opacity=".45"/>
+<path d="M8-20C12-14 16-12 22-12" stroke="#c8443a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M10-15l-4 10 4 0 2-8" fill="#c8443a"/><path d="M8-12h4M7-8h4" stroke="#f2d8a0" stroke-width=".9"/>
+<path d="M-6 0v-4M10 0v-4" stroke="#5a4030" stroke-width="3" stroke-linecap="round"/>
+<path d="M-2-6h14l-2 7H0Z" fill="#c8954e"/><path d="M0-6Q5-16 10-6" stroke="#9a6a34" stroke-width="1.4" fill="none"/><circle cx="3" cy="-7" r="2.2" fill="#d8443a"/><circle cx="7" cy="-7.4" r="2" fill="#e8a83a"/>`;;
+const b_shroom=()=>`<path d="M8-22L30-44" stroke="#8a6a42" stroke-width="1.4"/><path d="M30-44Q40-30 36-4" stroke="#e8e0c8" stroke-width=".6" fill="none" opacity=".7"/>
+<path d="M-8 0C-10-10-8-20 0-20 8-20 10-10 8 0Z" fill="#f0e2c4"/><path d="M3-20C8-18 10-10 8 0H3C5-8 5-14 3-20Z" fill="#d8c6a2"/>
+<path d="M-18-18C-18-30-8-36 0-36 10-36 18-30 18-18Q0-14-18-18Z" fill="#c8443a"/><path d="M6-35C14-32 18-26 18-18Q12-16.6 8-16.4C10-24 9-30 6-35Z" fill="#a0302a"/><circle cx="-8" cy="-28" r="2.6" fill="#f7efe0"/><circle cx="4" cy="-31" r="2" fill="#f7efe0"/><circle cx="11" cy="-24" r="1.8" fill="#f7efe0"/><circle cx="-13" cy="-21" r="1.5" fill="#f7efe0"/>
+<g class="kBl"><circle cx="-3" cy="-11" r="1.4" fill="#2a2020"/><circle cx="3" cy="-11" r="1.4" fill="#2a2020"/></g><path d="M-1.4-7.6q1.4 1.2 2.8 0" stroke="#2a2020" stroke-width=".9" fill="none"/><circle cx="-5" cy="-8.4" r="1.6" fill="#ef8f8f" opacity=".5"/><circle cx="5" cy="-8.4" r="1.6" fill="#ef8f8f" opacity=".5"/>
+<path d="M6-12L10-18" stroke="#f0e2c4" stroke-width="3" stroke-linecap="round"/>`;;
+const b_puff=()=>`<path d="M-16-2C-22-10-20-24-12-28-8-34 4-36 10-30 18-28 22-16 18-6 16 0-12 2-16-2Z" fill="#cfd8e6"/>${[...Array(10)].map((_,i)=>{const a=-3.1+i*.35;return `<path d="M${f(Math.cos(a)*16)} ${f(-16+Math.sin(a)*16)}l${f(Math.cos(a)*5)} ${f(Math.sin(a)*5)}" stroke="#cfd8e6" stroke-width="3" stroke-linecap="round"/>`}).join('')}
+<path d="M6-30C16-26 20-16 16-6L8-2C14-12 12-22 6-30Z" fill="#a8b4c8"/><path d="M-12-34l-3-8 7 5ZM8-35l4-8 1 9Z" fill="#a8b4c8"/>
+<ellipse cx="-5" cy="-18" rx="4.4" ry="5" fill="#fff"/><ellipse cx="6" cy="-18" rx="4.4" ry="5" fill="#fff"/><g class="kBl"><circle cx="-4" cy="-17" r="2.2" fill="#2a3040"/><circle cx="7" cy="-17" r="2.2" fill="#2a3040"/></g><path d="M0-11l2 2 2-2" fill="#e8a83a"/>
+<path d="M-20-14L-26-12" stroke="#a8b4c8" stroke-width="3" stroke-linecap="round"/><path d="M-26-22V-12" stroke="#5a4a3a" stroke-width="1"/><rect x="-30" y="-12" width="8" height="10" rx="2" fill="#f2c060"/><rect x="-30" y="-12" width="8" height="10" rx="2" fill="none" stroke="#5a4a3a" stroke-width="1.2"/>`;;
+const at=(x,y,sc,body,cl='kSw',m=1)=>`<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc*m)} ${f(sc)})"><g class="${cl}">${body}</g></g>`;
+const sh=(x,y,w)=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(w)}" ry="${f(w*.22)}" fill="#0d1a14" opacity=".35"/>`;
 function forest(W,H,h){const r=K.rng(73),wide=W>560,u=Math.max(.8,Math.min(1.25,Math.min(W,H*.9)/400));
  const hz=wide?H*.38:Math.min(H*.34,250*u);
  let s=`<defs><linearGradient id="chB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24384a"/><stop offset=".22" stop-color="#4f6f86"/><stop offset=".42" stop-color="#a7b6a8"/><stop offset=".52" stop-color="#e9dca0"/><stop offset=".6" stop-color="#3c5a5a"/><stop offset="1" stop-color="#16231f"/></linearGradient>
@@ -90,6 +106,11 @@ function forest(W,H,h){const r=K.rng(73),wide=W>560,u=Math.max(.8,Math.min(1.25,
  fx+=`<g fill="none" stroke="#f4ecd8" stroke-width="${f(1.6*u)}" stroke-linecap="round" opacity=".5"><path class="chSm" d="M${f(hx+17*u)} ${f(hy-68*u)}c-4-6 4-10 0-16s4-10 0-16"/><path class="chSm" style="animation-delay:-1.8s" d="M${f(hx+19*u)} ${f(hy-68*u)}c-4-6 4-10 0-16s4-10 0-16"/></g>`;
  for(let i=0;i<(wide?10:6);i++)fx+=K.spark(r()*W,r()*hz*.5,(1.6+r()*2.4)*u,'#f6eed2','chTw" style="animation-delay:-'+f(r()*4)+'s');
  for(let i=0;i<(wide?26:16);i++){const x=r()*W,y=hz*.7+r()*(H-hz*.7);fx+=`<circle class="chFf" style="animation-delay:-${f(r()*8)}s;animation-duration:${f(5+r()*5)}s" cx="${f(x)}" cy="${f(y)}" r="${f((1.4+r()*1.6)*u)}" fill="#f7e27a"/>`}
+ /* жители долины (свои, не из книг): ёжик с корзинкой, грибной рыбак, пушок с фонариком */
+ {const y=hz+(wide?20:16)*u,k=(wide?1.25:1.18)*u,X=wide?[.5,.585,.8]:[.13,.4,.62];
+ fx+=sh(W*X[0],y,22*k)+at(W*X[0],y,k,b_hedge());
+ fx+=sh(W*X[1],y+2*u,14*k)+at(W*X[1],y+2*u,k,b_shroom(),'kSw',-1);
+ fx+=sh(W*X[2],y,18*k)+at(W*X[2],y,k*.95,b_puff(),'kBb')}
  return [s,h.rm?fx.replace(/class="ch\w+"/g,''):fx]}
 
 /* ---- интерфейс ---- */
