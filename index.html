@@ -430,6 +430,42 @@ a.chip{text-decoration:none;min-height:44px}span.chip{min-height:44px}
 @keyframes mwIn{from{opacity:0;transform:translateY(14px)}}
 .ck.on:not(.pop)~*{transition:opacity .3s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- апгрейд 2027: меню «Ещё», статистика дня, фокус, вкладки года ---- */
+.top{z-index:3} /* нижняя панель на мобиле была под контентом: .top и #app>.wrap оба z-index:1 */
+nav a.n2{display:none}nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(min-width:960px){nav a.n2{display:flex}}
+@media(min-width:960px) and (max-width:1219px){nav a:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}nav a{padding:0 12px}.sync{display:none}}
+@media(max-width:959px){nav a.mcur{color:var(--fill)}nav a.mcur svg{background:color-mix(in srgb,var(--fill) 16%,transparent)}}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.mg a{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;min-height:92px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.mg a svg{width:26px;height:26px;color:var(--fill)}
+.mg a small{font-weight:400;font-size:13px;color:var(--mute);line-height:1.3}
+.mg a[aria-current=page]{box-shadow:inset 0 0 0 2px var(--fill)}
+@media(min-width:960px){.mg a.mob{display:none}}
+.motto{font:calc(16px*var(--fns))/1.4 var(--fn);opacity:.85;margin-top:8px;max-width:44ch;text-wrap:pretty}
+@media(max-width:600px){.st:last-child:nth-child(odd){grid-column:1/-1}}
+.sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:10px;margin-top:16px}
+.st{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;text-decoration:none;min-height:84px}
+.st b{font:600 26px/1 var(--fh);margin-bottom:auto}.st b small{font:600 14px var(--fb);color:var(--mute)}
+.st span{font-size:13px;color:var(--mute);line-height:1.25}
+.st i{display:block;height:5px;border-radius:9px;background:var(--line);overflow:hidden}.st i u{display:block;height:100%;background:var(--fill);border-radius:9px}
+.focus .it{padding:2px 0}.focus .fx{flex:1;border:0;background:none;padding:8px 0;min-height:44px;border-radius:0;border-bottom:1px dashed transparent}
+.focus .fx:focus-visible{outline:0;border-bottom-color:var(--fill)}
+.focus .it.done .fx{text-decoration:line-through;color:var(--mute)}
+.fk{flex:none;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-top:10px}
+.focus .win{font-family:var(--fn);font-size:calc(18px*var(--fns))}
+.qt:has(.qa){padding-bottom:46px}.qt .qa{position:absolute;right:6px;bottom:2px;display:flex}.qt .qa svg{width:20px;height:20px}
+.qt .qa .on svg{fill:var(--acc);stroke:var(--acc)}
+.ql li{padding:10px 0}.ql q{font-family:var(--fn);font-size:calc(18px*var(--fns));display:block}.ql q::before,.ql q::after{content:none}
+.ql small{color:var(--mute)}
+.tb{flex:1;text-align:left;padding:4px 0;min-height:44px;border-radius:8px;color:inherit;overflow-wrap:anywhere}
+.it.done .tb{text-decoration:line-through;color:var(--mute)}.it.done .tb .tag{text-decoration:none}
+.pri{color:var(--acc);margin-right:4px}
+.gl{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}.gl svg{width:13px;height:13px;flex:none}
+.ytabs{margin:0 0 4px}
+.chip{max-width:100%;white-space:normal;line-height:1.25}.chips:not(.scroll){flex-wrap:wrap}
+.ld{padding:48px 0;text-align:center;color:var(--ib,var(--on))}
 </style>
 </head>
 <body>
@@ -444,8 +480,9 @@ a.chip{text-decoration:none;min-height:44px}span.chip{min-height:44px}
       <a href="#year" data-v="year"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="20" cy="7.5" r="1" fill="currentColor"/></svg><span></span></a>
       <a href="#goals" data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span></span></a>
       <a href="#habits" data-v="habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 15l2.5 2.5 4.5-5"/></svg><span></span></a>
-      <a href="#stats" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span></span></a>
-      <a href="#wins" data-v="wins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="2.2"/><path d="M12 5.8C11 3 13 2 12 2M9.8 8C7 7 6 9 6.6 10.4 7.4 12 9.6 10.6 10.4 9.8M14.2 8C17 7 18 9 17.4 10.4 16.6 12 14.4 10.6 13.6 9.8M12 10.2V21M12 17c-2.6-2.6-5-2.4-6-2 .6 2.6 3 3.6 6 2M12 15c2-2.4 4.4-2.6 5.6-2.2-.4 2.4-2.8 3.4-5.6 2.2"/></svg><span></span></a>
+      <a href="#stats" data-v="stats" class="n2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span></span></a>
+      <a href="#wins" data-v="wins" class="n2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="2.2"/><path d="M12 5.8C11 3 13 2 12 2M9.8 8C7 7 6 9 6.6 10.4 7.4 12 9.6 10.6 10.4 9.8M14.2 8C17 7 18 9 17.4 10.4 16.6 12 14.4 10.6 13.6 9.8M12 10.2V21M12 17c-2.6-2.6-5-2.4-6-2 .6 2.6 3 3.6 6 2M12 15c2-2.4 4.4-2.6 5.6-2.2-.4 2.4-2.8 3.4-5.6 2.2"/></svg><span></span></a>
+    <a href="#more" data-v="more" data-act="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg><span></span></a>
     </nav>
     <span id="sync" class="sync"></span>
     <div class="lang" role="group" aria-label="Til / Язык"><button type="button" data-act="lang" data-l="uz">UZ</button><button type="button" data-act="lang" data-l="ru">RU</button></div>
@@ -619,6 +656,25 @@ uz:{
  idea:{health:'10 km yugurish',study:'Ingliz tili B2',money:'3 oylik zaxira',work:'Oʻz mahsulotimni boshlash',life:'24 ta kitob oʻqish'}
 }};
 let LANG='ru';
+/* апгрейд 2027: строки ядра для новых блоков (модули m/*.js приносят свои) */
+Object.assign(I18N.ru,{nav_more:'Ещё',more_t:'Все разделы',m_board_s:'Мечты на одном холсте',m_stats_s:'Графики и итоги',m_wins_s:'Цветы за твои шаги',m_set:'Настройки',m_set_s:'Язык, мир, данные',
+ y_in:'День {n} из 365 · до конца года {l} {d}',
+ motto:['Это твоя история. Каждый день ты создаёшь жизнь, о которой мечтаешь.','Маленький шаг сегодня тоже движение.','Не нужно успеть всё. Хватит одного важного дела.','Звёзды видны тем, кто поднимает голову.','Год складывается из обычных дней. Сегодня один из них.','Ты строишь свою вселенную по кирпичику.','Мечта становится планом, когда у неё есть дата.'],
+ st_act:'Цели в работе',st_done:'Цели достигнуты',st_hab:'Привычки сегодня',st_wins:'Победы',st_year:'Прогресс целей',
+ fc_t:'Фокус дня',fc_main:'Главное',fc_dev:'Для роста',fc_me:'Для себя',fc_win:'Маленькая победа',
+ fc_p0:'Самое важное сегодня',fc_p1:'Второе по важности',fc_p2:'И ещё одно',fc_pd:'Книга, урок, практика',fc_pm:'Прогулка, кино, тишина',fc_pw:'Чем ты сегодня гордишься?',fc_do:'Отметить',
+ q_fav:'В избранное',q_unfav:'Убрать из избранного',q_lib:'Мои цитаты',q_add:'Добавить',q_text:'Цитата',q_auth:'Автор (можно пусто)',q_favs:'Избранные',q_own:'Свои',q_none:'Пока пусто. Отметь звёздочкой цитату, которая отзывается, или добавь свою.',t_q_add:'Цитата добавлена',t_q_del:'Цитата удалена',q_me:'я',
+ edit_task:'Задача',task_l:'Что сделать',date_l:'Дата',goal_l2:'Цель',no_goal:'Без цели',prio_l:'Важная задача',del_task:'Удалить задачу',t_saved:'Сохранено',
+ yt_all:'Обзор',yt_q:'Кварталы',yt_m:'Месяц',yt_w:'Неделя',ld:'Загружаю…',t_offline:'Раздел не загрузился. Проверь интернет и попробуй ещё раз.'});
+Object.assign(I18N.uz,{nav_more:'Yana',more_t:'Barcha boʻlimlar',m_board_s:'Orzular bitta tuvalda',m_stats_s:'Grafiklar va natijalar',m_wins_s:'Qadamlaringiz uchun gullar',m_set:'Sozlamalar',m_set_s:'Til, dunyo, maʼlumotlar',
+ y_in:'365 kundan {n}-kun · yil oxirigacha {l} kun',
+ motto:['Bu sizning hikoyangiz. Har kuni orzuingizdagi hayotni yaratasiz.','Bugungi kichik qadam ham harakat.','Hammasiga ulgurish shart emas. Bitta muhim ish yetarli.','Yulduzlarni boshini koʻtarganlar koʻradi.','Yil oddiy kunlardan yigʻiladi. Bugun ulardan biri.','Oʻz olamingizni gʻishtma-gʻisht quryapsiz.','Orzu sanasi boʻlganda rejaga aylanadi.'],
+ st_act:'Jarayondagi maqsadlar',st_done:'Erishilgan maqsadlar',st_hab:'Bugungi odatlar',st_wins:'Gʻalabalar',st_year:'Maqsadlar progressi',
+ fc_t:'Kun diqqati',fc_main:'Asosiy',fc_dev:'Rivojlanish',fc_me:'Oʻzim uchun',fc_win:'Kichik gʻalaba',
+ fc_p0:'Bugungi eng muhim ish',fc_p1:'Ikkinchi muhim ish',fc_p2:'Yana bittasi',fc_pd:'Kitob, dars, mashq',fc_pm:'Sayr, kino, sokinlik',fc_pw:'Bugun nimadan faxrlanasiz?',fc_do:'Belgilash',
+ q_fav:'Sevimlilarga',q_unfav:'Sevimlilardan olib tashlash',q_lib:'Mening iqtiboslarim',q_add:'Qoʻshish',q_text:'Iqtibos',q_auth:'Muallif (boʻsh boʻlishi mumkin)',q_favs:'Sevimlilar',q_own:'Oʻzimniki',q_none:'Hozircha boʻsh. Yoqqan iqtibosni yulduzcha bilan belgilang yoki oʻzingiznikini qoʻshing.',t_q_add:'Iqtibos qoʻshildi',t_q_del:'Iqtibos oʻchirildi',q_me:'men',
+ edit_task:'Vazifa',task_l:'Nima qilish kerak',date_l:'Sana',goal_l2:'Maqsad',no_goal:'Maqsadsiz',prio_l:'Muhim vazifa',del_task:'Vazifani oʻchirish',t_saved:'Saqlandi',
+ yt_all:'Umumiy',yt_q:'Choraklar',yt_m:'Oy',yt_w:'Hafta',ld:'Yuklanmoqda…',t_offline:'Boʻlim yuklanmadi. Internetni tekshirib, qayta urinib koʻring.'});
 const D=()=>I18N[LANG];
 const t=(k,p)=>{let s=D()[k];if(s==null)s=I18N.ru[k]??k;if(p)for(const x in p)s=s.split('{'+x+'}').join(p[x]);return s};
 const pw=(n,k)=>{const f=D()['p_'+k];if(typeof f==='string')return f;const m=n%10,h=n%100;return f[m===1&&h!==11?0:m>=2&&m<=4&&(h<10||h>=20)?1:2]};
@@ -637,11 +693,11 @@ const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slic
 const weekStart=d=>addDays(d,-((d.getDay()+6)%7));
 const YEAR=2027;
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const SECTIONS=['cats','goals','habits','tasks','wins','prefs','year','game','board'];
-const OBJS=['prefs','year','game','board'];
+const SECTIONS=['cats','goals','habits','tasks','wins','prefs','year','game','board','plan','days','lib'];
+const OBJS=['prefs','year','game','board','plan','days','lib'];
 const LISTS=['cats','goals','habits','tasks','wins'];
 const LKEY='moy2027.state.v1';
-const SCHEMA=2;
+const SCHEMA=3;
 const detectLang=()=>/^uz/i.test(navigator.language||'')?'uz':'ru';
 const defPrefs=()=>({lang:detectLang(),world:'space',name:''});
 
@@ -761,7 +817,7 @@ const QUOTES=[
  ['Сила — в единстве.','Kuch — birlikda.','узбекская пословица','oʻzbek maqoli']
 ];
 function pickQuote(force){let last=-1;try{last=+localStorage.getItem('moy2027.q')}catch(e){}
-  if(!force&&V.q!=null)return V.q;let i;do{i=Math.floor(Math.random()*QUOTES.length)}while(i===last&&QUOTES.length>1);
+  const N=QUOTES.length+S.lib.qown.length;if(!force&&V.q!=null&&V.q<N)return V.q;let i;do{i=Math.floor(Math.random()*N)}while(i===last&&N>1);
   V.q=i;try{localStorage.setItem('moy2027.q',i)}catch(e){}return i}
 function nextStop(){const cm=now0.getFullYear()===YEAR?now0.getMonth()+1:now0<new Date(YEAR,0,1)?1:13;let best=null;
   S.goals.forEach(g=>g.ms.forEach(m=>{if(!m.done&&m.m>=cm&&(!best||m.m<best[1].m))best=[g,m]}));
@@ -776,13 +832,22 @@ function tipOf(){const tk=todayK(),M=D();
   const p=M.tips;return p[hashK(tk)%p.length];
 }
 const DROP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C9 7 5.5 10.6 5.5 14.6a6.5 6.5 0 0 0 13 0C18.5 10.6 15 7 12 2.5Z" fill="currentColor"/><path d="M9 15.4a3 3 0 0 0 2.6 2.8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></svg>';
+const STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+/* цитата: [ru,uz,автор ru,автор uz]; свои цитаты одного языка, ключ избранного 'b<i>' или id своей */
+const quoteAt=i=>{if(i<QUOTES.length)return QUOTES[i];const o=S.lib.qown[i-QUOTES.length]||{t:'',a:''};const a=o.a||t('q_me');return[o.t,o.t,a,a]};
+const quoteKey=i=>i<QUOTES.length?'b'+i:(S.lib.qown[i-QUOTES.length]||{}).id;
+function quoteSheet(){const ru=LANG==='ru',fav=S.lib.qfav.map(k=>{if(k[0]==='b'&&QUOTES[+k.slice(1)]){const Q=QUOTES[+k.slice(1)];return[k,ru?Q[0]:Q[1],ru?Q[2]:Q[3],0]}const o=S.lib.qown.find(x=>x.id===k);return o?[k,o.t,o.a||t('q_me'),1]:null}).filter(Boolean);
+  const own=S.lib.qown.filter(o=>!S.lib.qfav.includes(o.id)).map(o=>[o.id,o.t,o.a||t('q_me'),1]);
+  const li=([k,tx,a,mine])=>`<li class="it"><div class="t"><q>${esc(tx)}</q><small>${esc(a)}</small></div><button type="button" class="mini${S.lib.qfav.includes(k)?' on':''}" data-act="qFav" data-k="${esc(k)}" aria-label="${esc(S.lib.qfav.includes(k)?t('q_unfav'):t('q_fav'))}">${STAR}</button>${mine?`<button type="button" class="mini" data-act="qDel" data-k="${esc(k)}" aria-label="${esc(t('del'))}">✕</button>`:''}</li>`;
+  sheet(t('q_lib'),`<div class="add" style="flex-direction:column"><textarea name="qt" id="qTx" rows="3" placeholder="${esc(t('q_text'))}" aria-label="${esc(t('q_text'))}"></textarea><div class="add" style="margin:0"><input name="qa" id="qAu" placeholder="${esc(t('q_auth'))}" aria-label="${esc(t('q_auth'))}" autocomplete="off"><button class="btn" type="button" data-act="qAdd">${esc(t('q_add'))}</button></div></div>
+   ${fav.length||own.length?`${fav.length?`<p class="fk" style="margin-top:8px">${esc(t('q_favs'))}</p><ul class="list ql">${fav.map(li).join('')}</ul>`:''}${own.length?`<p class="fk" style="margin-top:14px">${esc(t('q_own'))}</p><ul class="list ql">${own.map(li).join('')}</ul>`:''}`:`<p class="hint">${esc(t('q_none'))}</p>`}`)}
 function todayGame(){
   const tk=todayK(),M=D(),g=S.game,pl=g.plant,st=stageOf(pl.w),dr=drops().avail,known=st>=3;
-  const qi=pickQuote(),Q=QUOTES[qi],ru=LANG==='ru';
+  const qi=pickQuote(),Q=quoteAt(qi),ru=LANG==='ru',qk=quoteKey(qi),fav=S.lib.qfav.includes(qk);
   const q=questOf(tk),qf=dayFacts(tk),[qa,qb]=q[2](qf),qd=q[1](qf);
   let open=false;try{open=localStorage.getItem('moy2027.dc')===tk}catch(e){}
   const ns=nextStop();
-  return `<figure class="qt"><blockquote>${esc(ru?Q[0]:Q[1])}</blockquote><figcaption>${esc(ru?Q[2]:Q[3])}</figcaption><button type="button" class="mini qr" data-act="quote" aria-label="${esc(t('q_more'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button><span class="qk">${esc(t('q_t'))}</span></figure>
+  return `<figure class="qt"><blockquote>${esc(ru?Q[0]:Q[1])}</blockquote><figcaption>${esc(ru?Q[2]:Q[3])}</figcaption><button type="button" class="mini qr" data-act="quote" aria-label="${esc(t('q_more'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button><span class="qa"><button type="button" class="mini${fav?' on':''}" data-act="qFav" data-k="${esc(qk)}" aria-pressed="${fav}" aria-label="${esc(fav?t('q_unfav'):t('q_fav'))}">${STAR}</button><button type="button" class="mini" data-act="qLib" aria-label="${esc(t('q_lib'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button></span><span class="qk">${esc(t('q_t'))}</span></figure>
   <div class="play">
     <section class="card gw"><h2>${esc(t('g_t'))}</h2>
       ${potSVG(st,pl.sp,V.wat)}
@@ -905,8 +970,11 @@ function migrate(s){
   if(old){s.cats.forEach(c=>{const i=DEFIDS.indexOf(c.id);if(i>=0&&c.name===DEFNAMES[i])c.name=null});s.prefs.lang='ru'}
   s.schema=SCHEMA;return s;
 }
-function fixGame(s){fixBoard(s);const g=s.game;if(!g||typeof g!=='object'||Array.isArray(g)||!g.plant||!FL[g.plant.sp]){s.game=freshGame(s);return}if(!Array.isArray(g.garden))g.garden=[];g.garden=g.garden.filter(x=>x&&FL[x.sp]&&x.at);g.spent=+g.spent||0;g.plant.w=+g.plant.w||0;if(!g.start)g.start=todayK()}
-function fresh(){const p=defPrefs(),s=Object.assign({schema:SCHEMA,stamp:{},meta:{sample:true},prefs:p,year:{}},seed(p.lang));s.game=freshGame(s);s.board={items:[]};return s}
+/* схема 3: plan {q:{1..4},m:{1..12},w:{пн-ключ}} · days {YYYY-MM-DD:{f:[3],dev,me,win,fd:{}}} · lib {qown:[{id,t,a}],qfav:[]} */
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+function fix3(s){if(!isObj(s.plan))s.plan={};['q','m','w'].forEach(k=>{if(!isObj(s.plan[k]))s.plan[k]={}});if(!isObj(s.days))s.days={};if(!isObj(s.lib))s.lib={};if(!Array.isArray(s.lib.qown))s.lib.qown=[];if(!Array.isArray(s.lib.qfav))s.lib.qfav=[]}
+function fixGame(s){fix3(s);fixBoard(s);const g=s.game;if(!g||typeof g!=='object'||Array.isArray(g)||!g.plant||!FL[g.plant.sp]){s.game=freshGame(s);return}if(!Array.isArray(g.garden))g.garden=[];g.garden=g.garden.filter(x=>x&&FL[x.sp]&&x.at);g.spent=+g.spent||0;g.plant.w=+g.plant.w||0;if(!g.start)g.start=todayK()}
+function fresh(){const p=defPrefs(),s=Object.assign({schema:SCHEMA,stamp:{},meta:{sample:true},prefs:p,year:{}},seed(p.lang));s.game=freshGame(s);s.board={items:[]};fix3(s);return s}
 let S=Local.load()||fresh();
 LANG=S.prefs.lang;
 const dirty=new Set();
@@ -1119,7 +1187,7 @@ function applyPrefs(){
   applyWorld();
   $('#skip').textContent=t('skip');
   document.documentElement.lang=LANG;document.title=t('brand');$('#brand').textContent=t('brand');
-  document.querySelectorAll('#nav a').forEach(a=>a.querySelector('span').textContent=t('nav_'+a.dataset.v));
+  document.querySelectorAll('#nav a').forEach(a=>{a.querySelector('span').textContent=t('nav_'+a.dataset.v);a.title=t('nav_'+a.dataset.v)});
   document.querySelectorAll('.lang [data-act=lang]').forEach(b=>{b.classList.toggle('on',b.dataset.l===LANG);b.setAttribute('aria-pressed',b.dataset.l===LANG)});
   $('#gear').setAttribute('aria-label',t('settings'));$('#shX').setAttribute('aria-label',t('close'));$('#shC').textContent=t('cancel');$('#toastU').textContent=t('undo');
   setSync(syncState[0],syncState[1]);
@@ -1143,7 +1211,7 @@ function yearInfo(){
   const now=new Date(),s=new Date(YEAR,0,1),e=new Date(YEAR+1,0,1);
   if(now<s){const d=Math.ceil((s-now)/864e5);return{pct:0,line:t('y_before',{n:d,d:pw(d,'day')})}}
   if(now>=e)return{pct:100,line:t('y_after')};
-  const n=Math.floor((now-s)/864e5)+1;return{pct:n/365*100,line:t('y_in',{n,p:Math.round(n/365*100)})};
+  const n=Math.floor((now-s)/864e5)+1,l=365-n;return{pct:n/365*100,line:t('y_in',{n,p:Math.round(n/365*100),l,d:pw(l,'day')})};
 }
 const BADGES=[[doneTasks,1],[doneTasks,50],[doneTasks,300],[maxBest,7],[maxBest,30],[maxBest,100],[doneMs,10],[()=>S.goals.filter(g=>g.ms.length&&gProg(g)===1).length,1],[()=>S.wins.length,5]];
 
@@ -1166,6 +1234,34 @@ const sampleNote=()=>S.meta.sample?`<div class="note"><p>${esc(t('sample'))}</p>
 const ck=(on,attrs,label)=>{const id=(attrs.match(/data-id="([^"]+)"/)||[])[1];return `<button type="button" class="ck${on?' on':''}${on&&id&&id===V.pop?' pop':''}" ${attrs} aria-pressed="${on}" aria-label="${esc(label)}"><svg viewBox="0 0 28 28" aria-hidden="true">${CHK[world()]}</svg></button>`};
 
 /* ================= renderers ================= */
+/* ---- Сегодня: карточки статистики, фокус дня, задача с целью ---- */
+const GL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>';
+const goalDone=g=>g.st==='done'||(!g.st&&g.ms.length>0&&gProg(g)>=1);
+const goalLive=g=>!goalDone(g)&&g.st!=='dream'&&g.st!=='pause'&&g.st!=='later';
+function goalTag(id){const g=id&&S.goals.find(x=>x.id===id);return g?`<span class="gl">${GL}${esc(g.title)}</span>`:''}
+const taskTxt=x=>`<button type="button" class="tb" data-act="editTask" data-id="${x.id}">${x.p?'<span class="pri" aria-hidden="true">★</span>':''}${esc(x.title)}<br>${tagH(x.cat)} ${goalTag(x.goal)}</button>`;
+function statsH(){const tk=todayK(),hd=S.habits.filter(h=>h.log[tk]).length,nh=S.habits.length,ag=avgGoal();
+  const c=(href,v,lab,bar)=>`<a class="st" href="${href}"><b>${v}</b><span>${esc(lab)}</span>${bar!=null?`<i><u style="width:${Math.round(bar*100)}%"></u></i>`:'<i style="visibility:hidden"></i>'}</a>`;
+  return `<div class="sts">${c('#goals',S.goals.filter(goalLive).length,t('st_act'))}${c('#goals',S.goals.filter(goalDone).length,t('st_done'))}${c('#habits',`${hd}<small> / ${nh}</small>`,t('st_hab'),nh?hd/nh:0)}${c('#wins',S.wins.length,t('st_wins'))}${c('#stats',Math.round(ag*100)+'<small>%</small>',t('st_year'),ag)}</div>`}
+const FKEYS=[['f0','fc_main','fc_p0'],['f1','fc_main','fc_p1'],['f2','fc_main','fc_p2'],['dev','fc_dev','fc_pd'],['me','fc_me','fc_pm']];
+function focusH(k){const d=S.days[k]||{},fd=d.fd||{},n=FKEYS.filter(([f])=>d[f]).length,dn=FKEYS.filter(([f])=>d[f]&&fd[f]).length;
+  const row=([f,lab,ph])=>{const v=d[f]||'',on=!!(v&&fd[f]);return `<li class="it${on?' done':''}">${ck(on,`data-act="fcDo" data-id="${f}" data-k="${k}"`,t('fc_do')+': '+(v||t(lab)))}<input class="fx" id="fc_${f}" data-ch="focus" data-f="${f}" data-k="${k}" value="${esc(v)}" placeholder="${esc(t(ph))}" aria-label="${esc(t(lab))}" autocomplete="off" maxlength="140"></li>`};
+  return `<section class="card focus"><h2>${esc(t('fc_t'))}<span>${dn}/${n||5}</span></h2>
+    <p class="fk" style="margin-top:0">${esc(t('fc_main'))}</p><ul class="list">${FKEYS.slice(0,3).map(row).join('')}</ul>
+    <p class="fk">${esc(t('fc_dev'))}</p><ul class="list">${row(FKEYS[3])}</ul>
+    <p class="fk">${esc(t('fc_me'))}</p><ul class="list">${row(FKEYS[4])}</ul>
+    <p class="fk">${esc(t('fc_win'))}</p><input class="fx win" id="fc_win" data-ch="focus" data-f="win" data-k="${k}" value="${esc(d.win||'')}" placeholder="${esc(t('fc_pw'))}" aria-label="${esc(t('fc_win'))}" autocomplete="off" maxlength="200" style="width:100%;border:0;background:none;padding:8px 0;border-radius:0"></section>`}
+/* тихое сохранение текста: без перерисовки, чтобы не сбить фокус и следующий тап */
+function quiet(secs,fn){fn();const ts=Date.now();secs.forEach(x=>{S.stamp[x]=ts;dirty.add(x)});persist()}
+function taskSheet(x){const gs=S.goals.filter(g=>!goalDone(g)||g.id===x.goal);
+  sheet(t('edit_task'),field(t('task_l'),`<input name="title" id="eTitle" value="${esc(x.title)}" autocomplete="off">`)+
+    field(t('date_l'),`<input type="date" name="date" value="${esc(x.date)}">`)+
+    field(t('sphere'),`<select name="cat">${catOpts(x.cat)}</select>`)+
+    field(t('goal_l2'),`<select name="goal"><option value="">${esc(t('no_goal'))}</option>${gs.map(g=>`<option value="${esc(g.id)}"${g.id===x.goal?' selected':''}>${esc(g.title)}</option>`).join('')}</select>`)+
+    `<label class="it" style="border:0;cursor:pointer"><input type="checkbox" name="p" style="width:24px;min-height:24px;flex:none"${x.p?' checked':''}> ${esc(t('prio_l'))}</label>`+
+    `<div class="acts"><button type="button" class="btn danger" data-act="delTaskS" data-id="${x.id}">${esc(t('del_task'))}</button></div>`,
+    fd=>{const title=String(fd.get('title')||'').trim();if(!title){$('#eTitle').focus();return false}
+      commit(['tasks'],()=>{const y=find(S.tasks,x.id);if(!y)return;y.title=title;y.date=String(fd.get('date')||y.date);y.cat=String(fd.get('cat')||y.cat);y.goal=String(fd.get('goal')||'')||null;y.p=fd.get('p')?1:0},'t_saved')})}
 function vToday(){
   const sel=parse(V.sel),tk=todayK(),yi=yearInfo(),M=D();
   const tasks=S.tasks.filter(x=>x.date===V.sel).sort((a,b)=>a.done-b.done);
@@ -1184,6 +1280,7 @@ function vToday(){
       <h1>${esc(fmtDay(sel))}${sel.getFullYear()!==now0.getFullYear()?' '+sel.getFullYear():''}</h1>
       ${S.year.word?`<p class="sub">${esc(t('y_word'))}: <b style="font-weight:600">${esc(S.year.word)}</b></p>`:''}
       <p class="sub">${esc(yi.line)}</p>
+      ${isT?`<p class="motto">${esc(D().motto[hashK(tk)%D().motto.length])}</p>`:''}
       ${yi.pct>0?`<div class="yb" aria-hidden="true"><i style="width:${yi.pct}%"></i></div>`:''}
     </div>
     <div class="ring" role="img" aria-label="${done}/${tot}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="color-mix(in srgb,var(--on) 20%,transparent)" stroke-width="10"/><circle cx="50" cy="50" r="44" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg><b>${Math.round(p*100)}%<small>${done}/${tot}</small></b></div>
@@ -1191,11 +1288,13 @@ function vToday(){
     <div class="days scroll" id="days">${days.join('')}</div>
   </div></section>
   <div class="wrap">${S.year.done?'':`<div class="note"><p>${esc(t('open_banner'))}</p><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button></div>`}${sampleNote()}
+  ${isT?statsH():''}
   ${isT?todayGame():''}
   <div class="grid">
+    ${focusH(V.sel)}
     <section class="card"><h2>${esc(t('tasks'))}<span>${td}/${tasks.length}</span></h2>
       <form class="add" id="fTask"><input id="tTitle" name="title" placeholder="${esc(t('task_ph'))}" autocomplete="off" aria-label="${esc(t('task_ph'))}"><select id="tCat" name="cat" aria-label="${esc(t('sphere'))}">${catOpts(curCat)}</select><button class="btn" type="submit">${esc(t('add'))}</button></form>
-      ${tasks.length?`<ul class="list">${tasks.map(x=>`<li class="it${x.done?' done':''}">${ck(x.done,`data-act="task" data-id="${x.id}"`,(x.done?t('task_undo'):t('task_do'))+': '+x.title)}<div class="t">${esc(x.title)}<br>${tagH(x.cat)}</div>${!x.done?`<button type="button" class="mini mv" data-act="tmr" data-id="${x.id}" title="${esc(t('plus1_t'))}" aria-label="${esc(t('plus1_t'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg><span>${esc(t('plus1'))}</span></button>`:''}<button type="button" class="mini" data-act="delTask" data-id="${x.id}" aria-label="${esc(t('del'))}">✕</button></li>`).join('')}</ul>`:es('tasks',t('e_tasks'),t('e_tasks_h'))}
+      ${tasks.length?`<ul class="list">${tasks.map(x=>`<li class="it${x.done?' done':''}">${ck(x.done,`data-act="task" data-id="${x.id}"`,(x.done?t('task_undo'):t('task_do'))+': '+x.title)}${taskTxt(x)}${!x.done?`<button type="button" class="mini mv" data-act="tmr" data-id="${x.id}" title="${esc(t('plus1_t'))}" aria-label="${esc(t('plus1_t'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg><span>${esc(t('plus1'))}</span></button>`:''}<button type="button" class="mini" data-act="delTask" data-id="${x.id}" aria-label="${esc(t('del'))}">✕</button></li>`).join('')}</ul>`:es('tasks',t('e_tasks'),t('e_tasks_h'))}
       ${isT&&overdue?`<button type="button" class="btn ghost long" style="margin-top:10px;width:100%" data-act="pullOver">${esc(t('pull',{n:overdue}))}</button>`:''}
     </section>
     <section class="card"><h2>${esc(t('habits'))}<span>${hd}/${S.habits.length}</span></h2>
@@ -1427,15 +1526,35 @@ function bAct(a,b){const x=S.board.items.find(q=>q.id===V.bsel);
     case 'bDel':V.bsel='';commit(['board'],()=>{S.board.items=S.board.items.filter(q=>q.id!==x.id)});toast(TB('Удалено','Oʻchirildi'));break;
     case 'bCap':sheet(TB('Подпись','Imzo'),`<label class="fl">${esc(TB('Подпись','Imzo'))}<input name="c" maxlength="60" value="${esc(x.cap||'')}"></label><label class="fl">${esc(TB('Связать с целью','Maqsad bilan bogʻlash'))}<select name="g"><option value="">—</option>${S.goals.map(g=>`<option value="${g.id}"${x.g===g.id?' selected':''}>${esc(g.title)}</option>`).join('')}</select></label>`,fd=>{commit(['board'],()=>{x.cap=(fd.get('c')||'').trim();x.g=fd.get('g')||''})});break;
   }}
-const VIEWS={today:vToday,year:vYear,goals:vGoals,habits:vHabits,stats:vStats,wins:vWins,board:vBoard};
+const VIEWS={today:vToday,year:vYear2,goals:vGoals,habits:vHabits,stats:vStats,wins:vWins,board:vBoard};
 let vinT=0;
 /* искры при отметке: частицы цвета мира разлетаются от галочки */
 function burst(el){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='burst';d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height/2+'px';
   let h='';for(let i=0;i<12;i++){const a=i/12*6.283+Math.random()*.4,R=26+Math.random()*22;h+=`<i style="--x:${(Math.cos(a)*R).toFixed(1)}px;--y:${(Math.sin(a)*R).toFixed(1)}px;--d:${(Math.random()*.08).toFixed(2)}s;--s:${(.6+Math.random()*.7).toFixed(2)}"></i>`}
   d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),900)}
+/* ================= ленивые модули m/<имя>.js =================
+   Модуль вызывает M27.reg(имя,{i18n:{ru,uz},css,view(...),act(a,b,e),submit(f,e),change(el)}) и получает доступ к ядру через self.M27.
+   Грузится при первом заходе в раздел, дальше из кэша SW. */
+const MOD={},modP={};
+function need(n){if(MOD[n])return MOD[n];if(!modP[n]){modP[n]=1;const sc=document.createElement('script');sc.src='m/'+n+'.js';sc.onload=()=>render();sc.onerror=()=>{delete modP[n];sc.remove();toast(t('t_offline'),false)};document.head.appendChild(sc)}return null}
+function regMod(n,m){if(m.i18n)for(const l in m.i18n)if(I18N[l])Object.assign(I18N[l],m.i18n[l]);if(m.css){const st=document.createElement('style');st.textContent=m.css;document.head.appendChild(st)}MOD[n]=m}
+const loadH=()=>`<div class="wrap"><p class="ld">${esc(t('ld'))}</p></div>`;
+/* Год: вкладки Обзор · Кварталы · Месяц · Неделя. Обзор = прежний экран, остальное в m/plan.js */
+const YT=['all','q','m','w'];
+const ytabsH=()=>`<div class="wrap"><div class="chips light scroll ytabs" role="tablist">${YT.map(k=>`<button type="button" role="tab" class="chip${(V.yt||'all')===k?' on':''}" aria-selected="${(V.yt||'all')===k}" data-act="yt" data-t="${k}">${esc(t('yt_'+k))}</button>`).join('')}</div></div>`;
+function vYear2(){const p=need('plan'),tab=V.yt||'all';
+  if(tab==='all'){const h=vYear(),i=h.indexOf('</section>')+10;return h.slice(0,i)+ytabsH()+(p&&p.overview?p.overview():'')+h.slice(i)}
+  return p?p.view(tab,ytabsH()):`<section class="hero"><div class="wrap"><h1>${YEAR}</h1></div></section>${ytabsH()}${loadH()}`}
+/* меню «Ещё»: [вид, иконка, подпись, только на мобиле] — новые разделы добавляются сюда */
+const MI={stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',wins:'<circle cx="12" cy="8" r="2.4"/><path d="M12 10.4V21M12 16c-2.6-2.6-5-2.4-6-2 .6 2.6 3 3.6 6 2M12 14c2-2.4 4.4-2.6 5.6-2.2-.4 2.4-2.8 3.4-5.6 2.2"/>',board:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'};
+const MORE=[['stats','stats','nav_stats',1,'m_stats_s'],['wins','wins','nav_wins',1,'m_wins_s'],['board','board',null,0,'m_board_s']];
+function moreSheet(){const v=view(),ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
+  sheet(t('more_t'),`<div class="mg">${MORE.map(([vw,i,lab,mob,sub])=>`<a href="#${vw}" class="${mob?'mob':''}" data-act="close"${v===vw?' aria-current="page"':''}>${ic(i)}<span>${esc(lab?t(lab):TB('Карта желаний','Orzular xaritasi'))}<br><small>${esc(t(sub))}</small></span></a>`).join('')}<a href="#${v}" data-act="settings">${ic('set')}<span>${esc(t('m_set'))}<br><small>${esc(t('m_set_s'))}</small></span></a></div>`)}
 function render(){
   const v=view(),y=window.scrollY,ae=document.activeElement&&document.activeElement.id;
-  document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const mo=MORE.find(m=>m[0]===v);
+  document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.v===v||a.dataset.v==='more'&&mo&&!mo[3])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('#nav a[data-v="more"]').classList.toggle('mcur',!!(mo&&mo[3]));
   $('#app').innerHTML=VIEWS[v]();V.pop='';paintSky();drawRoad();loadBoardImgs();
   try{window.scrollTo(0,y)}catch(e){}
   const ds=$('#days');if(ds){const on=ds.querySelector('.on');if(on)ds.scrollLeft=on.offsetLeft-ds.clientWidth/2+on.clientWidth/2}
@@ -1570,9 +1689,20 @@ document.addEventListener('click',e=>{
       const fail=()=>{const ta=$('#imp');ta.value=txt;ta.focus();ta.select();toast(t('t_manual'),false)};
       try{navigator.clipboard.writeText(txt).then(ok,fail)}catch(err){fail()}break}
     case 'import':{try{const j=JSON.parse($('#imp').value);const d=j.data||j;if(!LISTS.every(s=>Array.isArray(d[s])))throw 0;
-        closeSheet();commit(SECTIONS,()=>{LISTS.forEach(s=>S[s]=d[s]);if(d.prefs)S.prefs=Object.assign(defPrefs(),d.prefs);if(d.year&&typeof d.year==='object')S.year=d.year;if(d.game&&typeof d.game==='object')S.game=d.game;if(d.board&&typeof d.board==='object')S.board=d.board;fixGame(S);S.meta.sample=false},'t_restored');LANG=S.prefs.lang;applyPrefs();render()}
+        closeSheet();commit(SECTIONS,()=>{LISTS.forEach(s=>S[s]=d[s]);if(d.prefs)S.prefs=Object.assign(defPrefs(),d.prefs);if(d.year&&typeof d.year==='object')S.year=d.year;if(d.game&&typeof d.game==='object')S.game=d.game;if(d.board&&typeof d.board==='object')S.board=d.board;['plan','days','lib'].forEach(k=>{if(isObj(d[k]))S[k]=d[k]});fixGame(S);S.meta.sample=false},'t_restored');LANG=S.prefs.lang;applyPrefs();render()}
       catch(err){toast(t('t_bad'),false)}break}
-    case 'wipe':closeSheet();commit(['goals','habits','tasks','wins','game','board'],()=>{Object.assign(S,emptyLists());S.meta.sample=false;S.game=freshGame(S);S.board={items:[]}},'t_wiped');break;
+    case 'wipe':closeSheet();commit(['goals','habits','tasks','wins','game','board','plan','days','lib'],()=>{Object.assign(S,emptyLists());S.meta.sample=false;S.game=freshGame(S);S.board={items:[]};S.plan={};S.days={};S.lib={};fix3(S)},'t_wiped');break;
+    case 'more':e.preventDefault();moreSheet();break;
+    case 'yt':V.yt=b.dataset.t;render();break;
+    case 'editTask':{const x=find(S.tasks,id);if(x)taskSheet(x);break}
+    case 'delTaskS':closeSheet();commit(['tasks'],()=>{S.tasks=S.tasks.filter(x=>x.id!==id)},'t_task_del');break;
+    case 'fcDo':{const k=b.dataset.k;if(!(S.days[k]||{})[id]){const i=document.getElementById('fc_'+id);if(i)i.focus();break}V.pop=id;commit(['days'],()=>{const d=S.days[k]||(S.days[k]={});d.fd=d.fd||{};if(d.fd[id])delete d.fd[id];else d.fd[id]=1});break}
+    case 'qFav':{const k=b.dataset.k,inSh=!$('#sheet').hidden;commit(['lib'],()=>{const f=S.lib.qfav;const i=f.indexOf(k);if(i>=0)f.splice(i,1);else f.push(k)});if(inSh)quoteSheet();break}
+    case 'qLib':quoteSheet();break;
+    case 'qAdd':{const tx=$('#qTx').value.trim();if(!tx){$('#qTx').focus();break}const au=$('#qAu').value.trim().slice(0,60),id2=uid();
+      commit(['lib'],()=>{S.lib.qown.push({id:id2,t:tx.slice(0,300),a:au});S.lib.qfav.push(id2)},'t_q_add');V.q=QUOTES.length+S.lib.qown.length-1;render();quoteSheet();break}
+    case 'qDel':{const k=b.dataset.k;commit(['lib'],()=>{S.lib.qown=S.lib.qown.filter(o=>o.id!==k);S.lib.qfav=S.lib.qfav.filter(x=>x!==k)},'t_q_del');V.q=null;render();quoteSheet();break}
+    default:for(const n in MOD){const m=MOD[n];if(m.act&&m.act(a,b,e))break}
   }
 });
 $('#sheet').addEventListener('click',e=>{if(e.target===$('#sheet'))closeSheet()});
@@ -1591,6 +1721,8 @@ document.addEventListener('input',e=>{const el=e.target,rc=el.dataset&&el.datase
 document.addEventListener('change',e=>{
   const el=e.target,ch=el.dataset&&el.dataset.ch;if(el.dataset&&el.dataset.rc==='dcat'&&R.open){R.d.dcat[+el.dataset.i]=el.value;return}if(!ch)return;
   if(ch==='wDate'){const s=$('#wDateT');if(s&&el.value)s.textContent=fmtDate(el.value);return}
+  if(ch==='focus'){const k=el.dataset.k,f=el.dataset.f,v=el.value.trim().slice(0,200);quiet(['days'],()=>{const d=S.days[k]||(S.days[k]={});if(v)d[f]=v;else{delete d[f];if(d.fd)delete d.fd[f]}});return}
+  for(const n in MOD){const m=MOD[n];if(m.change&&m.change(el))return}
   if(ch==='pName'){const v=el.value.trim().slice(0,40);if(v!==S.prefs.name){setPrefs({name:v},false);hideToast()}return}
   const c=find(S.cats,el.dataset.id);if(!c)return;
   if(ch==='catName'){const v=el.value.trim();if(v&&v!==catName(c))commit(['cats'],()=>{c.name=v})}
@@ -1598,6 +1730,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('submit',e=>{
   const f=e.target,F=n=>f.elements.namedItem(n);
+  for(const n in MOD){const m=MOD[n];if(m.submit&&m.submit(f,e))return}
   if(f.id==='fTask'){e.preventDefault();const title=F('title').value.trim();if(!title){F('title').focus();return}const c=F('cat').value;V.lastCat=c;
     commit(['tasks'],()=>S.tasks.push({id:uid(),title,cat:c,date:V.sel,done:false,doneAt:null}));const i=$('#tTitle');if(i)i.focus()}
   else if(f.id==='fWin'){e.preventDefault();const title=F('title').value.trim();if(!title){F('title').focus();return}
@@ -1610,6 +1743,8 @@ addEventListener('hashchange',()=>{const ap=$('#app');ap.classList.remove('vin')
 /* PWA: active when hosted on its own domain; skipped inside sandboxed viewers */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
+/* мост для модулей m/*.js (ядро живёт в блоке, наружу только это) */
+self.M27={get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,hashK,landSVG,view,need,reg:regMod,MOD,TB,isObj};
 applyPrefs();
 render();
 initCloud();
