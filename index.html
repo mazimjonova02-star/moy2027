@@ -603,7 +603,7 @@ a.bk{display:inline-flex;align-items:center;min-height:44px;min-width:44px;paddi
 /* ================= аккаунт (Supabase) =================
    SB — адрес проекта и публичный ключ клиента (секретов тут нет, доступ режут правила RLS в supabase/setup.sql).
    Пока SB.url пустой, входа нет и всё живёт локально. Вся логика входа и синка — в m/cloud.js, грузится лениво. */
-const SB={url:'',key:''};
+const SB={url:'https://heundhirdehnwebzeogd.supabase.co',key:'sb_publishable_k5XpqZf395cuEjAtSh5z3g_Mg1gB-C0'};
 const SBH=/(^|&)(access_token|error_description)=/.test(location.hash.slice(1))?location.hash.slice(1):'';
 if(SBH)try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){location.hash='today'}
 const sbOn=()=>!!SB.url&&!window.claude;
