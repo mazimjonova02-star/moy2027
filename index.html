@@ -283,8 +283,71 @@ ul.list{list-style:none;margin:0;padding:0}
 .acard .tx{fill:var(--ink);font-family:var(--fh);font-weight:var(--dw);text-anchor:middle}
 .acard .tm{fill:var(--mute);font-family:var(--fb);text-anchor:middle}
 .arc{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.arc>.ayn{flex-basis:100%}
+.rcard.arc{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 32px rgba(0,0,0,.18)}
+.arcs{box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 32px rgba(0,0,0,.16)}
+.ay{--hl:color-mix(in srgb,var(--ink) 10%,transparent);--sf:color-mix(in srgb,var(--ink) 5%,transparent)}
+.ayh{display:flex;gap:20px;align-items:center}
+.ayh .acard{margin:0}
+.ayi{flex:1;min-width:0}
+.ayi h3,.arc h3,.rcard.arc h3{color:var(--ink);font:var(--dw) calc(28px*var(--hs))/1.1 var(--fh);margin:4px 0 8px}
+.ayt,.arc .ayt{font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
+.ayk{font-size:14px;color:var(--mute);margin-top:4px}
+.aff{margin:20px 0 0;padding:16px 20px;border-radius:12px;background:var(--sf);border-left:2px solid var(--acc)}
+.rcard .aff{margin:12px 0 4px;padding:12px 16px}
+.aff blockquote{margin:0;font:var(--dw) calc(20px*var(--hs))/1.35 var(--fh);color:var(--ink)}
+.aff figcaption{font-size:12px;color:var(--mute);margin-top:8px}
+.ayl{font-size:13px;color:var(--mute);font-weight:600;margin:20px 0 4px}
+.aye,.ayb p,.arc p{font-size:16px;line-height:1.55;color:var(--ink)}
+.aym{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
+.aym>div{padding:12px;border-radius:12px;background:var(--sf)}
+.aym dt{font-size:12px;color:var(--mute)}
+.aym dd{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--ink);display:flex;gap:8px;align-items:flex-start}
+.aym dd i{flex:none;width:16px;height:16px;border-radius:50%;margin-top:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.ayd{border-top:1px solid var(--hl)}
+.ayd:last-of-type{border-bottom:1px solid var(--hl)}
+.ayd summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--ink);padding:8px 28px 8px 0;position:relative}
+.ayd summary::-webkit-details-marker{display:none}
+.ayd summary span{display:block}.ayd summary small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}
+.ay .hint,.rcard.arc .hint{font-weight:400}
+.ayd summary::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:translateY(-70%) rotate(45deg)}
+.ayd[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+@media(prefers-reduced-motion:no-preference){.ayd summary::after{transition:transform .2s}.ayd[open] .ayb{animation:ayIn .24s ease-out}}
+@keyframes ayIn{from{opacity:0;transform:translateY(-4px)}}
+.ayd summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.ayb{padding:0 0 16px}
+.ayb h4{font-size:13px;color:var(--mute);font-weight:600;margin:12px 0 4px}
+.ay2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ay2 ul,.ayr{margin:0;padding:0;list-style:none}
+.ay2 li,.ayr li{position:relative;padding:4px 0 4px 16px;font-size:15px;line-height:1.45;color:var(--ink)}
+.ay2 li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.ay2 .sh li::before{background:none;box-shadow:inset 0 0 0 1.5px var(--mute)}
+.adv{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--sf)}
+.adv b{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.ayq{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.ayq li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:8px 12px;border-radius:10px;font-size:15px;line-height:1.45;color:var(--ink)}
+.ayq li.on{background:var(--sf);box-shadow:inset 0 0 0 1px var(--hl)}
+.ayq .ql{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:1px}
+.ayq em{display:block;font-style:normal;font-size:11px;color:var(--ink);font-weight:600}
+.ayr{counter-reset:q}
+.ayr li{counter-increment:q;padding-left:24px}
+.ayr li::before{content:counter(q);position:absolute;left:0;top:4px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.aypm{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.aypm li{padding:8px 4px;border-radius:10px;text-align:center;background:var(--sf);color:var(--ink)}
+.aypm li.on{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.aypm small{display:block;font-size:11px;color:var(--mute)}
+.aypm b{display:block;font:var(--dw) calc(22px*var(--hs))/1.1 var(--fh);font-variant-numeric:tabular-nums}
+.aypm span{display:block;font-size:11px;line-height:1.2;color:var(--mute)}
+.ayp{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.ayp li{display:grid;grid-template-columns:1fr 44px;grid-template-areas:"t b" "x b";column-gap:12px;align-items:center;padding:8px 8px 8px 12px;border-radius:12px;background:var(--sf)}
+.ayp .pt{grid-area:t;font-size:12px;color:var(--mute)}
+.ayp .px{grid-area:x;font-size:15px;line-height:1.35;color:var(--ink)}
+.ayp .pb{grid-area:b;width:44px;height:44px;border-radius:10px;background:var(--main);color:var(--onm);font-size:22px;line-height:1;display:grid;place-items:center}
+.ayp .pd{grid-area:b;font-size:11px;color:var(--mute);text-align:center;line-height:1.2}
+.ayn{font-size:13px;line-height:1.45;color:var(--mute);margin-top:16px}
+@media(min-width:720px){.aypm{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:440px){.ayh{gap:16px}.ayh .acard{width:104px;height:164px}.ayi h3{font-size:calc(24px*var(--hs))}.ay2{grid-template-columns:1fr}.aym{grid-template-columns:1fr}.ayq li{grid-template-columns:72px 1fr;gap:8px}}
 .arc>div{flex:1 1 200px}
-.arc h3{font:var(--dw) calc(24px*var(--hs))/1.15 var(--fh);margin:4px 0 8px}
 .arc .k{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .arc p{color:var(--ink)}
 .whl{width:100%;max-width:340px;display:block;margin:0 auto}
@@ -1092,6 +1155,38 @@ function arcCard(n,flip){const A=D().arc[n-1];let back='';const r=WH.rng(5);for(
 <svg class="bk" viewBox="0 0 150 236" aria-hidden="true"><rect class="bk" x=".6" y=".6" width="148.8" height="234.8" rx="13"/><rect class="ln" x="8" y="8" width="134" height="220" rx="9"/>${back}${sigil(22,75,118,34)}</svg>
 <svg class="fr" viewBox="0 0 150 236" aria-hidden="true"><rect class="fc" x=".6" y=".6" width="148.8" height="234.8" rx="13"/><rect class="ln" x="8" y="8" width="134" height="220" rx="9"/><text class="tx" x="75" y="38" font-size="20">${roman(n)}</text>${sigil(n,75,116,36)}<text class="tx" x="75" y="200" font-size="${A[0].length>13?11:A[0].length>9?12.5:15}">${esc(A[0])}</text><text class="tm" x="75" y="216" font-size="9">2027</text></svg></span></button>`}
 
+/* ===== arcana details: texts live in arc/<lang>.js and load on demand ===== */
+function arcX(){const L=LANG;if(self.ARC&&self.ARC[L])return self.ARC[L];
+  if(L==='ru'&&!arcX.ld){arcX.ld=1;const sc=document.createElement('script');sc.src='arc/ru.js';sc.async=true;sc.onload=()=>{if(R.open)ritRender();else render()};sc.onerror=()=>{arcX.ld=0};document.head.appendChild(sc)}
+  return null}
+const pyRed=n=>{while(n>9)n=dsum(n);return n};
+const hasTitle=(arr,x)=>arr.some(y=>y.title.trim().toLowerCase()===x.toLowerCase());
+function arcFull(a){const M=D(),X=arcX(),A=M.arc[a.n-1];
+  if(!X)return `<div class="arc">${arcCard(a.n,!V.arcBack)}<div><p class="k">${esc(t('r2_k',{n:a.n}))}</p><h3>${esc(A[0])}</h3><p>${esc(A[1])}</p><p class="hint">${esc(t('r2_py',{n:a.p,m:M.py[a.p]}))}</p></div></div><p class="ayn">${esc(t('r2_how'))}</p>`;
+  const x=X.a[a.n-1],p=X.p[a.p],u=X.ui,now=new Date(),inY=now.getFullYear()===YEAR,qn=inY?Math.floor(now.getMonth()/3):-1,mn=inY?now.getMonth():-1;
+  const li=l=>l.map(y=>`<li>${esc(y)}</li>`).join('');
+  const quarters=x.q.map((y,i)=>`<li${i===qn?' class="on"':''}><span class="ql">${esc(u.qn[i])}${i===qn?`<em>${esc(u.now)}</em>`:''}</span><span>${esc(y)}</span></li>`).join('');
+  const months=M.months.map((m,i)=>{const n=pyRed(a.p+i+1);return `<li${i===mn?' class="on"':''}><small>${esc(m.slice(0,3).toLowerCase())}</small><b>${n}</b><span>${esc(X.pm[n])}</span></li>`}).join('');
+  const plan=x.h.map(([c,ti],i)=>{const has=hasTitle(S.habits,ti);return `<li><span class="pt">${esc(u.hab)}</span><span class="px">${esc(ti)}</span>${has?`<span class="pd">${esc(u.added)}</span>`:`<button type="button" class="pb" data-act="arcHab" data-i="${i}" aria-label="${esc(u.hab+': '+ti)}">+</button>`}</li>`}).join('')+
+    (()=>{const[c,ti]=x.g,has=hasTitle(S.goals,ti);return `<li><span class="pt">${esc(u.goal)}</span><span class="px">${esc(ti)}</span>${has?`<span class="pd">${esc(u.added)}</span>`:`<button type="button" class="pb" data-act="arcGoal" aria-label="${esc(u.goal+': '+ti)}">+</button>`}</li>`})();
+  const sec=(id,title,body,open)=>`<details class="ayd" data-k="${id}"${(V.arcOpen&&id in V.arcOpen?V.arcOpen[id]:open)?' open':''}><summary>${title}</summary><div class="ayb">${body}</div></details>`;
+  return `<div class="ay"><div class="ayh">${arcCard(a.n,!V.arcBack)}<div class="ayi"><p class="k">${esc(t('r2_k',{n:a.n}))}</p><h3>${esc(A[0])}</h3><p class="ayt">${esc(x.t)}</p><p class="ayk">${x.kw.map(esc).join(' · ')}</p></div></div>
+  <figure class="aff"><blockquote>${esc(x.af)}</blockquote><figcaption>${esc(u.aff)}</figcaption></figure>
+  <h4 class="ayl">${esc(u.energy)}</h4><p class="aye">${esc(x.e)}</p>
+  <dl class="aym"><div><dt>${esc(u.color)}</dt><dd><i style="background:${x.c[1]}" aria-hidden="true"></i>${esc(x.c[0])}</dd></div><div><dt>${esc(u.symbol)}</dt><dd>${esc(x.sym)}</dd></div></dl>
+  ${sec('ls',esc(u.light)+' · '+esc(u.shadow).toLowerCase(),`<div class="ay2"><div><h4>${esc(u.light)}</h4><ul class="ls">${li(x.s)}</ul></div><div><h4>${esc(u.shadow)}</h4><ul class="sh">${li(x.sh)}</ul></div></div><p class="adv"><b>${esc(u.watch)}</b>${esc(x.adv)}</p>`)}
+  ${sec('q',esc(u.quarters),`<ol class="ayq">${quarters}</ol>`)}
+  ${sec('py',`<span>${esc(u.py.replace('{n}',a.p))}<small>${esc(p.t)}</small></span>`,`<p>${esc(p.e)}</p><p class="adv">${esc(p.tip)}</p><h4>${esc(u.months)}</h4><p class="hint">${esc(u.months_h)}</p><ol class="aypm">${months}</ol>`)}
+  ${sec('r',esc(u.ask),`<ol class="ayr">${li(x.r)}</ol>`)}
+  ${sec('p',esc(u.plan),`<p class="hint">${esc(u.plan_h)}</p><ul class="ayp">${plan}</ul>`)}
+  <p class="ayn">${esc(u.note)} ${esc(t('r2_how'))}</p></div>`}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('ayd')){(V.arcOpen||(V.arcOpen={}))[d.dataset.k]=d.open}},true);
+function arcAddHab(i){const y=S.year||{},a=arcana(y.birth),X=arcX();if(!a||!X)return;const[c,ti]=X.a[a.n-1].h[i]||[];if(!ti||hasTitle(S.habits,ti))return;
+  const cat=S.cats.some(k=>k.id===c)?c:(S.cats.find(k=>k.id==='life')||S.cats[0]||{}).id;
+  commit(['habits'],()=>S.habits.push({id:uid(),title:ti,cat,log:{},created:todayK()}),'t_hab_add')}
+function arcAddGoal(){const y=S.year||{},a=arcana(y.birth),X=arcX();if(!a||!X)return;const[c,ti]=X.a[a.n-1].g;
+  goalSheet(null,{title:ti,cat:S.cats.some(k=>k.id===c)?c:(S.cats.find(k=>k.id==='life')||S.cats[0]||{}).id})}
+
 /* ================= wheel of balance ================= */
 const SPH=['health','money','work','love','rest','growth','people','spirit'];
 const SPH_CAT={health:'health',money:'money',work:'work',growth:'study'};
@@ -1139,7 +1234,7 @@ function ritRender(){
   const d=R.d,st=R.step,M=D(),a=arcana(d.birth);let body='',next=t('r_next');
   if(st===0)body=`<h2 id="ritT" tabindex="-1">${esc(t('r0_t'))}</h2><p>${esc(t('r0_p'))}</p>${wBtns('rWorld')}`;
   else if(st===1)body=`<h2 id="ritT" tabindex="-1">${esc(t('r1_t'))}</h2>${field(t('r1_name'),`<input id="rName" data-rc="name" value="${esc(d.name)}" autocomplete="given-name" maxlength="40">`)}${field(t('r1_birth'),`<input id="rBirth" type="date" data-rc="birth" value="${esc(d.birth)}" min="1920-01-01" max="${YEAR}-12-31">`)}<p class="hint" style="color:var(--ink);opacity:.8">${esc(t('r1_h'))}</p>`;
-  else if(st===2)body=`<h2 id="ritT" tabindex="-1">${esc(t('r2_t'))}</h2>`+(a?`<div class="rcard arc" style="margin-top:20px">${arcCard(a.n,d.flip)}<div aria-live="polite">${d.flip?`<p class="k">${esc(t('r2_k',{n:a.n}))}</p><h3>${esc(M.arc[a.n-1][0])}</h3><p>${esc(M.arc[a.n-1][1])}</p><p class="hint">${esc(t('r2_py',{n:a.p,m:M.py[a.p]}))}</p>`:`<p class="hint">${esc(t('r2_tap'))}</p>`}</div></div><p class="hint" style="margin-top:12px">${esc(t('r2_how'))}</p>`:`<p>${esc(t('r2_none'))}</p><div class="acts"><button type="button" class="btn ghost" data-act="rBack">${esc(t('r_back'))}</button></div>`);
+  else if(st===2)body=`<h2 id="ritT" tabindex="-1">${esc(t('r2_t'))}</h2>`+(a?`<div class="rcard arc" style="margin-top:20px">${arcCard(a.n,d.flip)}<div aria-live="polite">${d.flip?(X=>`<p class="k">${esc(t('r2_k',{n:a.n}))}</p><h3>${esc(M.arc[a.n-1][0])}</h3>`+(X?`<p class="ayt">${esc(X.a[a.n-1].t)}</p><p>${esc(X.a[a.n-1].e)}</p><figure class="aff"><blockquote>${esc(X.a[a.n-1].af)}</blockquote></figure><p class="hint">${esc(X.ui.py.replace('{n}',a.p))}: ${esc(X.p[a.p].t.toLowerCase())}. ${esc(X.p[a.p].tip)}</p><p class="hint">${esc(X.ui.later)}</p>`:`<p>${esc(M.arc[a.n-1][1])}</p><p class="hint">${esc(t('r2_py',{n:a.p,m:M.py[a.p]}))}</p>`))(arcX()):`<p class="hint">${esc(t('r2_tap'))}</p>`}</div><p class="ayn">${esc(t('r2_how'))}</p></div>`:`<p>${esc(t('r2_none'))}</p><div class="acts"><button type="button" class="btn ghost" data-act="rBack">${esc(t('r_back'))}</button></div>`);
   else if(st===3){const j=d.mode==='now'?0:1;body=`<h2 id="ritT" tabindex="-1">${esc(t('r3_t'))}</h2><p>${esc(t('r3_p'))}</p><div class="rcard"><div id="rWh">${wheelSVG(d.wheel)}</div>
    <ul class="wl">${SPH.map(wRow).join('')}</ul>${wGap(d.wheel,true)}</div>`}
   else if(st===4){const gs=gapSph(d.wheel).slice(0,2).map(s=>M.sph[s].toLowerCase());body=`<h2 id="ritT" tabindex="-1">${esc(t('r4_t'))}</h2>${field(t('r4_word'),`<input id="rWord" data-rc="word" value="${esc(d.word)}" placeholder="${esc(t('r4_ph'))}" maxlength="24" autocomplete="off">`)}
@@ -1407,8 +1502,8 @@ function vYear(){
       <div class="months" role="img" aria-label="${esc(t('year_aria',{a:lit,b:past}))}">${cards}</div>
       <div class="ylegend"><span>${sw(0)}${esc(t('y_l0'))}</span><span>${sw(1)}${esc(t('y_l1'))}</span><span>${sw(2)}${esc(t('y_l2'))}</span><span>${sw(3)}${esc(t('y_l3'))}</span><span style="margin-left:auto">${esc(t('y_lit',{a:lit,b:past}))}</span></div>
     </section>
+    <section class="card arcs"><h2>${esc(t('y_arc'))}</h2>${a?arcFull(a):`<p class="empty">${esc(y.done?t('y_noarc'):t('y_none'))}</p>`}</section>
     <div class="grid g2">
-      <section class="card"><h2>${esc(t('y_arc'))}</h2>${a?`<div class="arc">${arcCard(a.n,!V.arcBack)}<div><p class="k">${esc(t('r2_k',{n:a.n}))}</p><h3>${esc(M.arc[a.n-1][0])}</h3><p>${esc(M.arc[a.n-1][1])}</p><p class="hint">${esc(t('r2_py',{n:a.p,m:M.py[a.p]}))}</p></div></div>`:`<p class="empty">${esc(y.done?t('y_noarc'):t('y_none'))}</p>`}</section>
       <section class="card"><h2>${esc(t('y_wheel'))}</h2>${y.wheel?wheelSVG(y.wheel)+`<div class="acts"><button type="button" class="btn ghost" data-act="ritual" data-s="3">${esc(t('y_wheel_b'))}</button></div>`:`<p class="empty">${esc(t('y_none'))}</p>`}</section>
       ${dreams.length?`<section class="card"><h2>${esc(t('y_dreams'))}</h2><ul class="list">${dreams.map(x=>{const g=S.goals.find(g=>g.title.trim().toLowerCase()===x.toLowerCase());return `<li class="it"><div class="t">${esc(x)}${g?`<div class="pbar"><i style="width:${gProg(g)*100}%"></i></div>`:''}</div>${g?`<span class="tag">${Math.round(gProg(g)*100)}%</span>`:''}</li>`}).join('')}</ul></section>`:''}
     </div>
@@ -1609,6 +1704,8 @@ document.addEventListener('click',e=>{
     case 'rBack':ritGo(R.step-1);break;
     case 'rLater':ritClose();break;
     case 'rFinish':ritFinish();break;
+    case 'arcHab':arcAddHab(+b.dataset.i);break;
+    case 'arcGoal':arcAddGoal();break;
     case 'rFlip':if(R.open){R.d.flip=!R.d.flip;ritRender()}else{V.arcBack=!V.arcBack;render()}break;
     case 'rMode':R.d.mode=b.dataset.m;ritRender();break;
     case 'whSel':{const k=b.dataset.k,fromSvg=!!b.closest('svg');R.d.ws=R.d.ws===k&&!fromSvg&&!b.classList.contains('nx')?null:k;const y=$('#rit').scrollTop;ritRender();$('#rit').scrollTop=y;const r=$('#wr_'+k);if(r){if(fromSvg||b.classList.contains('nx'))r.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const x=r.querySelector(fromSvg||b.classList.contains('nx')?'input':'.wrow');if(x)x.focus({preventScroll:true})}break}
