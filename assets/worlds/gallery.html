@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мой 2027 · библиотека иллюстраций</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a2c26;--soft:#7a685a;--paper:#f4ead6;--paper2:#efe2c8;--night:#161b48}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--night) radial-gradient(120% 60% at 50% 0,#2c2f72,#161b48 60%,#0c0f2c)}
+header{padding:48px 20px 34px;text-align:center;color:#f3ecff}
+header h1{font:400 clamp(38px,8vw,64px)/1 "Marck Script",cursive;margin:0 0 10px;color:#ffe9b0}
+header p{max-width:620px;margin:0 auto;color:#cfc8ec}
+.note{max-width:620px;margin:14px auto 0;font-size:13px;color:#a9a3d0}
+main{max-width:1120px;margin:0 auto;padding:0 16px 60px}
+section{background:var(--paper);border-radius:22px;padding:26px 22px 22px;margin:0 0 22px;box-shadow:0 18px 40px -24px #000,inset 0 0 0 1px #00000010;background-image:radial-gradient(#00000008 1px,transparent 1.4px);background-size:7px 7px}
+section h2{font:400 34px/1.1 "Marck Script",cursive;margin:0}
+section>p{margin:4px 0 16px;color:var(--soft);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+figure{margin:0;background:var(--paper2);border-radius:16px;padding:12px 10px 10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:210px;box-shadow:inset 0 0 0 1px #00000012}
+figure.dk{background:linear-gradient(#232864,#3a3478)}
+figure.dk figcaption{color:#e8e2ff}
+figure.wide{grid-column:1/-1;min-height:0;padding:0;overflow:hidden}
+figure img{max-width:100%;max-height:170px;display:block}
+figure.wide img{max-height:none;width:100%}
+figcaption{font-size:12.5px;margin-top:8px;color:var(--soft);text-align:center}
+figcaption b{display:block;color:var(--ink);font-weight:600;font-size:13.5px}
+figure.dk figcaption b{color:#fff}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr;gap:10px}figure{min-height:180px}figure img{max-height:140px}section{padding:20px 14px 16px}}
+</style></head>
+<body>
+<header><h1>Библиотека иллюстраций</h1>
+<p>Первые акварельные рисунки для «Мой 2027». Всё нарисовано кодом: SVG без картинок внутри, прозрачный фон, каждый герой отдельным файлом. Герои двигаются: моргают, машут хвостом, покачиваются.</p>
+<p class="note">Пока это только галерея. В интерфейс планера подключу после твоего согласования.</p></header>
+<main id="m"></main>
+<script>
+const NAMES={prince:['Маленький принц','Ночь, планета, лис и роза'],deja:['Дежавю','По «Алисе в Стране чудес»'],bloom:['Гербарий','По «Таинственному саду»'],forest:['Чаща','Свои жители долины'],nora:['Нора','Свои жители круглого дома'],never:['Неверленд','По повести о Питере Пэне'],emerald:['Изумрудный мир','По «Удивительному волшебнику из страны Оз»']};
+const DIRS={characters:'герой',decorations:'декор',backgrounds:'фон',stickers:'сцена',frames:'рамка','empty-states':'пустое состояние'};
+const DARK=new Set(['prince/decorations/planet','never/characters/fairy','prince/backgrounds/night-sky']);
+fetch('index.json').then(r=>r.json()).then(L=>{const by={};L.forEach(x=>(by[x.w]=by[x.w]||[]).push(x));
+ document.getElementById('m').innerHTML=Object.keys(NAMES).filter(w=>by[w]).map(w=>`<section><h2>${NAMES[w][0]}</h2><p>${NAMES[w][1]}</p><div class="grid">${by[w].map(x=>{const id=`${x.w}/${x.d}/${x.n}`,wide=x.d==='stickers'||x.d==='backgrounds',dk=DARK.has(id)||(w==='never'&&x.n!=='crocodile');
+  return `<figure class="${wide&&x.d==='stickers'?'wide':''}${dk?' dk':''}"><img src="${id}.svg" alt="${x.t||x.n}" loading="lazy"><figcaption><b>${x.t||x.n}</b>${DIRS[x.d]||x.d} · ${(x.sz/1024).toFixed(0)} КБ</figcaption></figure>`}).join('')}</div></section>`).join('')});
+</script>
+</body></html>
