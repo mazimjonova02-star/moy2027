@@ -14,6 +14,10 @@ create table if not exists public.sections (
 
 alter table public.sections enable row level security;
 
+-- Новые проекты Supabase не открывают таблицы API сами: даём доступ только вошедшим (анонимам — ничего).
+grant select, insert, update, delete on public.sections to authenticated;
+revoke all on public.sections from anon;
+
 drop policy if exists "own rows: read" on public.sections;
 drop policy if exists "own rows: insert" on public.sections;
 drop policy if exists "own rows: update" on public.sections;
