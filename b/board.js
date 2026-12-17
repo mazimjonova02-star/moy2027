@@ -283,7 +283,7 @@ async function addUrl(u,title){u=(u||'').trim();if(!/^https?:\/\//.test(u)){toas
   try{const r=await fetch(u,{mode:'cors'});const bl=await r.blob();if(!bl.type.startsWith('image/'))throw 0;await addFiles([bl]);return}catch(e){}
   const ar=await new Promise(res=>{const i=new Image();i.onload=()=>res(i.naturalHeight/i.naturalWidth||1);i.onerror=()=>res(0);i.src=u;setTimeout(()=>res(0),8000)});
   if(ar){add([place({k:'img',src:u,ar,w:.38,f:'pol'},ar*1.2)]);toast(T('Картинка по ссылке грузится из интернета. Надёжнее сохранить её и добавить файлом.','Havoladagi rasm internetdan yuklanadi. Saqlab, fayl qilib qoʻshish ishonchliroq.'),false);return}
-  add([place({k:'lnk',u,t:(title||'').trim(),w:.42,r:-2},.3)]);toast(T('Это не картинка, поэтому добавила ссылкой-закладкой.','Bu rasm emas, shuning uchun havola-xatcho‘p qilib qo‘shdim.'),false)}
+  add([place({k:'lnk',u,t:(title||'').trim(),w:.42,r:-2},.3)]);toast(T('Это не картинка, поэтому она добавлена как закладка.','Bu rasm emas, shuning uchun xatcho‘p sifatida qo‘shildi.'),false)}
 
 /* ---------- листы (sheet) ---------- */
 const opt=(name,val,cur,label,extra='')=>`<label${extra}><input type="radio" name="${name}" value="${esc(val)}"${String(cur)===String(val)?' checked':''}><span>${label}</span></label>`;
@@ -304,7 +304,7 @@ function libSheet(cat){cat=cat||B.lc||'s';B.lc=cat;const tabs=DCAT.map(([k,ru,uz
   else{const keys=cat==='i'?DPRINCE:Object.keys(DEC).filter(k=>DEC[k][0]===cat);grid=keys.map(k=>`<button type="button" data-act="bdDec" data-d="${k}" aria-label="${esc(T(DEC[k][4],DEC[k][5]))}" title="${esc(T(DEC[k][4],DEC[k][5]))}">${decSVG(k)}</button>`).join('')}
   sheet(T('Декор','Bezak'),`<div class="bdtabs" role="group">${tabs}</div><div class="bdlib">${grid}</div>`);
   if(cat==='mine')$('#shB').querySelectorAll('img[src=""]').forEach(()=>{});}
-function linkSheet(x){sheet(x?T('Ссылка','Havola'):T('Картинка или ссылка','Rasm yoki havola'),`<label class="fl">${esc(T('Адрес','Manzil'))}<input name="u" type="url" inputmode="url" placeholder="https://" value="${esc(x?x.u:'')}" required></label><label class="fl">${esc(T('Название (для закладки)','Nomi (xatcho‘p uchun)'))}<input name="t" maxlength="60" value="${esc(x?x.t||'':'')}"></label><p class="hint">${esc(T('Если это адрес картинки, она встанет как фото. Любая другая ссылка станет бумажной закладкой, её можно открыть из панели. В Pinterest: долгое нажатие на картинку → «Копировать адрес изображения».','Agar bu rasm manzili boʻlsa, u foto boʻlib qoʻyiladi. Boshqa havola qogʻoz xatcho‘p boʻladi, uni paneldan ochish mumkin. Pinterestda: rasmni uzoq bosing → «Rasm manzilini nusxalash».'))}</p>`,
+function linkSheet(x){sheet(x?T('Ссылка','Havola'):T('Картинка или ссылка','Rasm yoki havola'),`<label class="fl">${esc(T('Адрес','Manzil'))}<input name="u" type="url" inputmode="url" placeholder="https://" value="${esc(x?x.u:'')}" required></label><label class="fl">${esc(T('Название (для закладки)','Nomi (xatcho‘p uchun)'))}<input name="t" maxlength="60" value="${esc(x?x.t||'':'')}"></label><p class="hint">${esc(T('Если это адрес картинки, она встанет как фото. Любая другая ссылка станет бумажной закладкой, её можно открыть из панели. В Pinterest: долгое нажатие на картинку → «Копировать адрес изображения».','Agar bu rasm manzili boʻlsa, u foto boʻlib qoʻyiladi. Boshqa havola qogʻoz xatcho‘p boʻladi, uni paneldan ochish mumkin. Pinterestda: rasmni uzoq bosing → «Rasm manzilini nusxalash».'))}</p>${x?'':`<div class="acts"><button type="button" class="btn ghost" data-act="bdGoalL">${ic('goal')}${esc(T('Прикрепить цель к карте','Maqsadni xaritaga biriktirish'))}</button></div>`}`,
   fd=>{const u=String(fd.get('u')||'').trim(),tt=String(fd.get('t')||'').trim();if(x){if(!/^https?:\/\//.test(u))return false;bc(()=>{const y=byId(x.id);if(y){y.u=u;y.t=tt}})}else addUrl(u,tt)},x?t('save'):T('Добавить','Qoʻshish'))}
 function capSheet(x){sheet(T('Подпись','Imzo'),`<label class="fl">${esc(T('Подпись','Imzo'))}<input name="c" maxlength="60" value="${esc(x.cap||'')}"></label><label class="fl">${esc(T('Связать с целью','Maqsad bilan bogʻlash'))}<select name="g"><option value="">—</option>${St().goals.map(g=>`<option value="${g.id}"${x.g===g.id?' selected':''}>${esc(g.title)}</option>`).join('')}</select></label>`,
   fd=>{bc(()=>{const y=byId(x.id);if(y){y.cap=String(fd.get('c')||'').trim();y.g=String(fd.get('g')||'')}})})}
@@ -446,6 +446,7 @@ function act(a,b){const p=cur(),xs=selItems(),one=xs.length===1?xs[0]:null;
    case 'bdZi':{const vp=$('#bdv').getBoundingClientRect();zoomAt(vp.left+vp.width/2,vp.top+vp.height/2,1.25)}return;
    case 'bdZo':{const vp=$('#bdv').getBoundingClientRect();zoomAt(vp.left+vp.width/2,vp.top+vp.height/2,.8)}return;
    case 'bdFit':fit();return;
+   case 'bdGoalL':goalLinkSheet();return;
    case 'bdGoalPin':closeSheet();{const g=St().goals.find(q=>q.id===b.dataset.id);if(!g)return;const it={k:'txt',t:'◎ '+g.title,st:'sticky',c:'#f9da8c',fz:40,g:g.id};
      if(g.im){add([place({k:'img',im:g.im,ar:1,w:.34,f:'pol',cap:g.title,g:g.id},1.3)]);return}add([place(it,.2)])}return;
   }
@@ -629,7 +630,7 @@ const css=`
 .bdl .th{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,#182957 6%,#fff9ec);overflow:hidden}.bdl .th img{width:100%;height:100%;object-fit:cover}.bdl .th svg{width:30px;height:30px}.bdl .th b{font-family:var(--fh)}
 .bdl .bdi svg,.bdsel .bdi svg,.bdz .bdi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bdgw{display:flex;justify-content:center;margin-bottom:6px}.bdgw img{max-height:140px;max-width:70%;border:6px solid #fffdf8;border-bottom-width:20px;box-shadow:0 10px 20px -12px #0009;transform:rotate(-2deg)}
-.btn.bad{color:var(--bad);display:inline-flex;align-items:center;gap:6px}.btn.bad svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.btn.bad,#shB .acts .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn.bad{color:var(--bad)}#shB .acts .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}.btn.bad svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
 @media(prefers-reduced-motion:reduce){.pl svg,.vi.new,.bdsel{animation:none}}
 `;
 const s=document.createElement('style');s.id='bdcss';s.textContent=css;document.head.appendChild(s);
