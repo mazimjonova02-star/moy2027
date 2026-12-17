@@ -530,6 +530,7 @@ nav a.n2{display:none}nav{grid-template-columns:repeat(5,minmax(0,1fr))}
 .mg a small{font-weight:400;font-size:13px;color:var(--mute);line-height:1.3}
 .mg a[aria-current=page]{box-shadow:inset 0 0 0 2px var(--fill)}
 @media(min-width:960px){.mg a.mob{display:none}}
+@media(min-width:1220px){.brand{flex:1 0 auto}nav{gap:0}nav a{padding:0 11px}.sync{font-size:0;gap:0;min-width:24px;justify-content:center}} /* шапка 1180px: с подписями брендa не оставалось места */
 .motto{font:calc(16px*var(--fns))/1.4 var(--fn);opacity:.85;margin-top:8px;max-width:44ch;text-wrap:pretty}
 @media(max-width:600px){.st:last-child:nth-child(odd){grid-column:1/-1}}
 .sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:10px;margin-top:16px}
@@ -1088,7 +1089,7 @@ LANG=S.prefs.lang;
 const dirty=new Set();
 const cloud={db:null,base:null,ready:false,busy:false,t:0};
 let syncState=['','s_local'];
-function setSync(st,k){syncState=[st,k];const el=$('#sync');el.className='sync '+st;el.textContent=t(k)}
+function setSync(st,k){syncState=[st,k];const el=$('#sync');el.className='sync '+st;el.textContent=el.title=t(k)}
 function persist(){
   const ok=Local.save(S);FS.schedule();
   if(cloud.ready){setSync('','s_saving');clearTimeout(cloud.t);cloud.t=setTimeout(flush,700)}

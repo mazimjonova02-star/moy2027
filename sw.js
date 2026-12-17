@@ -1,5 +1,5 @@
 /* Offline cache for "Мой 2027". Bump VERSION on each release. */
-const VERSION='moy2027-v15';
+const VERSION='moy2027-v16';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./w/kit.js','./m/plan.js','./m/goals.js','./m/stats.js','./m/diary.js'];
 /* миры (w/<id>.js), каталог (w/cat.js), разбор аркана и карта желаний попадают в кэш, когда их открыли */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
