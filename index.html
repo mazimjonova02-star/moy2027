@@ -286,18 +286,91 @@ ul.list{list-style:none;margin:0;padding:0}
 .acard .tx{fill:var(--ink);font-family:var(--fh);font-weight:var(--dw);text-anchor:middle}
 .acard .tm{fill:var(--mute);font-family:var(--fb);text-anchor:middle}
 .arc{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.arc>.ayn{flex-basis:100%}
+.rcard.arc{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 32px rgba(0,0,0,.18)}
+.arcs{box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 32px rgba(0,0,0,.16)}
+.ay{--hl:color-mix(in srgb,var(--ink) 10%,transparent);--sf:color-mix(in srgb,var(--ink) 5%,transparent)}
+.ayh{display:flex;gap:20px;align-items:center}
+.ayh .acard{margin:0}
+.ayi{flex:1;min-width:0}
+.ayi h3,.arc h3,.rcard.arc h3{color:var(--ink);font:var(--dw) calc(28px*var(--hs))/1.1 var(--fh);margin:4px 0 8px}
+.ayt,.arc .ayt{font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
+.ayk{font-size:14px;color:var(--mute);margin-top:4px}
+.aff{margin:20px 0 0;padding:16px 20px;border-radius:12px;background:var(--sf);border-left:2px solid var(--acc)}
+.rcard .aff{margin:12px 0 4px;padding:12px 16px}
+.aff blockquote{margin:0;font:var(--dw) calc(20px*var(--hs))/1.35 var(--fh);color:var(--ink)}
+.aff figcaption{font-size:12px;color:var(--mute);margin-top:8px}
+.ayl{font-size:13px;color:var(--mute);font-weight:600;margin:20px 0 4px}
+.aye,.ayb p,.arc p{font-size:16px;line-height:1.55;color:var(--ink)}
+.aym{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
+.aym>div{padding:12px;border-radius:12px;background:var(--sf)}
+.aym dt{font-size:12px;color:var(--mute)}
+.aym dd{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--ink);display:flex;gap:8px;align-items:flex-start}
+.aym dd i{flex:none;width:16px;height:16px;border-radius:50%;margin-top:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.ayd{border-top:1px solid var(--hl)}
+.ayd:last-of-type{border-bottom:1px solid var(--hl)}
+.ayd summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--ink);padding:8px 28px 8px 0;position:relative}
+.ayd summary::-webkit-details-marker{display:none}
+.ayd summary span{display:block}.ayd summary small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}
+.ay .hint,.rcard.arc .hint{font-weight:400}
+.ayd summary::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:translateY(-70%) rotate(45deg)}
+.ayd[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+@media(prefers-reduced-motion:no-preference){.ayd summary::after{transition:transform .2s}.ayd[open] .ayb{animation:ayIn .24s ease-out}}
+@keyframes ayIn{from{opacity:0;transform:translateY(-4px)}}
+.ayd summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.ayb{padding:0 0 16px}
+.ayb h4{font-size:13px;color:var(--mute);font-weight:600;margin:12px 0 4px}
+.ay2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ay2 ul,.ayr{margin:0;padding:0;list-style:none}
+.ay2 li,.ayr li{position:relative;padding:4px 0 4px 16px;font-size:15px;line-height:1.45;color:var(--ink)}
+.ay2 li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.ay2 .sh li::before{background:none;box-shadow:inset 0 0 0 1.5px var(--mute)}
+.adv{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--sf)}
+.adv b{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.ayq{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.ayq li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:8px 12px;border-radius:10px;font-size:15px;line-height:1.45;color:var(--ink)}
+.ayq li.on{background:var(--sf);box-shadow:inset 0 0 0 1px var(--hl)}
+.ayq .ql{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:1px}
+.ayq em{display:block;font-style:normal;font-size:11px;color:var(--ink);font-weight:600}
+.ayr{counter-reset:q}
+.ayr li{counter-increment:q;padding-left:24px}
+.ayr li::before{content:counter(q);position:absolute;left:0;top:4px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.aypm{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.aypm li{padding:8px 4px;border-radius:10px;text-align:center;background:var(--sf);color:var(--ink)}
+.aypm li.on{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.aypm small{display:block;font-size:11px;color:var(--mute)}
+.aypm b{display:block;font:var(--dw) calc(22px*var(--hs))/1.1 var(--fh);font-variant-numeric:tabular-nums}
+.aypm span{display:block;font-size:11px;line-height:1.2;color:var(--mute)}
+.ayp{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.ayp li{display:grid;grid-template-columns:1fr 44px;grid-template-areas:"t b" "x b";column-gap:12px;align-items:center;padding:8px 8px 8px 12px;border-radius:12px;background:var(--sf)}
+.ayp .pt{grid-area:t;font-size:12px;color:var(--mute)}
+.ayp .px{grid-area:x;font-size:15px;line-height:1.35;color:var(--ink)}
+.ayp .pb{grid-area:b;width:44px;height:44px;border-radius:10px;background:var(--main);color:var(--onm);font-size:22px;line-height:1;display:grid;place-items:center}
+.ayp .pd{grid-area:b;font-size:11px;color:var(--mute);text-align:center;line-height:1.2}
+.ayn{font-size:13px;line-height:1.45;color:var(--mute);margin-top:16px}
+@media(min-width:720px){.aypm{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:440px){.ayh{gap:16px}.ayh .acard{width:104px;height:164px}.ayi h3{font-size:calc(24px*var(--hs))}.ay2{grid-template-columns:1fr}.aym{grid-template-columns:1fr}.ayq li{grid-template-columns:72px 1fr;gap:8px}}
 .arc>div{flex:1 1 200px}
-.arc h3{font:var(--dw) calc(24px*var(--hs))/1.15 var(--fh);margin:4px 0 8px}
 .arc .k{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .arc p{color:var(--ink)}
 .whl{width:100%;max-width:340px;display:block;margin:0 auto}
-.whl .g{fill:none;stroke:var(--line)}
-.whl .n{fill:color-mix(in srgb,var(--fill) 30%,transparent);stroke:var(--fill);stroke-width:2;stroke-linejoin:round}
-.whl .w{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round}
-.whl text{fill:var(--mute);font-size:11px;font-family:var(--fb)}
-.wlegend{display:flex;gap:16px;justify-content:center;font-size:13px;color:var(--mute);margin-top:4px}
-.wlegend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--fill)}
-.wlegend i.w{background:none;border-top:2px dashed var(--acc);height:0}
+[data-w]{--wn:var(--fill)}[data-w=calm]{--wn:#c8643a}
+.whl{max-width:420px;overflow:visible;-webkit-tap-highlight-color:transparent}
+.whl .bg{fill:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.whl .g{fill:none;stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-width:.8}
+.whl .n{fill:var(--wn)}
+.whl .w{fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round}
+.whl .sp{stroke:var(--card);stroke-width:2.5}
+.whl .bd{fill:color-mix(in srgb,var(--ink) 10%,var(--card))}
+.whl .lb{pointer-events:none;fill:var(--ink);font:600 13.5px var(--fb);letter-spacing:.01em}
+.whl [data-act]{cursor:pointer}
+.whl .on .bd{fill:var(--ink)}.whl .on .lb{fill:var(--card)}
+.whl .on .bg{fill:color-mix(in srgb,var(--ink) 12%,var(--card))}
+@media (hover:hover){.whl [data-act]:hover .bg{fill:color-mix(in srgb,var(--ink) 11%,var(--card))}}
+.wlegend{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:14px;color:var(--ink);margin-top:10px}
+.wlegend span{display:inline-flex;align-items:center;gap:8px}
+.wlegend i{width:14px;height:14px;border-radius:4px;background:var(--wn)}
+.wlegend i.w{width:18px;height:0;border-radius:0;background:none;border-top:4.5px solid var(--ink)}
 .rit{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 .rit[hidden]{display:none}
 .rsky{position:fixed;inset:0;pointer-events:none}
@@ -325,7 +398,36 @@ ul.list{list-style:none;margin:0;padding:0}
 .keep li:first-child{border-top:0}
 .keep .t{flex:1}.keep small{display:block;color:var(--mute);font-size:13px}
 .keep select{width:auto;flex:0 0 auto;max-width:42%;min-height:40px;padding:6px 8px;font-size:14px}
-.rcard{background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:var(--r);padding:16px;margin-top:16px}
+.rcard{background:var(--card);border-radius:var(--r);padding:16px;margin-top:16px;box-shadow:0 1px 2px rgb(0 0 0/.06),0 8px 24px -12px rgb(0 0 0/.25)}
+.rcard:has(#rWh){padding:14px 12px 8px}
+.wtip{text-align:center;font-size:14px;color:var(--mute);margin-top:4px}
+.wl{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.wl>li{border-bottom:1px solid var(--line)}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;align-items:center;gap:12px;width:100%;min-height:52px;padding:4px 4px;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-radius:10px}
+.wrow .nm{font-size:16px;font-weight:600}
+.wrow .vv{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.wrow .vv em{font-style:normal;color:var(--mute);font-weight:500;margin:0 3px}
+.mb{position:relative;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.mb i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--wn)}
+.mb b{position:absolute;top:-3px;width:3px;height:14px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.wl>li.op .wrow{padding-top:10px}
+.wed{padding:0 4px 14px}
+.wed label{display:block;margin-top:6px}
+.wed .lt{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.wed .lt b{font-size:22px;font-variant-numeric:tabular-nums}
+.wed .nx{margin-top:6px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:600;color:var(--ink);background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+.rng{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;padding:0;border:0;background:none;--c:var(--wn)}
+.rng::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c) var(--p),color-mix(in srgb,var(--ink) 12%,transparent) var(--p))}
+.rng::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c) var(--p),color-mix(in srgb,var(--ink) 12%,transparent) var(--p))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--c);border:4px solid var(--card);box-shadow:0 1px 4px rgb(0 0 0/.35)}
+.rng::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--c);border:4px solid var(--card);box-shadow:0 1px 4px rgb(0 0 0/.35)}
+.rng:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+.rng.w{--c:var(--ink)}
+.wgap{margin-top:14px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.wgap h3{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.wgap .gv{margin-top:6px;font-size:18px;font-weight:600;color:var(--ink)}
+.wgap p{margin-top:6px;color:var(--ink);line-height:1.45}
+.wgap .sm{font-size:14px;color:var(--mute)}
+.wgap .btn{margin-top:12px}
 .rcard h3{font-size:15px;color:var(--mute);font-weight:500}
 /* ---- quote, garden widget, day card, tip, road, garden page ---- */
 :root{--fn:var(--fh);--fns:1;--ib:var(--ink);--mb:var(--mute);--inbg:var(--bg);--shbg:var(--bg);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .18 .5 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -518,12 +620,13 @@ ru:{
  r0_t:'Открой свой 2027',r0_p:'Шесть коротких шагов, и год будет готов. Начнём с мира: он будет рядом весь год, поменять можно в настройках.',
  r1_t:'Как тебя зовут?',r1_name:'Имя',r1_birth:'Дата рождения',r1_h:'Дата нужна только для аркана года по матрице судьбы и хранится у тебя в браузере. Можно пропустить.',
  r2_t:'Аркан твоего 2027',r2_tap:'Нажми на карту, чтобы её открыть',r2_none:'Без даты рождения аркан не посчитать. Вернись на шаг назад или иди дальше.',r2_k:'Аркан {n} из 22',r2_py:'Число личного года {n}: {m}.',r2_how:'Как считается: день и месяц рождения плюс 2+0+2+7. Если вышло больше 22, складываем цифры.',
- r3_t:'Колесо баланса',r3_p:'Оцени каждую сферу от 1 до 10. Сначала как сейчас, потом как хочешь к декабрю.',r3_now:'Сейчас',r3_want:'Хочу к декабрю',
+ r3_t:'Колесо баланса',r3_p:'Оцени каждую сферу от 1 до 10: как она сейчас и какой ты хочешь её видеть к декабрю. Где разрыв больше, с того и стоит начать год.',w_tap:'Нажми на сферу на колесе или в списке, чтобы её оценить',w_nxt:'Дальше: {s}',w_gap:'Больше всего разрыв',w_gapv:'{s}: сейчас {a}, хочешь {b}',w_then:'Следом {s}, разница {n}',w_none:'Разрыва нет: ты довольна всеми сферами. Задача года в том, чтобы это сохранить.',w_ritH:'В конце ритуала я предложу привычку для этой сферы.',w_goal:'Сделать целью',w_gt:'{s}: с {a} до {b} к декабрю',r3_now:'Сейчас',r3_want:'Хочу к декабрю',
  r4_t:'Слово года и три мечты',r4_word:'Одно слово, каким будет 2027',r4_ph:'Например, смелость',r4_dream:'Мечта {n}',r4_dph:['Например, английский до B2','Например, накопить на поездку','Например, пробежать 10 км'],r4_gap:'Больше всего хочешь подтянуть: {s}.',
  words:['Смелость','Баланс','Рост','Свобода','Любовь','Фокус','Спокойствие'],
  r5_t:'Твой 2027 готов',r5_p:'Сними галочки с того, что не нужно. Всё можно поменять потом.',r5_goals:'Цели из мечт, с вехой на каждый квартал',r5_habs:'Привычки для сфер, которые хочешь подтянуть',r5_clear:'Убрать примеры и начать с чистого листа',r5_none:'Мечты не заполнены, поэтому целей пока нет. Можно вернуться назад.',
  ms_tpl:[[1,'Разложить на шаги и начать'],[3,'Первый заметный результат'],[6,'Половина пути'],[9,'Финишная прямая'],[12,'Сбылось']],
  sph:{health:'Здоровье',money:'Деньги',work:'Карьера',love:'Любовь',rest:'Отдых',growth:'Развитие',people:'Окружение',spirit:'Душа'},
+ wadv:{health:'Тело любит маленькие шаги. Начни со сна и воды, а не с рывка в спортзал.',money:'Сначала посмотри, куда уходят деньги. Месяц записей даст больше, чем строгий бюджет с первого дня.',work:'Выбери одно дело, которое двигает карьеру, и давай ему час в день без отвлечений.',love:'Близость растёт из внимания. Тёплое слово каждый день значит больше, чем большой жест раз в месяц.',rest:'Отдых тоже навык. Ставь его в календарь так же серьёзно, как работу.',growth:'Учёба держится на привычке, а не на вдохновении. 10 страниц в день складываются в дюжину книг за год.',people:'Окружение меняется с одного шага: напиши тому, с кем тебе хорошо, и позови встретиться.',spirit:'Душе нужна тишина. Пять минут в день без экрана, чтобы услышать себя.'},
  hsug:{health:'Вода 2 литра',money:'Записывать расходы',work:'Час глубокой работы',love:'Тёплое сообщение близкому',rest:'Без телефона за час до сна',growth:'10 страниц книги',people:'Написать другу',spirit:'5 минут тишины'},
  arc:[['Маг','Год начинаний: всё, что запустишь, наберёт силу. Действуй первой.'],['Жрица','Год интуиции и тишины: слушай себя, учись и не спеши всё рассказывать.'],['Императрица','Год роста и изобилия: красота, тело, творчество и забота дают плоды.'],['Император','Год опоры: порядок, деньги, свои правила и границы.'],['Иерофант','Год учителя: учёба, наставники и знание, которым делишься.'],['Влюблённые','Год выбора сердцем: отношения, союзы и решения по любви.'],['Колесница','Год движения: цели, поездки, скорость и победа воли.'],['Справедливость','Год равновесия: порядок в делах, честность и всё возвращается.'],['Отшельник','Год глубины: меньше шума, больше смысла.'],['Колесо Фортуны','Год удачи и поворотов: лови шансы и отпускай старое.'],['Сила','Год силы: спорт, выносливость и мягкость, которая побеждает напор.'],['Повешенный','Год нового взгляда: пауза, помощь другим и отказ от лишнего.'],['Перерождение','Год обновления: закрываешь старое и освобождаешь место новому.'],['Умеренность','Год гармонии: баланс, восстановление и спокойный ритм.'],['Дьявол','Год энергии и соблазнов: деньги и страсть, главное не потерять себя.'],['Башня','Год прорыва: рушится то, что держало, и строится настоящее.'],['Звезда','Год мечты и признания: творчество, вдохновение, тебя замечают.'],['Луна','Год чувств и снов: доверяй интуиции и проверяй факты.'],['Солнце','Год света: радость, успех, тепло и видимость.'],['Суд','Год семьи и корней: примирение и второй шанс.'],['Мир','Год масштаба: путешествия, новые горизонты и завершённые круги.'],['Шут','Год свободы: лёгкость, приключения и смелые эксперименты.']],
  py:['','новое начало','союз и терпение','творчество и общение','труд и фундамент','перемены и свобода','дом, семья и забота','учёба и поиск себя','деньги, сила и результат','завершение и отпускание'],
@@ -592,12 +695,13 @@ uz:{
  r0_t:'2027-yilingizni oching',r0_p:'Oltita qisqa qadam va yil tayyor. Dunyodan boshlaymiz: u butun yil yoningizda boʻladi, sozlamalarda almashtirish mumkin.',
  r1_t:'Ismingiz nima?',r1_name:'Ism',r1_birth:'Tugʻilgan sana',r1_h:'Sana faqat taqdir matritsasi boʻyicha yil arkani uchun kerak va brauzeringizda saqlanadi. Oʻtkazib yuborish mumkin.',
  r2_t:'2027-yil arkaningiz',r2_tap:'Ochish uchun kartani bosing',r2_none:'Tugʻilgan sanasiz arkanni hisoblab boʻlmaydi. Bir qadam orqaga qayting yoki davom eting.',r2_k:'22 tadan {n}-arkan',r2_py:'Shaxsiy yil raqami {n}: {m}.',r2_how:'Qanday hisoblanadi: tugʻilgan kun va oy, ustiga 2+0+2+7. 22 dan oshsa, raqamlari qoʻshiladi.',
- r3_t:'Muvozanat gʻildiragi',r3_p:'Har bir sohani 1 dan 10 gacha baholang. Avval hozirgi holat, keyin dekabrgacha qanday boʻlishini xohlaysiz.',r3_now:'Hozir',r3_want:'Dekabrgacha xohlayman',
+ r3_t:'Muvozanat gʻildiragi',r3_p:'Har bir sohani 1 dan 10 gacha baholang: hozir qanday va dekabrgacha qanday boʻlishini xohlaysiz. Farq qayerda kattaroq boʻlsa, yilni shundan boshlash kerak.',w_tap:'Baholash uchun gʻildirakdagi yoki roʻyxatdagi sohaga bosing',w_nxt:'Keyingisi: {s}',w_gap:'Farq eng katta',w_gapv:'{s}: hozir {a}, xohlaysiz {b}',w_then:'Keyin {s}, farq {n}',w_none:'Farq yoʻq: barcha sohalardan mamnunsiz. Yilning vazifasi shuni saqlab qolish.',w_ritH:'Marosim oxirida shu soha uchun odat taklif qilaman.',w_goal:'Maqsad qilish',w_gt:'{s}: dekabrgacha {a} dan {b} ga',r3_now:'Hozir',r3_want:'Dekabrgacha xohlayman',
  r4_t:'Yil soʻzi va uchta orzu',r4_word:'2027 qanday boʻladi, bitta soʻz bilan',r4_ph:'Masalan, jasorat',r4_dream:'{n}-orzu',r4_dph:['Masalan, ingliz tili B2','Masalan, sayohatga pul yigʻish','Masalan, 10 km yugurish'],r4_gap:'Eng koʻp yaxshilamoqchi boʻlganingiz: {s}.',
  words:['Jasorat','Muvozanat','Oʻsish','Erkinlik','Muhabbat','Diqqat','Xotirjamlik'],
  r5_t:'2027-yilingiz tayyor',r5_p:'Keraksizlaridan belgini olib tashlang. Hammasini keyin oʻzgartirish mumkin.',r5_goals:'Orzulardan maqsadlar, har chorakka bittadan bosqich',r5_habs:'Yaxshilamoqchi boʻlgan sohalar uchun odatlar',r5_clear:'Namunalarni olib tashlab, toza varaqdan boshlash',r5_none:'Orzular yozilmagan, shuning uchun hozircha maqsad yoʻq. Orqaga qaytish mumkin.',
  ms_tpl:[[1,'Qadamlarga boʻlish va boshlash'],[3,'Birinchi sezilarli natija'],[6,'Yoʻlning yarmi'],[9,'Marraga yaqin'],[12,'Roʻyobga chiqdi']],
  sph:{health:'Salomatlik',money:'Pul',work:'Karyera',love:'Muhabbat',rest:'Dam olish',growth:'Rivojlanish',people:'Doʻstlar',spirit:'Ruh'},
+ wadv:{health:'Tana kichik qadamlarni yaxshi koʻradi. Sport zalga shoshilmasdan, uyqu va suvdan boshlang.',money:'Avval pul qayerga ketayotganini koʻring. Bir oy yozib borish birinchi kundan qatʼiy byudjetdan koʻra koʻproq foyda beradi.',work:'Karyerani oldinga siljitadigan bitta ishni tanlang va unga har kuni chalgʻimasdan bir soat bering.',love:'Yaqinlik eʼtibordan oʻsadi. Har kungi iliq soʻz oyda bir marta qilingan katta ishdan qimmatroq.',rest:'Dam olish ham koʻnikma. Uni ish kabi jiddiy kalendarga qoʻying.',growth:'Oʻqish ilhomga emas, odatga tayanadi. Kuniga 10 bet bir yilda oʻnlab kitobga aylanadi.',people:'Atrofingiz bitta qadamdan oʻzgaradi: oʻzingizga yoqadigan odamga yozing va uchrashishga chaqiring.',spirit:'Ruhga sukunat kerak. Oʻzingizni eshitish uchun kuniga besh daqiqa ekransiz.'},
  hsug:{health:'2 litr suv',money:'Xarajatlarni yozish',work:'Bir soat chuqur ish',love:'Yaqiningizga iliq xabar',rest:'Uyqudan bir soat oldin telefonsiz',growth:'Kitobdan 10 bet',people:'Doʻstga yozish',spirit:'5 daqiqa sukunat'},
  arc:[['Sehrgar','Boshlanishlar yili: nimani boshlasangiz, kuch oladi. Birinchi boʻlib harakat qiling.'],['Kohina','Ichki ovoz va sukunat yili: oʻzingizni tinglang, oʻrganing, hammasini aytishga shoshilmang.'],['Malika','Oʻsish va farovonlik yili: goʻzallik, tana, ijod va gʻamxoʻrlik meva beradi.'],['Hukmdor','Tayanch yili: tartib, pul, oʻz qoidalaringiz va chegaralaringiz.'],['Ustoz','Ustoz yili: oʻqish, murabbiylar va ulashiladigan bilim.'],['Oshiqlar','Yurak bilan tanlash yili: munosabatlar, ittifoqlar va sevgi bilan qarorlar.'],['Jang aravasi','Harakat yili: maqsadlar, safarlar, tezlik va iroda gʻalabasi.'],['Adolat','Muvozanat yili: ishlarda tartib, halollik, hammasi qaytib keladi.'],['Zohid','Chuqurlik yili: kamroq shovqin, koʻproq maʼno.'],['Taqdir gʻildiragi','Omad va burilishlar yili: imkoniyatlarni tuting, eskisini qoʻyib yuboring.'],['Kuch','Kuch yili: sport, chidamlilik va bosimni yengadigan yumshoqlik.'],['Osilgan odam','Yangi nigoh yili: toʻxtam, boshqalarga yordam va ortiqchadan voz kechish.'],['Yangilanish','Yangilanish yili: eskisini yopasiz, yangisiga joy ochasiz.'],['Moʻtadillik','Uygʻunlik yili: muvozanat, tiklanish va sokin ritm.'],['Iblis','Energiya va vasvasa yili: pul va ehtiros, asosiysi oʻzingizni yoʻqotmaslik.'],['Minora','Yorib oʻtish yili: ushlab turgan narsa qulaydi, haqiqiysi quriladi.'],['Yulduz','Orzu va eʼtirof yili: ijod, ilhom, sizni payqashadi.'],['Oy','Hislar va tushlar yili: ichki ovozga ishoning, faktlarni tekshiring.'],['Quyosh','Yorugʻlik yili: quvonch, muvaffaqiyat, iliqlik va koʻrinish.'],['Hukm','Oila va ildizlar yili: yarashuv va ikkinchi imkoniyat.'],['Dunyo','Koʻlam yili: sayohatlar, yangi ufqlar va yakunlangan doiralar.'],['Masxaraboz','Erkinlik yili: yengillik, sarguzashtlar va jasur tajribalar.']],
  py:['','yangi boshlanish','hamkorlik va sabr','ijod va muloqot','mehnat va poydevor','oʻzgarish va erkinlik','uy, oila va gʻamxoʻrlik','oʻqish va oʻzini izlash','pul, kuch va natija','yakunlash va qoʻyib yuborish'],
@@ -1060,21 +1164,69 @@ function arcCard(n,flip){const A=D().arc[n-1];let back='';const r=WH.rng(5);for(
 <svg class="bk" viewBox="0 0 150 236" aria-hidden="true"><rect class="bk" x=".6" y=".6" width="148.8" height="234.8" rx="13"/><rect class="ln" x="8" y="8" width="134" height="220" rx="9"/>${back}${sigil(22,75,118,34)}</svg>
 <svg class="fr" viewBox="0 0 150 236" aria-hidden="true"><rect class="fc" x=".6" y=".6" width="148.8" height="234.8" rx="13"/><rect class="ln" x="8" y="8" width="134" height="220" rx="9"/><text class="tx" x="75" y="38" font-size="20">${roman(n)}</text>${sigil(n,75,116,36)}<text class="tx" x="75" y="200" font-size="${A[0].length>13?11:A[0].length>9?12.5:15}">${esc(A[0])}</text><text class="tm" x="75" y="216" font-size="9">2027</text></svg></span></button>`}
 
+/* ===== arcana details: texts live in arc/<lang>.js and load on demand ===== */
+function arcX(){const L=LANG;if(self.ARC&&self.ARC[L])return self.ARC[L];
+  if(L==='ru'&&!arcX.ld){arcX.ld=1;const sc=document.createElement('script');sc.src='arc/ru.js';sc.async=true;sc.onload=()=>{if(R.open)ritRender();else render()};sc.onerror=()=>{arcX.ld=0};document.head.appendChild(sc)}
+  return null}
+const pyRed=n=>{while(n>9)n=dsum(n);return n};
+const hasTitle=(arr,x)=>arr.some(y=>y.title.trim().toLowerCase()===x.toLowerCase());
+function arcFull(a){const M=D(),X=arcX(),A=M.arc[a.n-1];
+  if(!X)return `<div class="arc">${arcCard(a.n,!V.arcBack)}<div><p class="k">${esc(t('r2_k',{n:a.n}))}</p><h3>${esc(A[0])}</h3><p>${esc(A[1])}</p><p class="hint">${esc(t('r2_py',{n:a.p,m:M.py[a.p]}))}</p></div></div><p class="ayn">${esc(t('r2_how'))}</p>`;
+  const x=X.a[a.n-1],p=X.p[a.p],u=X.ui,now=new Date(),inY=now.getFullYear()===YEAR,qn=inY?Math.floor(now.getMonth()/3):-1,mn=inY?now.getMonth():-1;
+  const li=l=>l.map(y=>`<li>${esc(y)}</li>`).join('');
+  const quarters=x.q.map((y,i)=>`<li${i===qn?' class="on"':''}><span class="ql">${esc(u.qn[i])}${i===qn?`<em>${esc(u.now)}</em>`:''}</span><span>${esc(y)}</span></li>`).join('');
+  const months=M.months.map((m,i)=>{const n=pyRed(a.p+i+1);return `<li${i===mn?' class="on"':''}><small>${esc(m.slice(0,3).toLowerCase())}</small><b>${n}</b><span>${esc(X.pm[n])}</span></li>`}).join('');
+  const plan=x.h.map(([c,ti],i)=>{const has=hasTitle(S.habits,ti);return `<li><span class="pt">${esc(u.hab)}</span><span class="px">${esc(ti)}</span>${has?`<span class="pd">${esc(u.added)}</span>`:`<button type="button" class="pb" data-act="arcHab" data-i="${i}" aria-label="${esc(u.hab+': '+ti)}">+</button>`}</li>`}).join('')+
+    (()=>{const[c,ti]=x.g,has=hasTitle(S.goals,ti);return `<li><span class="pt">${esc(u.goal)}</span><span class="px">${esc(ti)}</span>${has?`<span class="pd">${esc(u.added)}</span>`:`<button type="button" class="pb" data-act="arcGoal" aria-label="${esc(u.goal+': '+ti)}">+</button>`}</li>`})();
+  const sec=(id,title,body,open)=>`<details class="ayd" data-k="${id}"${(V.arcOpen&&id in V.arcOpen?V.arcOpen[id]:open)?' open':''}><summary>${title}</summary><div class="ayb">${body}</div></details>`;
+  return `<div class="ay"><div class="ayh">${arcCard(a.n,!V.arcBack)}<div class="ayi"><p class="k">${esc(t('r2_k',{n:a.n}))}</p><h3>${esc(A[0])}</h3><p class="ayt">${esc(x.t)}</p><p class="ayk">${x.kw.map(esc).join(' · ')}</p></div></div>
+  <figure class="aff"><blockquote>${esc(x.af)}</blockquote><figcaption>${esc(u.aff)}</figcaption></figure>
+  <h4 class="ayl">${esc(u.energy)}</h4><p class="aye">${esc(x.e)}</p>
+  <dl class="aym"><div><dt>${esc(u.color)}</dt><dd><i style="background:${x.c[1]}" aria-hidden="true"></i>${esc(x.c[0])}</dd></div><div><dt>${esc(u.symbol)}</dt><dd>${esc(x.sym)}</dd></div></dl>
+  ${sec('ls',esc(u.light)+' · '+esc(u.shadow).toLowerCase(),`<div class="ay2"><div><h4>${esc(u.light)}</h4><ul class="ls">${li(x.s)}</ul></div><div><h4>${esc(u.shadow)}</h4><ul class="sh">${li(x.sh)}</ul></div></div><p class="adv"><b>${esc(u.watch)}</b>${esc(x.adv)}</p>`)}
+  ${sec('q',esc(u.quarters),`<ol class="ayq">${quarters}</ol>`)}
+  ${sec('py',`<span>${esc(u.py.replace('{n}',a.p))}<small>${esc(p.t)}</small></span>`,`<p>${esc(p.e)}</p><p class="adv">${esc(p.tip)}</p><h4>${esc(u.months)}</h4><p class="hint">${esc(u.months_h)}</p><ol class="aypm">${months}</ol>`)}
+  ${sec('r',esc(u.ask),`<ol class="ayr">${li(x.r)}</ol>`)}
+  ${sec('p',esc(u.plan),`<p class="hint">${esc(u.plan_h)}</p><ul class="ayp">${plan}</ul>`)}
+  <p class="ayn">${esc(u.note)} ${esc(t('r2_how'))}</p></div>`}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('ayd')){(V.arcOpen||(V.arcOpen={}))[d.dataset.k]=d.open}},true);
+function arcAddHab(i){const y=S.year||{},a=arcana(y.birth),X=arcX();if(!a||!X)return;const[c,ti]=X.a[a.n-1].h[i]||[];if(!ti||hasTitle(S.habits,ti))return;
+  const cat=S.cats.some(k=>k.id===c)?c:(S.cats.find(k=>k.id==='life')||S.cats[0]||{}).id;
+  commit(['habits'],()=>S.habits.push({id:uid(),title:ti,cat,log:{},created:todayK()}),'t_hab_add')}
+function arcAddGoal(){const y=S.year||{},a=arcana(y.birth),X=arcX();if(!a||!X)return;const[c,ti]=X.a[a.n-1].g;
+  goalSheet(null,{title:ti,cat:S.cats.some(k=>k.id===c)?c:(S.cats.find(k=>k.id==='life')||S.cats[0]||{}).id})}
+
 /* ================= wheel of balance ================= */
 const SPH=['health','money','work','love','rest','growth','people','spirit'];
 const SPH_CAT={health:'health',money:'money',work:'work',growth:'study'};
-function wheelSVG(wh){const c=150,cy=124,Rr=88,f=WH.f,pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/4,r=Rr*v/10;return[c+r*Math.cos(a),cy+r*Math.sin(a)]};
-  let g='';for(let k=1;k<=5;k++)g+=`<circle class="g" cx="${c}" cy="${cy}" r="${Rr*k/5}"/>`;
-  SPH.forEach((s,i)=>{const[x,y]=pt(i,10);g+=`<path class="g" d="M${c} ${cy}L${f(x)} ${f(y)}"/>`;const[lx,ly]=pt(i,11.7);const an=Math.abs(lx-c)<4?'middle':lx>c?'start':'end';g+=`<text x="${f(lx)}" y="${f(ly+4)}" text-anchor="${an}">${esc(D().sph[s])}</text>`});
-  const poly=(j,cl)=>`<polygon class="${cl}" points="${SPH.map((s,i)=>pt(i,(wh[s]||[5,8])[j]).map(f).join(',')).join(' ')}"/>`;
-  return `<svg class="whl" viewBox="-34 0 368 250" role="img" aria-label="${esc(t('y_wheel'))}">${g}${poly(0,'n')}${poly(1,'w')}</svg><p class="wlegend"><span><i></i>${esc(t('r3_now'))}</span><span><i class="w"></i>${esc(t('r3_want'))}</span></p>`}
+function wheelSVG(wh){const live=R.open&&R.step===3,sel=live?R.d.ws:null,M=D(),c=150,R0=104,R1=140,f=WH.f,
+  P=(a,r)=>{const t=a*Math.PI/180;return f(c+r*Math.cos(t))+' '+f(c+r*Math.sin(t))},
+  arc=(r,a0,a1,sw)=>`A${r} ${r} 0 0 ${sw} ${P(a1,r)}`,
+  sec=(r0,r1,a0,a1)=>r0?`M${P(a0,r0)}L${P(a0,r1)}${arc(r1,a0,a1,1)}L${P(a1,r0)}${arc(r0,a1,a0,0)}Z`:`M${c} ${c}L${P(a0,r1)}${arc(r1,a0,a1,1)}Z`;
+  let g='',d='';
+  SPH.forEach((s,i)=>{const m=-90+i*45,a0=m-22.5,a1=m+22.5,[nw,wt]=wh[s]||[5,8],rn=R0*nw/10,rw=R0*wt/10,low=i>=3&&i<=5;
+    let rings='';for(let k=2;k<10;k+=2)rings+=`<path class="g" d="M${P(a0,R0*k/10)}${arc(R0*k/10,a0,a1,1)}"/>`;
+    const tr=low?128:117;d+=`<path id="${live?'wq':'wp'}${i}" d="${low?`M${P(a1-1,tr)}${arc(tr,a1-1,a0+1,0)}`:`M${P(a0+1,tr)}${arc(tr,a0+1,a1-1,1)}`}"/>`;
+    g+=`<g${s===sel?' class="on"':''}${live?` data-act="whSel" data-k="${s}"`:''}><path class="bg" d="${sec(0,R0,a0,a1)}"/>${rings}<path class="n" d="${sec(0,rn,a0,a1)}"/><path class="w" d="M${P(a0+5,rw)}${arc(rw,a0+5,a1-5,1)}"/><path class="bd" d="${sec(R0+3,R1,a0,a1)}"/><text class="lb" text-anchor="middle"><textPath href="#${live?'wq':'wp'}${i}" startOffset="50%">${esc(M.sph[s])}</textPath></text></g>`});
+  for(let i=0;i<8;i++)g+=`<path class="sp" d="M${c} ${c}L${P(-112.5+i*45,R1)}"/>`;
+  const sum=SPH.map(s=>`${M.sph[s]} ${(wh[s]||[5,8])[0]} / ${(wh[s]||[5,8])[1]}`).join(', ');
+  return `<svg class="whl" viewBox="6 6 288 288" role="img" aria-label="${esc(t('y_wheel')+': '+sum)}"><defs>${d}</defs>${g}</svg><p class="wlegend"><span><i></i>${esc(t('r3_now'))}</span><span><i class="w"></i>${esc(t('r3_want'))}</span></p>${live?`<p class="wtip">${esc(t('w_tap'))}</p>`:wGap(wh,false)}`}
+function wGap(wh,live){const M=D(),gs=SPH.map(s=>[s,...(wh[s]||[5,8])]).map(x=>[...x,x[2]-x[1]]).filter(x=>x[3]>0).sort((a,b)=>b[3]-a[3]);
+  if(!gs.length)return `<div class="wgap"${live?' id="rGap" aria-live="polite"':''}><h3>${esc(t('w_gap'))}</h3><p>${esc(t('w_none'))}</p></div>`;
+  const[s,a,b]=gs[0],nx=gs[1];
+  return `<div class="wgap"${live?' id="rGap" aria-live="polite"':''}><h3>${esc(t('w_gap'))}</h3><p class="gv">${esc(t('w_gapv',{s:M.sph[s],a,b}))}</p><p>${esc(M.wadv[s])}</p>${nx?`<p class="sm">${esc(t('w_then',{s:M.sph[nx[0]],n:nx[3]}))}</p>`:''}${live?`<p class="sm">${esc(t('w_ritH'))}</p>`:`<button type="button" class="btn" data-act="whGoal" data-k="${s}">${esc(t('w_goal'))}</button>`}</div>`}
+function wRow(s){const M=D(),[a,b]=R.d.wheel[s],op=R.d.ws===s,i=SPH.indexOf(s),nx=SPH[(i+1)%8];
+  return `<li class="${op?'op':''}" id="wr_${s}"><button type="button" class="wrow" data-act="whSel" data-k="${s}" aria-expanded="${op}"><span class="nm">${esc(M.sph[s])}</span><span class="mb" aria-hidden="true"><i style="width:${a*10}%"></i><b style="left:${b*10}%"></b></span><span class="vv" id="wv_${s}">${a}<em>→</em>${b}</span></button>${op?`<div class="wed">
+   <label><span class="lt"><span>${esc(t('r3_now'))}</span><b id="rv0">${a}</b></span><input class="rng" type="range" min="1" max="10" step="1" value="${a}" style="--p:${(a-1)/9*100}%" data-rc="wheel" data-k="${s}" data-j="0" aria-label="${esc(M.sph[s]+', '+t('r3_now'))}"></label>
+   <label><span class="lt"><span>${esc(t('r3_want'))}</span><b id="rv1">${b}</b></span><input class="rng w" type="range" min="1" max="10" step="1" value="${b}" style="--p:${(b-1)/9*100}%" data-rc="wheel" data-k="${s}" data-j="1" aria-label="${esc(M.sph[s]+', '+t('r3_want'))}"></label>
+   <button type="button" class="nx" data-act="whSel" data-k="${nx}">${esc(t('w_nxt',{s:M.sph[nx]}))} →</button></div>`:''}</li>`}
 const gapSph=wh=>SPH.map(s=>[s,((wh[s]||[5,8])[1])-((wh[s]||[5,8])[0])]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 
 /* ================= ritual «Открыть 2027» ================= */
 const R={open:false,step:0,d:null,ret:null};
 function ritual(step){
   const y=S.year||{};
-  R.d={name:S.prefs.name||'',birth:y.birth||'',wheel:JSON.parse(JSON.stringify(y.wheel||{})),word:y.word||'',dreams:(y.dreams||[]).concat(['','','']).slice(0,3),dcat:{},mode:'now',off:{},clear:!!S.meta.sample,flip:false};
+  R.d={name:S.prefs.name||'',birth:y.birth||'',wheel:JSON.parse(JSON.stringify(y.wheel||{})),word:y.word||'',dreams:(y.dreams||[]).concat(['','','']).slice(0,3),dcat:{},mode:'now',ws:'health',off:{},clear:!!S.meta.sample,flip:false};
   SPH.forEach(k=>{if(!Array.isArray(R.d.wheel[k]))R.d.wheel[k]=[5,8]});
   R.open=true;R.step=step||0;R.ret=document.activeElement;
   if(!y.seen){S.year.seen=1;S.stamp.year=Date.now();dirty.add('year');persist()}
@@ -1091,10 +1243,9 @@ function ritRender(){
   const d=R.d,st=R.step,M=D(),a=arcana(d.birth);let body='',next=t('r_next');
   if(st===0)body=`<h2 id="ritT" tabindex="-1">${esc(t('r0_t'))}</h2><p>${esc(t('r0_p'))}</p>${wBtns('rWorld')}`;
   else if(st===1)body=`<h2 id="ritT" tabindex="-1">${esc(t('r1_t'))}</h2>${field(t('r1_name'),`<input id="rName" data-rc="name" value="${esc(d.name)}" autocomplete="given-name" maxlength="40">`)}${field(t('r1_birth'),`<input id="rBirth" type="date" data-rc="birth" value="${esc(d.birth)}" min="1920-01-01" max="${YEAR}-12-31">`)}<p class="hint" style="color:var(--ink);opacity:.8">${esc(t('r1_h'))}</p>`;
-  else if(st===2)body=`<h2 id="ritT" tabindex="-1">${esc(t('r2_t'))}</h2>`+(a?`<div class="rcard arc" style="margin-top:20px">${arcCard(a.n,d.flip)}<div aria-live="polite">${d.flip?`<p class="k">${esc(t('r2_k',{n:a.n}))}</p><h3>${esc(M.arc[a.n-1][0])}</h3><p>${esc(M.arc[a.n-1][1])}</p><p class="hint">${esc(t('r2_py',{n:a.p,m:M.py[a.p]}))}</p>`:`<p class="hint">${esc(t('r2_tap'))}</p>`}</div></div><p class="hint" style="margin-top:12px">${esc(t('r2_how'))}</p>`:`<p>${esc(t('r2_none'))}</p><div class="acts"><button type="button" class="btn ghost" data-act="rBack">${esc(t('r_back'))}</button></div>`);
+  else if(st===2)body=`<h2 id="ritT" tabindex="-1">${esc(t('r2_t'))}</h2>`+(a?`<div class="rcard arc" style="margin-top:20px">${arcCard(a.n,d.flip)}<div aria-live="polite">${d.flip?(X=>`<p class="k">${esc(t('r2_k',{n:a.n}))}</p><h3>${esc(M.arc[a.n-1][0])}</h3>`+(X?`<p class="ayt">${esc(X.a[a.n-1].t)}</p><p>${esc(X.a[a.n-1].e)}</p><figure class="aff"><blockquote>${esc(X.a[a.n-1].af)}</blockquote></figure><p class="hint">${esc(X.ui.py.replace('{n}',a.p))}: ${esc(X.p[a.p].t.toLowerCase())}. ${esc(X.p[a.p].tip)}</p><p class="hint">${esc(X.ui.later)}</p>`:`<p>${esc(M.arc[a.n-1][1])}</p><p class="hint">${esc(t('r2_py',{n:a.p,m:M.py[a.p]}))}</p>`))(arcX()):`<p class="hint">${esc(t('r2_tap'))}</p>`}</div><p class="ayn">${esc(t('r2_how'))}</p></div>`:`<p>${esc(t('r2_none'))}</p><div class="acts"><button type="button" class="btn ghost" data-act="rBack">${esc(t('r_back'))}</button></div>`);
   else if(st===3){const j=d.mode==='now'?0:1;body=`<h2 id="ritT" tabindex="-1">${esc(t('r3_t'))}</h2><p>${esc(t('r3_p'))}</p><div class="rcard"><div id="rWh">${wheelSVG(d.wheel)}</div>
-   <div class="seg" role="group">${['now','want'].map(m=>`<button type="button" class="${d.mode===m?'on':''}" data-act="rMode" data-m="${m}" aria-pressed="${d.mode===m}">${esc(t('r3_'+m))}</button>`).join('')}</div>
-   ${SPH.map(s=>`<label class="sl"><span>${esc(M.sph[s])}</span><b id="rv_${s}">${d.wheel[s][j]}</b><input type="range" min="1" max="10" step="1" value="${d.wheel[s][j]}" data-rc="wheel" data-k="${s}" aria-label="${esc(M.sph[s])}"></label>`).join('')}</div>`}
+   <ul class="wl">${SPH.map(wRow).join('')}</ul>${wGap(d.wheel,true)}</div>`}
   else if(st===4){const gs=gapSph(d.wheel).slice(0,2).map(s=>M.sph[s].toLowerCase());body=`<h2 id="ritT" tabindex="-1">${esc(t('r4_t'))}</h2>${field(t('r4_word'),`<input id="rWord" data-rc="word" value="${esc(d.word)}" placeholder="${esc(t('r4_ph'))}" maxlength="24" autocomplete="off">`)}
    <div class="sugg">${M.words.map(w=>`<button type="button" data-act="rWordS" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div>
    ${gs.length?`<p class="hint" style="margin-top:20px;color:var(--ink)">${esc(t('r4_gap',{s:gs.join(', ')}))}</p>`:''}
@@ -1360,8 +1511,8 @@ function vYear(){
       <div class="months" role="img" aria-label="${esc(t('year_aria',{a:lit,b:past}))}">${cards}</div>
       <div class="ylegend"><span>${sw(0)}${esc(t('y_l0'))}</span><span>${sw(1)}${esc(t('y_l1'))}</span><span>${sw(2)}${esc(t('y_l2'))}</span><span>${sw(3)}${esc(t('y_l3'))}</span><span style="margin-left:auto">${esc(t('y_lit',{a:lit,b:past}))}</span></div>
     </section>
+    <section class="card arcs"><h2>${esc(t('y_arc'))}</h2>${a?arcFull(a):`<p class="empty">${esc(y.done?t('y_noarc'):t('y_none'))}</p>`}</section>
     <div class="grid g2">
-      <section class="card"><h2>${esc(t('y_arc'))}</h2>${a?`<div class="arc">${arcCard(a.n,!V.arcBack)}<div><p class="k">${esc(t('r2_k',{n:a.n}))}</p><h3>${esc(M.arc[a.n-1][0])}</h3><p>${esc(M.arc[a.n-1][1])}</p><p class="hint">${esc(t('r2_py',{n:a.p,m:M.py[a.p]}))}</p></div></div>`:`<p class="empty">${esc(y.done?t('y_noarc'):t('y_none'))}</p>`}</section>
       <section class="card"><h2>${esc(t('y_wheel'))}</h2>${y.wheel?wheelSVG(y.wheel)+`<div class="acts"><button type="button" class="btn ghost" data-act="ritual" data-s="3">${esc(t('y_wheel_b'))}</button></div>`:`<p class="empty">${esc(t('y_none'))}</p>`}</section>
       ${dreams.length?`<section class="card"><h2>${esc(t('y_dreams'))}</h2><ul class="list">${dreams.map(x=>{const g=S.goals.find(g=>g.title.trim().toLowerCase()===x.toLowerCase());return `<li class="it"><div class="t">${esc(x)}${g?`<div class="pbar"><i style="width:${gProg(g)*100}%"></i></div>`:''}</div>${g?`<span class="tag">${Math.round(gProg(g)*100)}%</span>`:''}</li>`}).join('')}</ul></section>`:''}
     </div>
@@ -1563,8 +1714,12 @@ document.addEventListener('click',e=>{
     case 'rBack':ritGo(R.step-1);break;
     case 'rLater':ritClose();break;
     case 'rFinish':ritFinish();break;
+    case 'arcHab':arcAddHab(+b.dataset.i);break;
+    case 'arcGoal':arcAddGoal();break;
     case 'rFlip':if(R.open){R.d.flip=!R.d.flip;ritRender()}else{V.arcBack=!V.arcBack;render()}break;
     case 'rMode':R.d.mode=b.dataset.m;ritRender();break;
+    case 'whSel':{const k=b.dataset.k,fromSvg=!!b.closest('svg');R.d.ws=R.d.ws===k&&!fromSvg&&!b.classList.contains('nx')?null:k;const y=$('#rit').scrollTop;ritRender();$('#rit').scrollTop=y;const r=$('#wr_'+k);if(r){if(fromSvg||b.classList.contains('nx'))r.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const x=r.querySelector(fromSvg||b.classList.contains('nx')?'input':'.wrow');if(x)x.focus({preventScroll:true})}break}
+    case 'whGoal':{const k=b.dataset.k,w=(S.year.wheel||{})[k]||[5,8],c=SPH_CAT[k];goalSheet(null,{title:t('w_gt',{s:D().sph[k],a:w[0],b:w[1]}),cat:S.cats.some(x=>x.id===c)?c:(S.cats.find(x=>x.id==='life')||S.cats[0]||{}).id});break}
     case 'rWordS':R.d.word=b.dataset.v;{const i=$('#rWord');if(i)i.value=R.d.word}break;
     case 'rKeep':{const k=id;if(k==='clear')R.d.clear=!R.d.clear;else R.d.off[k]=!R.d.off[k];const y=$('#rit').scrollTop;ritRender();$('#rit').scrollTop=y;const x=$('#rin [data-act="rKeep"][data-id="'+k+'"]');if(x)x.focus();break}
     case 'install':if(deferredInstall){deferredInstall.prompt();deferredInstall=null}break;
@@ -1597,7 +1752,9 @@ document.addEventListener('keydown',e=>{if(R.open&&$('#sheet').hidden){if(e.key=
 document.addEventListener('input',e=>{const el=e.target,rc=el.dataset&&el.dataset.rc;if(!rc||!R.open)return;const d=R.d;
   if(rc==='name')d.name=el.value;else if(rc==='birth'){d.birth=el.value;d.flip=false}else if(rc==='word')d.word=el.value;
   else if(rc==='dream')d.dreams[+el.dataset.i]=el.value;else if(rc==='dcat')d.dcat[+el.dataset.i]=el.value;
-  else if(rc==='wheel'){const j=d.mode==='now'?0:1,v=+el.value;d.wheel[el.dataset.k][j]=v;const o=$('#rv_'+el.dataset.k);if(o)o.textContent=v;$('#rWh').innerHTML=wheelSVG(d.wheel)}});
+  else if(rc==='wheel'){const j=+el.dataset.j,k=el.dataset.k,v=+el.value,w=d.wheel[k];w[j]=v;el.style.setProperty('--p',(v-1)/9*100+'%');const o=$('#rv'+j);if(o)o.textContent=v;
+   const vv=$('#wv_'+k);if(vv){vv.innerHTML=`${w[0]}<em>→</em>${w[1]}`;const mb=vv.previousElementSibling;mb.firstChild.style.width=w[0]*10+'%';mb.lastChild.style.left=w[1]*10+'%'}
+   $('#rWh').innerHTML=wheelSVG(d.wheel);const gp=$('#rin #rGap');if(gp)gp.outerHTML=wGap(d.wheel,true)}});
 document.addEventListener('change',e=>{
   const el=e.target,ch=el.dataset&&el.dataset.ch;if(el.dataset&&el.dataset.rc==='dcat'&&R.open){R.d.dcat[+el.dataset.i]=el.value;return}if(!ch)return;
   if(ch==='wDate'){const s=$('#wDateT');if(s&&el.value)s.textContent=fmtDate(el.value);return}
