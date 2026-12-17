@@ -208,7 +208,11 @@ function allView(){const p=allPlanet();
   <div class="vbt"><button type="button" class="chip" data-act="bdExp">${ic('save')}${esc(T('Сохранить картинкой или PDF','Rasm yoki PDF qilib saqlash'))}</button></div></div></section>
   <div class="wrap">${p.items.length?canvasHTML(p,true):`<div class="card"><p class="empty">${esc(T('Пока ни на одной планете нет элементов.','Hozircha hech bir sayyorada element yoʻq.'))}</p></div>`}</div>`}
 
-function vBoardM(){fixBoard(St());const id=hashId();
+/* #board/pin/<id цели>: открыть цель на карте (из карточки цели). Если её там ещё нет, добавить на планету её желания или сферы. */
+function pinRoute(){const m=location.hash.match(/^#board\/pin\/([\w-]+)/);if(!m)return false;const g=St().goals.find(q=>q.id===m[1]);
+  let pid=g&&g.wish&&ps().some(p=>p.id===g.wish.p)?g.wish.p:null;if(g&&!pid){const hit=ps().find(p=>p.items.some(x=>x.g===g.id));pid=hit?hit.id:(PRE.find(pr=>pr.cat.includes(g.cat))||PRE[0]).k}
+  history.replaceState(null,'',g?'#board/'+pid:'#board');if(g)B.pin=g.id;return true}
+function vBoardM(){fixBoard(St());pinRoute();const id=hashId();
   if(id!==B.last){B.last=id;B.sel=[];B.crop='';B.multi=false}
   let html;
   if(!id)html=universe();
@@ -253,7 +257,8 @@ function fit(){const vp=$('#bdv'),st=$('#bds');if(!vp||!st)return;const vw=vp.cl
 function sizeStage(){const st=$('#bds');if(!st)return;let mb=0;st.querySelectorAll('.vi').forEach(el=>{mb=Math.max(mb,el.offsetTop+el.offsetHeight)});const H=Math.round(Math.max(PH,mb+260));B.H[hashId()]=H;st.style.height=H+'px'}
 function after(){if(view()!=='board')return;const id=hashId();
   if(!id){drawOrbit();return}
-  if(!$('#bds'))return;sizeStage();const first=!zs();if(first){fit();const vp=$('#bdv').getBoundingClientRect(),nav=$('#nav'),nr=nav&&nav.getBoundingClientRect(),bottom=nr&&nr.top>innerHeight/2?nr.top:innerHeight,bar=($('.bdbar')||$('#bdv')).getBoundingClientRect(),hd=$('header');
+  if(!$('#bds'))return;if(B.pin){const gid=B.pin;B.pin='';const ex=items().find(x=>x.g===gid);if(ex){select([ex.id])}else{const g=St().goals.find(q=>q.id===gid);if(g){Promise.resolve().then(()=>{if(g.im)add([place({k:'img',im:g.im,ar:1,w:.34,f:'pol',cap:g.title,g:g.id},1.3)]);else add([place({k:'txt',t:'◎ '+g.title,st:'sticky',c:'#f9da8c',fz:40,g:g.id},.2)])})}}}
+  sizeStage();const first=!zs();if(first){fit();const vp=$('#bdv').getBoundingClientRect(),nav=$('#nav'),nr=nav&&nav.getBoundingClientRect(),bottom=nr&&nr.top>innerHeight/2?nr.top:innerHeight,bar=($('.bdbar')||$('#bdv')).getBoundingClientRect(),hd=$('header');
     const need=vp.bottom-(bottom-8),maxUp=bar.top-((hd&&hd.getBoundingClientRect().bottom)||0)-6;if(need>0)window.scrollBy(0,Math.min(need,maxUp))}else{clampPan();applyT()}B.fresh=''}
 function drawOrbit(){const g=$('.ugrid'),sv=$('.uvl');if(!g||!sv)return;const R=g.getBoundingClientRect(),pts=[...g.querySelectorAll('.pl svg')].map(s=>{const r=s.getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2]});
   if(pts.length<2)return;let d=`M${pts[0][0].toFixed(0)} ${pts[0][1].toFixed(0)}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=` Q${((a+c)/2+(i%2?30:-30)).toFixed(0)} ${((b+e)/2).toFixed(0)} ${c.toFixed(0)} ${e.toFixed(0)}`}
