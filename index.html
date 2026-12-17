@@ -505,24 +505,6 @@ a.chip{text-decoration:none;min-height:44px}span.chip{min-height:44px}
 .sec .bd.lock{background:color-mix(in srgb,var(--card) 70%,transparent);opacity:.72}.sec .bd.lock>*{filter:saturate(.2)}
 .sec .badges{--on:var(--ink);--hdr:var(--card)}.sec .bd{background:var(--card);color:var(--ink)}
 @media(max-width:360px){.play{grid-template-columns:minmax(0,1fr)}.dcf{min-height:150px}}
-.vbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.vbt .btn,.vbt .chip{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;margin:0}.hero .sub a{color:inherit;text-underline-offset:3px}
-.vb{position:relative;aspect-ratio:4/5;max-width:620px;margin:8px auto 0;border-radius:var(--r);background:color-mix(in srgb,var(--card) 90%,var(--acc)) var(--grain);box-shadow:inset 0 0 0 1px var(--line),0 18px 40px -24px #0008;overflow:hidden;touch-action:pan-y;color:var(--ink)}
-.vb.over{box-shadow:inset 0 0 0 3px var(--acc)}
-.vi{position:absolute;transform:rotate(var(--r));transform-origin:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;transition:outline-color .2s}
-.vi:active{cursor:grabbing}
-.vi-img{background:#fffdf8;padding:5% 5% 17%;box-shadow:0 12px 24px -12px #0008}
-.vi-img img{display:block;width:100%;height:auto;object-fit:cover;background:#e8e2d6;pointer-events:none}
-.vi-img::before{content:"";position:absolute;left:50%;top:-5%;width:40%;height:8%;min-height:12px;transform:translateX(-50%) rotate(-4deg);background:color-mix(in srgb,var(--acc) 50%,#ffffffaa);opacity:.85}
-.vi .vc{position:absolute;left:6%;right:6%;bottom:2.5%;font:calc(14px*var(--fns)) var(--fn);color:#2a2620;text-align:center;line-height:1.15;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.vi .vc small{display:block;font-size:9px;font-family:system-ui,sans-serif;font-weight:600;opacity:.6}
-.vi-txt b{display:block;font:var(--dw,500) clamp(18px,6vw,34px)/1.05 var(--fh);color:var(--ink);background:var(--card);padding:8px 14px;box-shadow:0 8px 16px -10px #0007;text-align:center}
-.vi-txt .vc{position:static;display:block;margin-top:4px;color:var(--ink)}
-.vi-stk{color:var(--acc)}.vi-stk svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 4px #0004)}
-.vi.sel{outline:2px dashed var(--acc);outline-offset:5px}
-.vbe{position:absolute;inset:0;display:grid;place-items:center;padding:28px;text-align:center;color:var(--mute)}.vbe p{max-width:300px;margin:0}
-.vbe::before{content:"";position:absolute;inset:18px;border:1.5px dashed color-mix(in srgb,var(--acc) 60%,transparent);border-radius:calc(var(--r) * .7)}
-.vtools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px auto 0;max-width:620px}.vtools .chip{min-width:44px;min-height:44px;color:var(--ib);background:color-mix(in srgb,var(--ib) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ib) 25%,transparent);opacity:1}
-.vhelp{margin-top:18px}.vhelp ol{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}
-.vstk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vstk .chip{height:64px;color:var(--acc);display:grid;place-items:center}.vstk svg{width:36px;height:36px}
 .vprev{display:flex;gap:10px;margin:10px 0 6px;min-height:80px;text-decoration:none;color:inherit}.vprev img{width:22%;aspect-ratio:1;object-fit:cover;background:#fff;padding:4px 4px 12px;box-shadow:0 8px 16px -10px #0008;transform:rotate(calc((var(--i) - 1.5) * 4deg))}.vprev .empty{flex:1;margin:0}
 .burst{position:fixed;width:0;height:0;pointer-events:none;z-index:90}
 .burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:var(--acc);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:mwBu .75s cubic-bezier(.15,.7,.3,1) var(--d) both}
@@ -1145,7 +1127,7 @@ const FS={h:null,ok:false,t:0,
   schedule(){if(FS.ok){clearTimeout(FS.t);FS.t=setTimeout(FS.write,1200)}},
   async put(name,txt){const fh=await FS.h.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(txt);await w.close()},
   async write(){if(!FS.ok)return;try{const txt=exportText();await FS.put('moy2027-data.json',txt);await FS.put('moy2027-'+todayK()+'.json',txt);FS.photos()}catch(e){FS.ok=false}},
-  async photos(){if(!FS.ok||!S.board)return;try{const d=await FS.h.getDirectoryHandle('photos',{create:true});for(const x of S.board.items){if(!x.im)continue;
+  async photos(){if(!FS.ok||!S.board)return;try{const d=await FS.h.getDirectoryHandle('photos',{create:true});for(const x of bAll()){if(!x.im)continue;
     let fh=null;try{fh=await d.getFileHandle(x.im+'.webp')}catch(e){}
     if(fh){const ok=await IMG.get(x.im).catch(()=>null);if(!ok){await IMG.put(x.im,await fh.getFile());if(view()==='board'||view()==='year')loadBoardImgs()}continue}
     const b=await IMG.get(x.im).catch(()=>null);if(b){const n=await d.getFileHandle(x.im+'.webp',{create:true});const w=await n.createWritable();await w.write(b);await w.close()}}}catch(e){}},
@@ -1414,7 +1396,7 @@ const es=(ill,title,hint,extra='')=>`<div class="es">${ILL[ill]}<div><b>${esc(ti
 const now0=new Date();
 const V={pop:'',sel:todayK(),gm:now0.getFullYear()===YEAR?now0.getMonth()+1:0,cf:'',hsel:'',lastCat:'',msOpen:''};
 const VIEWS_LIST=['today','year','goals','habits','stats','wins','board'];
-const view=()=>{const h=location.hash.slice(1);return VIEWS_LIST.includes(h)?h:'today'};
+const view=()=>{const h=location.hash.slice(1).split('/')[0];return VIEWS_LIST.includes(h)?h:'today'};
 const sampleNote=()=>S.meta.sample?`<div class="note"><p>${esc(t('sample'))}</p><button class="btn" type="button" data-act="clearSample">${esc(t('clear'))}</button></div>`:'';
 const ck=(on,attrs,label)=>{const id=(attrs.match(/data-id="([^"]+)"/)||[])[1];return `<button type="button" class="ck${on?' on':''}${on&&id&&id===V.pop?' pop':''}" ${attrs} aria-pressed="${on}" aria-label="${esc(label)}"><svg viewBox="0 0 28 28" aria-hidden="true">${CHK[world()]}</svg></button>`};
 
@@ -1652,66 +1634,18 @@ const IMG={u:{},db(mode,fn){return new Promise((res,rej)=>{const r=indexedDB.ope
   async url(id){if(IMG.u[id])return IMG.u[id];try{const b=await IMG.get(id);if(b){IMG.u[id]=URL.createObjectURL(b);return IMG.u[id]}}catch(e){}return ''}};
 async function shrink(blob){const bm=await createImageBitmap(blob),k=Math.min(1,1200/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
   const out=await new Promise(r=>c.toBlob(r,'image/webp',.82));return{b:out&&out.type==='image/webp'?out:await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),ar:c.height/c.width}}
-function fixBoard(s){if(!s.board||typeof s.board!=='object'||!Array.isArray(s.board.items))s.board={items:[]}}
-const bTop=()=>S.board.items.reduce((m,x)=>Math.max(m,x.z||0),0)+1;
-function bAdd(it){const n=S.board.items.length;commit(['board'],()=>{S.board.items.push(Object.assign({id:uid(),x:.08+((n*.23)%.6),y:.06+((n*.17)%.62),w:.38,r:Math.round((hashK(String(Date.now()))%11)-5),z:bTop()},it))});V.bsel=S.board.items[S.board.items.length-1].id;render()}
-async function bFiles(files){let ok=0;for(const f of files){if(!f.type||!f.type.startsWith('image/'))continue;try{const {b,ar}=await shrink(f),id=uid();await IMG.put(id,b);bAdd({k:'img',im:id,ar});ok++}catch(e){}}
-  if(!ok)toast(TB('Не получилось добавить фото','Rasmni qoʻshib boʻlmadi'),false);else FS.photos()}
-async function bUrl(u){u=(u||'').trim();if(!/^https?:\/\//.test(u)){toast(TB('Нужна ссылка, которая начинается с http','http bilan boshlanadigan havola kerak'),false);return}
-  try{const r=await fetch(u,{mode:'cors'});const bl=await r.blob();if(!bl.type.startsWith('image/'))throw 0;await bFiles([bl])}catch(e){
-    const ar=await new Promise(res=>{const i=new Image();i.onload=()=>res(i.naturalHeight/i.naturalWidth||1);i.onerror=()=>res(0);i.src=u});
-    if(!ar){toast(TB('По этой ссылке нет картинки. Нужна ссылка на само изображение.','Bu havolada rasm yoʻq. Rasmning oʻziga havola kerak.'),false);return}
-    bAdd({k:'img',src:u,ar});toast(TB('Картинка по ссылке будет грузиться из интернета. Надёжнее сохранить её и добавить файлом.','Havoladagi rasm internetdan yuklanadi. Saqlab, fayl qilib qoʻshish ishonchliroq.'),false)}}
-const STK=['<path d="M0-18 5.3-7.3 17.1-5.6 8.6 2.7 10.6 14.5 0 9-10.6 14.5-8.6 2.7-17.1-5.6-5.3-7.3Z"/>','<path d="M0 16C-18 2-18-12-8-12-3-12 0-7 0-5 0-7 3-12 8-12 18-12 18 2 0 16Z"/>','<path d="M0-18C1.6-4 4-1.6 18 0 4 1.6 1.6 4 0 18-1.6 4-4 1.6-18 0-4-1.6-1.6-4 0-18Z"/>','<path d="M6-16A16 16 0 1 0 16 6 12 12 0 1 1 6-16Z"/>','<circle r="8"/><path d="M0-18V-12M0 12V18M-18 0H-12M12 0H18M-13-13-9-9M9 9 13 13M-13 13-9 9M9-9 13-13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>','<path d="M-16 4C-16-6-8-12 0-6 8-12 16-6 16 4 16 12 8 16 0 10-8 16-16 12-16 4Z" opacity=".9"/><path d="M0-6V14" stroke="#0003" stroke-width="2"/>'];
-const stkSVG=i=>`<svg viewBox="-20 -20 40 40" aria-hidden="true" fill="currentColor">${STK[i%STK.length]}</svg>`;
-function boardItems(edit){return S.board.items.slice().sort((a,b)=>(a.z||0)-(b.z||0)).map(x=>{const g=x.g&&S.goals.find(q=>q.id===x.g);
-  const inner=x.k==='img'?`<img alt="${esc(x.cap||TB('Фото желания','Orzu surati'))}" ${x.src?`src="${esc(x.src)}" referrerpolicy="no-referrer"`:`data-im="${x.im}"`} style="aspect-ratio:1/${x.ar||1}" draggable="false">`:x.k==='txt'?`<b>${esc(x.t)}</b>`:stkSVG(x.s||0);
-  return `<div class="vi vi-${x.k}${edit&&V.bsel===x.id?' sel':''}" data-bid="${x.id}" style="left:${(x.x*100).toFixed(2)}%;top:${(x.y*100).toFixed(2)}%;width:${(x.w*100).toFixed(2)}%;--r:${x.r||0}deg;z-index:${x.z||1}"${edit?' tabindex="0"':''}>${inner}${x.cap||g?`<span class="vc">${esc(x.cap||'')}${g?`<small>${esc(g.title)}</small>`:''}</span>`:''}</div>`}).join('')}
+function fixBoard(s){let b=s.board;if(!b||typeof b!=='object'||Array.isArray(b))b=s.board={items:[]};if(!Array.isArray(b.items))b.items=[];if(!Array.isArray(b.ps))b.ps=[];
+  b.ps=b.ps.filter(p=>p&&p.id);b.ps.forEach(p=>{if(!Array.isArray(p.items))p.items=[]});
+  /* старая одна доска (и то, что могла добавить старая версия сайта) переезжает на планету «Мои мечты»; лист был 4:5, теперь y в долях ширины */
+  if(b.items.length){let p=b.ps.find(q=>q.id==='p0');if(!p){p={id:'p0',k:'dream',n:'',d:'',c:'#a597d8',t:'crater',pp:'cream',items:[]};b.ps.unshift(p)}
+    b.items.forEach(x=>{if(x&&x.id&&!p.items.some(q=>q.id===x.id)){x.y=+((x.y||0)*1.25).toFixed(4);if(x.k==='txt'&&!x.fz)x.fz=56;p.items.push(x)}});b.items=[]}}
+const bAll=()=>S.board?(S.board.ps||[]).flatMap(p=>p.items).concat(S.board.items||[]):[];
 function loadBoardImgs(){document.querySelectorAll('img[data-im]').forEach(async el=>{const u=await IMG.url(el.dataset.im);if(u)el.src=u;else el.closest('.vi')&&el.closest('.vi').classList.add('miss')})}
-function vBoard(){const it=S.board.items,sel=it.find(x=>x.id===V.bsel);
-  return `<section class="hero"><div class="wrap"><p class="sub" style="margin:0"><a href="#year">← ${esc(t('nav_year'))}</a></p><h1>${esc(TB('Карта желаний','Orzular xaritasi'))}</h1>
-  <p class="sub">${esc(TB('Собери то, к чему идёшь: фото, слова, наклейки. Двигай пальцем, крути и подписывай.','Intilayotgan narsangni yig‘: rasmlar, so‘zlar, stikerlar. Barmoq bilan sur, aylantir va imzo qo‘y.'))}</p>
-  <div class="vbt"><label class="btn"><input type="file" accept="image/*" multiple hidden data-act="bFile">${esc(TB('+ Фото','+ Rasm'))}</label><button type="button" class="chip" data-act="bLink">${esc(TB('Ссылка','Havola'))}</button><button type="button" class="chip" data-act="bWord">${esc(TB('Слово','So‘z'))}</button><button type="button" class="chip" data-act="bStk">${esc(TB('Наклейка','Stiker'))}</button></div></div></section>
-  <div class="wrap"><div class="vb" id="vb">${it.length?boardItems(true):`<div class="vbe"><p>${esc(TB('Доска пустая. Добавь первое фото — с телефона, ноутбука или из Pinterest. Можно перетащить файл сюда или вставить скопированную картинку.','Doska boʻsh. Birinchi rasmni qoʻsh: telefondan, noutbukdan yoki Pinterestdan. Faylni shu yerga tortib tashlash yoki nusxalangan rasmni qoʻyish mumkin.'))}</p></div>`}</div>
-  ${sel?`<div class="vtools" role="toolbar"><button type="button" class="chip" data-act="bSz" data-d="-1" aria-label="${esc(TB('Меньше','Kichikroq'))}">−</button><button type="button" class="chip" data-act="bSz" data-d="1" aria-label="${esc(TB('Больше','Kattaroq'))}">+</button><button type="button" class="chip" data-act="bRot" data-d="-1" aria-label="${esc(TB('Повернуть влево','Chapga burish'))}">↺</button><button type="button" class="chip" data-act="bRot" data-d="1" aria-label="${esc(TB('Повернуть вправо','O‘ngga burish'))}">↻</button><button type="button" class="chip" data-act="bFront">${esc(TB('Наверх','Yuqoriga'))}</button><button type="button" class="chip" data-act="bCap">${esc(TB('Подпись','Imzo'))}</button><button type="button" class="chip" data-act="bDel">${esc(TB('Удалить','Oʻchirish'))}</button></div>`:''}
-  <section class="card vhelp"><h2>${esc(TB('Как добавить из Pinterest','Pinterestdan qanday qoʻshiladi'))}</h2><ol><li>${esc(TB('Открой пин, нажми «…» → «Скачать изображение», потом «+ Фото».','Pinni och, «…» → «Rasmni yuklab olish», soʻng «+ Rasm».'))}</li><li>${esc(TB('Или скопируй картинку и вставь её сюда (на ноутбуке Ctrl+V / ⌘V).','Yoki rasmni nusxala va shu yerga qoʻy (noutbukda Ctrl+V / ⌘V).'))}</li><li>${esc(TB('Или нажми «Ссылка» и вставь адрес самой картинки.','Yoki «Havola»ni bosib, rasmning manzilini qoʻy.'))}</li></ol>
-  <p class="hint">${esc(TB('Фото хранятся только на этом устройстве и в твоей папке автосохранения. В интернет они не отправляются.','Rasmlar faqat shu qurilmada va avtosaqlash papkangda turadi. Internetga yuborilmaydi.'))}</p></section></div>`}
-function boardCard(){const it=S.board.items,ph=it.filter(x=>x.k==='img').slice(-4);
-  return `<section class="card vcard"><h2>${esc(TB('Карта желаний','Orzular xaritasi'))}</h2><a class="vprev" href="#board" aria-label="${esc(TB('Открыть карту желаний','Orzular xaritasini ochish'))}">${ph.length?ph.map((x,i)=>`<img alt="" ${x.src?`src="${esc(x.src)}" referrerpolicy="no-referrer"`:`data-im="${x.im}"`} style="--i:${i}">`).join(''):`<span class="empty">${esc(TB('Собери доску из фото того, чего хочешь в 2027.','2027-yilda xohlagan narsalaring rasmlaridan doska yig‘.'))}</span>`}</a><div class="acts"><a class="btn" href="#board">${esc(it.length?TB('Открыть доску','Doskani ochish'):TB('Собрать доску','Doska yig‘ish'))}</a></div></section>`}
-/* перетаскивание и щипок двумя пальцами */
-const BD={p:new Map(),id:null,st:null,moved:false};
-document.addEventListener('pointerdown',e=>{if(view()!=='board')return;if(e.target.id==='vb'||e.target.closest('.vbe')){if(V.bsel){V.bsel='';render()}return}const el=e.target.closest('.vi');if(!el)return;const vb=$('#vb'),x=S.board.items.find(q=>q.id===el.dataset.bid);if(!x)return;
-  e.preventDefault();el.setPointerCapture&&el.setPointerCapture(e.pointerId);BD.p.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(BD.id!==x.id||BD.p.size===1){BD.id=x.id;BD.moved=false}const R=vb.getBoundingClientRect();BD.st={x:x.x,y:x.y,w:x.w,r:x.r||0,R,pts:[...BD.p.values()].map(p=>({...p}))};
-  if(V.bsel!==x.id){V.bsel=x.id;document.querySelectorAll('.vi.sel').forEach(q=>q.classList.remove('sel'));el.classList.add('sel')}});
-document.addEventListener('pointermove',e=>{if(!BD.p.has(e.pointerId)||!BD.st)return;BD.p.set(e.pointerId,{x:e.clientX,y:e.clientY});const el=document.querySelector(`.vi[data-bid="${BD.id}"]`);if(!el)return;const s=BD.st,P=[...BD.p.values()];
-  if(P.length>=2&&s.pts.length>=2){const d0=Math.hypot(s.pts[1].x-s.pts[0].x,s.pts[1].y-s.pts[0].y)||1,d1=Math.hypot(P[1].x-P[0].x,P[1].y-P[0].y),a0=Math.atan2(s.pts[1].y-s.pts[0].y,s.pts[1].x-s.pts[0].x),a1=Math.atan2(P[1].y-P[0].y,P[1].x-P[0].x);
-    s.nw=Math.max(.1,Math.min(.95,s.w*d1/d0));s.nr=Math.round(s.r+(a1-a0)*180/Math.PI);el.style.width=(s.nw*100)+'%';el.style.setProperty('--r',s.nr+'deg')}
-  else{const dx=(P[0].x-s.pts[0].x)/s.R.width,dy=(P[0].y-s.pts[0].y)/s.R.height;if(Math.abs(dx)+Math.abs(dy)>.004)BD.moved=true;s.nx=Math.max(-.1,Math.min(.95,s.x+dx));s.ny=Math.max(-.05,Math.min(.95,s.y+dy));el.style.left=(s.nx*100)+'%';el.style.top=(s.ny*100)+'%'}});
-const bEnd=e=>{if(!BD.p.has(e.pointerId))return;BD.p.delete(e.pointerId);const s=BD.st;if(BD.p.size)return;BD.st=null;if(!s)return;
-  if(s.nx!=null||s.nw!=null){commit(['board'],()=>{const x=S.board.items.find(q=>q.id===BD.id);if(!x)return;if(s.nx!=null){x.x=+s.nx.toFixed(4);x.y=+s.ny.toFixed(4)}if(s.nw!=null){x.w=+s.nw.toFixed(4);x.r=s.nr}})}else render()};
-document.addEventListener('pointerup',bEnd);document.addEventListener('pointercancel',bEnd);
-document.addEventListener('change',e=>{if(e.target.matches('input[data-act="bFile"]')){bFiles([...e.target.files]);e.target.value=''}});
-document.addEventListener('paste',e=>{if(view()!=='board'||e.target.closest('input,textarea'))return;const fs=[...(e.clipboardData&&e.clipboardData.items||[])].filter(i=>i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean);
-  if(fs.length){e.preventDefault();bFiles(fs)}else{const tx=e.clipboardData&&e.clipboardData.getData('text');if(tx&&/^https?:\/\//.test(tx.trim())){e.preventDefault();bUrl(tx)}}});
-document.addEventListener('dragover',e=>{if(view()==='board'){e.preventDefault();const v=$('#vb');v&&v.classList.add('over')}});
-document.addEventListener('dragleave',e=>{const v=$('#vb');v&&v.classList.remove('over')});
-document.addEventListener('drop',e=>{if(view()!=='board')return;e.preventDefault();const v=$('#vb');v&&v.classList.remove('over');const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(fs.length)bFiles(fs);else{const u=e.dataTransfer&&(e.dataTransfer.getData('text/uri-list')||e.dataTransfer.getData('text'));if(u)bUrl(u.split('\n')[0])}});
-function bAct(a,b){const x=S.board.items.find(q=>q.id===V.bsel);
-  switch(a){
-    case 'bLink':sheet(TB('Картинка по ссылке','Havoladagi rasm'),`<label class="fl">${esc(TB('Адрес картинки','Rasm manzili'))}<input name="u" type="url" inputmode="url" placeholder="https://i.pinimg.com/…" required></label><p class="hint">${esc(TB('В Pinterest: открой пин, нажми на картинку правой кнопкой (или долгим нажатием) → «Копировать адрес изображения».','Pinterestda: pinni och, rasmni oʻng tugma bilan (yoki uzoq bosib) → «Rasm manzilini nusxalash».'))}</p>`,fd=>{bUrl(fd.get('u'))},TB('Добавить','Qoʻshish'));return;
-    case 'bWord':sheet(TB('Слово на доску','Doskaga soʻz'),`<label class="fl">${esc(TB('Слово или фраза','Soʻz yoki ibora'))}<input name="t" maxlength="40" required></label>`,fd=>{const tt=(fd.get('t')||'').trim();if(tt)bAdd({k:'txt',t:tt,w:.5,r:-3})},TB('Добавить','Qoʻshish'));return;
-    case 'bStk':sheet(TB('Наклейка','Stiker'),`<div class="vstk">${STK.map((_,i)=>`<button type="button" class="chip" data-act="bStkI" data-i="${i}" aria-label="${i+1}">${stkSVG(i)}</button>`).join('')}</div>`);return;
-    case 'bStkI':closeSheet();bAdd({k:'stk',s:+b.dataset.i,w:.16});return;
-  }
-  if(!x)return;
-  switch(a){
-    case 'bSz':commit(['board'],()=>{x.w=Math.max(.1,Math.min(.95,+(x.w*(+b.dataset.d>0?1.15:.87)).toFixed(4)))});break;
-    case 'bRot':commit(['board'],()=>{x.r=(x.r||0)+(+b.dataset.d)*6});break;
-    case 'bFront':commit(['board'],()=>{x.z=bTop()});break;
-    case 'bDel':V.bsel='';commit(['board'],()=>{S.board.items=S.board.items.filter(q=>q.id!==x.id)});toast(TB('Удалено','Oʻchirildi'));break;
-    case 'bCap':sheet(TB('Подпись','Imzo'),`<label class="fl">${esc(TB('Подпись','Imzo'))}<input name="c" maxlength="60" value="${esc(x.cap||'')}"></label><label class="fl">${esc(TB('Связать с целью','Maqsad bilan bogʻlash'))}<select name="g"><option value="">—</option>${S.goals.map(g=>`<option value="${g.id}"${x.g===g.id?' selected':''}>${esc(g.title)}</option>`).join('')}</select></label>`,fd=>{commit(['board'],()=>{x.cap=(fd.get('c')||'').trim();x.g=fd.get('g')||''})});break;
-  }}
+/* сам редактор (вселенная планет, холст, декор, экспорт) лежит в b/board.js и грузится только здесь */
+function vBoard(){self.BX=self.BX||{get S(){return S},get LANG(){return LANG},TB,esc,t,uid,view,IMG,FS,catName,gProg,$,shrink};if(window.BOARD)return BOARD.view();if(!vBoard.l){vBoard.l=1;const sc=document.createElement('script');sc.src='b/board.js';sc.onload=()=>{if(view()==='board')render()};sc.onerror=()=>{vBoard.l=0;if(view()==='board')render()};document.head.appendChild(sc)}
+  return `<section class="hero"><div class="wrap"><p class="sub" style="margin:0"><a href="#year">← ${esc(t('nav_year'))}</a></p><h1>${esc(TB('Карта желаний','Orzular xaritasi'))}</h1><p class="sub">${esc(vBoard.l?TB('Открываю вселенную…','Koinot ochilmoqda…'):TB('Не получилось загрузить карту. Проверь интернет и обнови страницу.','Xaritani yuklab boʻlmadi. Internetni tekshirib, sahifani yangilang.'))}</p></div></section>`}
+function boardCard(){const it=bAll(),ph=it.filter(x=>x.k==='img').slice(-4);
+  return `<section class="card vcard"><h2>${esc(TB('Карта желаний','Orzular xaritasi'))}</h2><a class="vprev" href="#board" aria-label="${esc(TB('Открыть карту желаний','Orzular xaritasini ochish'))}">${ph.length?ph.map((x,i)=>`<img alt="" ${x.src?`src="${esc(x.src)}" referrerpolicy="no-referrer"`:`data-im="${x.im}"`} style="--i:${i}">`).join(''):`<span class="empty">${esc(TB('Собери вселенную желаний: у каждой сферы жизни своя планета.','Orzular koinotini yigʻ: hayotning har bir sohasi oʻz sayyorasiga ega.'))}</span>`}</a><div class="acts"><a class="btn" href="#board">${esc(it.length?TB('Открыть вселенную','Koinotni ochish'):TB('Собрать карту','Xarita yigʻish'))}</a></div></section>`}
 const dView=n=>{const m=need('diary');return m?m.views[n]():`<section class="hero"><div class="wrap"><h1>${esc(t('nav_'+n))}</h1></div></section>${loadH()}`};
 const VIEWS={mem:()=>dView('mem'),capsule:()=>dView('capsule'),letters:()=>dView('letters'),today:vToday,year:vYear2,goals:()=>{const m=need('goals');return m?m.goals():vGoals()},habits:()=>{const m=need('goals');return m?m.habits():vHabits()},stats:()=>{const m=need('stats');return m?m.view():vStats()},wins:vWins,board:vBoard};
 let vinT=0;
@@ -1831,6 +1765,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   if(b.classList.contains('ck')&&!b.classList.contains('on'))burst(b);
   const a=b.dataset.act,id=b.dataset.id;
+  if(a.slice(0,2)==='bd'){if(window.BOARD)BOARD.act(a,b);return}
   switch(a){
     case 'day':V.sel=b.dataset.k;render();break;
     case 'task':V.pop=id;commit(['tasks'],()=>{const x=find(S.tasks,id);x.done=!x.done;x.doneAt=x.done?todayK():null});break;
@@ -1840,7 +1775,6 @@ document.addEventListener('click',e=>{
     case 'hab':{const k=b.dataset.k;V.pop=id;commit(['habits'],()=>{const h=find(S.habits,id);if(h.log[k])delete h.log[k];else h.log[k]=1});break}
     case 'ms':V.pop=id;commit(['goals'],()=>{const m=find(find(S.goals,b.dataset.g).ms,id);m.done=!m.done;m.at=m.done?todayK():null});break;
     case 'water':water();break;
-    case 'bLink':case 'bWord':case 'bStk':case 'bStkI':case 'bSz':case 'bRot':case 'bFront':case 'bDel':case 'bCap':bAct(a,b);break;
     case 'quote':pickQuote(true);render();break;
     case 'dcOpen':try{localStorage.setItem('moy2027.dc',todayK())}catch(err){}render();{const x=$('.dci h3');if(x){x.tabIndex=-1;x.focus()}}break;
     case 'delMs':commit(['goals'],()=>{const g=find(S.goals,b.dataset.g);g.ms=g.ms.filter(m=>m.id!==id)},'t_ms_del');break;
