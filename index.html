@@ -465,6 +465,8 @@ nav a.n2{display:none}nav{grid-template-columns:repeat(5,minmax(0,1fr))}
 .gl{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}.gl svg{width:13px;height:13px;flex:none}
 .ytabs{margin:0 0 4px}
 .chip{max-width:100%;white-space:normal;line-height:1.25}.chips:not(.scroll){flex-wrap:wrap}
+.plr{display:flex;align-items:center;gap:12px}.plr svg{width:40px;height:52px;flex:none}.plr small{color:var(--mute)}.plbig{display:grid;place-items:center}.plbig svg{width:120px;height:156px}
+a.tree{text-decoration:none;color:inherit}
 .ld{padding:48px 0;text-align:center;color:var(--ib,var(--on))}
 </style>
 </head>
@@ -665,6 +667,7 @@ Object.assign(I18N.ru,{nav_more:'Ещё',more_t:'Все разделы',m_board_
  fc_p0:'Самое важное сегодня',fc_p1:'Второе по важности',fc_p2:'И ещё одно',fc_pd:'Книга, урок, практика',fc_pm:'Прогулка, кино, тишина',fc_pw:'Чем ты сегодня гордишься?',fc_do:'Отметить',
  q_fav:'В избранное',q_unfav:'Убрать из избранного',q_lib:'Мои цитаты',q_add:'Добавить',q_text:'Цитата',q_auth:'Автор (можно пусто)',q_favs:'Избранные',q_own:'Свои',q_none:'Пока пусто. Отметь звёздочкой цитату, которая отзывается, или добавь свою.',t_q_add:'Цитата добавлена',t_q_del:'Цитата удалена',q_me:'я',
  edit_task:'Задача',task_l:'Что сделать',date_l:'Дата',goal_l2:'Цель',no_goal:'Без цели',prio_l:'Важная задача',del_task:'Удалить задачу',t_saved:'Сохранено',
+ pj_t:'Дневник растений',pj_p:'Каждый цветок вырос из твоих шагов. Открой его, чтобы подписать и вспомнить, что помогло.',pj_cap_e:'без подписи',pj_more:'Показать ещё {n}',pj_when:'Расцвёл {d}',pj_help:'Что помогло вырасти',pj_help_n:'С {d}: задач {a}, отметок привычек {b}, шагов целей {c}.',pj_cap:'Подпись',pj_cap_ph:'Например: неделя, когда снова начались пробежки',
  yt_all:'Обзор',yt_q:'Кварталы',yt_m:'Месяц',yt_w:'Неделя',ld:'Загружаю…',t_offline:'Раздел не загрузился. Проверь интернет и попробуй ещё раз.'});
 Object.assign(I18N.uz,{nav_more:'Yana',more_t:'Barcha boʻlimlar',m_board_s:'Orzular bitta tuvalda',m_stats_s:'Grafiklar va natijalar',m_wins_s:'Qadamlaringiz uchun gullar',m_set:'Sozlamalar',m_set_s:'Til, dunyo, maʼlumotlar',
  y_in:'365 kundan {n}-kun · yil oxirigacha {l} kun',
@@ -674,6 +677,7 @@ Object.assign(I18N.uz,{nav_more:'Yana',more_t:'Barcha boʻlimlar',m_board_s:'Orz
  fc_p0:'Bugungi eng muhim ish',fc_p1:'Ikkinchi muhim ish',fc_p2:'Yana bittasi',fc_pd:'Kitob, dars, mashq',fc_pm:'Sayr, kino, sokinlik',fc_pw:'Bugun nimadan faxrlanasiz?',fc_do:'Belgilash',
  q_fav:'Sevimlilarga',q_unfav:'Sevimlilardan olib tashlash',q_lib:'Mening iqtiboslarim',q_add:'Qoʻshish',q_text:'Iqtibos',q_auth:'Muallif (boʻsh boʻlishi mumkin)',q_favs:'Sevimlilar',q_own:'Oʻzimniki',q_none:'Hozircha boʻsh. Yoqqan iqtibosni yulduzcha bilan belgilang yoki oʻzingiznikini qoʻshing.',t_q_add:'Iqtibos qoʻshildi',t_q_del:'Iqtibos oʻchirildi',q_me:'men',
  edit_task:'Vazifa',task_l:'Nima qilish kerak',date_l:'Sana',goal_l2:'Maqsad',no_goal:'Maqsadsiz',prio_l:'Muhim vazifa',del_task:'Vazifani oʻchirish',t_saved:'Saqlandi',
+ pj_t:'Oʻsimliklar kundaligi',pj_p:'Har bir gul qadamlaringizdan oʻsgan. Imzo qoʻyish va nima yordam berganini eslash uchun oching.',pj_cap_e:'imzosiz',pj_more:'Yana {n} tasini koʻrsatish',pj_when:'{d} da gulladi',pj_help:'Oʻsishga nima yordam berdi',pj_help_n:'{d} dan beri: vazifalar {a}, odat belgilari {b}, maqsad qadamlari {c}.',pj_cap:'Imzo',pj_cap_ph:'Masalan: yana yugurishni boshlagan hafta',
  yt_all:'Umumiy',yt_q:'Choraklar',yt_m:'Oy',yt_w:'Hafta',ld:'Yuklanmoqda…',t_offline:'Boʻlim yuklanmadi. Internetni tekshirib, qayta urinib koʻring.'});
 const D=()=>I18N[LANG];
 const t=(k,p)=>{let s=D()[k];if(s==null)s=I18N.ru[k]??k;if(p)for(const x in p)s=s.split('{'+x+'}').join(p[x]);return s};
@@ -920,9 +924,18 @@ function gardenH(){
     return `<div class="bed${cur?' cur':''}">${landSVG(m,yy<YEAR,'lg'+yy+m)}${u}</svg><b>${esc(M.months[m])}${yy!==YEAR?' '+yy:''}${n?`<small>${n}</small>`:''}</b></div>`};
   const cnt={};g.garden.forEach(x=>cnt[x.sp]=(cnt[x.sp]||0)+1);const have=FLIDS.filter(k=>cnt[k]).length;
   return `${defs}<section class="sec"><h2>${esc(t('gd_beds'))}</h2><p>${esc(g.garden.length?t('g_how'):t('gd_empty'))}</p><div class="beds">${beds.map(bed).join('')}</div></section>
-  ${trees.length?`<section class="sec"><h2>${esc(t('gd_trees'))}</h2><p>${esc(t('gd_trees_p'))}</p><div class="trees">${trees.map(x=>`<div class="tree"><svg viewBox="-30 -66 60 70" aria-hidden="true">${treeSVG(x.cat)}</svg><span>${esc(x.title)}</span></div>`).join('')}</div></section>`:''}
+  ${trees.length?`<section class="sec"><h2>${esc(t('gd_trees'))}</h2><p>${esc(t('gd_trees_p'))}</p><div class="trees">${trees.map(x=>`<a class="tree" href="#goals"><svg viewBox="-30 -66 60 70" aria-hidden="true">${treeSVG(x.cat)}</svg><span>${esc(x.title)}</span></a>`).join('')}</div></section>`:''}
+  ${plantLog()}
   <section class="sec"><h2>${esc(t('coll_t'))}</h2><p>${esc(t('coll_p',{a:have,b:FLIDS.length}))}</p><div class="coll">${FLIDS.map(k=>{const c=cnt[k]||0,f=FL[k];return `<div class="sp${c?'':' lock'} r${f[2]}"><svg viewBox="-36 -92 72 112" aria-hidden="true"><ellipse cx="0" cy="-34" rx="30" ry="40" class="dg"/><g class="pl"><use href="#sp-${k}" x="-21" y="-62" width="42" height="55"/></g><path d="M-21-5V-60A21 21 0 0 1 21-60V-5" class="dm"/><path d="M-14-62A14 14 0 0 1-4-73" class="dh"/><circle cy="-84.5" r="2.4" class="dk"/><path d="M-25-6H25L23 1H-23Z" class="db"/><rect x="-36" y="1" width="72" height="9" class="sh"/><rect x="-36" y="10" width="72" height="7" class="sh2"/></svg><b>${c?esc(flName(k)):'?'}</b><small>${esc(f[1]<0?M.rar[2]:M.seas[f[1]])}${f[2]===1?' · '+esc(M.rar[1]):''}${c>1?' · ×'+c:''}</small></div>`}).join('')}</div></section>`;
 }
+/* дневник растений: каждый расцветший цветок можно открыть, подписать и увидеть, что помогло ему вырасти */
+function plantLog(){const g=S.game,all=g.garden.map((x,i)=>[x,i]).reverse(),L=all.slice(0,V.pll||8);if(!L.length)return '';
+  return `<section class="sec"><h2>${esc(t('pj_t'))}</h2><p>${esc(t('pj_p'))}</p><div class="card"><ul class="list">${L.map(([x,i])=>`<li class="it"><button type="button" class="tb plr" data-act="plOpen" data-i="${i}"><svg viewBox="-30 -74 60 78" aria-hidden="true"><use href="#sp-${x.sp}" x="-30" y="-74" width="60" height="78"/></svg><span><b>${esc(flName(x.sp))}</b> · ${esc(fmtDay(parse(x.at)))}<br><small>${esc(x.cap||t('pj_cap_e'))}</small></span></button></li>`).join('')}</ul>${all.length>L.length?`<button type="button" class="btn ghost" style="width:100%;margin-top:8px" data-act="plMore">${esc(t('pj_more',{n:all.length-L.length}))}</button>`:''}</div></section>`}
+function plantSheet(i){const g=S.game,x=g.garden[i];if(!x)return;const from=i>0?g.garden[i-1].at:g.start,inR=k=>k&&k>from&&k<=x.at||(i===0&&k===from);
+  let a=0,b=0,c=0;S.tasks.forEach(y=>{if(y.done&&inR(y.doneAt||y.date))a++});S.habits.forEach(h=>Object.keys(h.log).forEach(k=>{if(h.log[k]&&inR(k))b++}));S.goals.forEach(gg=>gg.ms.forEach(m=>{if(m.done&&inR(m.at))c++}));
+  sheet(flName(x.sp),`<div class="plbig"><svg viewBox="-30 -74 60 78" aria-hidden="true"><use href="#sp-${x.sp}" x="-30" y="-74" width="60" height="78"/></svg></div><p class="hint" style="text-align:center">${esc(t('pj_when',{d:fmtDate(x.at)}))} · ${esc(D().rar[x.r]||'')}</p>
+   <p class="fk">${esc(t('pj_help'))}</p><p>${esc(t('pj_help_n',{a,b,c,d:fmtDay(parse(from))}))}</p>`+field(t('pj_cap'),`<input name="cap" id="plCap" value="${esc(x.cap||'')}" placeholder="${esc(t('pj_cap_ph'))}" maxlength="120" autocomplete="off">`),
+   fd=>{const v=String(fd.get('cap')||'').trim();commit(['game'],()=>{const y=S.game.garden[i];if(y){if(v)y.cap=v;else delete y.cap}},'t_saved')})}
 function water(){const dr=drops().avail;if(dr<1){toast(t('g_need'),false);return}
   let bloomed=null;V.wat=1;
   commit(['game'],()=>{const g=S.game;g.spent++;g.plant.w++;if(g.plant.w>=NEED){bloomed=g.plant.sp;g.garden.push({sp:g.plant.sp,at:todayK(),r:g.plant.r});g.plant=newSeed(S)}});
@@ -1542,7 +1555,7 @@ function bAct(a,b){const x=S.board.items.find(q=>q.id===V.bsel);
     case 'bDel':V.bsel='';commit(['board'],()=>{S.board.items=S.board.items.filter(q=>q.id!==x.id)});toast(TB('Удалено','Oʻchirildi'));break;
     case 'bCap':sheet(TB('Подпись','Imzo'),`<label class="fl">${esc(TB('Подпись','Imzo'))}<input name="c" maxlength="60" value="${esc(x.cap||'')}"></label><label class="fl">${esc(TB('Связать с целью','Maqsad bilan bogʻlash'))}<select name="g"><option value="">—</option>${S.goals.map(g=>`<option value="${g.id}"${x.g===g.id?' selected':''}>${esc(g.title)}</option>`).join('')}</select></label>`,fd=>{commit(['board'],()=>{x.cap=(fd.get('c')||'').trim();x.g=fd.get('g')||''})});break;
   }}
-const VIEWS={today:vToday,year:vYear2,goals:()=>{const m=need('goals');return m?m.goals():vGoals()},habits:()=>{const m=need('goals');return m?m.habits():vHabits()},stats:vStats,wins:vWins,board:vBoard};
+const VIEWS={today:vToday,year:vYear2,goals:()=>{const m=need('goals');return m?m.goals():vGoals()},habits:()=>{const m=need('goals');return m?m.habits():vHabits()},stats:()=>{const m=need('stats');return m?m.view():vStats()},wins:vWins,board:vBoard};
 let vinT=0;
 /* искры при отметке: частицы цвета мира разлетаются от галочки */
 function burst(el){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='burst';d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height/2+'px';
@@ -1716,6 +1729,8 @@ document.addEventListener('click',e=>{
       catch(err){toast(t('t_bad'),false)}break}
     case 'wipe':closeSheet();commit(['goals','habits','tasks','wins','game','board','plan','days','lib'],()=>{Object.assign(S,emptyLists());S.meta.sample=false;S.game=freshGame(S);S.board={items:[]};S.plan={};S.days={};S.lib={};fix3(S)},'t_wiped');break;
     case 'more':e.preventDefault();moreSheet();break;
+    case 'plOpen':plantSheet(+b.dataset.i);break;
+    case 'plMore':V.pll=(V.pll||8)+24;render();break;
     case 'yt':V.yt=b.dataset.t;render();break;
     case 'editTask':{const x=find(S.tasks,id);if(x)taskSheet(x);break}
     case 'delTaskS':closeSheet();commit(['tasks'],()=>{S.tasks=S.tasks.filter(x=>x.id!==id)},'t_task_del');break;
@@ -1767,7 +1782,7 @@ addEventListener('hashchange',()=>{const ap=$('#app');ap.classList.remove('vin')
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* мост для модулей m/*.js (ядро живёт в блоке, наружу только это) */
-self.M27={get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
+self.M27={get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,wheelSVG,heatHTML,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
 applyPrefs();
 render();
 if(S.habits.some(h=>h.rm))need('goals');

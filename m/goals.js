@@ -38,7 +38,7 @@ function goalCard(g){const M=D(),p=A.gProg(g),st=stOf(g),c=A.cat(g.cat),v=V();
     ${steps.length?`<p class="fk">${esc(t('g_steps'))} · ${g.ms.filter(m=>m.done).length}/${g.ms.length}</p><ul class="list ms">${steps.map(m=>`<li class="it${m.done?' done':''}">${ck(m.done,`data-act="ms" data-g="${g.id}" data-id="${m.id}"`,m.title)}${m.m?`<span class="m">${esc(M.mshort[m.m-1])}</span>`:''}<div class="t">${esc(m.title)}</div><button type="button" class="mini" data-act="delMs" data-g="${g.id}" data-id="${m.id}" aria-label="${esc(t('del'))}">✕</button></li>`).join('')}</ul>`:''}
     ${v.gadd===g.id?`<form class="add gsadd" data-g="${g.id}"><input name="title" placeholder="${esc(t('g_step_ph'))}" aria-label="${esc(t('g_step_ph'))}" autocomplete="off" maxlength="140"><select name="m" aria-label="${esc(t('month'))}"><option value="0">${esc(t('g_nom'))}</option>${M.mshort.map((x,i)=>`<option value="${i+1}">${esc(x)}</option>`).join('')}</select><button class="btn" type="submit">${esc(t('add'))}</button></form>`:''}
     ${tk.length?`<p class="hint">${esc(t('g_tasks',{a:tkd,b:tk.length}))}</p>`:''}
-    <div class="gacts">${v.gadd===g.id?'':`<button type="button" class="mini" data-act="gAdd" data-id="${g.id}">+ ${esc(t('g_step'))}</button>`}<select data-ch="gSt" data-id="${g.id}" aria-label="${esc(t('g_st'))}">${STS.map(s=>`<option value="${s}"${s===st?' selected':''}>${esc(t('gs_'+s))}</option>`).join('')}</select><button type="button" class="mini" data-act="editGoal" data-id="${g.id}">${esc(t('edit'))}</button><button type="button" class="mini" data-act="gDelAsk" data-id="${g.id}">${esc(t('del'))}</button></div>
+    <div class="gacts">${v.gadd===g.id?'':`<button type="button" class="mini" data-act="gAdd" data-id="${g.id}">+ ${esc(t('g_step'))}</button>`}<select data-ch="gSt" data-id="${g.id}" aria-label="${esc(t('g_st'))}">${STS.map(s=>`<option value="${s}"${s===st?' selected':''}>${esc(t('gs_'+s))}</option>`).join('')}</select><button type="button" class="mini" data-act="editGoal" data-id="${g.id}">${esc(t('edit'))}</button><a class="mini gmap" href="#board/pin/${esc(g.id)}">${esc(t('g_map'))}</a><button type="button" class="mini" data-act="gDelAsk" data-id="${g.id}">${esc(t('del'))}</button></div>
   </article>`}
 
 const SORTS=['due','prog','prio','new'];
@@ -239,7 +239,7 @@ css:`.gtool{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.gtool input{fle
 .gmt{display:flex;align-items:center;gap:8px;margin-top:8px}.gmt b{flex:1;text-align:center;font:600 17px var(--fh)}.gmt .mini{font-size:20px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .gx .ms .m{width:auto;min-width:34px}
 .gsadd{margin:10px 0 0}.gsadd select{flex:0 0 92px}
-.gacts{display:flex;gap:4px;align-items:center;margin-top:10px;flex-wrap:wrap}.gacts select{width:auto;flex:1 1 140px;min-height:44px}
+.gmap{display:inline-grid;place-items:center;text-decoration:none}.gacts{display:flex;gap:4px;align-items:center;margin-top:10px;flex-wrap:wrap}.gacts select{width:auto;flex:1 1 140px;min-height:44px}
 .gx.cel{animation:gcel 1.6s ease-out}@keyframes gcel{0%{box-shadow:0 0 0 0 var(--acc)}30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 60%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
 @media(prefers-reduced-motion:reduce){.gx.cel{animation:none}}
 .gph2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 12px}.gph2 img{width:96px;height:72px;object-fit:cover;border-radius:10px}.gph2 label.btn{display:inline-grid;place-items:center;min-height:44px;cursor:pointer}
@@ -268,7 +268,7 @@ i18n:{
 ru:{gs_dream:'Мечта',gs_plan:'Запланировано',gs_active:'В процессе',gs_pause:'На паузе',gs_done:'Выполнено',gs_later:'Отложено',g_st:'Статус',
  gp_0:'Обычный',gp_1:'Высокий',gp_2:'Главный',g_prio:'Приоритет',g_all:'Все',g_find:'Найти цель',g_nofind:'Ничего не нашлось. Попробуй другое слово.',g_nost:'В этом статусе или сфере пока пусто.',
  g_sort:'Сортировка',gso_due:'По дедлайну',gso_prog:'По прогрессу',gso_prio:'По приоритету',gso_new:'Сначала новые',
- g_due:'до {d} · {n} дн.',g_late:'срок был {d}',g_res:'Желаемый результат',g_res_ph:'Как поймёшь, что цель достигнута?',g_steps:'Шаги',g_step:'шаг',g_step_ph:'Новый шаг',g_nom:'без месяца',
+ g_due:'до {d} · {n} дн.',g_late:'срок был {d}',g_res:'Желаемый результат',g_res_ph:'Как поймёшь, что цель достигнута?',g_steps:'Шаги',g_map:'На карту желаний',g_step:'шаг',g_step_ph:'Новый шаг',g_nom:'без месяца',
  g_tasks:'Связанные задачи: {a} из {b}',g_desc:'Описание',g_desc_ph:'Зачем тебе эта цель и что она изменит',g_mt:'Измеримый показатель',g_mt_c:'Сейчас',g_mt_t:'Цель',g_mt_u:'Ед. (км, $, книг)',
  g_start:'Начало',g_dl:'Дедлайн',g_ph_add:'Добавить фото',g_ph_ch:'Сменить фото',g_ph_err:'Не получилось сохранить фото. Попробуй другое.',
  g_del_t:'Удалить цель?',g_del_p:'«{g}» и все её шаги исчезнут. Связанные задачи останутся без цели. Отменить можно кнопкой «Вернуть» сразу после удаления.',
@@ -283,7 +283,7 @@ ru:{gs_dream:'Мечта',gs_plan:'Запланировано',gs_active:'В п�
 uz:{gs_dream:'Orzu',gs_plan:'Rejada',gs_active:'Jarayonda',gs_pause:'Pauzada',gs_done:'Bajarildi',gs_later:'Keyinga qoldirildi',g_st:'Holat',
  gp_0:'Oddiy',gp_1:'Yuqori',gp_2:'Eng muhim',g_prio:'Ustuvorlik',g_all:'Hammasi',g_find:'Maqsadni topish',g_nofind:'Hech narsa topilmadi. Boshqa soʻz bilan urinib koʻring.',g_nost:'Bu holat yoki sohada hozircha boʻsh.',
  g_sort:'Saralash',gso_due:'Muddat boʻyicha',gso_prog:'Progress boʻyicha',gso_prio:'Ustuvorlik boʻyicha',gso_new:'Avval yangilari',
- g_due:'{d} gacha · {n} kun',g_late:'muddat {d} edi',g_res:'Kutilgan natija',g_res_ph:'Maqsadga erishganingizni qanday bilasiz?',g_steps:'Qadamlar',g_step:'qadam',g_step_ph:'Yangi qadam',g_nom:'oysiz',
+ g_due:'{d} gacha · {n} kun',g_late:'muddat {d} edi',g_res:'Kutilgan natija',g_res_ph:'Maqsadga erishganingizni qanday bilasiz?',g_steps:'Qadamlar',g_map:'Orzular xaritasiga',g_step:'qadam',g_step_ph:'Yangi qadam',g_nom:'oysiz',
  g_tasks:'Bogʻlangan vazifalar: {b} tadan {a}',g_desc:'Tavsif',g_desc_ph:'Bu maqsad sizga nima uchun kerak va nimani oʻzgartiradi',g_mt:'Oʻlchanadigan koʻrsatkich',g_mt_c:'Hozir',g_mt_t:'Maqsad',g_mt_u:'Birlik (km, $, kitob)',
  g_start:'Boshlanish',g_dl:'Muddat',g_ph_add:'Rasm qoʻshish',g_ph_ch:'Rasmni almashtirish',g_ph_err:'Rasmni saqlab boʻlmadi. Boshqasini sinab koʻring.',
  g_del_t:'Maqsad oʻchirilsinmi?',g_del_p:'«{g}» va uning barcha qadamlari yoʻqoladi. Bogʻlangan vazifalar maqsadsiz qoladi. Oʻchirgandan keyin «Qaytarish» tugmasi bilan bekor qilish mumkin.',
