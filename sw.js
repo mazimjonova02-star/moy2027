@@ -1,6 +1,7 @@
 /* Offline cache for "Мой 2027". Bump VERSION on each release. */
-const VERSION='moy2027-v10';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./w/space.js','./w/diary.js','./w/forest.js','./w/romance.js','./w/calm.js','./w/prince.js','./w/bloom.js','./w/deja.js','./w/hygge.js'];
+const VERSION='moy2027-v13';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./w/kit.js'];
+/* миры (w/<id>.js) и каталог (w/cat.js) не качаются заранее: попадают в кэш, когда их открыли */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
