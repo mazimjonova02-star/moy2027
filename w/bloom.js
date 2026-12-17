@@ -1,60 +1,160 @@
-/* Мир «Гербарий» (бывшее «Цветение»): засушенные цветы на старой бумаге, васи-лента, этикетки от руки, штамп.
-   Приглушённые цвета, как у настоящего гербария. Всё нарисовано SVG-кодом. */
-(self.MW=self.MW||{}).bloom={
-font:'Cormorant+Garamond:ital,wght@1,500;1,600&family=Bad+Script',
-css:`[data-w=bloom]{--emp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg%3E%3Ccircle cy='-9' r='7'/%3E%3Ccircle cx='9' cy='-1' r='7'/%3E%3Ccircle cx='-9' cy='-1' r='7'/%3E%3Ccircle cx='5' cy='9' r='7'/%3E%3Ccircle cx='-5' cy='9' r='7'/%3E%3C/g%3E%3C/svg%3E")}
-[data-w=bloom]{--soft:#e4e1cc;--softink:#2c3529;--inbg:#fffdf7;--fn:"Cormorant Garamond",Georgia,serif;--fns:1.2}
-[data-w=bloom] body{background:#eee8dc var(--grain)}
-[data-w=bloom] #sky{background:transparent}
-[data-w=bloom] .hero{padding-top:118px}@media(min-width:960px){[data-w=bloom] .hero{padding-top:130px}}
-[data-w=bloom] h1,[data-w=bloom] h2,[data-w=bloom] .brand,[data-w=bloom] .word,[data-w=bloom] .qt blockquote,[data-w=bloom] .dci h3,[data-w=bloom] .dcf b{font-style:italic}
-[data-w=bloom] .card,[data-w=bloom] .goal,[data-w=bloom] .qt,[data-w=bloom] .bed,[data-w=bloom] .tree,[data-w=bloom] .mo{position:relative;background:#faf7f0 var(--grain);box-shadow:0 0 0 1px #e3dccb,0 10px 22px -16px #4e5a3f88}
-[data-w=bloom] .card::before,[data-w=bloom] .goal::before,[data-w=bloom] .qt::before{content:"";position:absolute;left:50%;top:-9px;width:86px;height:20px;transform:translateX(-50%) rotate(-2deg);pointer-events:none;background:repeating-linear-gradient(135deg,#a9bd9a 0 4px,#bccdae 4px 8px);opacity:.85;clip-path:polygon(0 8%,4% 0,96% 6%,100% 0,98% 50%,100% 100%,3% 92%,0 100%,2% 50%)}
-[data-w=bloom] .grid>:nth-child(2n)::before{background:repeating-linear-gradient(90deg,#e2b9a6 0 5px,#ecc9b8 5px 10px);transform:translateX(-50%) rotate(3deg);left:30%}
-[data-w=bloom] .grid>:nth-child(3n)::before{background:#d9cfa8;left:70%}
-[data-w=bloom] .card::after,[data-w=bloom] .goal::after{content:"";position:absolute;left:-16px;top:-30px;width:40px;height:52px;transform:rotate(-24deg);pointer-events:none;opacity:.95;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 70'%3E%3Cpath d='M40 68C36 50 32 30 22 6' stroke='%237d8f6c' stroke-width='1.2' fill='none'/%3E%3Cg fill='%239aa985' opacity='.85'%3E%3Cpath d='M38 58C30 58 26 54 24 50 30 50 35 52 38 58Z'/%3E%3Cpath d='M38 58C44 54 46 50 46 46 41 48 38 52 38 58Z'/%3E%3Cpath d='M33 42C26 41 22 37 21 33 27 33 31 36 33 42Z'/%3E%3Cpath d='M33 42C39 39 41 34 41 30 36 32 33 36 33 42Z'/%3E%3Cpath d='M28 28C22 26 19 22 18 18 23 19 27 22 28 28Z'/%3E%3Cpath d='M28 28C33 25 35 20 34 16 30 19 28 22 28 28Z'/%3E%3Cpath d='M24 15C20 12 19 8 20 5 23 7 25 10 24 15Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat}
-[data-w=bloom] .grid>:nth-child(2n)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 70'%3E%3Cpath d='M30 68C28 50 30 34 28 18' stroke='%237d8f6c' stroke-width='1.1' fill='none'/%3E%3Cg fill='%23a08cc0' opacity='.8'%3E%3Cellipse cx='26' cy='8' rx='2' ry='3'/%3E%3Cellipse cx='30' cy='10' rx='2' ry='3'/%3E%3Cellipse cx='26' cy='14' rx='2' ry='3'/%3E%3Cellipse cx='30' cy='16' rx='2' ry='3'/%3E%3Cellipse cx='27' cy='20' rx='2' ry='3'/%3E%3Cellipse cx='31' cy='22' rx='2' ry='3'/%3E%3Cellipse cx='28' cy='26' rx='1.8' ry='2.6'/%3E%3C/g%3E%3Cpath d='M29 52C22 46 20 40 22 36 26 40 28 46 29 52Z' fill='%239aa985'/%3E%3C/svg%3E")}
-[data-w=bloom] .qt{padding-top:34px}[data-w=bloom] .qt blockquote{font-weight:500;color:#2c3529}
-[data-w=bloom] .qt figcaption{font-family:"Bad Script",cursive;color:#7d5a4a}
-[data-w=bloom] .note{background:#e4e1cc}
-[data-w=bloom] .yb{height:3px;background:#d8d0bd}[data-w=bloom] .yb i{background:#b0563f}
-[data-w=bloom] .day,[data-w=bloom] .chip,[data-w=bloom] .kpi,[data-w=bloom] .lang{background:#faf7f0d9;box-shadow:inset 0 0 0 1px #ddd5c3;border-radius:4px}
-[data-w=bloom] .day.on,[data-w=bloom] .chip.on,[data-w=bloom] .lang button.on{background:#4e6a48;color:#fff;box-shadow:none}
-[data-w=bloom] .lang button{border-radius:3px}
-[data-w=bloom] .dcf{background:#4e6a48;color:#f6f1e4;border-radius:4px}
-[data-w=bloom] .dcb{border-style:dashed;opacity:.6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -30 60 60'%3E%3Cg fill='none' stroke='%23f6f1e4' stroke-width='1.2'%3E%3Ccircle r='26'/%3E%3Ccircle r='21' stroke-dasharray='2 3'/%3E%3Cpath d='M0 16V-8M0 4-7-3M0 4 7-3M0-8C-4-12-4-16 0-19 4-16 4-12 0-8Z'/%3E%3C/g%3E%3C/svg%3E") center 32%/86px no-repeat}
-[data-w=bloom] .rd .rf{stroke:#c9c0a8}[data-w=bloom] .rd .rp{stroke:#7f9c74}
-[data-w=bloom] .pin{background:#faf7f0;border-radius:4px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px}[data-w=bloom] .st.cur .pin{background:#4e6a48;color:#fff;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #b0563f}[data-w=bloom] .st.past .pin{background:#c9d6b9;color:#2c3529}
-[data-w=bloom] .pin em{font-family:"Bad Script",cursive;font-size:13px;background:#b0563f}
-[data-w=bloom] .gp i.on{background:#7f9c74}
-[data-w=bloom] .ck{color:#b7ae98}[data-w=bloom] .ck .o{stroke-dasharray:3 2.4}[data-w=bloom] .ck .s{fill:#c7867a}[data-w=bloom] .ck .e{fill:#e3c07a}[data-w=bloom] .ck.on .o{opacity:0}
-[data-w=bloom] .ck.pop .s{animation:mwPr .6s cubic-bezier(.2,.8,.2,1.2)}@keyframes mwPr{0%{transform:scale(1.6) rotate(40deg);opacity:0}100%{transform:none;opacity:1}}
-.bsw{transform-box:fill-box;transform-origin:50% 100%;animation:mwSw 5s ease-in-out infinite alternate}@keyframes mwSw{to{transform:rotate(2.5deg)}}
-@media(prefers-reduced-motion:reduce){.bsw{animation:none}}`,
-scene(W,H,h){const r=h.rng(4),f=h.f,wide=W>560,tall=!wide&&!!h.rit;
-const tape=(x,y,w,rot,c)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${rot})"><path d="M${f(-w/2)} -6L${f(w/2)} -7 ${f(w/2-2)} 0 ${f(w/2)} 7 ${f(-w/2)} 6 ${f(-w/2+2)} 0Z" fill="${c||'#b5c7a6'}" opacity=".82"/></g>`;
-const fern=(x,y,s,rot)=>{let l='';for(let i=0;i<11;i++){const t=i/10,py=-t*90,k=1-t*.8,w=16*k;l+=`<path d="M0 ${f(py)}C${f(-w*.6)} ${f(py-3)} ${f(-w)} ${f(py-7)} ${f(-w*1.1)} ${f(py-12)} ${f(-w*.5)} ${f(py-10)} -2 ${f(py-6)} 0 ${f(py)}Z" fill="#8a9a6e"/><path d="M0 ${f(py)}C${f(w*.6)} ${f(py-3)} ${f(w)} ${f(py-7)} ${f(w*1.1)} ${f(py-12)} ${f(w*.5)} ${f(py-10)} 2 ${f(py-6)} 0 ${f(py)}Z" fill="#7d8f63"/>`}
-  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${f(s)})"><g class="bsw"><path d="M0 10V-98" stroke="#6b7a52" stroke-width="1.6"/>${l}</g></g>`};
-const lav=(x,y,s,rot)=>{let b='';for(let i=0;i<12;i++){const py=-70+i*3.4;b+=`<ellipse cx="${i%2?-2.2:2.2}" cy="${f(py)}" rx="2.1" ry="3" fill="${i%3?'#9b88bf':'#8571ad'}" opacity=".9"/>`}
-  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${f(s)})"><path d="M0 0C-1-24 1-50 0-72" stroke="#7d8f6c" stroke-width="1.3" fill="none"/><path d="M0-14C-8-20-10-28-8-34-3-28-1-22 0-14Z" fill="#9aa985"/>${b}</g>`};
-const cham=(x,y,s,rot)=>{let p='';for(let i=0;i<14;i++)p+=`<ellipse cy="-8" rx="2.4" ry="6" transform="rotate(${f(i*360/14+r()*8)})" fill="#fbf9f1" stroke="#d9d2bd" stroke-width=".5"/>`;
-  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${f(s)})"><path d="M0 4C2 24 -2 44 4 64" stroke="#7d8f6c" stroke-width="1.2" fill="none"/><path d="M2 30C10 26 14 20 13 14 7 18 3 24 2 30Z" fill="#9aa985"/>${p}<circle r="4.6" fill="#e3c07a"/><circle r="4.6" fill="none" stroke="#c9a457" stroke-dasharray="1 1"/></g>`};
-const poppy=(x,y,s,rot)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${f(s)})"><path d="M0 6C-2 26 2 44-2 64" stroke="#7d8f6c" stroke-width="1.3" fill="none"/>${[0,90,180,270].map(a=>`<path d="M0 0C-10-4-14-14-7-18-2-20 2-20 7-18 14-14 10-4 0 0Z" transform="rotate(${a+20})" fill="#c7655a" opacity=".82"/>`).join('')}<circle r="4" fill="#4a3b37"/><path d="M-2.6-2.6 2.6 2.6M2.6-2.6-2.6 2.6" stroke="#9aa985" stroke-width=".8"/></g>`;
-const corn=(x,y,s,rot)=>{let p='';for(let i=0;i<12;i++)p+=`<path d="M-1.2-3 0-11 1.4-9 2.4-10.6 2-3Z" transform="rotate(${i*30})" fill="#6f86b8"/>`;return `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${f(s)})"><path d="M0 3C1 20-1 36 2 52" stroke="#7d8f6c" stroke-width="1.1" fill="none"/>${p}<circle r="3" fill="#4d5f8c"/></g>`};
-const label=(x,y,w,rot,lat,yr)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${rot})"><rect width="${w}" height="30" fill="#fffdf7" stroke="#cfc6b0"/><path d="M6 12H${w-6}" stroke="#e2dccb"/><text x="7" y="10" font-family="'Cormorant Garamond',serif" font-style="italic" font-size="9.5" fill="#3f4a36">${lat}</text><text x="7" y="24" font-family="'Bad Script',cursive" font-size="9" fill="#7d5a4a">${yr}</text></g>`;
-const stamp=(x,y,R)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(-14)" opacity=".55"><circle r="${R}" fill="none" stroke="#b0563f" stroke-width="1.4"/><circle r="${R-4}" fill="none" stroke="#b0563f" stroke-width=".7"/><path id="hbC" d="M${-R+9} 0A${R-9} ${R-9} 0 1 1 ${R-9} 0" fill="none"/><text font-family="Georgia,serif" font-size="7" letter-spacing="1.6" fill="#b0563f"><textPath href="#hbC">HERBARIUM · 2027 ·</textPath></text><path d="M0 7V-6M0 0-4-3M0 0 4-3" stroke="#b0563f" stroke-width="1" fill="none"/></g>`;
-let s='';let grid='';for(let i=1;i<6;i++)grid+=`<path d="M0 ${f(H*i/6)}H${W}" stroke="#d9d1bd" stroke-width=".5" stroke-dasharray="1 5"/>`;s+=grid;
-if(wide){
-  s+=fern(W*.05,104,.8,-70)+tape(W*.1,74,36,-20)+lav(W*.3,84,1.1,-62)+tape(W*.26,62,30,12,'#e2b9a6')+cham(W*.46,40,1,-8)+poppy(W*.6,40,1.1,12)+tape(W*.6,92,36,-8)+corn(W*.72,46,1,-12)+label(W*.8,56,120,4,'Lavandula angustifolia','Mening 2027')+stamp(W*.92,130,26);
-}else if(tall){
-  s+=fern(W*.14,H*.42,1.4,-10)+tape(W*.12,H*.3,46,-18)+lav(W*.82,H*.5,1.6,10)+tape(W*.8,H*.4,38,14,'#e2b9a6')+cham(W*.62,H*.2,1.5,-6)+poppy(W*.3,H*.62,1.6,12)+tape(W*.3,H*.7,40,-6,'#d9cfa8')+corn(W*.74,H*.74,1.5,-14)+label(W*.08,H*.84,130,-3,'Papaver rhoeas','Mening 2027')+stamp(W*.8,H*.9,30);
-}else{
-  s+=fern(W*.09,150,.9,-18)+tape(W*.1,114,34,-22)+lav(W*.31,156,1.18,10)+tape(W*.3,124,30,14,'#e2b9a6')+cham(W*.5,78,.95,-8)+poppy(W*.69,70,1,10)+tape(W*.69,118,32,-8,'#d9cfa8')+corn(W*.86,96,.95,-12)+stamp(W*.92,158,18);
-}
-return s},
-cells:`<symbol id="yc0" viewBox="0 0 20 20"><circle cx="10" cy="10" r="1.4" fill="#b7ae98"/></symbol>
-<symbol id="yc1" viewBox="0 0 20 20"><path d="M10 16V7" stroke="#9aa985" stroke-width="1.1"/><path d="M10 11C7 10 6 8 6 6.6 8.6 7.4 10 9 10 11Z" fill="#9aa985"/></symbol>
-<symbol id="yc2" viewBox="0 0 20 20"><path d="M10 18V9" stroke="#7d8f6c" stroke-width="1"/><g fill="#a08cc0"><ellipse cx="9" cy="4" rx="1.4" ry="2"/><ellipse cx="11" cy="5.6" rx="1.4" ry="2"/><ellipse cx="9" cy="7.6" rx="1.4" ry="2"/><ellipse cx="11" cy="9.4" rx="1.4" ry="2"/></g><path d="M10 14C7.6 13 7 11.6 7 10.4 9 11 10 12.4 10 14Z" fill="#9aa985"/></symbol>
-<symbol id="yc3" viewBox="0 0 20 20"><g transform="translate(10 10)">${[0,72,144,216,288].map(a=>`<path d="M0 0C-3-2-3.8-6-1.8-7.6L0-6.6 1.8-7.6C3.8-6 3-2 0 0Z" transform="rotate(${a})" fill="#c7867a"/>`).join('')}<circle r="1.8" fill="#e3c07a"/></g></symbol>
-<symbol id="ycf" viewBox="0 0 20 20"><circle cx="10" cy="10" r="1" fill="#b7ae98" opacity=".6"/></symbol>`
+/* Мир «Гербарий» — тайный сад за старой дверью, который оживает (по настроению «Тайного сада»).
+   Десять рисунков-мотивов: садовая дверь, заросшие ворота-арка, старинный ключ, розы, гербарные листы,
+   бабочки, дорожка из камней, фонари, цветочная арка, сад с тропинками. Всё SVG-кодом. */
+(self.MWQ=self.MWQ||[]).push(K=>{
+const f=K.f;
+const SG='#9caf88',SG2='#7f9670',OL='#6b7445',OL2='#4c5530',IV='#f6f1e4',PK='#d9a5a0',PK2='#c4837e',TC='#c0694a',GD='#d4b062',ST='#cdc2a8',ST2='#b3a68b',WD='#86977a',WD2='#5f6e55';
+
+/* ---- мотивы ---- */
+function sprig(l,c,cf,r){/* веточка лаванды/колосок — для гербария и переднего плана */
+ let s=`<path d="M0 0C${f(l*.05)} ${f(-l*.4)} ${f(-l*.04)} ${f(-l*.7)} 0 ${f(-l)}" stroke="${c}" stroke-width="${f(l*.025+.6)}" fill="none"/>`;
+ for(let i=0;i<9;i++){const t=.45+i*.065,y=-l*t;s+=`<ellipse cx="${f(-l*.035)}" cy="${f(y)}" rx="${f(l*.03)}" ry="${f(l*.05)}" transform="rotate(-25 ${f(-l*.035)} ${f(y)})" fill="${cf}"/><ellipse cx="${f(l*.035)}" cy="${f(y-l*.02)}" rx="${f(l*.03)}" ry="${f(l*.05)}" transform="rotate(25 ${f(l*.035)} ${f(y-l*.02)})" fill="${cf}"/>`}
+ return s}
+function fern(l,c){let s=`<path d="M0 0Q${f(l*.1)} ${f(-l*.5)} 0 ${f(-l)}" stroke="${c}" stroke-width="${f(l*.02+.5)}" fill="none"/>`;
+ for(let i=1;i<12;i++){const t=i/12,y=-l*t,x=l*.1*Math.sin(t*3)*.6,w=l*.28*(1-t*.8);s+=K.leaf(x,y,w,-62,c)+K.leaf(x,y,w,62,c)}return s}
+function daisy(r,c,cc){let s='';for(let i=0;i<12;i++)s+=`<ellipse cy="${f(-r*.6)}" rx="${f(r*.2)}" ry="${f(r*.5)}" transform="rotate(${i*30})" fill="${c}"/>`;return s+`<circle r="${f(r*.3)}" fill="${cc}"/>`}
+function butterfly(s,a,b,cl,st){return `<g transform="scale(${f(s)})"><g${cl?` class="${cl}"`:''}${st?` style="${st}"`:''}><path d="M0 0C-6-14-22-16-20-4-18 4-8 4 0 0Z" fill="${a}"/><path d="M0 0C-4 8-16 14-16 6-15 0-6-1 0 0Z" fill="${b}"/><path d="M0 0C6-14 22-16 20-4 18 4 8 4 0 0Z" fill="${a}"/><path d="M0 0C4 8 16 14 16 6 15 0 6-1 0 0Z" fill="${b}"/><circle cx="-12" cy="-6" r="2.2" fill="${IV}" opacity=".7"/><circle cx="12" cy="-6" r="2.2" fill="${IV}" opacity=".7"/></g><path d="M0-7V7" stroke="${OL2}" stroke-width="2" stroke-linecap="round"/><path d="M0-7C-2-11-4-12-6-12M0-7C2-11 4-12 6-12" stroke="${OL2}" stroke-width=".7" fill="none"/></g>`}
+function key(s,c){return `<g transform="scale(${f(s)})"><circle r="11" fill="none" stroke="${c}" stroke-width="3.4"/><circle r="5" fill="none" stroke="${c}" stroke-width="2"/><path d="M-11 0C-15-6-15 6-11 0M11 0C15-6 15 6 11 0" fill="${c}"/><path d="M0 11V54" stroke="${c}" stroke-width="3.6" stroke-linecap="round"/><path d="M0 42h10v4H4v4h8v4H0M0 18h4" stroke="${c}" stroke-width="3" fill="none"/><path d="M-4 16h8" stroke="${c}" stroke-width="3"/></g>`}
+function lantern(s,on){return `<g transform="scale(${f(s)})"><path d="M0-34V-24" stroke="${OL2}" stroke-width="2"/><circle cy="-36" r="3" fill="none" stroke="${OL2}" stroke-width="1.6"/><path d="M-12-14L-8-24H8L12-14Z" fill="${OL2}"/><path d="M-10-14H10V14H-10Z" fill="${on?'#ffe7a8':'#e8dcc0'}" opacity=".92"/><path d="M-10-14H10V14H-10ZM0-14V14M-10 0H10" fill="none" stroke="${OL2}" stroke-width="1.6"/><path d="M-13 14H13L10 20H-10Z" fill="${OL2}"/>${on?`<path d="M0 6C-3 2-2-3 0-6 2-3 3 2 0 6Z" fill="#f2a83a"/>`:''}</g>`}
+function door(w,h,open){const r=w/2;let s=`<path d="M${f(-r-8)} ${h}V0A${f(r+8)} ${f(r+8)} 0 0 1 ${f(r+8)} 0V${h}Z" fill="${ST2}"/>`;
+ for(let i=0;i<9;i++){const a=Math.PI+i*Math.PI/8;s+=`<path d="M${f(Math.cos(a)*(r+1))} ${f(Math.sin(a)*(r+1))}L${f(Math.cos(a)*(r+8))} ${f(Math.sin(a)*(r+8))}" stroke="${IV}" stroke-width="1.2" opacity=".7"/>`}
+ s+=`<path d="M${-r} ${h}V0A${r} ${r} 0 0 1 ${r} 0V${h}Z" fill="#fff3c9"/><path d="M${-r} ${h}V0A${r} ${r} 0 0 1 ${r} 0V${h}Z" fill="url(#bmD)"/>`;
+ /* за дверью видно цветы и тропинку */
+ s+=`<path d="M${f(-r*.3)} ${h}L${f(-r*.06)} ${f(h*.55)}H${f(r*.12)}L${f(r*.5)} ${h}Z" fill="${ST}" opacity=".8"/>`;
+ for(let i=0;i<10;i++){const x=-r+((i*37)%100)/100*w,y=h*.5+((i*53)%40)/100*h;s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(w*.035)}" fill="${[PK,TC,GD,IV][i%4]}"/>`}
+ const pw=open?w*.55:w;s+=`<g transform="translate(${-r} 0)${open?' skewY(8)':''}"><path d="M0 ${h}V0A${r} ${r} 0 0 1 ${f(pw)} ${f(open?-r*.3:0)}V${h}Z" fill="${WD}"/>`;
+ for(let i=1;i<5;i++)s+=`<path d="M${f(pw*i/5)} ${f(-r*.9)}V${h}" stroke="${WD2}" stroke-width="1.2" opacity=".6"/>`;
+ s+=`<path d="M0 ${f(h*.2)}H${f(pw*.6)}M0 ${f(h*.75)}H${f(pw*.6)}" stroke="#3d3a30" stroke-width="${f(w*.05)}" stroke-linecap="round"/><circle cx="${f(pw*.85)}" cy="${f(h*.5)}" r="${f(w*.04)}" fill="${GD}"/><path d="M${f(pw*.85)} ${f(h*.56)}v${f(h*.06)}" stroke="#3d3a30" stroke-width="${f(w*.035)}"/></g>`;
+ return s}
+function wall(x0,x1,y0,y1,r){let s=`<rect x="${f(x0)}" y="${f(y0)}" width="${f(x1-x0)}" height="${f(y1-y0)}" fill="${ST}"/>`;const bh=13;
+ for(let y=y0,j=0;y<y1;y+=bh,j++){s+=`<path d="M${f(x0)} ${f(y)}H${f(x1)}" stroke="${ST2}" stroke-width="1"/>`;for(let x=x0+(j%2?14:0);x<x1;x+=28+r()*6)s+=`<path d="M${f(x)} ${f(y)}v${bh}" stroke="${ST2}" stroke-width="1"/>`}
+ s+=`<rect x="${f(x0)}" y="${f(y0-8)}" width="${f(x1-x0)}" height="10" fill="${ST2}"/><rect x="${f(x0)}" y="${f(y0-10)}" width="${f(x1-x0)}" height="4" fill="#ddd3bb"/>`;return s}
+function ivy(cx,cy,R,n,r,pal){let s='';for(let i=0;i<n;i++){const a=r()*6.283,d=Math.sqrt(r())*R;s+=K.leaf(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.7,6+r()*8,r()*360,pal[Math.floor(r()*pal.length)],f(.8+r()*.2))}return s}
+function sheet(w,c,r){/* гербарный лист: бумага, засушенный цветок, этикетка */
+ const h=w*1.32;return `<rect x="2" y="3" width="${w}" height="${f(h)}" fill="${OL2}" opacity=".18"/><rect width="${w}" height="${f(h)}" fill="#fbf7ea"/><g transform="translate(${f(w*.48)} ${f(h*.8)})">${c==='f'?fern(h*.62,SG2):sprig(h*.66,OL,'#9c86b8')}</g>
+<rect x="${f(w*.5)}" y="${f(h*.8)}" width="${f(w*.42)}" height="${f(h*.14)}" fill="${IV}" stroke="${ST2}" stroke-width=".6"/><path d="M${f(w*.55)} ${f(h*.85)}h${f(w*.3)}M${f(w*.55)} ${f(h*.89)}h${f(w*.2)}" stroke="${OL2}" stroke-width=".7" opacity=".6"/>
+<rect x="${f(w*.3)}" y="-4" width="${f(w*.4)}" height="10" fill="${PK}" opacity=".75" transform="rotate(-4 ${f(w*.5)} 0)"/>`}
+
+/* ---- сцена ---- */
+function bloom(W,H,h){const r=K.rng(41),wide=W>560,u=Math.max(.8,Math.min(1.25,Math.min(W,H*.9)/400));
+ const hz=wide?H*.4:Math.min(H*.35,256*u),wt=hz-(wide?150:150)*u;
+ let s=`<defs><linearGradient id="bmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f0e2"/><stop offset=".5" stop-color="#e7e8d6"/><stop offset="1" stop-color="#d9dec8"/></linearGradient>
+<radialGradient id="bmS" cx=".7" cy=".05" r=".8"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#fff6d8" stop-opacity=".25"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+<radialGradient id="bmD" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fffbe8"/><stop offset=".6" stop-color="#f4dc98" stop-opacity=".7"/><stop offset="1" stop-color="${SG}" stop-opacity=".9"/></radialGradient>
+<linearGradient id="bmX"><stop offset="0" stop-color="#f4f0e2" stop-opacity=".78"/><stop offset=".7" stop-color="#f4f0e2" stop-opacity=".5"/><stop offset="1" stop-color="#f4f0e2" stop-opacity="0"/></linearGradient><linearGradient id="bmM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0e0" stop-opacity="0"/><stop offset="1" stop-color="#eef0e0" stop-opacity=".9"/></linearGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#bmB)"/><rect width="${W}" height="${H}" fill="url(#bmS)"/>`;
+ /* дальние деревья за стеной, в дымке */
+ for(let i=0;i<Math.round(W/40);i++){const x=r()*W,y=wt-10+r()*20,R=(30+r()*30)*u;s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(R)}" fill="${i%2?'#b9c6a8':'#a9b996'}" opacity=".7"/>`}
+ /* стена */
+ s+=wall(-10,W+10,wt,hz,r);
+ /* плющ на стене */
+ const IP=['#6b7445','#7f9670','#56603a','#93a77f','#4c5530'];
+ for(let i=0;i<(wide?9:5);i++){const x=r()*W,y=wt+r()*(hz-wt)*.6;s+=ivy(x,y,(26+r()*30)*u,30,r,IP)}
+ s+=ivy(W*.02,wt,40*u,40,r,IP)+ivy(W*.98,wt+10,46*u,46,r,IP);
+ /* гербарные листы, приколотые к стене */
+ s+=`<g transform="translate(${f(wide?W*.655:W*.05)} ${f(wt+16*u)}) rotate(-5) scale(${f(u*(wide?1:.85))})">${sheet(54,'f',r)}</g>`;
+ if(wide)s+=`<g transform="translate(${f(W*.735)} ${f(wt+30*u)}) rotate(4) scale(${f(u)})">${sheet(48,'l',r)}</g>`;
+ else s+=`<g transform="translate(${f(W*.22)} ${f(wt+30*u)}) rotate(5) scale(${f(u*.75)})">${sheet(48,'l',r)}</g>`;
+ /* ключ с биркой на гвоздике */
+ const kx=wide?W*.86:W*.43,ky=wt+20*u;
+ s+=`<circle cx="${f(kx)}" cy="${f(ky-6*u)}" r="${f(2*u)}" fill="${OL2}"/><path d="M${f(kx)} ${f(ky-6*u)}L${f(kx-8*u)} ${f(ky+4*u)}" stroke="${TC}" stroke-width="1.2"/><g transform="translate(${f(kx-8*u)} ${f(ky+14*u)}) rotate(14) scale(${f(.62*u)})">${key(1,'#9a7a38')}</g>
+<g transform="translate(${f(kx+6*u)} ${f(ky+30*u)}) rotate(-8)"><path d="M0 0H${f(34*u)}V${f(18*u)}H0L${f(-6*u)} ${f(9*u)}Z" fill="#e9d3a8"/><circle cx="${f(-1*u)}" cy="${f(9*u)}" r="${f(1.6*u)}" fill="${OL2}"/><text x="${f(16*u)}" y="${f(13*u)}" font-size="${f(9*u)}" text-anchor="middle" fill="${OL2}" font-family="Georgia,serif" font-style="italic">2027</text></g>`;
+ /* дверь в стене с цветочной аркой */
+ const dx=wide?W*.555:W*.73,dw=(wide?64:52)*u,dh=(wide?104:84)*u;
+ s+=`<g transform="translate(${f(dx)} ${f(hz-dh)})">${door(dw,dh,1)}</g>`;
+ let arch='';for(let i=0;i<=16;i++){const a=Math.PI+i*Math.PI/16,R=dw*.5+14*u,x=dx+Math.cos(a)*R,y=hz-dh+Math.sin(a)*R;arch+=ivy(x,y,8*u,5,r,IP);if(i%3===1)arch+=K.rose(x,y,(5+r()*3)*u,i%2?PK2:TC,PK,'#9a4a3a')}
+ for(let i=0;i<6;i++){const y=hz-dh+i*dh/6;arch+=ivy(dx-dw*.5-12*u,y,7*u,4,r,IP)+ivy(dx+dw*.5+12*u,y,7*u,4,r,IP);if(i%2)arch+=K.rose(dx+dw*.5+13*u,y,5*u,PK2,PK,'#9a4a3a')}
+ s+=arch;
+ /* фонарь на кронштейне у двери */
+ const lx=dx-dw*.5-26*u,ly=hz-dh-4*u;
+ s+=`<path d="M${f(lx+16*u)} ${f(ly-26*u)}H${f(lx)}V${f(ly-20*u)}" stroke="${OL2}" stroke-width="${f(2*u)}" fill="none"/><path d="M${f(lx+16*u)} ${f(ly-26*u)}q-6 6-14 4" stroke="${OL2}" stroke-width="1.2" fill="none"/><g transform="translate(${f(lx)} ${f(ly+10*u)})">${lantern(.7*u,1)}</g>`;
+ /* лужайка и дорожка из камней от двери к нам */
+ s+=`<rect y="${f(hz)}" width="${W}" height="${f(H-hz)}" fill="#dde3cb"/><rect y="${f(hz)}" width="${W}" height="${f(H-hz)}" fill="url(#bmM)"/>`;
+ for(let i=0;i<9;i++){const t=i/8,y=hz+6+Math.pow(t,1.6)*(H-hz-20),x=dx+(W*.38-dx)*Math.pow(t,1.2)+Math.sin(t*5)*16*u,sz=(6+t*44)*u;s+=`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(sz)}" ry="${f(sz*.34)}" fill="${ST}" opacity="${f(.55+t*.2)}"/><ellipse cx="${f(x)}" cy="${f(y-sz*.06)}" rx="${f(sz*.85)}" ry="${f(sz*.25)}" fill="#e4dcc6" opacity="${f(.5+t*.2)}"/>`}
+ /* сад с тропинками: кусты-шары и цветочные бордюры вдоль дорожки */
+ for(let i=0;i<14;i++){const t=.12+i/14*.85,y=hz+6+Math.pow(t,1.6)*(H-hz-20),x0=dx+(W*.38-dx)*Math.pow(t,1.2)+Math.sin(t*5)*16*u,side=i%2?1:-1,off=(18+t*80)*u,x=x0+side*off,k=(.5+t*1.1)*u;
+  if(x<-20||x>W+20)continue;
+  if(i%3===0)s+=`<ellipse cx="${f(x)}" cy="${f(y+6*k)}" rx="${f(16*k)}" ry="${f(4*k)}" fill="${OL2}" opacity=".25"/><circle cx="${f(x)}" cy="${f(y-6*k)}" r="${f(10*k)}" fill="${OL2}" opacity=".5"/>`+ivy(x,y-7*k,12*k,22,r,['#7f9670','#93a77f','#6b7445','#a9b996'])+(i%2?K.rose(x+3*k,y-10*k,3.4*k,PK2,PK,'#9a4a3a'):'');
+  else for(let j=0;j<7;j++){const fx2=x+(r()-.5)*30*k,fy2=y+(r()-.5)*8*k;s+=`<path d="M${f(fx2)} ${f(fy2+6*k)}v${f(-8*k)}" stroke="${OL}" stroke-width="1"/><circle cx="${f(fx2)}" cy="${f(fy2-3*k)}" r="${f((2+r()*1.6)*k)}" fill="${[PK,TC,IV,GD,'#9c86b8'][j%5]}"/>`}}
+ /* клумбы вдоль стены */
+ for(let i=0;i<Math.round(W/9);i++){const x=r()*W;if(Math.abs(x-dx)<dw*.7)continue;const y=hz-2+r()*8,l=(14+r()*26)*u;
+  s+=`<path d="M${f(x)} ${f(y)}q${f((r()-.5)*6)} ${f(-l*.6)} ${f((r()-.5)*4)} ${f(-l)}" stroke="${r()<.5?SG2:OL}" stroke-width="1.3" fill="none"/>`;
+  const fx=x+(r()-.5)*4,fy=y-l;s+=r()<.5?`<circle cx="${f(fx)}" cy="${f(fy)}" r="${f((2+r()*2.4)*u)}" fill="${[PK,TC,IV,GD,'#9c86b8'][Math.floor(r()*5)]}"/>`:`<g transform="translate(${f(fx)} ${f(fy)})">${daisy(5*u,IV,GD)}</g>`}
+ /* дальние фонари вдоль тропы — на широком экране */
+ if(wide)[.12,.9].forEach((p,i)=>{s+=`<path d="M${f(W*p)} ${f(H*.92)}V${f(H*.66)}" stroke="${OL2}" stroke-width="${f(2.4*u)}"/><g transform="translate(${f(W*p)} ${f(H*.66)})">${lantern(.9*u,1)}</g>`});
+ if(wide)s+=`<rect width="${f(W*.55)}" height="${f(hz)}" fill="url(#bmX)"/>`;
+ /* передний план: травы, лаванда, папоротник, крупная роза в углу */
+ for(let i=0;i<Math.round(W/5);i++){const x=r()*W,y=H+4,l=(20+r()*50)*u*(Math.abs(x-W/2)>W*.3?1.4:.7);s+=`<path d="M${f(x)} ${f(y)}q${f((r()-.5)*10)} ${f(-l*.6)} ${f((r()-.5)*14)} ${f(-l)}" stroke="${['#7f9670','#6b7445','#93a77f'][i%3]}" stroke-width="${f(1+r()*1.2)}" fill="none"/>`}
+ s+=`<g transform="translate(${f(W*.06)} ${f(H+4)}) scale(${f(u)})">${sprig(90,OL,'#9c86b8')}</g><g transform="translate(${f(W*.11)} ${f(H+4)}) rotate(10) scale(${f(u)})">${sprig(70,OL,'#b49ccc')}</g><g transform="translate(${f(W*.93)} ${f(H+6)}) rotate(-14) scale(${f(u)})">${fern(110,'#6b7a4f')}</g>`;
+ s+=K.rose(W-18*u,H-40*u,16*u,TC,'#d98a6a','#8a3c2a')+K.rose(W-44*u,H-22*u,11*u,PK2,PK,'#9a4a3a')+K.leaf(W-30*u,H-58*u,18*u,-30,OL)+K.leaf(W-6*u,H-60*u,16*u,20,SG2);
+ /* верхние ветки, свисающие сверху */
+ s+=ivy(W*.15,0,60*u,50,r,['#93a77f','#7f9670','#b5c39f'])+ivy(W*.92,-6,50*u,40,r,['#93a77f','#7f9670','#b5c39f']);
+ for(let i=0;i<5;i++){const x=W*(.05+i*.06);s+=`<path d="M${f(x)} 0q${f(6*u)} ${f(40*u)} ${f(-4*u)} ${f((60+i*18)*u)}" stroke="${OL}" stroke-width="1" fill="none"/>`+K.leaf(x-4*u,(60+i*18)*u,10*u,170+i*10,'#7f9670')}
+ /* ---- живой слой ---- */
+ let fx=`<defs><radialGradient id="bmL"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient></defs>`;
+ fx+=`<circle class="bmGl" cx="${f(lx)}" cy="${f(ly+10*u)}" r="${f(30*u)}" fill="url(#bmL)"/><ellipse class="bmGl" style="animation-delay:-1.6s" cx="${f(dx)}" cy="${f(hz-dh*.4)}" rx="${f(dw*.7)}" ry="${f(dh*.6)}" fill="url(#bmL)" opacity=".6"/>`;
+ if(wide)[.12,.9].forEach((p,i)=>{fx+=`<circle class="bmGl" style="animation-delay:-${i}s" cx="${f(W*p)}" cy="${f(H*.66)}" r="${f(34*u)}" fill="url(#bmL)"/>`});
+ const BF=[[PK,TC],[GD,TC],[IV,SG2],['#b49ccc','#8a73a8']];
+ for(let i=0;i<(wide?6:4);i++){const x=W*(.1+r()*.8),y=hz-(30+r()*120)*u,c=BF[i%4];fx+=`<g transform="translate(${f(x)} ${f(y)})"><g class="bmFly" style="animation-delay:-${f(r()*14)}s;animation-duration:${f(12+r()*8)}s">${butterfly(.5*u,c[0],c[1],'bmWg','animation-delay:-'+f(r())+'s')}</g></g>`}
+ for(let i=0;i<(wide?16:10);i++){const x=r()*W;fx+=`<g transform="translate(${f(x)} -20)"><path class="bmPt" style="animation-delay:-${f(r()*16)}s;animation-duration:${f(14+r()*8)}s" d="M0 0C4-5 10-4 10 0 7 5 3 5 0 0Z" fill="${i%3?PK:IV}" opacity=".85"/></g>`}
+ return [s,h.rm?fx.replace(/class="bm\w+"/g,''):fx]}
+
+/* ---- интерфейс ---- */
+const uRose=K.uri(`<g transform='translate(36 58) rotate(-20)'><path d='M0 0C2-20-2-34 0-44' stroke='${OL}' stroke-width='1.6' fill='none'/>${K.leaf(0,-18,16,-60,SG2)}${K.leaf(0,-26,14,55,OL)}${K.rose(0,-46,11,TC,'#d98a6a','#8a3c2a')}</g><rect x='18' y='44' width='30' height='9' fill='${PK}' opacity='.75' transform='rotate(-30 33 48)'/>`,'0 0 72 72');
+const uLav=K.uri(`<g transform='translate(36 66) rotate(18)'>${sprig(62,OL,'#9c86b8')}</g><rect x='22' y='42' width='30' height='9' fill='${GD}' opacity='.6' transform='rotate(14 37 46)'/>`,'0 0 72 72');
+const uFern=K.uri(`<g transform='translate(36 68) rotate(-12)'>${fern(64,SG2)}</g>`,'0 0 72 72');
+const uBfly=K.uri(`<g transform='translate(36 30) rotate(-14)'>${butterfly(1.4,PK,TC)}</g>`,'0 0 72 60');
+const uKey=K.uri(`<g transform='translate(18 14) rotate(-35)'>${key(.8,'#9a7a38')}</g>`,'0 0 60 60');
+const uRule=K.uri(`<path d='M2 8C30 4 60 10 90 6S140 8 158 6' stroke='${OL}' stroke-width='1' fill='none'/>${[20,46,72,98,124].map((x,i)=>K.leaf(x,7,8,i%2?50:130,i%2?SG2:OL)).join('')}<circle cx='150' cy='6' r='3' fill='${TC}'/>`,'0 0 160 14');
+const uBrand=K.uri(`<g transform='translate(12 21)'>${sprig(20,OL,'#9c86b8')}</g>${K.rose(17,7,5,TC,'#d98a6a','#8a3c2a')}`,'0 0 24 24');
+const uFoot=K.uri(`${[0,1,2,3,4,5,6].map(i=>`<path d='M${10+i*16} 70q${i%2?4:-4} -${18+i*3} ${i%2?-2:2} -${30+i*5}' stroke='${i%2?SG2:OL}' stroke-width='1.2' fill='none'/>`).join('')}<g transform='translate(40 ${70-38})'>${daisy(5,IV,GD)}</g><circle cx='90' cy='30' r='3' fill='${PK}'/><circle cx='26' cy='38' r='2.4' fill='${TC}'/>`,'0 0 120 72');
+const emp=K.uri(`<path d='M0 18V-4' stroke='#000' stroke-width='2.4' stroke-linecap='round'/>${K.leaf(0,4,12,-55,'#000')}${K.leaf(0,-2,12,55,'#000')}<circle cy='-10' r='6' fill='#000'/><circle cx='-6' cy='-15' r='4' fill='#000'/><circle cx='6' cy='-15' r='4' fill='#000'/>`,'-24 -24 48 48');
+const tape=`linear-gradient(${PK}b0,${PK}b0) 50% 0/68px 14px no-repeat`;
+
+const M={
+font:'Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Bad+Script',
+css:K.skin('bloom',{
+ vars:`--ib:#2f3524;--mb:#5a5f48;--inbg:#fffdf6;--shbg:#fbf8ef;--soft:#f3efdf;--softink:#2f3524;--fn:"Cormorant Garamond",Georgia,serif;--fns:1.16;--chip:#fbf8efd9;--shelf:#a79c82;--shelf2:#7d735c;--emp:${emp}`,
+ body:`background:#e3e5d2`,ht:236,htd:232,
+ surf:`background:${tape},#fbf8ef var(--grain);color:#2f3524;border-radius:2px;box-shadow:0 1px 0 #fff inset,0 0 0 1px #d8d0b8,0 18px 30px -20px #4c553088`,
+ pad:'28px 22px 24px',ink:'#2f3524',head:OL2,
+ corner:[uRose,64,64,'right:-2px;top:-14px'],cornerSpan:'top:-30px',
+ corner2:uLav,corner3:uFern,
+ foot:[uFoot,120,72,'right:10px;bottom:4px;opacity:.5'],foot2:uBfly,
+ rule:[uRule,150,13],
+ btn:`background:${OL};color:${IV};box-shadow:inset 0 0 0 1px #ffffff30,0 8px 16px -10px ${OL2};border-radius:999px`,
+ ghost:`background:transparent;color:${OL2};box-shadow:inset 0 0 0 1.5px ${OL}`,
+ chip:`background:#fbf8efd9;color:#2f3524;box-shadow:inset 0 0 0 1px #cfc6ad`,
+ chipIn:`background:#fffdf6;color:#2f3524;box-shadow:inset 0 0 0 1px #d8d0b8`,
+ chipOn:`background:${OL};color:${IV};box-shadow:0 6px 14px -8px ${OL2}`,
+ bar:`linear-gradient(90deg,${SG},${OL})`,track:'#6b744522',acc:TC,road:'#6b744566',
+ field:`background:#fffdf6;color:#2f3524;border-color:#d8d0b8`,
+ brand:uBrand,
+ qt:`background:${tape},#f6efdc var(--grain);color:#2f3524;border-radius:2px;box-shadow:0 0 0 1px #d8d0b8,0 18px 30px -20px #4c553088;padding:34px 96px 24px 22px`,
+ dcf:`background:repeating-linear-gradient(60deg,transparent 0 16px,#ffffff14 16px 17px),${OL};color:${IV};box-shadow:inset 0 0 0 6px ${OL},inset 0 0 0 7px ${GD}`,
+ pin:`background:#fbf8ef;color:#2f3524;box-shadow:inset 0 0 0 1px ${SG2}`,
+ extra:`[data-w=bloom] h1{font-style:italic;letter-spacing:-.01em}
+[data-w=bloom] .hero .sub,[data-w=bloom] .hero p{color:#3d4330}
+[data-w=bloom] .qt::after{content:"";position:absolute;right:10px;top:50%;width:78px;height:78px;transform:translateY(-50%);background:${uBfly} center/contain no-repeat}
+[data-w=bloom] .qt blockquote{font-weight:600}
+[data-w=bloom] .note{background:${tape},#f3efdf var(--grain)}
+[data-w=bloom] .ck{color:${SG2}}[data-w=bloom] .ck .s{fill:${TC}}[data-w=bloom] .ck .e{fill:${GD}}
+[data-w=bloom] .tag{color:#4c5530}
+@media(max-width:420px){[data-w=bloom] .qt{padding-right:80px}[data-w=bloom] .qt::after{width:62px;height:62px}}`,
+ anim:`.bmGl{animation:bmGl 3.2s ease-in-out infinite alternate}@keyframes bmGl{from{opacity:.45}to{opacity:1}}
+.bmFly{animation:bmFly 16s ease-in-out infinite}@keyframes bmFly{0%,100%{transform:translate(0,0)}25%{transform:translate(40px,-18px)}50%{transform:translate(10px,-46px)}75%{transform:translate(-30px,-14px)}}
+.bmWg{transform-box:fill-box;transform-origin:center;animation:bmWg .5s ease-in-out infinite alternate}@keyframes bmWg{to{transform:scaleX(.35)}}
+.bmPt{animation:bmPt 18s linear infinite}@keyframes bmPt{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translate(-60px,105vh) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bmGl,.bmFly,.bmWg,.bmPt{animation:none}}`
+}),
+scene(W,H,h){return h.rit?bloom(W,H,h)[0]:''},
+bg(W,H,h){return bloom(W,H,h)},
+cells:`<symbol id="yc0" viewBox="0 0 20 20"><path d="M10 16V10" stroke="#9caf88" stroke-width="1.2" stroke-linecap="round" opacity=".6"/></symbol>
+<symbol id="yc1" viewBox="0 0 20 20"><path d="M10 17V9" stroke="#6b7445" stroke-width="1.3"/><path d="M10 12c-3 0-4-2-4-4 3 0 4 2 4 4z" fill="#9caf88"/></symbol>
+<symbol id="yc2" viewBox="0 0 20 20"><path d="M10 18V10" stroke="#6b7445" stroke-width="1.3"/><circle cx="10" cy="8" r="4.2" fill="#d9a5a0"/><circle cx="10" cy="8" r="1.6" fill="#d4b062"/></symbol>
+<symbol id="yc3" viewBox="0 0 20 20"><path d="M10 19V11" stroke="#6b7445" stroke-width="1.4"/><path d="M10 11c-4 0-5-3-4-5" stroke="#6b7445" stroke-width="1" fill="none"/><circle cx="10" cy="8" r="6" fill="#c0694a"/><circle cx="10" cy="8" r="3.6" fill="#d98a6a"/><path d="M8 8a2 2 0 1 1 2 2" stroke="#8a3c2a" fill="none"/></symbol>
+<symbol id="ycf" viewBox="0 0 20 20"><circle cx="10" cy="10" r="1" fill="#6b7445" opacity=".35"/></symbol>`
 };
+(self.MW=self.MW||{}).bloom=M;self.MWready&&self.MWready('bloom');
+});
+if(!self.MWK&&!document.querySelector('script[src="w/kit.js"]')){const s=document.createElement('script');s.src='w/kit.js';document.head.appendChild(s)}
