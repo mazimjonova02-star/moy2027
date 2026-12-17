@@ -172,7 +172,7 @@ function universe(){const all=PRE.map(pr=>ps().find(p=>p.id===pr.k)||{id:pr.k,k:
   const total=list.reduce((a,p)=>a+p.items.length,0);
   const tile=(p,i)=>{const ph=p.items.find(x=>x.k==='img');const n=p.items.length;
     return `<a class="pl${p.v?' ghost':''}" href="#board/${esc(p.id)}" style="--c:${esc(p.c||'#a597d8')};--dy:${Math.round((Math.sin(i*1.9)+1)*22)}px;--d:${(i%5)*.7}s">${planetSVG(p,i,p.v)}${ph?`<span class="pth">${photoTag(ph)}</span>`:''}<b>${esc(pName(p))}</b><small>${p.v?esc(T('Открыть и начать','Ochib boshlash')):esc(cnt(n))}</small></a>`};
-  return `<section class="hero bdh"><div class="wrap"><p class="sub" style="margin:0"><a href="#year">← ${esc(t('nav_year'))}</a></p><h1>${esc(T('Карта желаний','Orzular xaritasi'))}</h1>
+  return `<section class="hero bdh"><div class="wrap"><p class="sub" style="margin:0"><a class="bk" href="#year">← ${esc(t('nav_year'))}</a></p><h1>${esc(T('Карта желаний','Orzular xaritasi'))}</h1>
   <p class="sub">${esc(T('Вселенная 2027: у каждой сферы жизни своя планета. Открой планету и собери её из фото, слов и наклеек.','2027 koinoti: hayotning har bir sohasi oʻz sayyorasiga ega. Sayyorani och va uni rasmlar, soʻzlar va stikerlardan yigʻ.'))}</p>
   <div class="vbt"><a class="btn" href="#board/all">${esc(T('Все желания на одной карте','Barcha orzular bitta xaritada'))}</a><button type="button" class="chip" data-act="bdNew">${ic('plus')}${esc(T('Своя планета','Oʻz sayyoram'))}</button></div></div></section>
   <div class="wrap"><div class="uv"><svg class="uvl" aria-hidden="true"></svg><div class="ugrid">${list.map(tile).join('')}</div></div>
@@ -186,7 +186,7 @@ function canvasHTML(p,ro,h){const pp=PAPER[p.pp]||PAPER.cream,its=p.items.slice(
   ${!ro&&!localStorage.getItem('moy2027.bdtip')?`<div class="bdtip" role="note"><p>${esc(T('Один палец двигает холст, два пальца меняют масштаб. Нажми на элемент, чтобы выбрать его: тяни, а уголки меняют размер и поворот. Двойное касание открывает подпись или текст.','Bir barmoq xolstni suradi, ikki barmoq masshtabni oʻzgartiradi. Elementni tanlash uchun bos: sur, burchaklar oʻlcham va burilishni oʻzgartiradi. Ikki marta bosish imzo yoki matnni ochadi.'))}</p>${tb('bdTipX','x',T('Понятно','Tushunarli'))}</div>`:''}
   ${ro?'':`<div class="bdsel" id="bdsel" role="toolbar" aria-label="${esc(T('Выбранный элемент','Tanlangan element'))}"${B.sel.length?'':' hidden'}>${selBar()}</div>`}</div>`}
 function planetView(p){const h=hist();
-  return `<section class="hero bdh"><div class="wrap"><p class="sub" style="margin:0"><a href="#board">← ${esc(T('Вселенная','Koinot'))}</a></p>
+  return `<section class="hero bdh"><div class="wrap"><p class="sub" style="margin:0"><a class="bk" href="#board">← ${esc(T('Вселенная','Koinot'))}</a></p>
   <div class="bdt"><span class="bdp" style="--c:${esc(p.c)}">${planetSVG(p,99)}</span><div><h1>${esc(pName(p))}</h1>${pDesc(p)?`<p class="sub">${esc(pDesc(p))}</p>`:''}</div>${tb('bdMenu','more',T('Планета: название, цвет, бумага','Sayyora: nomi, rangi, qogʻoz'))}</div></div></section>
   <div class="wrap"><div class="bdbar" role="toolbar" aria-label="${esc(T('Инструменты','Asboblar'))}">
    <label class="bdb main" title="${esc(T('Фото с устройства','Qurilmadan rasm'))}"><input type="file" accept="image/*" multiple hidden data-bdf="1">${ic('photo')}<span>${esc(T('Фото','Rasm'))}</span></label>
@@ -203,7 +203,7 @@ function allPlanet(){const list=ps().filter(p=>p.items.length);const k=.5,its=[]
   let z=1;its.forEach(x=>x.z=z++);
   return {id:'all',n:T('Все желания','Barcha orzular'),c:'#f5bd4c',t:'star',pp:'cream',items:its}}
 function allView(){const p=allPlanet();
-  return `<section class="hero bdh"><div class="wrap"><p class="sub" style="margin:0"><a href="#board">← ${esc(T('Вселенная','Koinot'))}</a></p><h1>${esc(T('Все желания','Barcha orzular'))}</h1>
+  return `<section class="hero bdh"><div class="wrap"><p class="sub" style="margin:0"><a class="bk" href="#board">← ${esc(T('Вселенная','Koinot'))}</a></p><h1>${esc(T('Все желания','Barcha orzular'))}</h1>
   <p class="sub">${esc(T('Все планеты на одном листе. Нажми на элемент, чтобы перейти к его планете.','Barcha sayyoralar bitta varaqda. Elementning sayyorasiga oʻtish uchun uni bos.'))}</p>
   <div class="vbt"><button type="button" class="chip" data-act="bdExp">${ic('save')}${esc(T('Сохранить картинкой или PDF','Rasm yoki PDF qilib saqlash'))}</button></div></div></section>
   <div class="wrap">${p.items.length?canvasHTML(p,true):`<div class="card"><p class="empty">${esc(T('Пока ни на одной планете нет элементов.','Hozircha hech bir sayyorada element yoʻq.'))}</p></div>`}</div>`}

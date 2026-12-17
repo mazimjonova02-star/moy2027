@@ -59,7 +59,6 @@ function view(){const M=D(),Y=yearOf(),sr=series(Y),G=S().goals,tk=todayK();
   const hPct=sr.habs.map((v,i)=>sr.due[i]?Math.min(1,v/sr.due[i]):0);
   const kpi=(v,l)=>`<div class="kpi"><b>${v}</b><small>${esc(l)}</small></div>`;
   const byCat=S().cats.map(c=>[c,G.filter(g=>g.cat===c.id).length,G.filter(g=>g.cat===c.id&&A.goalDone(g)).length]).filter(x=>x[1]);
-  const cmax=Math.max(1,...byCat.map(x=>x[1]));
   const yrs=[...new Set([new Date().getFullYear(),2027,...S().tasks.map(x=>+String(x.doneAt||x.date).slice(0,4)).filter(Boolean)])].sort();
   return `<section class="hero"><div class="wrap">
     <h1>${esc(t('nav_stats'))}</h1><p class="sub">${esc(t('sa_sub'))}</p>
@@ -71,7 +70,7 @@ function view(){const M=D(),Y=yearOf(),sr=series(Y),G=S().goals,tk=todayK();
     <section class="card"><h2>${esc(t('sa_act'))}<span>${act12.reduce((a,b)=>a+b,0)}</span></h2><p class="hint">${esc(t('sa_act_p'))}</p>${bars(act12,'',(v,i)=>t('sa_act_tip',{a:sr.tasks[i],b:sr.habs[i],c:sr.steps[i]}),t('sa_act'))}</section>
     <section class="card"><h2>${esc(t('sa_hab'))}</h2><p class="hint">${esc(t('sa_hab_p'))}</p>${S().habits.length?bars(hPct.map(x=>Math.round(x*100)),v=>v+'%',v=>v+'%',t('sa_hab')):`<p class="hint">${esc(t('habits_none'))}</p>`}</section>
     <section class="card"><h2>${esc(t('sa_steps'))}<span>${sr.steps.reduce((a,b)=>a+b,0)}</span></h2><p class="hint">${esc(t('sa_steps_p'))}</p>${bars(sr.steps,'',v=>String(v),t('sa_steps'))}</section>
-    <section class="card bars"><h2>${esc(t('sa_cat'))}<span>${esc(t('sa_cat_s'))}</span></h2>${byCat.length?byCat.map(([c,n,d])=>`<div class="br"><span>${esc(A.catName(c))}</span><b>${d} / ${n}</b><div class="track"><i style="width:${n/cmax*100}%;background:color-mix(in srgb,${esc(c.color)} 35%,var(--card))"></i><i style="width:${d/cmax*100}%;background:${esc(c.color)};position:absolute;left:0;top:0"></i></div></div>`).join(''):`<p class="hint">${esc(t('no_goals'))}</p>`}</section>
+    <section class="card bars"><h2>${esc(t('sa_cat'))}<span>${esc(t('sa_cat_s'))}</span></h2>${byCat.length?byCat.map(([c,n,d])=>`<div class="br"><span>${esc(A.catName(c))}</span><b>${d} / ${n}</b><div class="track sct" role="img" aria-label="${d} / ${n}">${d?`<i style="width:${Math.max(4,d/n*100)}%;background:${esc(c.color)}"></i>`:''}</div></div>`).join(''):`<p class="hint">${esc(t('no_goals'))}</p>`}</section>
     <section class="card"><h2>${esc(t('sa_wins'))}<span>${sr.wins.reduce((a,b)=>a+b,0)}</span></h2>${bars(sr.wins,'',v=>String(v),t('sa_wins'))}</section>
   </div>
   <section class="sec"><h2>${esc(t('heat'))}</h2><p>${esc(t('heat_sub'))}</p>
@@ -93,7 +92,7 @@ css:`.sbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;
 .whist .it{gap:10px}.spk{width:90px;height:24px;flex:none}.spk polyline{fill:none;stroke:var(--fill);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.spk circle{fill:var(--fill)}
 .wv{width:24px;text-align:right;font:600 16px var(--fh)}.wd{width:30px;font-size:13px;font-weight:600;color:var(--mute)}.wd.up{color:var(--fill)}
 .wsl{display:grid;grid-template-columns:1fr auto;align-items:center}.wsl input{grid-column:1/-1;padding:0;min-height:44px;border:0;background:none;accent-color:var(--fill)}
-.bars .track{position:relative}`,
+.bars .track{position:relative}.bars .sct{background:color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}`,
 i18n:{
 ru:{sa_sub:'Твой путь в цифрах. Всё считается из того, что ты отмечаешь.',sa_goals:'Целей всего',sa_habs:'Отметок привычек в {y}',sa_ach:'Побед и цветов',
  sa_self:'самооценка',sa_avg:'средняя оценка',sa_top:'самая сильная сфера',sa_low:'ждёт внимания',sa_wnone:'Колесо ещё не заполнено. Оцени восемь сфер от 1 до 10, это займёт минуту.',

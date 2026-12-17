@@ -532,12 +532,12 @@ nav a.n2{display:none}nav{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(min-width:960px){.mg a.mob{display:none}}
 @media(min-width:1220px){.brand{flex:1 0 auto}nav{gap:0}nav a{padding:0 11px}.sync{font-size:0;gap:0;min-width:24px;justify-content:center}} /* шапка 1180px: с подписями брендa не оставалось места */
 .motto{font:calc(16px*var(--fns))/1.4 var(--fn);opacity:.85;margin-top:8px;max-width:44ch;text-wrap:pretty}
-@media(max-width:600px){.st:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:600px){.sts .st:last-child:nth-child(odd){grid-column:1/-1}}
 .sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:10px;margin-top:16px}
-.st{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;text-decoration:none;min-height:84px}
-.st b{font:600 26px/1 var(--fh);margin-bottom:auto}.st b small{font:600 14px var(--fb);color:var(--mute)}
-.st span{font-size:13px;color:var(--mute);line-height:1.25}
-.st i{display:block;height:5px;border-radius:9px;background:var(--line);overflow:hidden}.st i u{display:block;height:100%;background:var(--fill);border-radius:9px}
+.sts .st{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;text-decoration:none;min-height:84px}
+.sts .st b{font:600 26px/1 var(--fh);margin-bottom:auto}.sts .st b small{font:600 14px var(--fb);color:var(--mute)}
+.sts .st span{font-size:13px;color:var(--mute);line-height:1.25}
+.sts .st i{display:block;height:5px;border-radius:9px;background:var(--line);overflow:hidden}.sts .st i u{display:block;height:100%;background:var(--fill);border-radius:9px}
 .focus .it{padding:2px 0}.focus .fx{flex:1;border:0;background:none;padding:8px 0;min-height:44px;border-radius:0;border-bottom:1px dashed transparent}
 .focus .fx:focus-visible{outline:0;border-bottom-color:var(--fill)}
 .focus .it.done .fx{text-decoration:line-through;color:var(--mute)}
@@ -556,6 +556,12 @@ nav a.n2{display:none}nav{grid-template-columns:repeat(5,minmax(0,1fr))}
 .plr{display:flex;align-items:center;gap:12px}.plr svg{width:40px;height:52px;flex:none}.plr small{color:var(--mute)}.plbig{display:grid;place-items:center}.plbig svg{width:120px;height:156px}
 a.tree{text-decoration:none;color:inherit}
 .ld{padding:48px 0;text-align:center;color:var(--ib,var(--on))}
+@media(min-width:960px){.sync{display:none}} /* точка статуса в шапке читалась как мусор; статус есть в настройках */
+@media(max-width:700px){.heroin .sub,.heroin .motto,.heroin h1{text-shadow:0 0 12px var(--inbg),0 0 3px var(--inbg)}}
+.nt2 small{display:block;margin-top:4px;font-size:13px;opacity:.75;font-weight:400}.nt2 .nb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nt2 .mini{min-height:44px}
+.road .st.e{min-height:46px}.road .st.e .pin{width:40px;height:40px;font-size:12px}
+a.bk{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding-right:10px}
+.nxs .it{align-items:center}.nxs .nxd{flex:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 </style>
 </head>
 <body>
@@ -750,7 +756,7 @@ uz:{
 }};
 let LANG='ru';
 /* апгрейд 2027: строки ядра для новых блоков (модули m/*.js приносят свои) */
-Object.assign(I18N.ru,{nav_more:'Ещё',more_t:'Все разделы',m_board_s:'Мечты на одном холсте',m_stats_s:'Графики и итоги',m_wins_s:'Цветы за твои шаги',m_set:'Настройки',m_set_s:'Язык, мир, данные',
+Object.assign(I18N.ru,{nx_t:'Следующий шаг по целям',nx_do:'Сделано',nx_e:'Незакрытых шагов нет',nav_more:'Ещё',more_t:'Все разделы',m_board_s:'Мечты на одном холсте',m_stats_s:'Графики и итоги',m_wins_s:'Цветы за твои шаги',m_set:'Настройки',m_set_s:'Язык, мир, данные',
  y_in:'День {n} из 365 · до конца года {l} {d}',
  motto:['Это твоя история. Каждый день ты создаёшь жизнь, о которой мечтаешь.','Маленький шаг сегодня тоже движение.','Не нужно успеть всё. Хватит одного важного дела.','Звёзды видны тем, кто поднимает голову.','Год складывается из обычных дней. Сегодня один из них.','Ты строишь свою вселенную по кирпичику.','Мечта становится планом, когда у неё есть дата.'],
  st_act:'Цели в работе',st_done:'Цели достигнуты',st_hab:'Привычки сегодня',st_wins:'Победы',st_year:'Прогресс целей',
@@ -762,7 +768,7 @@ Object.assign(I18N.ru,{nav_more:'Ещё',more_t:'Все разделы',m_board_
  set_ws:'Неделя начинается с',set_mon:'Понедельника',set_sun:'Воскресенья',set_secs:'Разделы в меню',set_secs_h:'Спрятанный раздел исчезает из меню, данные в нём остаются.',set_file:'Скачать файлом',set_wipe_t:'Стереть все записи?',set_wipe_p:'Удалятся цели, привычки, задачи, планы, дневник, письма и сад. Язык, мир и сферы останутся. Сначала лучше скачать файл с данными. Сразу после очистки можно нажать «Вернуть».',
  pj_t:'Дневник растений',pj_p:'Каждый цветок вырос из твоих шагов. Открой его, чтобы подписать и вспомнить, что помогло.',pj_cap_e:'без подписи',pj_more:'Показать ещё {n}',pj_when:'Расцвёл {d}',pj_help:'Что помогло вырасти',pj_help_n:'С {d}: задач {a}, отметок привычек {b}, шагов целей {c}.',pj_cap:'Подпись',pj_cap_ph:'Например: неделя, когда снова начались пробежки',
  yt_all:'Обзор',yt_q:'Кварталы',yt_m:'Месяц',yt_w:'Неделя',ld:'Загружаю…',t_offline:'Раздел не загрузился. Проверь интернет и попробуй ещё раз.'});
-Object.assign(I18N.uz,{nav_more:'Yana',more_t:'Barcha boʻlimlar',m_board_s:'Orzular bitta tuvalda',m_stats_s:'Grafiklar va natijalar',m_wins_s:'Qadamlaringiz uchun gullar',m_set:'Sozlamalar',m_set_s:'Til, dunyo, maʼlumotlar',
+Object.assign(I18N.uz,{nx_t:'Maqsadlar boʻyicha keyingi qadam',nx_do:'Bajarildi',nx_e:'Yopilmagan qadamlar yoʻq',nav_more:'Yana',more_t:'Barcha boʻlimlar',m_board_s:'Orzular bitta tuvalda',m_stats_s:'Grafiklar va natijalar',m_wins_s:'Qadamlaringiz uchun gullar',m_set:'Sozlamalar',m_set_s:'Til, dunyo, maʼlumotlar',
  y_in:'365 kundan {n}-kun · yil oxirigacha {l} kun',
  motto:['Bu sizning hikoyangiz. Har kuni orzuingizdagi hayotni yaratasiz.','Bugungi kichik qadam ham harakat.','Hammasiga ulgurish shart emas. Bitta muhim ish yetarli.','Yulduzlarni boshini koʻtarganlar koʻradi.','Yil oddiy kunlardan yigʻiladi. Bugun ulardan biri.','Oʻz olamingizni gʻishtma-gʻisht quryapsiz.','Orzu sanasi boʻlganda rejaga aylanadi.'],
  st_act:'Jarayondagi maqsadlar',st_done:'Erishilgan maqsadlar',st_hab:'Bugungi odatlar',st_wins:'Gʻalabalar',st_year:'Maqsadlar progressi',
@@ -969,7 +975,7 @@ function pathH(){
   let rows=row(0,'L',cm===0?'cur':'past',t('start'),'');
   for(let m=1;m<=12;m++){const items=[];S.goals.forEach(g=>g.ms.filter(x=>x.m===m).forEach(x=>items.push([g,x])));
     const body=items.slice(0,4).map(([g,x])=>`<button type="button" class="pm${x.done?' done':''}${ns&&ns[1].id===x.id?' nx':''}" data-act="ms" data-g="${g.id}" data-id="${x.id}" aria-pressed="${x.done}"><i style="background:${esc(cat(g.cat).color)}"></i><span>${esc(x.title)}</span></button>`).join('')+(items.length>4?`<small>${esc(t('more_n',{n:items.length-4}))}</small>`:'');
-    rows+=row(m,m%2?'R':'L',m<cm?'past':m===cm?'cur':'fut',M.mshort[m-1],body)}
+    rows+=row(m,m%2?'R':'L',(m<cm?'past':m===cm?'cur':'fut')+(items.length||m===cm?'':' e'),M.mshort[m-1],body)}
   rows+=row(13,'R',cm===13?'cur':'fut',t('finish'),'');
   return `<ol class="road" id="road"><svg class="rd" aria-hidden="true"></svg>${rows}</ol>`;
 }
@@ -1448,7 +1454,7 @@ function vToday(){
   const tot=tasks.length+HS.length,done=td+hd,p=tot?done/tot:0,C=2*Math.PI*44;
   const days=[];for(let i=-7;i<=10;i++){const d=addDays(new Date(),i),k=key(d);days.push(`<button type="button" class="day${k===V.sel?' on':''}${k===tk?' now':''}" data-act="day" data-k="${k}" aria-label="${esc(fmtDay(d))}"><small>${esc(M.wd[d.getDay()])}</small><b>${d.getDate()}</b>${S.tasks.some(x=>x.date===k&&!x.done)?'<i></i>':''}</button>`)}
   const isT=V.sel===tk,msM=sel.getFullYear()===YEAR?sel.getMonth()+1:1;
-  const ms=[];S.goals.forEach(g=>g.ms.filter(m=>m.m===msM).forEach(m=>ms.push([g,m])));
+  const nxs=[];S.goals.filter(goalLive).forEach(g=>{const m=g.ms.filter(x=>!x.done).sort((a,b)=>(a.m||13)-(b.m||13))[0];if(m)nxs.push([g,m])});nxs.sort((a,b)=>(a[1].m||13)-(b[1].m||13)||(b[0].prio||0)-(a[0].prio||0));
   const overdue=S.tasks.filter(x=>!x.done&&x.date<tk).length;
   const wd=M.wdl[sel.getDay()],dayTxt=(isT?t('today')+', ':'')+wd;
   const top=S.prefs.name?esc(t('hello',{n:S.prefs.name}))+' · '+esc(dayTxt.toLowerCase()):esc(dayTxt);
@@ -1466,7 +1472,7 @@ function vToday(){
     </div>
     <div class="days scroll" id="days">${days.join('')}</div>
   </div></section>
-  <div class="wrap">${S.year.done?'':`<div class="note"><p>${esc(t('open_banner'))}</p><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button></div>`}${sampleNote()}
+  <div class="wrap">${S.year.done?'':S.meta.sample?`<div class="note nt2"><p>${esc(t('open_banner'))}<small>${esc(t('sample'))}</small></p><div class="nb"><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button><button class="mini" type="button" data-act="clearSample">${esc(t('clear'))}</button></div></div>`:`<div class="note"><p>${esc(t('open_banner'))}</p><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button></div>`}${S.year.done?sampleNote():''}
   ${isT?statsH():''}
   ${isT?todayGame():''}
   <div class="grid">
@@ -1479,8 +1485,8 @@ function vToday(){
     <section class="card"><h2>${esc(t('habits'))}<span>${hd}/${HS.length}</span></h2>
       ${HS.length?`<ul class="list">${HS.map(h=>{const on=!!h.log[V.sel],s=streak(h);return `<li class="it${on?' done':''}">${ck(on,`data-act="hab" data-id="${h.id}" data-k="${V.sel}"`,h.title)}<div class="t keep">${h.ic?`<span class="hic" aria-hidden="true">${esc(h.ic)}</span> `:''}${esc(h.title)}<br>${tagH(h.cat)}</div><span class="tag">${s?esc(t('streak_n',{n:s,d:pw(s,'day')})):''}</span></li>`}).join('')}</ul>`:es('habits',t('e_habits'),t('e_habits_h'),`<button type="button" class="btn" data-act="addHab">${esc(t('add_hab'))}</button>`)}
     </section>
-    <section class="card"><h2>${esc(t('ms_t',{m:M.months[msM-1].toLowerCase()+(sel.getFullYear()!==YEAR?' 2027':'')}))}<span>${ms.filter(x=>x[1].done).length}/${ms.length}</span></h2>
-      ${ms.length?`<ul class="list">${ms.map(([g,m])=>`<li class="it${m.done?' done':''}">${ck(m.done,`data-act="ms" data-g="${g.id}" data-id="${m.id}"`,m.title)}<div class="t">${esc(m.title)}<br><span class="tag"><i class="dot" style="background:${esc(cat(g.cat).color)}"></i>${esc(g.title)}</span></div></li>`).join('')}</ul>`:es('ms',t('e_ms'),t('e_ms_h'),`<a class="btn" href="#goals">${esc(t('to_goals'))}</a>`)}
+    <section class="card nxs"><h2>${esc(t('nx_t'))}<span>${nxs.length}</span></h2>
+      ${nxs.length?`<ul class="list">${nxs.map(([g,m])=>`<li class="it"><div class="t">${esc(m.title)}<br><span class="tag"><i class="dot" style="background:${esc(cat(g.cat).color)}"></i>${esc(g.title)}${m.m?` · ${esc(M.mshort[m.m-1])}`:''}</span></div><button type="button" class="mini nxd" data-act="ms" data-g="${g.id}" data-id="${m.id}">${esc(t('nx_do'))}</button></li>`).join('')}</ul>`:es('ms',t('nx_e'),t('e_ms_h'),`<a class="btn" href="#goals">${esc(t('to_goals'))}</a>`)}
     </section>
   </div></div>`;
 }
@@ -1654,7 +1660,7 @@ const bAll=()=>S.board?(S.board.ps||[]).flatMap(p=>p.items).concat(S.board.items
 function loadBoardImgs(){document.querySelectorAll('img[data-im]').forEach(async el=>{const u=await IMG.url(el.dataset.im);if(u)el.src=u;else el.closest('.vi')&&el.closest('.vi').classList.add('miss')})}
 /* сам редактор (вселенная планет, холст, декор, экспорт) лежит в b/board.js и грузится только здесь */
 function vBoard(){self.BX=self.BX||{get S(){return S},get LANG(){return LANG},TB,esc,t,uid,view,IMG,FS,catName,gProg,$,shrink};if(window.BOARD)return BOARD.view();if(!vBoard.l){vBoard.l=1;const sc=document.createElement('script');sc.src='b/board.js';sc.onload=()=>{if(view()==='board')render()};sc.onerror=()=>{vBoard.l=0;if(view()==='board')render()};document.head.appendChild(sc)}
-  return `<section class="hero"><div class="wrap"><p class="sub" style="margin:0"><a href="#year">← ${esc(t('nav_year'))}</a></p><h1>${esc(TB('Карта желаний','Orzular xaritasi'))}</h1><p class="sub">${esc(vBoard.l?TB('Открываю вселенную…','Koinot ochilmoqda…'):TB('Не получилось загрузить карту. Проверь интернет и обнови страницу.','Xaritani yuklab boʻlmadi. Internetni tekshirib, sahifani yangilang.'))}</p></div></section>`}
+  return `<section class="hero"><div class="wrap"><p class="sub" style="margin:0"><a class="bk" href="#year">← ${esc(t('nav_year'))}</a></p><h1>${esc(TB('Карта желаний','Orzular xaritasi'))}</h1><p class="sub">${esc(vBoard.l?TB('Открываю вселенную…','Koinot ochilmoqda…'):TB('Не получилось загрузить карту. Проверь интернет и обнови страницу.','Xaritani yuklab boʻlmadi. Internetni tekshirib, sahifani yangilang.'))}</p></div></section>`}
 function boardCard(){const it=bAll(),ph=it.filter(x=>x.k==='img').slice(-4);
   return `<section class="card vcard"><h2>${esc(TB('Карта желаний','Orzular xaritasi'))}</h2><a class="vprev" href="#board" aria-label="${esc(TB('Открыть карту желаний','Orzular xaritasini ochish'))}">${ph.length?ph.map((x,i)=>`<img alt="" ${x.src?`src="${esc(x.src)}" referrerpolicy="no-referrer"`:`data-im="${x.im}"`} style="--i:${i}">`).join(''):`<span class="empty">${esc(TB('Собери вселенную желаний: у каждой сферы жизни своя планета.','Orzular koinotini yigʻ: hayotning har bir sohasi oʻz sayyorasiga ega.'))}</span>`}</a><div class="acts"><a class="btn" href="#board">${esc(it.length?TB('Открыть вселенную','Koinotni ochish'):TB('Собрать карту','Xarita yigʻish'))}</a></div></section>`}
 const dView=n=>{const m=need('diary');return m?m.views[n]():`<section class="hero"><div class="wrap"><h1>${esc(t('nav_'+n))}</h1></div></section>${loadH()}`};
