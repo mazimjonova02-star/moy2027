@@ -27,9 +27,16 @@ function goalCard(g){const M=D(),p=A.gProg(g),st=stOf(g),c=A.cat(g.cat),v=V();
   const tk=S().tasks.filter(x=>x.goal===g.id),tkd=tk.filter(x=>x.done).length;
   const due=g.due?daysTo(g.due):null;
   const dueTx=g.due?(st==='done'?fmtDay(parse(g.due)):due<0?t('g_late',{d:fmtDay(parse(g.due))}):t('g_due',{d:fmtDay(parse(g.due)),n:due})):'';
+  const open=!!(v.gopen&&v.gopen[g.id])||v.gadd===g.id||v.gcel===g.id,nx=steps.find(m=>!m.done);
+  if(!open)return `<article class="goal gx gmin st-${st}" data-q="${esc((g.title+' '+(g.desc||'')).toLowerCase())}" id="g_${g.id}">
+    <h2 class="gtt"><button type="button" class="gtog" data-act="gTog" data-id="${g.id}" aria-expanded="false"><span class="gh"><span class="gn">${esc(g.title)}</span><span class="pct">${pct(p)}</span></span><span class="gmeta"><span class="sp">${esc(t('gs_'+st))}</span>${dueTx?`<span class="tag${due!=null&&due<0&&st!=='done'?' late':''}">${esc(dueTx)}</span>`:''}</span></button></h2>
+    <div class="pbar"><i style="width:${p*100}%;background:${esc(c.color)}"></i></div>
+    ${nx?`<ul class="list ms gnx"><li class="it">${ck(false,`data-act="ms" data-g="${g.id}" data-id="${nx.id}"`,nx.title)}<div class="t"><small>${esc(t('g_next'))}</small>${esc(nx.title)}</div></li></ul>`:''}
+    <button type="button" class="mini gmore" data-act="gTog" data-id="${g.id}" aria-expanded="false">${esc(t('g_more'))} ▾</button>
+  </article>`;
   return `<article class="goal gx st-${st}${v.gcel===g.id?' cel':''}" data-q="${esc((g.title+' '+(g.desc||'')).toLowerCase())}" id="g_${g.id}">
     ${g.im?`<div class="gph"><img data-im="${esc(g.im)}" alt="" loading="lazy"></div>`:''}
-    <div class="gh"><h2>${esc(g.title)}</h2><span class="pct">${pct(p)}</span></div>
+    <h2 class="gtt"><button type="button" class="gtog" data-act="gTog" data-id="${g.id}" aria-expanded="true"><span class="gh"><span class="gn">${esc(g.title)}</span><span class="pct">${pct(p)}</span></span></button></h2>
     <div class="gmeta"><span class="sp">${esc(t('gs_'+st))}</span>${tagH(g.cat)}${g.prio?`<span class="tag pr${g.prio}">${'★'.repeat(g.prio)} ${esc(t('gp_'+g.prio))}</span>`:''}${dueTx?`<span class="tag${due!=null&&due<0&&st!=='done'?' late':''}">${esc(dueTx)}</span>`:''}</div>
     ${g.desc?`<p class="gd">${esc(g.desc)}</p>`:''}
     ${g.res?`<p class="gres"><span>${esc(t('g_res'))}</span>${esc(g.res)}</p>`:''}
@@ -38,7 +45,7 @@ function goalCard(g){const M=D(),p=A.gProg(g),st=stOf(g),c=A.cat(g.cat),v=V();
     ${steps.length?`<p class="fk">${esc(t('g_steps'))} · ${g.ms.filter(m=>m.done).length}/${g.ms.length}</p><ul class="list ms">${steps.map(m=>`<li class="it${m.done?' done':''}">${ck(m.done,`data-act="ms" data-g="${g.id}" data-id="${m.id}"`,m.title)}${m.m?`<span class="m">${esc(M.mshort[m.m-1])}</span>`:''}<div class="t">${esc(m.title)}</div><button type="button" class="mini" data-act="delMs" data-g="${g.id}" data-id="${m.id}" aria-label="${esc(t('del'))}">✕</button></li>`).join('')}</ul>`:''}
     ${v.gadd===g.id?`<form class="add gsadd" data-g="${g.id}"><input name="title" placeholder="${esc(t('g_step_ph'))}" aria-label="${esc(t('g_step_ph'))}" autocomplete="off" maxlength="140"><select name="m" aria-label="${esc(t('month'))}"><option value="0">${esc(t('g_nom'))}</option>${M.mshort.map((x,i)=>`<option value="${i+1}">${esc(x)}</option>`).join('')}</select><button class="btn" type="submit">${esc(t('add'))}</button></form>`:''}
     ${tk.length?`<p class="hint">${esc(t('g_tasks',{a:tkd,b:tk.length}))}</p>`:''}
-    <div class="gacts">${v.gadd===g.id?'':`<button type="button" class="mini" data-act="gAdd" data-id="${g.id}">+ ${esc(t('g_step'))}</button>`}<select data-ch="gSt" data-id="${g.id}" aria-label="${esc(t('g_st'))}">${STS.map(s=>`<option value="${s}"${s===st?' selected':''}>${esc(t('gs_'+s))}</option>`).join('')}</select><button type="button" class="mini" data-act="editGoal" data-id="${g.id}">${esc(t('edit'))}</button><a class="mini gmap" href="#board/pin/${esc(g.id)}">${esc(t('g_map'))}</a><button type="button" class="mini" data-act="gDelAsk" data-id="${g.id}">${esc(t('del'))}</button></div>
+    <div class="gacts">${v.gadd===g.id?'':`<button type="button" class="mini" data-act="gAdd" data-id="${g.id}">+ ${esc(t('g_step'))}</button>`}<select data-ch="gSt" data-id="${g.id}" aria-label="${esc(t('g_st'))}">${STS.map(s=>`<option value="${s}"${s===st?' selected':''}>${esc(t('gs_'+s))}</option>`).join('')}</select><button type="button" class="mini" data-act="editGoal" data-id="${g.id}">${esc(t('edit'))}</button><a class="mini gmap" href="#board/pin/${esc(g.id)}">${esc(t('g_map'))}</a><button type="button" class="mini" data-act="gDelAsk" data-id="${g.id}">${esc(t('del'))}</button><button type="button" class="mini" data-act="gTog" data-id="${g.id}" aria-expanded="true">${esc(t('g_less'))} ▴</button></div>
   </article>`}
 
 const SORTS=['due','prog','prio','new'];
@@ -200,6 +207,7 @@ function confirmDel(title,text,okAct,id){sheet(title,`<p>${esc(text)}</p><div cl
 function act(a,b){const id=b.dataset.id,v=V();
   switch(a){
     case 'gSt':v.gst=b.dataset.s;render();return true;
+    case 'gTog':v.gopen=v.gopen||{};if(v.gopen[id])delete v.gopen[id];else v.gopen[id]=1;if(v.gadd===id)v.gadd='';render();{const e=document.getElementById('g_'+id);if(e&&e.getBoundingClientRect().top<0)e.scrollIntoView({block:'start'})}return true;
     case 'gAdd':v.gadd=id;render();{const i=document.querySelector(`form.gsadd[data-g="${id}"] input`);if(i)i.focus()}return true;
     case 'gMt':commit(['goals'],()=>{const g=find(S().goals,id);if(g&&g.mt)g.mt.c=Math.max(0,(+g.mt.c||0)+ +b.dataset.d)});return true;
     case 'gDelAsk':{const g=find(S().goals,id);if(g)confirmDel(t('g_del_t'),t('g_del_p',{g:g.title}),'gDel',id);return true}
@@ -226,7 +234,7 @@ function after(v){loadImgs();if(v==='goals'){const q=document.getElementById('gQ
   if(S().habits.some(h=>h.rm))startRemind()}
 
 A.reg('goals',{goals,habits,sheet:sheetG,hsheet:sheetH,act,change,input,submit,after,
-css:`.gtool{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.gtool input{flex:1 1 200px}.gtool select{flex:0 1 170px;width:auto}
+css:`.gtt{margin:0;font:inherit}.gtog{display:block;width:100%;text-align:left;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer;min-height:44px;border-radius:10px}.gtog .gmeta{display:flex}.gtog .gn{flex:1;color:var(--ink);font:600 18px/1.2 var(--fb);overflow-wrap:anywhere}.gtog:focus-visible{outline:2px solid var(--acc);outline-offset:3px}.gnx{margin-top:8px}.gnx .t small{display:block;font-size:12px;opacity:.7;font-weight:500}.gmore{margin-top:6px}.gmin .pbar{margin-top:8px}.gtool{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.gtool input{flex:1 1 200px}.gtool select{flex:0 1 170px;width:auto}
 .gx{position:relative}.gx .gph{margin:-4px -4px 12px;border-radius:12px;overflow:hidden;background:var(--line);aspect-ratio:16/9}
 .gx .gph img{width:100%;height:100%;object-fit:cover;display:block}
 .gmeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 2px}
@@ -268,7 +276,7 @@ i18n:{
 ru:{gs_dream:'Мечта',gs_plan:'Запланировано',gs_active:'В процессе',gs_pause:'На паузе',gs_done:'Выполнено',gs_later:'Отложено',g_st:'Статус',
  gp_0:'Обычный',gp_1:'Высокий',gp_2:'Главный',g_prio:'Приоритет',g_all:'Все',g_find:'Найти цель',g_nofind:'Ничего не нашлось. Попробуй другое слово.',g_nost:'В этом статусе или сфере пока пусто.',
  g_sort:'Сортировка',gso_due:'По дедлайну',gso_prog:'По прогрессу',gso_prio:'По приоритету',gso_new:'Сначала новые',
- g_due:'до {d} · {n} дн.',g_late:'срок был {d}',g_res:'Желаемый результат',g_res_ph:'Как поймёшь, что цель достигнута?',g_steps:'Шаги',g_map:'На карту желаний',g_step:'шаг',g_step_ph:'Новый шаг',g_nom:'без месяца',
+ g_due:'до {d} · {n} дн.',g_late:'срок был {d}',g_res:'Желаемый результат',g_next:'Следующий шаг',g_more:'Подробнее',g_less:'Свернуть',g_res_ph:'Как поймёшь, что цель достигнута?',g_steps:'Шаги',g_map:'На карту желаний',g_step:'шаг',g_step_ph:'Новый шаг',g_nom:'без месяца',
  g_tasks:'Связанные задачи: {a} из {b}',g_desc:'Описание',g_desc_ph:'Зачем тебе эта цель и что она изменит',g_mt:'Измеримый показатель',g_mt_c:'Сейчас',g_mt_t:'Цель',g_mt_u:'Ед. (км, $, книг)',
  g_start:'Начало',g_dl:'Дедлайн',g_ph_add:'Добавить фото',g_ph_ch:'Сменить фото',g_ph_err:'Не получилось сохранить фото. Попробуй другое.',
  g_del_t:'Удалить цель?',g_del_p:'«{g}» и все её шаги исчезнут. Связанные задачи останутся без цели. Отменить можно кнопкой «Вернуть» сразу после удаления.',
@@ -283,7 +291,7 @@ ru:{gs_dream:'Мечта',gs_plan:'Запланировано',gs_active:'В п�
 uz:{gs_dream:'Orzu',gs_plan:'Rejada',gs_active:'Jarayonda',gs_pause:'Pauzada',gs_done:'Bajarildi',gs_later:'Keyinga qoldirildi',g_st:'Holat',
  gp_0:'Oddiy',gp_1:'Yuqori',gp_2:'Eng muhim',g_prio:'Ustuvorlik',g_all:'Hammasi',g_find:'Maqsadni topish',g_nofind:'Hech narsa topilmadi. Boshqa soʻz bilan urinib koʻring.',g_nost:'Bu holat yoki sohada hozircha boʻsh.',
  g_sort:'Saralash',gso_due:'Muddat boʻyicha',gso_prog:'Progress boʻyicha',gso_prio:'Ustuvorlik boʻyicha',gso_new:'Avval yangilari',
- g_due:'{d} gacha · {n} kun',g_late:'muddat {d} edi',g_res:'Kutilgan natija',g_res_ph:'Maqsadga erishganingizni qanday bilasiz?',g_steps:'Qadamlar',g_map:'Orzular xaritasiga',g_step:'qadam',g_step_ph:'Yangi qadam',g_nom:'oysiz',
+ g_due:'{d} gacha · {n} kun',g_late:'muddat {d} edi',g_res:'Kutilgan natija',g_next:'Keyingi qadam',g_more:'Batafsil',g_less:'Yigʻish',g_res_ph:'Maqsadga erishganingizni qanday bilasiz?',g_steps:'Qadamlar',g_map:'Orzular xaritasiga',g_step:'qadam',g_step_ph:'Yangi qadam',g_nom:'oysiz',
  g_tasks:'Bogʻlangan vazifalar: {b} tadan {a}',g_desc:'Tavsif',g_desc_ph:'Bu maqsad sizga nima uchun kerak va nimani oʻzgartiradi',g_mt:'Oʻlchanadigan koʻrsatkich',g_mt_c:'Hozir',g_mt_t:'Maqsad',g_mt_u:'Birlik (km, $, kitob)',
  g_start:'Boshlanish',g_dl:'Muddat',g_ph_add:'Rasm qoʻshish',g_ph_ch:'Rasmni almashtirish',g_ph_err:'Rasmni saqlab boʻlmadi. Boshqasini sinab koʻring.',
  g_del_t:'Maqsad oʻchirilsinmi?',g_del_p:'«{g}» va uning barcha qadamlari yoʻqoladi. Bogʻlangan vazifalar maqsadsiz qoladi. Oʻchirgandan keyin «Qaytarish» tugmasi bilan bekor qilish mumkin.',
