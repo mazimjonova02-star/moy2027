@@ -600,6 +600,13 @@ a.bk{display:inline-flex;align-items:center;min-height:44px;min-width:44px;paddi
 
 <script>
 {
+/* ================= аккаунт (Supabase) =================
+   SB — адрес проекта и публичный ключ клиента (секретов тут нет, доступ режут правила RLS в supabase/setup.sql).
+   Пока SB.url пустой, входа нет и всё живёт локально. Вся логика входа и синка — в m/cloud.js, грузится лениво. */
+const SB={url:'',key:''};
+const SBH=/(^|&)(access_token|error_description)=/.test(location.hash.slice(1))?location.hash.slice(1):'';
+if(SBH)try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){location.hash='today'}
+const sbOn=()=>!!SB.url&&!window.claude;
 /* ================= i18n =================
    Add a language: copy one block of I18N, translate it, add its code to LANGS. */
 const LANGS=['uz','ru'];
@@ -1752,7 +1759,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e}
 function settingsSheet(){
   const p=S.prefs,M=D();
   sheet(t('settings'),
-    `<div class="sh"><h3>${esc(t('st_lang'))}</h3><div class="seg">${[['uz','Oʻzbekcha'],['ru','Русский']].map(([l,n])=>`<button type="button" class="${LANG===l?'on':''}" data-act="lang" data-l="${l}" aria-pressed="${LANG===l}">${n}</button>`).join('')}</div></div>
+    `${sbOn()?`<div class="sh" id="acct">${acctH()}</div>`:''}<div class="sh"><h3>${esc(t('st_lang'))}</h3><div class="seg">${[['uz','Oʻzbekcha'],['ru','Русский']].map(([l,n])=>`<button type="button" class="${LANG===l?'on':''}" data-act="lang" data-l="${l}" aria-pressed="${LANG===l}">${n}</button>`).join('')}</div></div>
     <div class="sh"><h3>${esc(t('st_world'))}</h3><button type="button" class="btn" data-act="worlds" style="width:100%;margin-top:10px">${esc(t('w_cat'))}</button>${wBtns('world')}
       ${field(t('st_name'),`<input id="pName" data-ch="pName" value="${esc(p.name)}" placeholder="${esc(t('name_ph'))}" autocomplete="given-name">`)}
       <div class="acts"><button type="button" class="btn ghost" data-act="ritual">${esc(t('ritual_btn'))}</button></div>
@@ -1770,6 +1777,7 @@ function settingsSheet(){
     <label class="fl">${esc(t('import_l'))}<textarea id="imp" rows="3" placeholder="${esc(t('import_ph'))}"></textarea></label>
     <div class="acts"><button type="button" class="btn ghost" data-act="import">${esc(t('restore'))}</button><button type="button" class="btn danger" data-act="wipeAsk">${esc(t('wipe'))}</button></div></div>`,null);
 }
+function acctH(){const m=need('cloud',()=>{const el=$('#acct');if(el&&MOD.cloud)el.innerHTML=MOD.cloud.acct()},()=>{const el=$('#acct');if(el)el.innerHTML=`<p class="hint">${esc(t('t_offline'))}</p>`});return m?m.acct():`<p class="ld">${esc(t('ld'))}</p>`}
 function setPrefs(patch,reopen=true){
   const fm=$('#sheet form'),sy=fm?fm.scrollTop:0;
   commit(['prefs'],()=>Object.assign(S.prefs,patch));applyPrefs();
@@ -1901,19 +1909,20 @@ document.addEventListener('submit',e=>{
   else if(f.classList.contains('msadd')){e.preventDefault();const title=F('title').value.trim();if(!title){F('title').focus();return}const g=f.dataset.g,m=+F('m').value;
     commit(['goals'],()=>find(S.goals,g).ms.push({id:uid(),m,title,done:false}))}
 });
-addEventListener('hashchange',()=>{const ap=$('#app');ap.classList.remove('vin');render();void ap.offsetWidth;ap.classList.add('vin');clearTimeout(vinT);vinT=setTimeout(()=>ap.classList.remove('vin'),900);try{window.scrollTo(0,0)}catch(e){}});
+addEventListener('hashchange',()=>{const hh=location.hash.slice(1);if(sbOn()&&/(^|&)(access_token|error_description)=/.test(hh)){try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){}const go=()=>MOD.cloud&&MOD.cloud.hash(hh);MOD.cloud?go():need('cloud',go,()=>{})}const ap=$('#app');ap.classList.remove('vin');render();void ap.offsetWidth;ap.classList.add('vin');clearTimeout(vinT);vinT=setTimeout(()=>ap.classList.remove('vin'),900);try{window.scrollTo(0,0)}catch(e){}});
 
 /* PWA: active when hosted on its own domain; skipped inside sandboxed viewers */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* мост для модулей m/*.js (ядро живёт в блоке, наружу только это) */
-self.M27={get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,wheelSVG,heatHTML,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
+self.M27={get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,wheelSVG,heatHTML,SB,SBH,cloud,dirty,flush,setSync,SECTIONS,OBJS,LISTS,defPrefs,fixGame,Local,applyPrefs,persist,exportText,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
 applyPrefs();
 render();
 if(S.habits.some(h=>h.rm))need('goals');
 initCloud();
+if(sbOn()&&(SBH||localStorage.getItem('moy2027.sb')))need('cloud',null,()=>{});
 FS.init();
-if(!S.year.done&&!S.year.seen)ritual(0);
+if(!S.year.done&&!S.year.seen&&!SBH)ritual(0); /* вход по ссылке: сначала подтянем аккаунт, ритуал уже мог быть пройден */
 }
 </script>
 </body>
