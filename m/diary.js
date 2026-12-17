@@ -29,9 +29,9 @@ const idsOf=fd=>String(fd.get('ph')||'').split(',').filter(Boolean);
 const MODES=['day','week','month','year'];
 function cell(k,small){const d=day(k),m=d.mood?MOODS[d.mood-1]:'';const ph=d.ph&&d.ph[0];
   return `<button type="button" class="dc${k===todayK()?' now':''}${hasMem(d)?' has':''}" data-act="dOpen" data-k="${k}" aria-label="${esc(fmtDay(parse(k)))}${hasMem(d)?' · '+esc(t('dy_has')):''}">${ph&&!small&&ph[0]!=='v'?`<img data-im="${esc(ph)}" alt="">`:''}<b>${+k.slice(8)}</b>${m?`<i>${m}</i>`:''}</button>`}
-function monthGrid(y,m,small){const first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7,M=D();let h='';
+function monthGrid(y,m,small){const first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),ws=(A.S.prefs.ws?1:0),off=ws?first.getDay():(first.getDay()+6)%7,M=D();let h='';
   for(let i=0;i<off;i++)h+='<span></span>';for(let d=1;d<=n;d++)h+=cell(key(new Date(y,m,d)),small);
-  return `<div class="dmw">${[1,2,3,4,5,6,0].map(i=>`<span class="wd">${esc(M.wd[i])}</span>`).join('')}${h}</div>`}
+  return `<div class="dmw">${(ws?[0,1,2,3,4,5,6]:[1,2,3,4,5,6,0]).map(i=>`<span class="wd">${esc(M.wd[i])}</span>`).join('')}${h}</div>`}
 function digest(y,m){const M=D(),n=new Date(y,m+1,0).getDate(),ks=Array.from({length:n},(_,i)=>key(new Date(y,m,i+1)));
   const ds=ks.map(k=>[k,day(k)]).filter(([,d])=>hasMem(d)||d.win);const moods=ds.map(([,d])=>d.mood).filter(Boolean);
   const avg=moods.length?moods.reduce((a,b)=>a+b,0)/moods.length:0;const phs=[].concat(...ds.map(([,d])=>d.ph||[])).filter(id=>id[0]!=='v').slice(0,6);

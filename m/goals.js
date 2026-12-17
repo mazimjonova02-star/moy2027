@@ -139,7 +139,7 @@ function graph(h){const M=D(),tt=new Date(),start=addDays(A.weekStart(tt),-52*7)
       if(d>tt){cells.push('<i class="fut"></i>');continue}
       const on=!!h.log[k],due=d>=st&&A.isDue(h,d,st);
       cells.push(`<i class="${on?'on':due?'mi':''}" title="${esc(fmtDay(d))}${on?' ✓':''}"></i>`)}}
-  return `<div class="hwrap"><div class="hwd"><span>${esc(M.wd[1])}</span><span></span><span>${esc(M.wd[3])}</span><span></span><span>${esc(M.wd[5])}</span><span></span><span></span></div><div class="scroll" id="heatS"><div class="hm">${mons.join('')}</div><div class="heat hg" role="img" aria-label="${esc(t('h_cal'))}">${cells.join('')}</div></div></div>
+  return `<div class="hwrap"><div class="hwd">${[0,1,2,3,4,5,6].map(i=>`<span>${i%2?'':esc(M.wd[A.S.prefs.ws?i:(i+1)%7])}</span>`).join('')}</div><div class="scroll" id="heatS"><div class="hm">${mons.join('')}</div><div class="heat hg" role="img" aria-label="${esc(t('h_cal'))}">${cells.join('')}</div></div></div>
   <div class="legend hlg"><span><i class="on"></i>${esc(t('h_l_on'))}</span><span><i class="mi"></i>${esc(t('h_l_mi'))}</span><span><i></i>${esc(t('h_l_rest'))}</span></div>`}
 
 function habDetail(h){const tt=new Date(),ws=A.weekStart(tt),ms=new Date(tt.getFullYear(),tt.getMonth(),1),ys=new Date(tt.getFullYear(),0,1);

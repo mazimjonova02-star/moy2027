@@ -668,6 +668,7 @@ Object.assign(I18N.ru,{nav_more:'Ещё',more_t:'Все разделы',m_board_
  q_fav:'В избранное',q_unfav:'Убрать из избранного',q_lib:'Мои цитаты',q_add:'Добавить',q_text:'Цитата',q_auth:'Автор (можно пусто)',q_favs:'Избранные',q_own:'Свои',q_none:'Пока пусто. Отметь звёздочкой цитату, которая отзывается, или добавь свою.',t_q_add:'Цитата добавлена',t_q_del:'Цитата удалена',q_me:'я',
  edit_task:'Задача',task_l:'Что сделать',date_l:'Дата',goal_l2:'Цель',no_goal:'Без цели',prio_l:'Важная задача',del_task:'Удалить задачу',t_saved:'Сохранено',
  nav_mem:'Дневник',nav_capsule:'Капсула времени',nav_letters:'Письма в будущее',m_mem_s:'Календарь воспоминаний',m_cap_s:'Моменты года',m_let_s:'Откроются в свой день',
+ set_ws:'Неделя начинается с',set_mon:'Понедельника',set_sun:'Воскресенья',set_secs:'Разделы в меню',set_secs_h:'Спрятанный раздел исчезает из меню, данные в нём остаются.',set_file:'Скачать файлом',set_wipe_t:'Стереть все записи?',set_wipe_p:'Удалятся цели, привычки, задачи, планы, дневник, письма и сад. Язык, мир и сферы останутся. Сначала лучше скачать файл с данными. Сразу после очистки можно нажать «Вернуть».',
  pj_t:'Дневник растений',pj_p:'Каждый цветок вырос из твоих шагов. Открой его, чтобы подписать и вспомнить, что помогло.',pj_cap_e:'без подписи',pj_more:'Показать ещё {n}',pj_when:'Расцвёл {d}',pj_help:'Что помогло вырасти',pj_help_n:'С {d}: задач {a}, отметок привычек {b}, шагов целей {c}.',pj_cap:'Подпись',pj_cap_ph:'Например: неделя, когда снова начались пробежки',
  yt_all:'Обзор',yt_q:'Кварталы',yt_m:'Месяц',yt_w:'Неделя',ld:'Загружаю…',t_offline:'Раздел не загрузился. Проверь интернет и попробуй ещё раз.'});
 Object.assign(I18N.uz,{nav_more:'Yana',more_t:'Barcha boʻlimlar',m_board_s:'Orzular bitta tuvalda',m_stats_s:'Grafiklar va natijalar',m_wins_s:'Qadamlaringiz uchun gullar',m_set:'Sozlamalar',m_set_s:'Til, dunyo, maʼlumotlar',
@@ -679,6 +680,7 @@ Object.assign(I18N.uz,{nav_more:'Yana',more_t:'Barcha boʻlimlar',m_board_s:'Orz
  q_fav:'Sevimlilarga',q_unfav:'Sevimlilardan olib tashlash',q_lib:'Mening iqtiboslarim',q_add:'Qoʻshish',q_text:'Iqtibos',q_auth:'Muallif (boʻsh boʻlishi mumkin)',q_favs:'Sevimlilar',q_own:'Oʻzimniki',q_none:'Hozircha boʻsh. Yoqqan iqtibosni yulduzcha bilan belgilang yoki oʻzingiznikini qoʻshing.',t_q_add:'Iqtibos qoʻshildi',t_q_del:'Iqtibos oʻchirildi',q_me:'men',
  edit_task:'Vazifa',task_l:'Nima qilish kerak',date_l:'Sana',goal_l2:'Maqsad',no_goal:'Maqsadsiz',prio_l:'Muhim vazifa',del_task:'Vazifani oʻchirish',t_saved:'Saqlandi',
  nav_mem:'Kundalik',nav_capsule:'Vaqt kapsulasi',nav_letters:'Kelajakka maktublar',m_mem_s:'Xotiralar kalendari',m_cap_s:'Yil lahzalari',m_let_s:'Oʻz kunida ochiladi',
+ set_ws:'Hafta boshlanadi',set_mon:'Dushanbadan',set_sun:'Yakshanbadan',set_secs:'Menyudagi boʻlimlar',set_secs_h:'Yashirilgan boʻlim menyudan yoʻqoladi, undagi maʼlumotlar qoladi.',set_file:'Fayl qilib yuklab olish',set_wipe_t:'Barcha yozuvlar oʻchirilsinmi?',set_wipe_p:'Maqsadlar, odatlar, vazifalar, rejalar, kundalik, maktublar va bogʻ oʻchadi. Til, dunyo va sohalar qoladi. Avval maʼlumotlar faylini yuklab olgan maʼqul. Tozalagandan keyin darhol «Qaytarish»ni bosish mumkin.',
  pj_t:'Oʻsimliklar kundaligi',pj_p:'Har bir gul qadamlaringizdan oʻsgan. Imzo qoʻyish va nima yordam berganini eslash uchun oching.',pj_cap_e:'imzosiz',pj_more:'Yana {n} tasini koʻrsatish',pj_when:'{d} da gulladi',pj_help:'Oʻsishga nima yordam berdi',pj_help_n:'{d} dan beri: vazifalar {a}, odat belgilari {b}, maqsad qadamlari {c}.',pj_cap:'Imzo',pj_cap_ph:'Masalan: yana yugurishni boshlagan hafta',
  yt_all:'Umumiy',yt_q:'Choraklar',yt_m:'Oy',yt_w:'Hafta',ld:'Yuklanmoqda…',t_offline:'Boʻlim yuklanmadi. Internetni tekshirib, qayta urinib koʻring.'});
 const D=()=>I18N[LANG];
@@ -696,7 +698,8 @@ const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const addDays=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x};
 const todayK=()=>key(new Date());
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-5);
-const weekStart=d=>addDays(d,-((d.getDay()+6)%7));
+let WS=0; /* 0 — неделя с понедельника, 1 — с воскресенья (prefs.ws) */
+const weekStart=d=>addDays(d,-(WS?d.getDay():(d.getDay()+6)%7));
 const YEAR=2027;
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const SECTIONS=['cats','goals','habits','tasks','wins','prefs','year','game','board','plan','days','lib','diary'];
@@ -1199,6 +1202,7 @@ function ritFinish(){
 }
 
 function applyPrefs(){
+  WS=S.prefs.ws?1:0;
   applyWorld();
   $('#skip').textContent=t('skip');
   document.documentElement.lang=LANG;document.title=t('brand');$('#brand').textContent=t('brand');
@@ -1394,7 +1398,7 @@ function heatHTML(){
       cells.push(`<i class="l${l}" title="${esc(fmtDay(d))}: ${n}/${hs.length}"></i>`)}
   }
   const w=M.wd;
-  return `<div class="hwrap"><div class="hwd"><span>${esc(w[1])}</span><span></span><span>${esc(w[3])}</span><span></span><span>${esc(w[5])}</span><span></span><span></span></div><div class="scroll" id="heatS"><div class="hm">${months.join('')}</div><div class="heat" role="img" aria-label="${esc(t('heat_aria'))}">${cells.join('')}</div></div></div>
+  return `<div class="hwrap"><div class="hwd">${[0,1,2,3,4,5,6].map(i=>`<span>${i%2?'':esc(w[WS?i:(i+1)%7])}</span>`).join('')}</div><div class="scroll" id="heatS"><div class="hm">${months.join('')}</div><div class="heat" role="img" aria-label="${esc(t('heat_aria'))}">${cells.join('')}</div></div></div>
   <div class="legend">${esc(t('less'))} <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> ${esc(t('more'))}</div>`;
 }
 
@@ -1586,12 +1590,13 @@ const MORE=[['stats','stats','nav_stats',1,'m_stats_s'],['wins','wins','nav_wins
 /* разделы дневника из m/diary.js: свои адреса добавляются в список видов здесь, а не в строке VIEWS_LIST */
 VIEWS_LIST.push('mem','capsule','letters');
 function moreSheet(){const v=view(),ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
-  sheet(t('more_t'),`<div class="mg">${MORE.map(([vw,i,lab,mob,sub])=>`<a href="#${vw}" class="${mob?'mob':''}" data-act="close"${v===vw?' aria-current="page"':''}>${ic(i)}<span>${esc(lab?t(lab):TB('Карта желаний','Orzular xaritasi'))}<br><small>${esc(t(sub))}</small></span></a>`).join('')}<a href="#${v}" data-act="settings">${ic('set')}<span>${esc(t('m_set'))}<br><small>${esc(t('m_set_s'))}</small></span></a></div>`)}
+  sheet(t('more_t'),`<div class="mg">${MORE.filter(m=>!(S.prefs.hide||[]).includes(m[0])).map(([vw,i,lab,mob,sub])=>`<a href="#${vw}" class="${mob?'mob':''}" data-act="close"${v===vw?' aria-current="page"':''}>${ic(i)}<span>${esc(lab?t(lab):TB('Карта желаний','Orzular xaritasi'))}<br><small>${esc(t(sub))}</small></span></a>`).join('')}<a href="#${v}" data-act="settings">${ic('set')}<span>${esc(t('m_set'))}<br><small>${esc(t('m_set_s'))}</small></span></a></div>`)}
 function render(){
   const v=view(),y=window.scrollY,ae=document.activeElement&&document.activeElement.id;
   const mo=MORE.find(m=>m[0]===v);
   document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.v===v||a.dataset.v==='more'&&mo&&!mo[3])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#nav a[data-v="more"]').classList.toggle('mcur',!!(mo&&mo[3]));
+  document.querySelectorAll('#nav a.n2').forEach(a=>{a.hidden=(S.prefs.hide||[]).includes(a.dataset.v)});
   $('#app').innerHTML=VIEWS[v]();V.pop='';paintSky();drawRoad();loadBoardImgs();
   for(const n in MOD){const m=MOD[n];if(m.after)try{m.after(v)}catch(e){}}
   try{window.scrollTo(0,y)}catch(e){}
@@ -1650,6 +1655,8 @@ function settingsSheet(){
       ${field(t('st_name'),`<input id="pName" data-ch="pName" value="${esc(p.name)}" placeholder="${esc(t('name_ph'))}" autocomplete="given-name">`)}
       <div class="acts"><button type="button" class="btn ghost" data-act="ritual">${esc(t('ritual_btn'))}</button></div>
     </div>
+    <div class="sh"><h3>${esc(t('set_ws'))}</h3><div class="seg">${[[0,'set_mon'],[1,'set_sun']].map(([v,k])=>`<button type="button" class="${(p.ws||0)===v?'on':''}" data-act="setWs" data-v="${v}" aria-pressed="${(p.ws||0)===v}">${esc(t(k))}</button>`).join('')}</div></div>
+    <div class="sh"><h3>${esc(t('set_secs'))}</h3><p class="hint">${esc(t('set_secs_h'))}</p><div class="rbs chips light" style="margin-top:8px">${MORE.map(([vw,,lab])=>{const on=!(p.hide||[]).includes(vw);return `<button type="button" class="chip${on?' on':''}" style="${on?'':'opacity:.7'}" data-act="togSec" data-v="${vw}" aria-pressed="${on}">${on?'✓ ':''}${esc(lab?t(lab):TB('Карта желаний','Orzular xaritasi'))}</button>`}).join('')}</div></div>
     <div class="sh"><h3>${esc(t('st_cats'))}</h3><p class="hint">${esc(t('st_cats_h'))}</p>
     ${S.cats.map(c=>`<div class="catrow"><input type="color" value="${esc(c.color)}" data-ch="catColor" data-id="${esc(c.id)}" aria-label="${esc(catName(c))}"><input value="${esc(catName(c))}" data-ch="catName" data-id="${esc(c.id)}" aria-label="${esc(t('sphere'))}"><button type="button" class="mini" data-act="delCat" data-id="${esc(c.id)}" aria-label="${esc(t('del'))}">✕</button></div>`).join('')}
     <div class="catrow"><input type="color" id="ncColor" value="#7a5cff" aria-label="${esc(t('sphere'))}"><input id="ncName" placeholder="${esc(t('new_cat'))}" autocomplete="off"><button type="button" class="btn" data-act="addCat" aria-label="${esc(t('add'))}">+</button></div></div>
@@ -1657,9 +1664,9 @@ function settingsSheet(){
     <div class="sh"><h3>${esc(t('folder_t'))}</h3><p class="hint">${esc(t('folder_h'))}</p>${folderH()}</div>
     <div class="sh"><h3>${esc(t('st_data'))}</h3>
     <p class="hint">${esc(cloud.ready?t('data_cloud'):t('data_local'))}</p>
-    <div class="acts"><button type="button" class="btn ghost" data-act="export">${esc(t('export'))}</button></div>
+    <div class="acts"><button type="button" class="btn ghost" data-act="exportFile">${esc(t('set_file'))}</button><button type="button" class="btn ghost" data-act="export">${esc(t('export'))}</button></div>
     <label class="fl">${esc(t('import_l'))}<textarea id="imp" rows="3" placeholder="${esc(t('import_ph'))}"></textarea></label>
-    <div class="acts"><button type="button" class="btn ghost" data-act="import">${esc(t('restore'))}</button><button type="button" class="btn danger" data-act="wipe">${esc(t('wipe'))}</button></div></div>`,null);
+    <div class="acts"><button type="button" class="btn ghost" data-act="import">${esc(t('restore'))}</button><button type="button" class="btn danger" data-act="wipeAsk">${esc(t('wipe'))}</button></div></div>`,null);
 }
 function setPrefs(patch,reopen=true){
   const fm=$('#sheet form'),sy=fm?fm.scrollTop:0;
@@ -1734,6 +1741,10 @@ document.addEventListener('click',e=>{
       catch(err){toast(t('t_bad'),false)}break}
     case 'wipe':closeSheet();commit(['goals','habits','tasks','wins','game','board','plan','days','lib','diary'],()=>{Object.assign(S,emptyLists());S.meta.sample=false;S.game=freshGame(S);S.board={items:[]};S.plan={};S.days={};S.lib={};S.diary={};fix3(S)},'t_wiped');break;
     case 'more':e.preventDefault();moreSheet();break;
+    case 'setWs':{const v=+b.dataset.v;setPrefs({ws:v});WS=v;break}
+    case 'togSec':{const v=b.dataset.v,h=(S.prefs.hide||[]).slice(),i=h.indexOf(v);if(i>=0)h.splice(i,1);else h.push(v);setPrefs({hide:h});break}
+    case 'exportFile':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportText()],{type:'application/json'}));a.download='moy2027-'+todayK()+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);break}
+    case 'wipeAsk':sheet(t('set_wipe_t'),`<p>${esc(t('set_wipe_p'))}</p><div class="acts" style="margin-top:16px"><button type="button" class="btn ghost" data-act="settings">${esc(t('cancel'))}</button><button type="button" class="btn danger" data-act="wipe">${esc(t('wipe'))}</button></div>`);break;
     case 'plOpen':plantSheet(+b.dataset.i);break;
     case 'plMore':V.pll=(V.pll||8)+24;render();break;
     case 'yt':V.yt=b.dataset.t;render();break;
