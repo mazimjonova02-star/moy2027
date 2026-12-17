@@ -27,6 +27,20 @@ function oak(h){let s=`<path d="M-8 0C-6-20-10-40-4-${f(h*.5)}H6C8-40 4-20 10 0Z
 function sunflower(h){return `<path d="M0 0V${f(-h)}" stroke="${GR2}" stroke-width="2"/>${K.leaf(0,-h*.4,h*.3,-60,GR)}${K.leaf(0,-h*.55,h*.26,60,GR2)}<g transform="translate(0 ${f(-h)})">${Array.from({length:12},(_,i)=>`<ellipse cy="-7" rx="2.6" ry="6" transform="rotate(${i*30})" fill="#f2b632"/>`).join('')}<circle r="5" fill="#6b4423"/></g>`}
 
 /* ---- сцена ---- */
+const b_dragon=()=>`<path d="M-26-4C-34-4-38-12-32-16-28-18-24-14-26-10" stroke="#5f9a5a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-30-17l-4-4 6 1Z" fill="#e0a040"/>
+<path d="M-24 0C-28-16-12-26 4-24 16-22 22-14 20 0Z" fill="#6aaa5e"/><path d="M6-24C16-22 22-14 20 0H10C14-10 12-18 6-24Z" fill="#4e8a48"/><path d="M-12-6C-8-12 4-12 10-6" stroke="#e8d890" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M-14-22l2-6 3 5 2-7 3 6 3-6 2 6" fill="#e0a040"/>
+<path d="M-6-22C-12-34-2-40 4-30Z" fill="#8ac07a"/><path d="M-6-22C-14-32-14-40-8-40-6-34-2-28-6-22Z" fill="#a8d498" opacity=".8"/>
+<path d="M12-16C12-28 20-34 28-32 36-30 38-22 32-18 26-14 18-12 12-16Z" fill="#6aaa5e"/><path d="M22-33l-2-6 5 4ZM28-33l2-6 2 6Z" fill="#e0a040"/>
+<g class="kBl"><ellipse cx="26" cy="-25" rx="2.2" ry="2.6" fill="#2a3020"/><circle cx="26.6" cy="-26" r=".8" fill="#fff"/></g><circle cx="35" cy="-21" r=".9" fill="#2a4020"/><path d="M28-18q3 1 6-1" stroke="#2a4020" stroke-width=".9" fill="none"/>
+<path d="M-18 0v-3M-10 0v-3M8 0v-3M14 0v-3" stroke="#3e6e38" stroke-width="2.4" stroke-linecap="round"/>`;;
+/* свои жители Норы: хозяин-коротышка в жилетке с кружкой, странствующий волшебник с посохом, дракончик на крыше */
+const host=()=>{const [x,y]=K.hand(-1,30,70);return K.kid({skin:'#f2cfa8',hair:'#8a5a32',hs:'spik',body:'shirt',c:'#f0e6cc',c2:'#d0c4a6',mid:'<path d="M-8.6-66H-3L-4-40H-9.6ZM8.6-66H3L4-40H9.6Z" fill="#b8552e"/><circle cx="-6" cy="-52" r="1" fill="#e8c060"/><circle cx="-6" cy="-46" r="1" fill="#e8c060"/>',leg:'#6a7a4a',lw:5.6,shoe:'#5a3a22',aL:[30,70],aR:[20,15],look:.3,
+ front:`<g transform="translate(${x} ${y})"><rect x="-4" y="-9" width="8" height="10" rx="1.6" fill="#c9a24a"/><path d="M4-6q4 0 4 3t-4 3" stroke="#c9a24a" stroke-width="1.6" fill="none"/><path d="M-4-9q4-3 8 0" fill="#fff8e8"/></g>`})};
+const wizard=()=>{const [x,y]=K.hand(-1,25,-20);return K.kid({skin:'#f0d4bc',hair:'#e8e8ee',hs:'none',body:'robe',c:'#5a62a8',c2:'#434a8a',leg:'#333',shoe:'#333',hat:'wiz',hatC:'#4a5298',beard:'#eceef4',aL:[25,-20],aR:[20,20],slv:.9,
+ front:`<g transform="translate(${x} ${y})"><path d="M0-34V50" stroke="#7a5232" stroke-width="2.6" stroke-linecap="round"/><circle cy="-36" r="3.4" fill="#fff4c0"/></g>`})};
+const at=(x,y,sc,body,cl='kSw')=>`<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc)})"><g class="${cl}">${body}</g></g>`;
+const sh=(x,y,w)=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(w)}" ry="${f(w*.22)}" fill="#1a1208" opacity=".35"/>`;
 function nora(W,H,h){const r=K.rng(57),wide=W>560,u=Math.max(.8,Math.min(1.25,Math.min(W,H*.9)/400));
  const hz=wide?H*.3:Math.min(H*.3,224*u);
  let s=`<defs><linearGradient id="nrS" x1="0" y1="0" x2="0" y2="${f(hz)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2e2436"/><stop offset=".45" stop-color="#6e4048"/><stop offset=".8" stop-color="#c8704a"/><stop offset="1" stop-color="#f0b45e"/></linearGradient>
@@ -77,6 +91,11 @@ function nora(W,H,h){const r=K.rng(57),wide=W>560,u=Math.max(.8,Math.min(1.25,Ma
  [[cx-dR*2.3,dy-dR*.2],[cx+dR*2.3,dy-dR*.2],[cx+dR*1.45+8*u,dy-dR*.9+11*u]].forEach(([x,y],i)=>fx+=`<circle class="nrFk" style="animation-delay:-${i*.7}s" cx="${f(x)}" cy="${f(y)}" r="${f(dR*.9)}" fill="url(#nrL)"/>`);
  fx+=`<g fill="none" stroke="#e9e0d0" stroke-width="${f(2.4*u)}" stroke-linecap="round" opacity=".45"><path class="nrSm" d="M${f(chx)} ${f(chy-28*u)}c-5-8 5-12 0-20s5-12 0-20"/><path class="nrSm" style="animation-delay:-2s" d="M${f(chx+2)} ${f(chy-28*u)}c-5-8 5-12 0-20s5-12 0-20"/></g>`;
  for(let i=0;i<(wide?14:8);i++){const x=r()*W,y=hz+r()*(H-hz);fx+=`<circle class="nrFf" style="animation-delay:-${f(r()*8)}s" cx="${f(x)}" cy="${f(y)}" r="${f(1.4*u)}" fill="#ffe08a"/>`}
+ /* жители: хозяин у порога, волшебник пришёл с дороги, дракончик греется у трубы */
+ {const fy=wide?hz+58*u:hz+50*u,k=(wide?1.15:1.05)*u;
+ const hx=cx-dR*(wide?2.9:2.6),wx=wide?W*.58:W*.2;
+ fx+=sh(wx,fy,18*k)+at(wx,fy,k*1.05,wizard())+sh(hx,gy+4*u,15*k)+at(hx,gy+4*u,k*.92,host());
+ fx+=at(chx+20*u,chy+4*u,(wide?.8:.7)*u,b_dragon(),'kBb')}
  return [s,h.rm?fx.replace(/class="nr\w+"/g,''):fx]}
 
 /* ---- интерфейс ---- */

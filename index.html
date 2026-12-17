@@ -1214,7 +1214,8 @@ function paintSky(){paintBg();
 }
 try{document.fonts.addEventListener('loadingdone',()=>{paintSky();drawRoad()})}catch(e){}
 let rszT=0;addEventListener('resize',()=>{clearTimeout(rszT);rszT=setTimeout(()=>{paintSky();drawRoad();if(R.open)paintRitSky()},150)});
-const wBtns=act=>`<div class="wl cols5">${WORLDS.map(k=>{const on=world()===k,n=D().worlds[k];return `<button type="button" class="wb${on?' on':''}" data-act="${act}" data-w="${k}" aria-pressed="${on}"><i style="background:${WMETA[k][1]}"></i><span><b>${esc(n[0])}</b><small>${esc(n[1])}</small></span></button>`}).join('')}</div>`;
+/* старые темы (hygge, space…) больше не предлагаем, но у кого выбрана — показываем её, чтобы было видно, где ты */
+const wBtns=act=>`<div class="wl cols5">${WORLDS.filter(k=>FAIRY.includes(k)||k==='prince'||k===world()).map(k=>{const on=world()===k,n=D().worlds[k];return `<button type="button" class="wb${on?' on':''}" data-act="${act}" data-w="${k}" aria-pressed="${on}"><i style="background:${WMETA[k][1]}"></i><span><b>${esc(n[0])}</b><small>${esc(n[1])}</small></span></button>`}).join('')}</div>`;
 function setWorld(w){if(!WORLDS.includes(w)||w===world())return;commit(['prefs'],()=>{S.prefs.world=w});applyWorld();hideToast()}
 self.MWapi={set:setWorld,get:world,list:WORLDS,fairy:FAIRY,meta:WMETA,lang:()=>LANG,names:()=>D().worlds,render:()=>render()};
 

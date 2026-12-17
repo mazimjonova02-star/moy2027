@@ -21,6 +21,30 @@ function castle(s){return `<g transform="scale(${f(s)})" fill="${DK}"><path d="M
 function gate(w,h){return `<path d="M${f(-w/2)} 0V${f(-h*.6)}A${f(w/2)} ${f(w/2)} 0 0 1 ${f(w/2)} ${f(-h*.6)}V0H${f(w*.3)}V${f(-h*.55)}A${f(w*.3)} ${f(w*.3)} 0 0 0 ${f(-w*.3)} ${f(-h*.55)}V0Z" fill="${EM2}"/><path d="M${f(-w*.3)} 0V${f(-h*.55)}A${f(w*.3)} ${f(w*.3)} 0 0 1 ${f(w*.3)} ${f(-h*.55)}V0" fill="none" stroke="${GD}" stroke-width="${f(w*.025)}"/>${Array.from({length:7},(_,i)=>{const a=Math.PI+i*Math.PI/6;return `<path d="M${f(Math.cos(a)*w*.3)} ${f(-h*.55+Math.sin(a)*w*.3)}L${f(Math.cos(a)*w*.5)} ${f(-h*.6+Math.sin(a)*w*.5)}" stroke="${GD}" stroke-width="${f(w*.015)}"/>`}).join('')}<g transform="translate(0 ${f(-h*.6-w*.5)})">${gem(w*.1)}</g>`}
 
 /* ---- сцена ---- */
+const b_toto=()=>`<path d="M-14-10C-16-16-10-20-2-20H8C12-24 18-24 20-20 24-18 24-12 20-10L18-2H14L12-6H-6L-8-2H-12Z" fill="#2a2528"/><path d="M14-24l-2-6 6 4ZM20-23l3-6 2 6Z" fill="#2a2528"/><circle cx="17" cy="-17" r="1.2" fill="#fff"/><circle cx="23" cy="-15" r="1.4" fill="#5a3a3a"/><path d="M-14-12C-20-16-20-22-16-24" stroke="#2a2528" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-4-20q4-2 8 0" stroke="#5a5058" stroke-width="1.2" fill="none"/>`;;
+const b_tin=()=>{const M='#b8c2cc',D='#8a96a4',L='#e2e8ee';return `<path d="M-5-30V-4M5-30V-4" stroke="${M}" stroke-width="6"/><path d="M-9-6h8v6h-10ZM1-6h8l2 6H1Z" fill="${D}"/>
+<rect x="-11" y="-62" width="22" height="34" rx="5" fill="${M}"/><path d="M3-62h3a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H3Z" fill="${D}"/><path d="M-7-58v26" stroke="${L}" stroke-width="2.4" stroke-linecap="round"/><path d="M-11-44h22" stroke="${D}" stroke-width="1"/><path d="M-3-54l3 5 3-5-3-3Z" fill="#d84a5a"/>
+<circle cx="-12" cy="-58" r="3" fill="${D}"/><circle cx="12" cy="-58" r="3" fill="${D}"/><path d="M-13-56L-17-38-15-30M13-56L18-42 14-36" stroke="${M}" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14-36L22-74" stroke="#8a5a32" stroke-width="2.2"/><path d="M18-74C24-82 30-78 30-70 26-70 22-70 21-68Z" fill="${D}"/>
+<rect x="-9" y="-82" width="18" height="18" rx="4" fill="${M}"/><path d="M3-82h2a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H3Z" fill="${D}"/><path d="M-6-82L0-96 6-82Z" fill="${D}"/><path d="M-1-96h2v-4h-2Z" fill="${D}"/>
+<g class="kBl"><circle cx="-3.6" cy="-74" r="1.5" fill="#2a3040"/><circle cx="3.6" cy="-74" r="1.5" fill="#2a3040"/></g><path d="M-2-68.6q2 1.4 4 0" stroke="#2a3040" stroke-width="1" fill="none"/><path d="M-5-79v8" stroke="${L}" stroke-width="1.6" stroke-linecap="round"/>`};;
+const b_lion=()=>`<path d="M14-6C24-4 30-12 28-20" stroke="#d8a24a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="28" cy="-22" r="4" fill="#9a5a24"/>
+<path d="M-16-2C-18-20-12-36 0-38 12-36 18-20 16-2Z" fill="#e4b25a"/><path d="M4-38C12-34 18-20 16-2H6C8-16 8-28 4-38Z" fill="#c8923e"/><ellipse cx="-8" cy="-2" rx="7" ry="3.4" fill="#e4b25a"/><ellipse cx="8" cy="-2" rx="7" ry="3.4" fill="#d8a24a"/>
+<path d="M-6-30v24M6-30v24" stroke="#c8923e" stroke-width="1"/>
+<g transform="translate(0 -50)">${[...Array(14)].map((_,i)=>{const a=i/14*Math.PI*2;return `<circle cx="${f(Math.cos(a)*15)}" cy="${f(Math.sin(a)*15)}" r="8" fill="${i%2?'#9a5a24':'#b0682a'}"/>`}).join('')}
+<circle r="13" fill="#e8bc66"/><path d="M5-12A13 13 0 0 1 5 12 15 15 0 0 0 5-12Z" fill="#c8923e" opacity=".5"/><circle cx="-11" cy="-12" r="4" fill="#e4b25a"/><circle cx="11" cy="-12" r="4" fill="#e4b25a"/>
+<g class="kBl"><path d="M-7-3q2.4-2 4.8 0M2.4-3q2.4-2 4.8 0" stroke="#3a2418" stroke-width="1.6" fill="none" stroke-linecap="round"/></g><path d="M-3 2h6l-3 3Z" fill="#6a3a2a"/><path d="M0 5v2.4M-4 8q4 2.4 8 0" stroke="#6a3a2a" stroke-width="1" fill="none"/><ellipse cx="-8" cy="4" rx="3" ry="2" fill="#f0907a" opacity=".5"/><ellipse cx="8" cy="4" rx="3" ry="2" fill="#f0907a" opacity=".5"/>
+<path d="M-6-8l-2-3M6-8l2-3" stroke="#3a2418" stroke-width=".8"/></g>
+<path d="M-14-22C-20-20-16-12-8-14" stroke="#e4b25a" stroke-width="5" fill="none" stroke-linecap="round"/>`;;
+/* герои книги Баума (1900, иллюстрации Денслоу — общественное достояние): девочка в серебряных башмачках с корзинкой, Страшила */
+const dorothy=()=>{const [x,y]=K.hand(-1,25,35);return K.kid({skin:'#f6d6bd',hair:'#6a3e22',hs:'braids',bow:'#5a86d0',c:'#6f9ad6',c2:'#5078b8',apron:'#fbf8f0',puff:'#fbf8f0',leg:'#f4f1ea',shoe:'#d8e0ea',aL:[25,35],aR:[15,10],look:.3,
+ mid:'<path d="M-8-50h16M-9-42h18M-10-34h20M-3-64v34M3-64v34" stroke="#fff" stroke-width=".8" opacity=".35"/>',
+ front:`<g transform="translate(${x} ${y+4})"><path d="M-7-6Q0-16 7-6" stroke="#8a5a2a" stroke-width="1.6" fill="none"/><path d="M-8-6H8L6 4H-6Z" fill="#c8954e"/><path d="M-7-2H7M-6 1H6" stroke="#9a6a34" stroke-width=".8"/></g>`})};
+const scare=()=>K.kid({skin:'#f0e2bc',hair:'#e8c45a',hs:'spik',body:'coat',c:'#6a8acb',c2:'#4f6aa8',leg:'#6a8acb',lw:5.6,shoe:'#5a4030',hat:'cone',hatC:'#4a6ab8',aL:[75,5],aR:[75,5],look:-.3,
+ mid:'<path d="M-4-58l3 4m3-6l-2 5m-8 16l4-2m6 8l3 2" stroke="#e8c45a" stroke-width="1.4"/><circle cx="-4" cy="-46" r="2" fill="#c8443a"/>',
+ front:'<path d="M-30-60l-4-3m4 3l-5 1m5-1l-3 4M30-60l4-3m-4 3l5 1m-5-1l3 4" stroke="#e8c45a" stroke-width="1.2"/>'});
+const at=(x,y,sc,body,cl='kSw')=>`<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc)})"><g class="${cl}">${body}</g></g>`;
+const sh=(x,y,w)=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(w)}" ry="${f(w*.22)}" fill="#03140c" opacity=".45"/>`;
 function emerald(W,H,h){const r=K.rng(88),wide=W>560,u=Math.max(.8,Math.min(1.25,Math.min(W,H*.9)/400));
  const hz=wide?H*.36:Math.min(H*.34,252*u);
  let s=`<defs><linearGradient id="emS" x1="0" y1="0" x2="0" y2="${f(hz)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#061c15"/><stop offset=".45" stop-color="#0e3b30"/><stop offset=".8" stop-color="#1f6a5a"/><stop offset="1" stop-color="#8fd6c0"/></linearGradient>
@@ -75,6 +99,10 @@ function emerald(W,H,h){const r=K.rng(88),wide=W>560,u=Math.max(.8,Math.min(1.25
  LP.forEach(([x,y,k],i)=>{fx+=`<circle class="emPu" style="animation-delay:-${i*1.3}s" cx="${f(x)}" cy="${f(y-40*u*k*.8)}" r="${f(22*u*k)}" fill="url(#emL)"/>`});
  for(let i=0;i<(wide?14:9);i++)fx+=`<g class="emTw" style="animation-delay:-${f(r()*4)}s">${K.star(r()*W,r()*hz*.6,(2+r()*3)*u,GD,r()*30)}</g>`;
  for(let i=0;i<(wide?18:12);i++){const x=r()*W,y=hz+r()*(H-hz);fx+=`<circle class="emDu" style="animation-delay:-${f(r()*9)}s" cx="${f(x)}" cy="${f(y)}" r="${f((1+r()*1.2)*u)}" fill="${i%2?GD:MT}"/>`}
+ /* компания на дороге в Изумрудный город: Страшила, девочка с собачкой, Железный Дровосек, Лев */
+ {const y=hz+(wide?16:22)*u,k=(wide?1.15:.84)*u,X=wide?[.5,.6,.665,.72,.81]:[.13,.37,.5,.65,.86];
+ const C=[[scare(),k*1.05],[dorothy(),k],[b_toto(),k*.95],[b_tin(),k*1.08],[b_lion(),k*1.05]];
+ C.forEach(([b,sc],i)=>{const x=W*X[i];fx+=sh(x,y,18*sc)+at(x,y+(i===2?3*u:0),sc,b,i===2?'kBb':'kSw')})}
  return [s,h.rm?fx.replace(/class="em\w+"/g,''):fx]}
 
 /* ---- интерфейс ---- */

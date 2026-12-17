@@ -61,6 +61,29 @@ function vine(x0,y0,len,dir,sc,r){let s=`<path d="M${f(x0)} ${f(y0)}c${f(dir*20*
   if(i%2===0)s+=K.rose(x+dir*8*sc,y-4*sc,(7+r()*5)*sc,i%4?BG:'#a8283d',i%4?'#c4505f':PK,BG2)}return s}
 
 /* ---- сцена ---- */
+const b_rabbit=()=>`<path d="M-6-62C-12-80-12-98-6-104-1-98-1-80-2-64Z" fill="#f4f1ee"/><path d="M-6-66C-9-80-9-94-6-99-4-94-4-80-4-66Z" fill="#f2b8c2"/>
+<path d="M4-62C8-82 16-94 22-96 22-88 14-76 8-62Z" fill="#e6e2e0"/><path d="M6-64C10-78 15-87 19-90 18-84 12-74 8-63Z" fill="#f2b8c2"/>
+<path d="M-4-30L-5-4M5-30L6-4" stroke="#f4f1ee" stroke-width="6" stroke-linecap="round"/><ellipse cx="-8" cy="-2" rx="6" ry="2.6" fill="#ebe7e4"/><ellipse cx="8" cy="-2" rx="6" ry="2.6" fill="#ebe7e4"/>
+<path d="M-12-30C-14-44-12-56-8-60H8C12-56 14-44 12-30Q0-24-12-30Z" fill="#f4f1ee"/>
+<path d="M-11-34C-12-44-10-54-6-58H6C10-54 12-44 11-34L0-28Z" fill="#c8434c"/><path d="M3-58H6C10-54 12-44 11-34L4-30C6-40 6-50 3-58Z" fill="#a0303a"/><path d="M0-58V-30" stroke="#f4f1ee" stroke-width="2.4"/><circle cy="-48" r="1" fill="#e8c060"/><circle cy="-40" r="1" fill="#e8c060"/>
+<path d="M-3-58q3 4 6 0" stroke="#5a7ab8" stroke-width="2.4" fill="none"/>
+<ellipse cy="-66" rx="11" ry="10" fill="#f4f1ee"/><path d="M5-74A10 10 0 0 1 5-57 12 12 0 0 0 5-74Z" fill="#c8c0c0" opacity=".45"/>
+<g class="kBl"><circle cx="-4.4" cy="-68" r="1.8" fill="#d8485a"/><circle cx="4.4" cy="-68" r="1.8" fill="#d8485a"/></g><path d="M-1.6-63.4h3.2L0-61.6Z" fill="#e88a9a"/><path d="M0-61.6v1.6M-6-62l-6-1M-6-61l-6 1.4M6-62l6-1M6-61l6 1.4" stroke="#b0a8a8" stroke-width=".6"/>
+<path d="M-11-52C-18-48-18-40-10-38" stroke="#f4f1ee" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="M11-52C17-44 14-40 8-39" stroke="#f4f1ee" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+<path d="M-8-38Q-2-30 4-38" stroke="#d8a840" stroke-width=".8" fill="none"/><circle cx="-8" cy="-38" r="5.4" fill="#e8bc4a"/><circle cx="-8" cy="-38" r="4" fill="#fbf4dc"/><path d="M-8-38v-3M-8-38l2.4 1" stroke="#5a4030" stroke-width=".8"/><rect x="-9" y="-45" width="2" height="2" fill="#e8bc4a"/>`;;
+const b_cat=(cl='')=>`<g class="${cl}"><path d="M-30 4C-34-8-24-16-10-16H14C26-16 30-8 28 4Q0 10-30 4Z" fill="#9a6ab8"/>
+<path d="M-22-14q2 8 0 16M-12-16q2 9 0 18M-2-16q2 9 0 18M8-16q2 9 0 18M18-15q2 8 0 16" stroke="#e898c8" stroke-width="3.2" fill="none"/><path d="M10-16H14C26-16 30-8 28 4Q20 6 12 6C16-2 16-10 10-16Z" fill="#000" opacity=".12"/>
+<path d="M-30 0C-44 2-50 14-44 22-40 28-32 26-34 20-38 22-42 18-40 12-38 6-34 4-30 4Z" fill="#9a6ab8"/><path d="M-41 14l5 1M-42 20l5-1" stroke="#e898c8" stroke-width="2.6"/>
+<path d="M14-14C10-30 14-40 22-44 18-52 20-60 24-62L32-50C40-52 48-50 52-46L56-60C62-56 64-48 62-40 66-34 64-24 58-18 50-12 34-10 24-12Z" fill="#9a6ab8"/>
+<path d="M24-58L30-50 26-50Z M54-56 53-46 50-48Z" fill="#f2a8d0"/><path d="M24-36l-8-2M24-32l-8 1M58-36l8-2M58-32l8 1" stroke="#e8d8f0" stroke-width=".7"/>
+<path d="M30-46q4-2 6 2M46-48q4-2 6 2" stroke="#e898c8" stroke-width="2.4" fill="none"/>
+<g class="kBl"><ellipse cx="34" cy="-38" rx="4" ry="3.4" fill="#e8e070"/><ellipse cx="50" cy="-38" rx="4" ry="3.4" fill="#e8e070"/><ellipse cx="34" cy="-38" rx="1" ry="3" fill="#2a1a30"/><ellipse cx="50" cy="-38" rx="1" ry="3" fill="#2a1a30"/></g>
+<path d="M24-28Q42-14 62-28Q42-20 24-28Z" fill="#fff" stroke="#3a1a40" stroke-width="1.2"/><path d="M28-26v3M33-24v4M38-23v4M43-22v4M48-23v4M53-24v4M58-26v3" stroke="#3a1a40" stroke-width=".7"/><path d="M40-31h4l-2 2Z" fill="#f2a8d0"/></g>`;;
+/* герои книги Кэрролла (по Тенниелу, общественное достояние): девочка, Шляпник */
+const alice=()=>K.kid({skin:'#f6d6bd',hair:'#eac46e',hs:'long',c:'#79a6dc',c2:'#5a84c0',puff:'#8fb6e6',apron:'#fbf8f0',leg:'#f4f1ea',shoe:'#2a2530',hat:'band',hatC:'#24202c',aL:[30,30],aR:[15,5],look:.4});
+const hatter=()=>K.kid({skin:'#f3d8c4',hair:'#c86a3a',hs:'spik',body:'coat',c:'#3e6a5a',c2:'#2c4e42',collar:'#f2e6d0',leg:'#d8c27a',shoe:'#2a2228',hat:'top',hatC:'#5a3e5e',aL:[150,-30],aR:[20,10],mouth:'o'});
+const sh=(x,y,w)=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(w)}" ry="${f(w*.22)}" fill="#1a0f18" opacity=".35"/>`;
+const at=(x,y,sc,body,cl='kSw')=>`<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc)})"><g class="${cl}">${body}</g></g>`;
 function deja(W,H,h){const r=K.rng(31),wide=W>560,u=Math.max(.8,Math.min(1.25,Math.min(W,H*.9)/400));
  const D=`<radialGradient id="djwg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f7dfa0"/><stop offset=".55" stop-color="${GD}"/><stop offset="1" stop-color="${GD2}"/></radialGradient><radialGradient id="djwv" r=".55"><stop offset=".7" stop-color="${CR}" stop-opacity="0"/><stop offset="1" stop-color="#b08a5a" stop-opacity=".45"/></radialGradient>`;
  let s=`<defs>${D}
@@ -126,6 +149,11 @@ function deja(W,H,h){const r=K.rng(31),wide=W>560,u=Math.max(.8,Math.min(1.25,Ma
   fx+=`<g transform="translate(${f(x)} -40)"><g class="djCd" style="animation-delay:-${f(r()*18)}s;animation-duration:${f(16+r()*10)}s"><g transform="rotate(${f((r()-.5)*40)})">${card(w,kinds[i%3])}</g></g></g>`}
  /* искры-пылинки */
  for(let i=0;i<(wide?22:14);i++)fx+=K.spark(r()*W,r()*H*.7,(2+r()*3)*u,i%3?'#f7dfa0':PK,'djTw" style="animation-delay:-'+f(r()*4)+'s');
+ /* герои: девочка, Белый Кролик с часами, Чеширский кот (тает и проявляется), на широком — Шляпник у стола */
+ {const ay=hz+(wide?22:18)*u,as=(wide?1.3:1.08)*u,ax=wide?W*.42:W*.47,rx=wide?W*.33:W*.15,rs=(wide?1.02:.8)*u;
+ fx+=sh(ax,ay,16*as)+sh(rx,ay-2*u,14*rs)+at(rx,ay-2*u,rs,b_rabbit())+at(ax,ay,as,alice());
+ fx+=`<g transform="translate(${f(wide?W*.22:W*.03)} ${f(wide?H*.16:hz-122*u)}) scale(${f((wide?1:.62)*u)})"><g class="djCh">${b_cat()}</g></g>`;
+ if(wide)fx+=at(W*.77,hz+42*u,1.2*u,hatter())}
  return [s,h.rm?fx.replace(/class="dj\w+"/g,''):fx]}
 
 /* ---- для интерфейса: маленькие рисунки в data:URI ---- */
@@ -172,11 +200,12 @@ css:K.skin('deja',{
 [data-w=deja] .empty{color:#6b5040}
 [data-w=deja] .sec>.empty,[data-w=deja] .hero .empty{color:#dcc6b8}
 @media(max-width:420px){[data-w=deja] .qt{padding-right:80px}[data-w=deja] .qt::after{width:66px;height:66px}}`,
- anim:`.djHm{animation:djRot 60s linear infinite reverse}.djHh{animation:djRot 720s linear infinite reverse}@keyframes djRot{to{transform:rotate(360deg)}}
+ anim:`.djCh{animation:djCh 12s ease-in-out infinite}@keyframes djCh{0%,30%,100%{opacity:1}50%,62%{opacity:.08}}
+.djHm{animation:djRot 60s linear infinite reverse}.djHh{animation:djRot 720s linear infinite reverse}@keyframes djRot{to{transform:rotate(360deg)}}
 .djCd{animation:djCd 20s linear infinite}@keyframes djCd{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.95}90%{opacity:.9}100%{transform:translate(-40px,110vh) rotate(260deg);opacity:0}}
 .djSt{animation:djSt 3.4s ease-in-out infinite}@keyframes djSt{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
 .djTw{transform-box:fill-box;transform-origin:center;animation:djTw 3.6s ease-in-out infinite}@keyframes djTw{50%{opacity:.2;transform:scale(.6)}}
-@media(prefers-reduced-motion:reduce){.djHm,.djHh,.djCd,.djSt,.djTw{animation:none}}`
+@media(prefers-reduced-motion:reduce){.djHm,.djHh,.djCd,.djSt,.djTw,.djCh{animation:none}}`
 }),
 scene(W,H,h){return h.rit?deja(W,H,h)[0]:''},
 bg(W,H,h){return deja(W,H,h)},

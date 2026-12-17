@@ -69,7 +69,66 @@ ${P} .gp i.on{background:${c.acc}}
 ${P} .empty{border-color:color-mix(in srgb,${c.acc} 60%,transparent);background:color-mix(in srgb,${c.acc} 9%,transparent)}
 ${P} .empty::before{width:46px;height:46px}
 ${c.extra||''}
-${c.anim||''}`;
+${c.anim||''}
+.kBl{transform-box:fill-box;transform-origin:center;animation:kBl 5.5s infinite}@keyframes kBl{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.kBb{animation:kBb 3.6s ease-in-out infinite alternate}@keyframes kBb{to{transform:translateY(-5px)}}
+.kSw{transform-box:fill-box;transform-origin:50% 100%;animation:kSw 4.6s ease-in-out infinite alternate}@keyframes kSw{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@media(prefers-reduced-motion:reduce){.kBl,.kBb,.kSw{animation:none}}`;
+ return s};
+/* ---- герои: общий каркас фигурки (ступни в 0,0, рост ~100), свет слева сверху ----
+   Манера плоской гуаши: база, тень формы справа, блик слева, немного деталей. Классы k* живут в CSS всех миров. */
+const rad=a=>a*Math.PI/180;
+function arm(sd,a,b,o){const sx=sd*8,sy=-62,ex=sx+Math.sin(rad(a))*13*sd,ey=sy+Math.cos(rad(a))*13,hx=ex+Math.sin(rad(a+b))*12*sd,hy=ey+Math.cos(rad(a+b))*12;
+ return `<path d="M${f(sx)} ${f(sy)}L${f(ex)} ${f(ey)}L${f(hx)} ${f(hy)}" stroke="${o.arm||o.skin}" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
+ (o.slv?`<path d="M${f(sx)} ${f(sy)}L${f(sx+(ex-sx)*(o.slv))} ${f(sy+(ey-sy)*(o.slv))}" stroke="${o.c}" stroke-width="6.4" stroke-linecap="round"/>`:'')+
+ `<circle cx="${f(hx)}" cy="${f(hy)}" r="2.7" fill="${o.skin}"/>`}
+K.hand=(sd,a,b)=>{const ex=sd*8+Math.sin(rad(a))*13*sd,ey=-62+Math.cos(rad(a))*13;return [f(ex+Math.sin(rad(a+b))*12*sd),f(ey+Math.cos(rad(a+b))*12)]};
+const HAIR={
+ cap:`M-13.6-78C-14.4-92-4-96.5 0-95.6 8-95.6 14.4-90 13.6-78 10.6-84 6.4-86.4 3-85.4-.2-82.6-6-83.4-8.2-85.6-10.4-83.2-12.2-81-13.6-78Z`,
+ long:`M-14-82C-17-66-16-50-12-42-6-40 6-40 12-42 16-50 17-66 14-82Z`,
+ bob:`M-15-82C-16.5-72-15.6-66-13-62.6H13C15.6-66 16.5-72 15-82Z`,
+ spik:`M-13.8-77C-17-84-13-88-12-90-14-94-6-97-2-99 0-96 6-99 8-96 12-97 13-92 17-90 14-84 13.8-77 10-84 5-86 1-83-4-86-9-84-13.8-77Z`};
+const BODY={
+ dress:[`M-7-66C-9-60-11-48-18-29Q0-24 18-29C11-48 9-60 7-66Z`,`M2-66C5-55 9-44 18-29Q11-26.6 4-26.4C6-42 5-55 2-66Z`],
+ gown:[`M-7-66C-10-50-14-26-19-6Q-2 0 17-6C13-26 10-50 7-66Z`,`M2-66C6-48 11-26 17-6Q10-3.6 4-3C6-26 5-48 2-66Z`],
+ tunic:[`M-8.6-66H8.6L11-36 7-31.6 4-35.4 0-30.4-4-35.4-7-31.6-11-36Z`,`M2-66H8.6L11-36 7-31.6 4-35.4C5-46 4-56 2-66Z`],
+ coat:[`M-8-66C-10-58-12-46-15-24H15C12-46 10-58 8-66Z`,`M2-66C5-55 8-42 15-24H6C6-40 5-55 2-66Z`],
+ shirt:[`M-8.6-66H8.6L9.6-38H-9.6Z`,`M2-66H8.6L9.6-38H4C4.6-48 4-58 2-66Z`],
+ robe:[`M-8-66C-12-50-17-24-21 0H21C17-24 12-50 8-66Z`,`M2-66C6-48 12-24 21 0H9C7-24 6-48 2-66Z`]};
+const HAT={
+ band:c=>`<path d="M-12.6-85Q0-97 12.6-85" stroke="${c}" stroke-width="2.6" fill="none"/><path d="M8-90l7-5-1 8Zm0 0l-1-8 6 3Z" fill="${c}"/>`,
+ cap:c=>`<path d="M-15-83Q-6-103 15-85Q2-91-15-83Z" fill="${c}"/><path d="M-15-83Q2-91 15-85" stroke="#0004" stroke-width="1.4" fill="none"/><path d="M6-93C12-98 18-108 26-110 21-104 16-96 8-91Z" fill="#c8442e"/>`,
+ top:c=>`<path d="M-10.6-88L-13.4-116H13.4L10.6-88Z" fill="${c}"/><path d="M3-116H13.4L10.6-88H5Z" fill="#0003"/><path d="M-11.4-95H11.4L11-91H-11Z" fill="#b64a6a"/><ellipse cy="-88" rx="18" ry="3.6" fill="${c}"/><g transform="translate(7.6 -98) rotate(14)"><rect width="7" height="5" fill="#f7efd8"/><path d="M1.4 1.8h4M1.4 3.4h3" stroke="#7a5030" stroke-width=".7"/></g>`,
+ cone:c=>`<path d="M-17-85Q0-91 17-85L3-114Q-1-117-2-112Z" fill="${c}"/><path d="M5-87L3-114Q8-100 17-85Z" fill="#0003"/>`,
+ wiz:c=>`<path d="M-22-84Q0-92 22-84Q0-80-22-84Z" fill="${c}"/><path d="M-11-87Q-2-110 2-122 12-130 20-124 10-124 7-112 8-100 11-87Z" fill="${c}"/><path d="M4-88Q4-104 7-112 9-100 11-87Z" fill="#0003"/>`+'<path d="M-2-106l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1Z" fill="#f2d27a"/>'};
+/* o: skin, hair, hs (cap/long/bob/spik/braids/none), body, c, c2, leg, shoe, aL/aR [угол, сгиб], legs (st|walk|fly|sit), hat, hatC, look (-1..1),
+   apron, mouth (smile|o|grin), beard, front (svg поверх), back (svg позади), blink (класс глаз) */
+K.kid=o=>{const lk=(o.look||0)*2.6,sk=o.skin,ink=o.ink||'#3a2a2e';let s=o.back||'';
+ if(o.hs==='long')s+=`<path d="${HAIR.long}" fill="${o.hair}"/>`;if(o.hs==='bob')s+=`<path d="${HAIR.bob}" fill="${o.hair}"/>`;
+ /* ноги */
+ const L=o.legs||'st',lw=o.lw||4.6;let lg='';
+ const leg=(x1,y1,x2,y2,x3,y3)=>`<path d="M${x1} ${y1}L${x2} ${y2}L${x3} ${y3}" stroke="${o.leg}" stroke-width="${lw}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="${f(x3+(x3>=x2?1.6:-1.6))}" cy="${f(y3+1)}" rx="4.2" ry="2.5" fill="${o.shoe}"/>`;
+ if(L==='st')lg=leg(-4,-32,-4.6,-16,-5,-3)+leg(4,-32,4.6,-16,5,-3);
+ if(L==='walk')lg=leg(-3,-32,-7,-17,-11,-4)+leg(3,-32,6,-17,9,-3);
+ if(L==='fly')lg=leg(-3,-30,-7,-16,-6,-3)+leg(3,-30,10,-18,4,-8);
+ if(L==='sit')lg=leg(-4,-30,-14,-28,-14,-12)+leg(4,-30,-6,-29,-6,-12);
+ s+=lg;
+ const B=BODY[o.body||'dress'];s+=arm(1,...(o.aR||[12,10]),{...o,slv:o.slv})+`<path d="${B[0]}" fill="${o.c}"/><path d="${B[1]}" fill="${o.c2||'#0002'}"/>`;
+ if(o.apron)s+=`<path d="M-6-58h12l3.4 26Q0-28.6-9.4-32Z" fill="${o.apron}"/><path d="M-5-66h10v9h-10Z" fill="${o.apron}"/><path d="M-6-58h12" stroke="#0001"/>`;
+ if(o.belt)s+=`<path d="M-9.4-44H9.6V-40H-9.6Z" fill="${o.belt}"/>`;
+ if(o.puff)s+=`<circle cx="-8" cy="-62.4" r="4.4" fill="${o.puff}"/><circle cx="8" cy="-62.4" r="4.4" fill="${o.puff}"/>`;
+ s+=o.mid||'';
+ s+=`<rect x="-2.6" y="-68" width="5.2" height="4" fill="${sk}"/>`+(o.collar?`<path d="M-6-66.6Q0-61 6-66.6L4.4-63Q0-60-4.4-63Z" fill="${o.collar}"/>`:'');
+ /* голова */
+ s+=`<circle cy="-79" r="13" fill="${sk}"/><path d="M4-91.4A13 13 0 0 1 4-66.6 15 15 0 0 0 4-91.4Z" fill="#7a3a3a" opacity=".1"/>`;
+ if(o.beard)s+=`<path d="M-10-74C-12-62-6-52 0-48 6-52 12-62 10-74 6-70-6-70-10-74Z" fill="${o.beard}"/><path d="M3-70C5-62 4-55 0-48 6-52 12-62 10-74 8-72 5-71 3-70Z" fill="#0002"/>`;
+ s+=`<g class="${o.blink||'kBl'}"><ellipse cx="${f(-4.6+lk)}" cy="-78.6" rx="1.6" ry="2.1" fill="${ink}"/><ellipse cx="${f(4.6+lk)}" cy="-78.6" rx="1.6" ry="2.1" fill="${ink}"/><circle cx="${f(-4.1+lk)}" cy="-79.4" r=".6" fill="#fff"/><circle cx="${f(5.1+lk)}" cy="-79.4" r=".6" fill="#fff"/></g>`;
+ if(!o.beard)s+=`<circle cx="${f(-7.4+lk)}" cy="-74" r="2.3" fill="#ef8f8f" opacity=".45"/><circle cx="${f(7.4+lk)}" cy="-74" r="2.3" fill="#ef8f8f" opacity=".45"/>`;
+ s+=o.mouth==='o'?`<ellipse cx="${f(lk)}" cy="-72.4" rx="1.4" ry="1.7" fill="${ink}"/>`:o.beard?'':`<path d="M${f(-2.2+lk)}-73q2.2 2 4.4 0" stroke="${ink}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+ if(o.hs&&o.hs!=='none')s+=`<path d="${o.hs==='spik'?HAIR.spik:HAIR.cap}" fill="${o.hair}"/><path d="M-9-88Q-4-93 2-92.6" stroke="#fff" stroke-width="1.4" opacity=".35" fill="none" stroke-linecap="round"/>`;
+ if(o.hs==='braids')s+=[-1,1].map(d=>`<path d="M${12*d}-78q${3*d} 5 0 9q${-3*d} 5 0 9q${3*d} 4 0 7" stroke="${o.hair}" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="M${12*d}-55l${3*d} 3l${-6*d} 0Z" fill="${o.bow||o.c}"/>`).join('');
+ if(o.hat)s+=HAT[o.hat](o.hatC||'#333');
+ s+=arm(-1,...(o.aL||[12,10]),o)+(o.front||'');
  return s};
 self.MWK=K;
 /* миры, которые ждали kit, регистрируются сейчас */
