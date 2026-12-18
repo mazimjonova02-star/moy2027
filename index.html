@@ -664,6 +664,45 @@ img.ui{display:block;flex:none;pointer-events:none}
 .pv-navy{background:radial-gradient(circle at 70% 30%,#f6c453 0 14%,transparent 15%),radial-gradient(circle at 30% 70%,#fff 0 4%,transparent 5%),#152241}
 /* ===== широкий экран: блоки сеткой разного размера ===== */
 @media(min-width:1300px){.grid.tgrid{columns:3}}
+/* ===== 18.12: анимации разделов (только при входе: #app.enter) ===== */
+.hfl{width:26px;height:26px;flex:none;align-self:center;margin-left:-4px}
+.hd .hfl{position:absolute;right:-6px;top:-8px;width:20px;height:20px;margin:0}.hd{position:relative}
+body[data-v=goals] #sky use[href="#vs-sun"]{filter:saturate(calc(.35 + var(--gp,0)*.9)) brightness(calc(.86 + var(--gp,0)*.3))}
+[data-pal=navy] body[data-v=goals] #sky svg{filter:brightness(calc(.78 + var(--gp,0)*.4))}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes mvGrow{from{transform:scale(0) rotate(-40deg);opacity:0}70%{transform:scale(1.2) rotate(6deg)}to{transform:none;opacity:1}}
+  @keyframes mvFade{from{opacity:0}}
+  @keyframes mvRise{from{opacity:0;transform:translateY(10px) scaleY(.4)}}
+  @keyframes mvDraw{to{stroke-dashoffset:0}}
+  @keyframes mvBarY{from{transform:scaleY(0)}}
+  @keyframes mvBarX{from{transform:scaleX(0)}}
+  @keyframes mvSun{from{filter:saturate(.2) brightness(.8)}}
+  @keyframes mvSticker{from{opacity:0;scale:.6}}
+  @keyframes mvFloat{to{translate:0 -5px}}
+  @keyframes mvFlap{from{transform:rotateX(0)}}
+  @keyframes mvSeal{0%,40%{transform:translate(-50%,-50%) scale(1)}60%{transform:translate(-50%,-50%) scale(1.25)}}
+  .hfl.gr{transform-origin:50% 90%;animation:mvGrow .7s cubic-bezier(.2,.8,.3,1.2)}
+  /* Год: календарь заполняется по дням */
+  #app.enter .mo svg use{animation:mvFade .5s ease-out backwards;animation-delay:calc(var(--i,0)*14ms)}
+  /* Цели: солнце (или ночная планета) разгорается до уровня прогресса */
+  body[data-v=goals] #sky use[href="#vs-sun"],[data-pal=navy] body[data-v=goals] #sky svg{animation:mvSun 1.8s ease-out}
+  #app.enter .lc{animation:mvFade .5s ease-out backwards}
+  #app.enter .lbar i,#app.enter .pbar i,#app.enter .track i,#app.enter .yb i{transform-origin:left;animation:mvBarX .9s cubic-bezier(.2,.8,.2,1) backwards .15s}
+  /* Итоги и графики целей: линии прорисовываются, столбики растут */
+  #app.enter .drw{stroke-dasharray:1;stroke-dashoffset:1;animation:mvDraw 1.2s ease-out .2s forwards}
+  #app.enter .lch rect,#app.enter .cols i,#app.enter .sbars i{transform-box:fill-box;transform-origin:50% 100%;animation:mvBarY .8s cubic-bezier(.2,.8,.2,1) backwards .1s}
+  #app.enter .lheat i,#app.enter .lring svg{animation:mvFade .6s ease-out backwards}
+  /* Сад: растения поднимаются из земли по очереди */
+  #app.enter .bed .gw{transform-box:fill-box;transform-origin:50% 100%;animation:mvRise .7s cubic-bezier(.2,.8,.3,1.15) backwards;animation-delay:calc(var(--i,0)*45ms + .1s)}
+  #app.enter .tree svg,#app.enter .pot{transform-origin:50% 100%;animation:mvRise .9s cubic-bezier(.2,.8,.3,1.15) backwards}
+  /* Карта желаний: наклейки мягко появляются, декор чуть плавает */
+  #app.enter .vi{animation:mvSticker .55s cubic-bezier(.2,.8,.3,1.2) backwards;animation-delay:calc(var(--n,0)*55ms)}
+  .vi-dec:not(.new):not(.sel),.vi-stk:not(.new):not(.sel){animation:mvFloat 4.5s ease-in-out infinite alternate}
+  #app.enter .vi-dec:not(.new),#app.enter .vi-stk:not(.new){animation:mvSticker .55s cubic-bezier(.2,.8,.3,1.2) backwards,mvFloat 4.5s ease-in-out .6s infinite alternate;animation-delay:calc(var(--n,0)*55ms),calc(var(--n,0)*55ms + .6s)}
+  /* Дневник: письмо, дата которого настала, открывается */
+  #app.enter .env.ready .envb .flap{animation:mvFlap 1s cubic-bezier(.3,.7,.3,1) .35s backwards}
+  #app.enter .env.ready .envb .seal{animation:mvSeal 1s ease-out .2s}
+}
 </style>
 </head>
 <body>
@@ -1128,7 +1167,7 @@ function gardenH(){
   const defs=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${FLIDS.map(k=>`<symbol id="sp-${k}" viewBox="-30 -74 60 78">${plantSVG(k,4)}</symbol>`).join('')}</defs></svg>`;
   const bed=([yy,m])=>{const fs=g.garden.filter(x=>{const d=parse(x.at);return d.getFullYear()===yy&&d.getMonth()===m});
     const n=fs.length,cols=Math.max(7,Math.ceil(Math.sqrt(n*3.2))),cw=164/cols,ch=Math.min(34,cw*1.55),cur=yy===now.getFullYear()&&m===now.getMonth();
-    let u='';fs.forEach((x,i)=>{const r=Math.floor(i/cols),c=i%cols,jx=(hashK(x.at+i)%7-3)*.7,y=100-r*ch*.34-2;u+=`<use href="#sp-${x.sp}" x="${P2(c*cw+jx+(r%2?cw/2:0)-cw*.3)}" y="${P2(y-ch)}" width="${P2(cw*1.15)}" height="${P2(ch)}"/>`});
+    let u='';fs.forEach((x,i)=>{const r=Math.floor(i/cols),c=i%cols,jx=(hashK(x.at+i)%7-3)*.7,y=100-r*ch*.34-2;u+=`<g class="gw" style="--i:${i}"><use href="#sp-${x.sp}" x="${P2(c*cw+jx+(r%2?cw/2:0)-cw*.3)}" y="${P2(y-ch)}" width="${P2(cw*1.15)}" height="${P2(ch)}"/></g>`});
     return `<div class="bed${cur?' cur':''}">${landSVG(m,yy<YEAR,'lg'+yy+m)}${u}</svg><b>${esc(M.months[m])}${yy!==YEAR?' '+yy:''}${n?`<small>${n}</small>`:''}</b></div>`};
   const cnt={};g.garden.forEach(x=>cnt[x.sp]=(cnt[x.sp]||0)+1);const have=FLIDS.filter(k=>cnt[k]).length;
   return `${defs}<section class="sec"><h2>${esc(t('gd_beds'))}</h2><p>${esc(g.garden.length?t('g_how'):t('gd_empty'))}</p><div class="beds">${beds.map(bed).join('')}</div></section>
@@ -1622,7 +1661,7 @@ function vToday(){
       ${isT&&overdue?`<button type="button" class="btn ghost long" style="margin-top:10px;width:100%" data-act="pullOver">${esc(t('pull',{n:overdue}))}</button>`:''}
     </section>
     <section class="card"><h2>${esc(t('habits'))}<span>${hd}/${HS.length}</span></h2>
-      ${HS.length?`<ul class="list">${HS.map(h=>{const on=!!h.log[V.sel],s=streak(h);return `<li class="it${on?' done':''}">${ck(on,`data-act="hab" data-id="${h.id}" data-k="${V.sel}"`,h.title)}<div class="t keep">${h.ic?`<span class="hic" aria-hidden="true">${esc(h.ic)}</span> `:''}${esc(h.title)}<br>${tagH(h.cat)}</div><span class="tag">${s?esc(t('streak_n',{n:s,d:pw(s,'day')})):''}</span></li>`}).join('')}</ul>`:es('habits',t('e_habits'),t('e_habits_h'),`<button type="button" class="btn" data-act="addHab">${esc(t('add_hab'))}</button>`)}
+      ${HS.length?`<ul class="list">${HS.map(h=>{const on=!!h.log[V.sel],s=streak(h);return `<li class="it${on?' done':''}">${ck(on,`data-act="hab" data-id="${h.id}" data-k="${V.sel}"`,h.title)}${on?`<svg class="hfl${h.id===V.pop?' gr':''}" viewBox="0 0 100 100" aria-hidden="true"><use href="#vs-flw"/></svg>`:''}<div class="t keep">${h.ic?`<span class="hic" aria-hidden="true">${esc(h.ic)}</span> `:''}${esc(h.title)}<br>${tagH(h.cat)}</div><span class="tag">${s?esc(t('streak_n',{n:s,d:pw(s,'day')})):''}</span></li>`}).join('')}</ul>`:es('habits',t('e_habits'),t('e_habits_h'),`<button type="button" class="btn" data-act="addHab">${esc(t('add_hab'))}</button>`)}
     </section>
     <section class="card nxs"><h2>${esc(t('nx_t'))}<span>${nxs.length}</span></h2>
       ${nxs.length?`<ul class="list">${nxs.map(([g,m])=>`<li class="it"><div class="t">${esc(m.title)}<br><span class="tag"><i class="dot" style="background:${esc(cat(g.cat).color)}"></i>${esc(g.title)}${m.m?` · ${esc(M.mshort[m.m-1])}`:''}</span></div><button type="button" class="mini nxd" data-act="ms" data-g="${g.id}" data-id="${m.id}">${esc(t('nx_do'))}</button></li>`).join('')}</ul>`:es('ms',t('nx_e'),t('e_ms_h'),`<a class="btn" href="#goals">${esc(t('to_goals'))}</a>`)}
@@ -1756,7 +1795,7 @@ function vYear(){
     for(let d=1;d<=n;d++){const k=key(new Date(yy,m,d)),i=off+d-1,x=(i%7)*20,yv=Math.floor(i/7)*20;let l='f';
       if(k<=tk){const f=fill(k);l=f<=0?0:f<.5?1:f<1?2:3;past++;if(l)lit++,ml++}
       if(k===tk)isCur=true;
-      u+=`<use href="#yc${l}" x="${x}" y="${yv}" width="20" height="20"/>`+(k===tk?`<circle class="td" cx="${x+10}" cy="${yv+10}" r="9.2"/>`:'')}
+      u+=`<use href="#yc${l}" x="${x}" y="${yv}" width="20" height="20" style="--i:${d+m*4}"/>`+(k===tk?`<circle class="td" cx="${x+10}" cy="${yv+10}" r="9.2"/>`:'')}
     const go=isCur?tk:key(first);
     return `<button type="button" class="mo${isCur?' cur':''}" data-act="moGo" data-k="${go}"><span class="mol">${landSVG(m,warm,'ly'+yy+m).replace('xMidYMid','xMidYMax')}</svg></span><b>${esc(M.months[m])}${warm?' '+yy:''}<small>${warm?esc(t('y_warm')):ml||''}</small></b><svg viewBox="0 0 140 ${rows*20}" aria-hidden="true">${u}</svg></button>`}).join('');
   const sw=k=>`<svg viewBox="0 0 20 20" aria-hidden="true"><use href="#yc${k}"/></svg>`;
@@ -1857,13 +1896,21 @@ function rcolH(v){const el=$('#rcol');if(!el)return;let off=false;try{off=localS
   <div class="rprog"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--fill)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/><text x="36" y="41" text-anchor="middle">${p}%</text></svg>
    <dl><dt>${esc(t('rc_steps'))}</dt><dd>${md}/${ms.length}</dd><dt>${esc(t('rc_tasks'))}</dt><dd>${td}/${tks.length}</dd></dl></div>
   <figure class="rq"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#vs-flw"/></svg><blockquote>${esc(mo)}</blockquote></figure>`}
+/* 18.12: анимации разделов. Играют только при входе в раздел (#app.enter), не на каждую галочку; reduced motion — всё стоит */
+let mvLast='',mvT=0;
+function motionIn(v){const app=$('#app'),R=document.documentElement;document.body.dataset.v=v;
+  if(v==='goals'){const G=S.goals.filter(g=>g.st!=='dream');R.style.setProperty('--gp',G.length?(G.reduce((a,g)=>a+gProg(g),0)/G.length).toFixed(2):0)}
+  if(v===mvLast)return;mvLast=v;clearTimeout(mvT);app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');mvT=setTimeout(()=>app.classList.remove('enter'),2600);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  app.querySelectorAll('svg polyline,.lch path.lln').forEach(p=>{p.setAttribute('pathLength','1');p.classList.add('drw')});
+  app.querySelectorAll('.vi').forEach((el,i)=>el.style.setProperty('--n',Math.min(i,24)))}
 function render(){
   const v=view(),y=window.scrollY,ae=document.activeElement&&document.activeElement.id;
   const mo=MORE.find(m=>m[0]===v);
   document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.v===v||a.dataset.v==='more'&&mo&&!mo[3])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   sideOpen(false);rcolH(v);
   document.querySelectorAll('#nav a.n2').forEach(a=>{a.hidden=(S.prefs.hide||[]).includes(a.dataset.v)});
-  $('#app').innerHTML=VIEWS[v]();V.pop='';paintSky();drawRoad();loadBoardImgs();
+  $('#app').innerHTML=VIEWS[v]();V.pop='';paintSky();drawRoad();loadBoardImgs();motionIn(v);
   for(const n in MOD){const m=MOD[n];if(m.after)try{m.after(v)}catch(e){}}
   try{window.scrollTo(0,y)}catch(e){}
   const ds=$('#days');if(ds){const on=ds.querySelector('.on');if(on)ds.scrollLeft=on.offsetLeft-ds.clientWidth/2+on.clientWidth/2}

@@ -120,7 +120,7 @@ function dueRange(h,a,b){const f=A.fqOf(h),st=A.hStart(h);let n=0;if(f.k==='week
 
 function habCard(h){const M=D(),tt=new Date(),tk=key(tt),st=A.hStart(h),s=A.streak(h),b=A.best(h),wk=A.fqOf(h).k==='week';
   const r=[];for(let i=6;i>=0;i--){const d=addDays(tt,-i),k=key(d),on=!!h.log[k],due=A.isDue(h,d,st);
-    r.push(`<button type="button" class="hd${on?' on':''}${k===tk?' today':''}${due?'':' off'}" data-act="hab" data-id="${h.id}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(h.title)}, ${esc(fmtDay(d))}">${esc(M.wd[d.getDay()])}<span>${on?CHECK:''}</span><small>${d.getDate()}</small></button>`)}
+    r.push(`<button type="button" class="hd${on?' on':''}${k===tk?' today':''}${due?'':' off'}" data-act="hab" data-id="${h.id}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(h.title)}, ${esc(fmtDay(d))}">${esc(M.wd[d.getDay()])}<span>${on?CHECK:''}</span>${on&&k===tk?`<svg class="hfl${A.V.pop===h.id?' gr':''}" viewBox="0 0 100 100" aria-hidden="true"><use href="#vs-flw"/></svg>`:''}<small>${d.getDate()}</small></button>`)}
   const tot=Object.keys(h.log).filter(k=>h.log[k]).length;
   return `<article class="card hab hx" style="--hc:${esc(hCol(h))}"><div class="gh">${icH(h)}<button type="button" class="hti" data-act="hOpen" data-id="${h.id}"><b>${esc(h.title)}</b><small>${esc(fqTx(h))}</small></button><button type="button" class="mini" data-act="editHab" data-id="${h.id}">${esc(t('edit'))}</button></div>
     <div class="row7 scroll">${r.join('')}</div>

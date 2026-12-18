@@ -63,7 +63,7 @@ css:`[data-w=prince]{--emp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 vin(W,H,h,pal){const r=h.rng(18),f=h.f,wide=W>560,anim=!h.rm;
 const sky={gold:['#fffaf0','#f6ead2'],bord:['#5e1828','#3f0d19'],blue:['#24365a','#16213a']}[pal]||['#fffaf0','#f6ead2'],dot=pal==='gold'?'#c9a04a':'#d9a94e';
 const u=(id,x,y,w,hh,ex)=>`<use href="#vs-${id}" x="${f(x-w/2)}" y="${f(y-hh/2)}" width="${f(w)}" height="${f(hh)}"${ex||''}/>`;
-let dust='';for(let i=0;i<22;i++)dust+=`<circle cx="${f(r()*W)}" cy="${f(r()*H*.8)}" r="${f(.6+r()*.9)}" fill="${dot}" opacity="${f(.2+r()*.35)}"/>`;
+let dust='';for(let i=0;i<30;i++){const x=r()*W,y=r()*H*.8;dust+=i%3?`<circle cx="${f(x)}" cy="${f(y)}" r="${f(.6+r()*.9)}" fill="${dot}" opacity="${f(.25+r()*.35)}"/>`:`<path d="M${f(x)} ${f(y-4)}q.6 3.4 4 4-3.4.6-4 4-.6-3.4-4-4 3.4-.6 4-4z" fill="${dot}" class="pt" style="animation-delay:-${f(r()*4)}s;animation-duration:${f(2.6+r()*3)}s"/>`}
 const bf=(x,y,s,rot,d)=>`<g class="vbf" style="animation-delay:-${d}s"><g transform="rotate(${rot} ${f(x)} ${f(y)})">${u('bfly',x,y,s,s*.8)}</g></g>`;
 const rule=(x1,x2,y)=>`<path d="M${f(x1)} ${f(y)}H${f(x2)}" stroke="${dot}" stroke-width="1" opacity=".55"/><circle cx="${f(x1)}" cy="${f(y)}" r="2.2" fill="${dot}" opacity=".7"/><circle cx="${f(x2)}" cy="${f(y)}" r="2.2" fill="${dot}" opacity=".7"/>`;
 let g='';
