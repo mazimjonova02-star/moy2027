@@ -26,9 +26,6 @@ function city(W,y0,H,r){/* ночной город: крыши, трубы, ча
   for(let k=0;k<4;k++)if(r()<.45)win+=`<rect x="${f(x+4+r()*(w-10))}" y="${f(y0-h+8+r()*(h-14))}" width="3.4" height="4.6" rx=".6"/>`;x+=w}
  return `<g fill="#0a1026">${s}</g><g fill="${GD}" opacity=".8">${win}</g>`}
 function tower(h){return `<path d="M-12 0V${f(-h*.72)}H12V0Z" fill="#0a1026"/><path d="M-15 ${f(-h*.72)}H15L10 ${f(-h*.8)}H-10Z" fill="#0a1026"/><path d="M-9 ${f(-h*.8)}L0 ${f(-h)} 9 ${f(-h*.8)}Z" fill="#0a1026"/><circle cy="${f(-h*.62)}" r="8" fill="#f6e7b0"/><path d="M0 ${f(-h*.62)}V${f(-h*.62-5)}M0 ${f(-h*.62)}l4 2" stroke="#0a1026" stroke-width="1.2"/>`}
-function flyers(s){/* два силуэта держатся за руки и летят */
- return `<g transform="scale(${f(s)})" fill="#0b1330"><g transform="rotate(-18)"><circle cx="0" cy="-12" r="4"/><path d="M-3-8C-8-4-14 2-22 4L-20 7C-12 6-6 2-1-2L6 6 10 4 4-4C6-6 7-8 6-10Z"/><path d="M1-9 12-14 13-12 3-6Z"/><path d="M-4-14C-10-16-14-20-16-24-10-22-6-18-3-16Z" opacity=".9"/></g>
-<g transform="translate(26 -8) rotate(-12)"><circle cx="0" cy="-12" r="3.6"/><path d="M-3-8C-10-6-14 4-18 12L-14 12C-10 6-6 2-2 0L-2 10C-4 14-2 16 0 16 2 16 4 14 2 10L3-2C5-5 5-8 4-10Z"/><path d="M-2-9L-13-7-13-5-2-6Z"/></g></g>`}
 function ship(s){return `<g transform="scale(${f(s)})" fill="#0a1026"><path d="M-30 0H30L22 10H-24Z"/><path d="M-4 0V-40M12 0V-30" stroke="#0a1026" stroke-width="2"/><path d="M-3-38L16-20-3-6Z"/><path d="M13-28 26-14 13-6Z"/><path d="M-5-36-22-14-5-6Z"/><path d="M-4-40h8l-4 4Z"/></g>`}
 function mapIsle(w,h){return `<rect width="${w}" height="${h}" rx="4" fill="#e9e4d4"/><path d="M${f(w*.2)} ${f(h*.6)}C${f(w*.15)} ${f(h*.3)} ${f(w*.45)} ${f(h*.15)} ${f(w*.65)} ${f(h*.25)}S${f(w*.9)} ${f(h*.6)} ${f(w*.7)} ${f(h*.8)}${f(w*.3)} ${f(h*.85)} ${f(w*.2)} ${f(h*.6)}Z" fill="#b9d4b0" stroke="#5a6a8a" stroke-width="1"/>
 <path d="M${f(w*.3)} ${f(h*.6)}C${f(w*.4)} ${f(h*.45)} ${f(w*.5)} ${f(h*.7)} ${f(w*.62)} ${f(h*.42)}" fill="none" stroke="#c0503a" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M${f(w*.6)} ${f(h*.38)}l5 5m0-5l-5 5" stroke="#c0503a" stroke-width="1.6"/>
@@ -87,10 +84,8 @@ function never(W,H,h){const r=K.rng(23),wide=W>560,u=Math.max(.8,Math.min(1.25,M
  const ps=(wide?1.05:.92)*u,px=mx-mR*.5,py=my+mR*.3;
  let trail='';for(let i=0;i<22;i++){const t=i/21,x=px-t*mR*1.9,y=py-6*u+Math.sin(t*5)*10*u+t*mR*.5;trail+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f((1.8-t*1.2)*u)}" fill="${i%3?GD:INK}" opacity="${f(.9-t*.7)}"/>`}
  fx+=`<g class="nvTr">${trail}</g>`;
- fx+=`<g transform="translate(${f(mx+mR*.4)} ${f(my+mR*.02)}) scale(${f(ps*.92)})"><g class="nvB2"><g transform="rotate(-62)">${wendy()}</g></g></g>`;
- fx+=`<g transform="translate(${f(px)} ${f(py)}) scale(${f(ps)})"><g class="nvB1"><g transform="rotate(-58)">${peter()}</g></g></g>`;
- /* маленькие силуэты вдали */
- fx+=`<g transform="translate(${f(mx+mR*.25)} ${f(my-mR*.62)})"><g class="kBb">${flyers(.5*u)}</g></g>`;
+ fx+=`<g transform="translate(${f(mx+mR*.18)} ${f(my+mR*.42)}) scale(${f(ps*.92)})"><g class="nvB2"><g transform="rotate(58)">${wendy()}</g></g></g>`;
+ fx+=`<g transform="translate(${f(px)} ${f(py)}) scale(${f(ps)})"><g class="nvB1"><g transform="rotate(54)">${peter()}</g></g></g>`;
  /* фея-огонёк */
  fx+=`<g transform="translate(${f(px-mR*.9)} ${f(py-mR*.75)}) scale(${f((wide?1.1:.9)*u)})"><g class="nvFy">${b_fairy()}</g></g>`;
  for(let i=0;i<(wide?26:16);i++){const x=r()*W,y=r()*hz;fx+=K.spark(x,y,(1.4+r()*2.6)*u,i%3?INK:GD,'nvTw" style="animation-delay:-'+f(r()*5)+'s;animation-duration:'+f(2.4+r()*3)+'s')}
@@ -104,7 +99,6 @@ const uMoon=K.uri(`<path d='M40 8A24 24 0 1 0 56 46 20 20 0 0 1 40 8Z' fill='${S
 const uIsle=K.uri(`<g transform='translate(32 28)'>${island(46,K.rng(3),{palm:1})}</g>`.replace(/url\(#[a-zA-Z0-9]+\)/g,CB),'0 0 64 64');
 const uStars=K.uri(`${K.star(22,24,10,GD)}${K.spark(46,14,6,INK)}${K.spark(44,44,4,LV)}${K.spark(12,48,3,INK)}`,'0 0 64 64');
 const uCloud=K.uri(`${K.cloud(60,40,96,LV,.5)}${K.cloud(30,50,60,SV,.35)}`,'0 0 120 64');
-const uFly=K.uri(`<circle cx='40' cy='40' r='30' fill='${SV}' opacity='.9'/><g transform='translate(30 44)'>${flyers(1)}</g>`,'0 0 80 80');
 const uMap=K.uri(`<g transform='translate(4 6) rotate(-4 40 30)'>${mapIsle(80,56)}</g>`,'0 0 90 70');
 const uRule=K.uri(`<path d='M2 9C40 3 80 13 130 6' stroke='${LV}' stroke-width='1' stroke-dasharray='1 5' stroke-linecap='round' fill='none'/>${K.star(144,6,5.4,GD)}${K.spark(132,10,2.4,INK)}`,'0 0 160 14');
 const uBrand=K.uri(`<path d='M15 2A10 10 0 1 0 22 18 8 8 0 0 1 15 2Z' fill='${SV}'/>${K.spark(7,6,3,GD)}`,'0 0 24 24');
