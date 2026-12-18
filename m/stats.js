@@ -65,7 +65,7 @@ function view(){const M=D(),Y=yearOf(),sr=series(Y),G=S().goals,tk=todayK();
     <div class="kpis">${kpi(G.length,t('sa_goals'))}${kpi(done,t('st_done'))}${kpi(act,t('st_act'))}${kpi(pct(ag),t('st_year'))}${kpi(habY,t('sa_habs',{y:Y}))}${kpi(S().wins.length+((S().game||{}).garden||[]).length,t('sa_ach'))}</div>
     <div class="chips scroll">${yrs.map(y=>`<button type="button" class="chip${y===Y?' on':''}" data-act="saY" data-y="${y}">${y}</button>`).join('')}</div>
   </div></section>
-  <div class="wrap"><div class="grid g2">
+  <div class="wrap"><div class="grid g2 mas">
     ${wheelCard()}
     <section class="card"><h2>${esc(t('sa_act'))}<span>${act12.reduce((a,b)=>a+b,0)}</span></h2><p class="hint">${esc(t('sa_act_p'))}</p>${bars(act12,'',(v,i)=>t('sa_act_tip',{a:sr.tasks[i],b:sr.habs[i],c:sr.steps[i]}),t('sa_act'))}</section>
     <section class="card"><h2>${esc(t('sa_hab'))}</h2><p class="hint">${esc(t('sa_hab_p'))}</p>${S().habits.length?bars(hPct.map(x=>Math.round(x*100)),v=>v+'%',v=>v+'%',t('sa_hab')):`<p class="hint">${esc(t('habits_none'))}</p>`}</section>

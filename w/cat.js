@@ -4,8 +4,8 @@
    (View Transitions; без них — мягкая вуаль). Данные пользователя не трогаются, меняется только prefs.world. */
 (()=>{
 const A=self.MWapi;if(!A)return;
-const T={ru:{k:'Шесть миров',t:'В какой мир ты хочешь попасть сегодня?',s:'Меняется всё оформление. Цели, привычки и фото остаются на месте.',open:'Открыть мир',here:'Ты здесь',home:'Домашний мир',other:'Другие темы',close:'Закрыть',pal:'Палитра'},
- uz:{k:'Olti dunyo',t:'Bugun qaysi dunyoga kirmoqchisiz?',s:'Butun koʻrinish oʻzgaradi. Maqsadlar, odatlar va suratlar joyida qoladi.',open:'Dunyoni ochish',here:'Siz shu yerdasiz',home:'Uy dunyosi',other:'Boshqa mavzular',close:'Yopish',pal:'Ranglar'}};
+const T={ru:{k:'Каталог миров',t:'В какой мир ты хочешь попасть сегодня?',s:'Меняется всё оформление. Цели, привычки и фото остаются на месте.',open:'Открыть мир',here:'Ты здесь',home:'Домашний мир',other:'Другие темы',close:'Закрыть',pal:'Палитра'},
+ uz:{k:'Dunyolar katalogi',t:'Bugun qaysi dunyoga kirmoqchisiz?',s:'Butun koʻrinish oʻzgaradi. Maqsadlar, odatlar va suratlar joyida qoladi.',open:'Dunyoni ochish',here:'Siz shu yerdasiz',home:'Uy dunyosi',other:'Boshqa mavzular',close:'Yopish',pal:'Ranglar'}};
 const DS={
  deja:{ru:'Девочка, Белый Кролик с часами и Чеширский кот. Часы идут назад, чай всегда в шесть, а двери ведут не туда, куда ждёшь.',uz:'Qizcha, soatli Oq quyon va Cheshir mushugi. Soatlar orqaga yuradi, choy doim oltida, eshiklar esa kutilmagan joyga olib boradi.'},
  bloom:{ru:'Девочка с ключом, мальчик с лопатой и малиновка у старой двери. Заросший сад оживает вместе с твоими делами.',uz:'Kalitli qizcha, belkurakli bola va eski eshik oldidagi qizilkoʻkrak. Chakalakzor bogʻ ishlaring bilan birga jonlanadi.'},

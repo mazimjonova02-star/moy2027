@@ -257,7 +257,7 @@ fieldset.fl{border:0;padding:0;margin:0 0 12px}fieldset.fl legend{padding:0;marg
 .hx .gh{align-items:center;gap:10px}.hti{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:0;color:inherit}.hti b{font:var(--dw) calc(19px*var(--hs))/1.15 var(--fh)}.hti small{color:var(--mute);font-size:13px}
 .hico{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:700;background:color-mix(in srgb,var(--hc) 22%,transparent);color:var(--hc);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--hc) 45%,transparent)}
 .hx .hd.on span{background:var(--hc);border-color:var(--hc)}.hx .hd.off{opacity:.55}
-.row7.scroll{display:flex;gap:6px}.row7.scroll .hd{flex:1 0 44px}@media(max-width:400px){.row7.scroll .hd:first-child{display:none}}@media(max-width:350px){.row7.scroll .hd:nth-child(2){display:none}}
+.row7.scroll{display:flex;gap:6px}.row7.scroll .hd{flex:1 1 0;min-width:36px}@media(max-width:400px){.row7.scroll .hd:first-child{display:none}}@media(max-width:350px){.row7.scroll .hd:nth-child(2){display:none}}
 .htg{margin-top:10px;font-size:13px;color:var(--mute)}.htg .pbar{margin-top:4px}
 .hcal{width:100%;margin-top:12px}.hsoft{margin-top:14px;color:var(--ib,var(--on));opacity:.85}
 .hdh{display:flex;align-items:center;gap:14px;margin-top:14px}.hdh .hico{width:60px;height:60px;font-size:30px;border-radius:18px}

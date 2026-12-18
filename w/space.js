@@ -52,10 +52,10 @@ for(let i=0;i<n;i++){const big=r()>.93,rad=big?.9+r()*.6:.25+r()*.5;st+=`<circle
 const mx0=-W*.05,my0=H*.95,mx1=W*1.05,my1=-H*.05,L=Math.hypot(mx1-mx0,my1-my0),nx=(my0-my1)/L,ny=(mx1-mx0)/L;let mw='';
 for(let i=0;i<Math.min(320,W*.8);i++){const t=r(),o=g()*H*.12;mw+=`<circle cx="${f(mx0+(mx1-mx0)*t+nx*o)}" cy="${f(my0+(my1-my0)*t+ny*o)}" r="${f(.2+r()*.45)}" fill="#e6ecff" opacity="${f(.25+r()*.5)}"/>`}
 const ang=Math.atan2(my1-my0,mx1-mx0)*57.3;
-let sx='';const sp=wide?[[.9,.12],[.42,.17],[.62,.5],[.5,.2],[.96,.72]]:[[.5,.13],[.66,.52],[.94,.58],[.3,.62]];sp.forEach(([x,y],i)=>{const s=3+r()*3;sx+=`<g transform="translate(${f(W*x)} ${f(H*y)})"><circle r="${f(s*1.8)}" fill="url(#sg)"/><path class="sx" style="animation-delay:-${f(i*.7)}s" d="M0-${f(s*2)}Q.5-.5 ${f(s*2)} 0Q.5 .5 0 ${f(s*2)}Q-.5 .5-${f(s*2)} 0Q-.5-.5 0-${f(s*2)}Z" fill="#fff"/></g>`});
+let sx='';const sp=wide?[[.9,.12],[.42,.17],[.62,.5],[.5,.2],[.96,.72]]:[[.05,118/H],[.95,226/H],[.42,222/H]];sp.forEach(([x,y],i)=>{const s=3+r()*3;sx+=`<g transform="translate(${f(W*x)} ${f(H*y)})"><circle r="${f(s*1.8)}" fill="url(#sg)"/><path class="sx" style="animation-delay:-${f(i*.7)}s" d="M0-${f(s*2)}Q.5-.5 ${f(s*2)} 0Q.5 .5 0 ${f(s*2)}Q-.5 .5-${f(s*2)} 0Q-.5-.5 0-${f(s*2)}Z" fill="#fff"/></g>`});
 const R=wide?H*.9:W*.5,cx=wide?W*.08:-W*.1,cy=wide?H+R*.62:Math.max(H*.7,540)+R;
 const pl=`<g><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R+14)}" fill="url(#at)"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}" fill="url(#pb)"/><g clip-path="url(#pc)" opacity=".5">${[.15,.32,.48,.62].map((k,i)=>`<ellipse cx="${f(cx)}" cy="${f(cy-R+R*2*k)}" rx="${f(R*1.1)}" ry="${f(R*.06+i)}" fill="${i%2?'#9b7bff':'#2a1e66'}" opacity=".5"/>`).join('')}</g><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}" fill="url(#ps)"/><path d="M${f(cx+R*Math.cos(-2.1))} ${f(cy+R*Math.sin(-2.1))}A${f(R)} ${f(R)} 0 0 1 ${f(cx+R*Math.cos(-.15))} ${f(cy+R*Math.sin(-.15))}" stroke="#9fe6ff" stroke-width="1.6" fill="none" opacity=".9"/></g>`;
-const mp=wide?[W*.66,H*.56]:[Math.min(W*.48,200),44],mr=wide?11:9;
+const mp=wide?[W*.66,H*.56]:[W*.1,206],mr=wide?11:9;
 const moon=`<g transform="translate(${f(mp[0])} ${f(mp[1])})"><ellipse rx="${f(mr*2)}" ry="${f(mr*.5)}" transform="rotate(-16)" fill="none" stroke="#ffcfa8" stroke-opacity=".35" stroke-width="1.6"/><circle r="${mr}" fill="url(#mo)"/><path d="M-${f(mr*2)} 0A${f(mr*2)} ${f(mr*.5)} 0 0 0 ${f(mr*2)} 0" transform="rotate(-16)" fill="none" stroke="#ffcfa8" stroke-opacity=".9" stroke-width="1.6"/></g>`;
 return `<defs><linearGradient id="sk" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#0d0f33"/><stop offset=".5" stop-color="#110a2b"/><stop offset="1" stop-color="#06060f"/></linearGradient>${gd}
 <radialGradient id="nc"><stop offset="0" stop-color="#fff2fb" stop-opacity=".9"/><stop offset=".25" stop-color="#ffb3dc" stop-opacity=".35"/><stop offset="1" stop-color="#ff8fc8" stop-opacity="0"/></radialGradient>
@@ -67,7 +67,7 @@ return `<defs><linearGradient id="sk" x1="0" y1="0" x2=".3" y2="1"><stop offset=
 <radialGradient id="mo" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#ffe7cf"/><stop offset=".5" stop-color="#f08aa0"/><stop offset="1" stop-color="#3a1a4a"/></radialGradient>
 <clipPath id="pc"><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}"/></clipPath></defs>
 <rect width="${W}" height="${H}" fill="url(#sk)"/><g transform="translate(${f(W/2)} ${f(H/2)}) rotate(${f(ang)})"><rect x="${f(-L/2)}" y="${f(-H*.2)}" width="${f(L)}" height="${f(H*.4)}" fill="url(#mwg)"/></g>${nb}${mw}${st}${sx}
-<g class="ss"><path d="M${f(W*.8)} ${f(H*.08)}l46-24" stroke="url(#sg)" stroke-width="1.4"/><circle cx="${f(W*.8)}" cy="${f(H*.08)}" r="1.4" fill="#fff"/></g>${moon}${pl}`},
+<g class="ss"><path d="M${f(W*.8)} ${f(H*.08)}l46-24" stroke="url(#sg)" stroke-width="1.4"/><circle cx="${f(W*.8)}" cy="${f(H*.08)}" r="1.4" fill="#fff"/></g>${!wide&&h.rit?'':moon}${pl}`},
 cells:`<symbol id="yc0" viewBox="0 0 20 20"><circle cx="10" cy="10" r="1.6" fill="#8f8fc8" opacity=".55"/></symbol>
 <symbol id="yc1" viewBox="0 0 20 20"><path d="M10 4.5C10.6 9 11 9.4 15.5 10 11 10.6 10.6 11 10 15.5 9.4 11 9 10.6 4.5 10 9 9.4 9.4 9 10 4.5Z" fill="#c9b8ff" opacity=".6"/></symbol>
 <symbol id="yc2" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="#b78cff" opacity=".18"/><path d="M10 2.5C10.8 8.6 11.4 9.2 17.5 10 11.4 10.8 10.8 11.4 10 17.5 9.2 11.4 8.6 10.8 2.5 10 8.6 9.2 9.2 8.6 10 2.5Z" fill="#ffd0ec" opacity=".9"/></symbol>
@@ -77,7 +77,7 @@ cells:`<symbol id="yc0" viewBox="0 0 20 20"><circle cx="10" cy="10" r="1.6" fill
 const s0=M.scene;M.scene=(W,H,h)=>s0(W,H,h)+HERO(W,H,h);M.css+='\n'+EXTRA+'\n'+`[data-w=space]{--emp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='9'/%3E%3Cellipse rx='18' ry='5' fill='none' stroke='%23000' stroke-width='2.4' transform='rotate(-18)'/%3E%3C/svg%3E")}[data-w=space] .hero{padding-top:204px}@media(min-width:960px){[data-w=space] .hero{padding-top:110px}}`;
 M.css+=`
 [data-w=space] .card,[data-w=space] .goal,[data-w=space] .note,[data-w=space] .mo,[data-w=space] .sec .bd{background:linear-gradient(160deg,#241c4ccc,#120f2ecc);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px #8fd8ff33,inset 0 1px 0 #ffffff22,0 18px 40px -22px #ff8fc855;border-radius:20px}
-[data-w=space] .card::after,[data-w=space] .goal::after{content:"";position:absolute;right:14px;top:12px;width:6px;height:6px;border-radius:50%;background:#bff0ff;box-shadow:0 0 10px 3px #6fd6ff88;animation:mwTw 3s ease-in-out infinite;pointer-events:none}
 [data-w=space] .card,[data-w=space] .goal{position:relative}
+[data-w=space] .chip:not(.on){box-shadow:inset 0 0 0 1px #8fd8ff40}
 [data-w=space] .qt{background:linear-gradient(120deg,#2a1f5c,#3a1f4f 50%,#1f3a5c);box-shadow:inset 0 0 0 1px #ff9fc855,0 0 30px -10px #ff8fc8}`;
 (self.MW=self.MW||{}).space=M})();
