@@ -47,4 +47,12 @@ function garden(){seed(33);let fl='';const FL=[[20,60,'#e8a0b4'],[70,64,'#f2c84a
   css:`.bW{transform-box:fill-box;transform-origin:100% 50%;animation:bW .5s ease-in-out infinite alternate}.bR{transform-origin:0 50%}@keyframes bW{to{transform:scaleX(.25)}}
 .bA{animation:bA 9s ease-in-out infinite}@keyframes bA{0%,12%{transform:translate(0,0)}30%,45%{transform:translate(50px,4px)}62%,74%{transform:translate(100px,-4px)}92%,100%{transform:translate(0,0)}}
 .bB{animation:bB 11s ease-in-out infinite}@keyframes bB{0%,10%{transform:translate(0,0)}30%,42%{transform:translate(-50px,6px)}62%,72%{transform:translate(-100px,2px)}92%,100%{transform:translate(0,0)}}`}}
-module.exports={prince,alice,mary,dorothy,peter,wendy,host,fairy,toto,cat,rabbit,lion,tin,robin,puff,dragon,croc,garden};
+/* остальные герои сцен: Шляпник, садовник, Страшила, волшебник Норы — те же параметры, что у плоских героев миров */
+const hatter=()=>person({seed:15,skin:'#f3d8c4',hair:'#c86a3a',hs:'spik',body:'coat',c:'#3e6a5a',collar:'#f2e6d0',leg:'#d8c27a',shoe:'#2a2228',hat:'top',hatC:'#5a3e5e',aL:[150,-30],aR:[20,10],mouth:'o'},'-30 -116 60 120');
+const dickon=()=>person({seed:16,skin:'#e8c0a0',hair:'#b5642e',hs:'spik',body:'shirt',c:'#d8c49a',leg:'#5a6a4a',lw:6,shoe:'#4a3424',belt:'#6a4a30',aL:[30,-50],aR:[15,20],slv:.6,look:-.4,
+ front:([x,y])=>`<g transform="translate(${f(x)} ${f(y)})">${stroke([[0,-14],[0,36]],'#8a6034',2.2,1)}${stroke([[-4,-16],[4,-16]],'#8a6034',2.2,1)}${wash([[-5,34],[5,34],[4,44],[-4,44]],'#9aa4a8',{j:.3,pen:'#5a6468'})}</g>`},'-30 -104 60 150');
+const scare=()=>person({seed:17,skin:'#f0e2bc',hair:'#e8c45a',hs:'spik',body:'coat',c:'#6a8acb',leg:'#6a8acb',lw:5.6,shoe:'#5a4030',hat:'cone',hatC:'#4a6ab8',aL:[75,5],aR:[75,5],look:-.3,
+ mid:'<path d="M-4-58l3 4m3-6l-2 5m-8 16l4-2m6 8l3 2" stroke="#e8c45a" stroke-width="1.4"/><circle cx="-4" cy="-46" r="2" fill="#c8443a"/>'},'-34 -122 68 126');
+const wizard=()=>person({seed:18,skin:'#f0d4bc',hair:'#e8e8ee',hs:'none',body:'robe',c:'#5a62a8',leg:'#333',shoe:'#333',hat:'wiz',hatC:'#4a5298',beard:'#eceef4',aL:[25,-20],aR:[20,20],slv:.9,
+ front:([x,y])=>`<g transform="translate(${f(x)} ${f(y)})">${stroke([[0,-34],[0,50]],'#7a5232',2.4,1)}<circle cy="-36" r="5" fill="#fff4c0" opacity=".5"/><circle cy="-36" r="3" fill="#fff4c0"/></g>`},'-34 -130 68 134');
+module.exports={prince,alice,mary,dorothy,peter,wendy,host,fairy,toto,cat,rabbit,lion,tin,robin,puff,dragon,croc,garden,hatter,dickon,scare,wizard};

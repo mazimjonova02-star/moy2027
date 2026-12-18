@@ -22,7 +22,8 @@ if(require.main===module){
   ['bloom','characters','girl','mary','Девочка с ключом'],['bloom','characters','robin','robin','Малиновка'],['bloom','decorations','butterflies','garden','Бабочки над цветами'],
   ['emerald','characters','dorothy','dorothy','Дороти'],['emerald','characters','toto','toto','Тотошка'],['emerald','characters','tin-woodman','tin','Железный Дровосек'],['emerald','characters','lion','lion','Лев'],
   ['never','characters','peter','peter','Питер'],['never','characters','wendy','wendy','Венди'],['never','characters','fairy','fairy','Фея со светящимся следом'],['never','characters','crocodile','croc','Крокодил'],
-  ['nora','characters','host','host','Хозяин норы'],['nora','characters','dragon','dragon','Дракончик'],['forest','characters','puff','puff','Пушок с фонариком']];
+  ['nora','characters','host','host','Хозяин норы'],['nora','characters','dragon','dragon','Дракончик'],['forest','characters','puff','puff','Пушок с фонариком'],
+  ['deja','characters','hatter','hatter','Шляпник'],['bloom','characters','gardener','dickon','Юный садовник'],['emerald','characters','scarecrow','scare','Страшила'],['nora','characters','wizard','wizard','Странник-волшебник']];
  T.forEach(([w,d,n,k,t])=>save(w,d,n,F[k](),t));
  fs.writeFileSync(path.join(ROOT,'index.json'),JSON.stringify(out.map(([w,d,n,sz,t])=>({w,d,n,sz,t}))));
  console.log(out.map(o=>o.slice(0,4).join(' ')).join('\n'))}

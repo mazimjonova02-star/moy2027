@@ -61,7 +61,7 @@ function vine(x0,y0,len,dir,sc,r){let s=`<path d="M${f(x0)} ${f(y0)}c${f(dir*20*
   if(i%2===0)s+=K.rose(x+dir*8*sc,y-4*sc,(7+r()*5)*sc,i%4?BG:'#a8283d',i%4?'#c4505f':PK,BG2)}return s}
 
 /* ---- сцена ---- */
-const b_rabbit=()=>`<path d="M-6-62C-12-80-12-98-6-104-1-98-1-80-2-64Z" fill="#f4f1ee"/><path d="M-6-66C-9-80-9-94-6-99-4-94-4-80-4-66Z" fill="#f2b8c2"/>
+const b_rabbit=()=>K.art('deja/characters/white-rabbit','-28 -110 56 114'),b_rabbit0=()=>`<path d="M-6-62C-12-80-12-98-6-104-1-98-1-80-2-64Z" fill="#f4f1ee"/><path d="M-6-66C-9-80-9-94-6-99-4-94-4-80-4-66Z" fill="#f2b8c2"/>
 <path d="M4-62C8-82 16-94 22-96 22-88 14-76 8-62Z" fill="#e6e2e0"/><path d="M6-64C10-78 15-87 19-90 18-84 12-74 8-63Z" fill="#f2b8c2"/>
 <path d="M-4-30L-5-4M5-30L6-4" stroke="#f4f1ee" stroke-width="6" stroke-linecap="round"/><ellipse cx="-8" cy="-2" rx="6" ry="2.6" fill="#ebe7e4"/><ellipse cx="8" cy="-2" rx="6" ry="2.6" fill="#ebe7e4"/>
 <path d="M-12-30C-14-44-12-56-8-60H8C12-56 14-44 12-30Q0-24-12-30Z" fill="#f4f1ee"/>
@@ -71,7 +71,7 @@ const b_rabbit=()=>`<path d="M-6-62C-12-80-12-98-6-104-1-98-1-80-2-64Z" fill="#f
 <g class="kBl"><circle cx="-4.4" cy="-68" r="1.8" fill="#d8485a"/><circle cx="4.4" cy="-68" r="1.8" fill="#d8485a"/></g><path d="M-1.6-63.4h3.2L0-61.6Z" fill="#e88a9a"/><path d="M0-61.6v1.6M-6-62l-6-1M-6-61l-6 1.4M6-62l6-1M6-61l6 1.4" stroke="#b0a8a8" stroke-width=".6"/>
 <path d="M-11-52C-18-48-18-40-10-38" stroke="#f4f1ee" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="M11-52C17-44 14-40 8-39" stroke="#f4f1ee" stroke-width="4.6" fill="none" stroke-linecap="round"/>
 <path d="M-8-38Q-2-30 4-38" stroke="#d8a840" stroke-width=".8" fill="none"/><circle cx="-8" cy="-38" r="5.4" fill="#e8bc4a"/><circle cx="-8" cy="-38" r="4" fill="#fbf4dc"/><path d="M-8-38v-3M-8-38l2.4 1" stroke="#5a4030" stroke-width=".8"/><rect x="-9" y="-45" width="2" height="2" fill="#e8bc4a"/>`;;
-const b_cat=(cl='')=>`<g class="${cl}"><path d="M-30 4C-34-8-24-16-10-16H14C26-16 30-8 28 4Q0 10-30 4Z" fill="#9a6ab8"/>
+const b_cat=(cl='')=>K.art('deja/characters/cheshire-cat','-56 -68 128 96'),b_cat0=(cl='')=>`<g class="${cl}"><path d="M-30 4C-34-8-24-16-10-16H14C26-16 30-8 28 4Q0 10-30 4Z" fill="#9a6ab8"/>
 <path d="M-22-14q2 8 0 16M-12-16q2 9 0 18M-2-16q2 9 0 18M8-16q2 9 0 18M18-15q2 8 0 16" stroke="#e898c8" stroke-width="3.2" fill="none"/><path d="M10-16H14C26-16 30-8 28 4Q20 6 12 6C16-2 16-10 10-16Z" fill="#000" opacity=".12"/>
 <path d="M-30 0C-44 2-50 14-44 22-40 28-32 26-34 20-38 22-42 18-40 12-38 6-34 4-30 4Z" fill="#9a6ab8"/><path d="M-41 14l5 1M-42 20l5-1" stroke="#e898c8" stroke-width="2.6"/>
 <path d="M14-14C10-30 14-40 22-44 18-52 20-60 24-62L32-50C40-52 48-50 52-46L56-60C62-56 64-48 62-40 66-34 64-24 58-18 50-12 34-10 24-12Z" fill="#9a6ab8"/>
@@ -80,8 +80,8 @@ const b_cat=(cl='')=>`<g class="${cl}"><path d="M-30 4C-34-8-24-16-10-16H14C26-1
 <g class="kBl"><ellipse cx="34" cy="-38" rx="4" ry="3.4" fill="#e8e070"/><ellipse cx="50" cy="-38" rx="4" ry="3.4" fill="#e8e070"/><ellipse cx="34" cy="-38" rx="1" ry="3" fill="#2a1a30"/><ellipse cx="50" cy="-38" rx="1" ry="3" fill="#2a1a30"/></g>
 <path d="M24-28Q42-14 62-28Q42-20 24-28Z" fill="#fff" stroke="#3a1a40" stroke-width="1.2"/><path d="M28-26v3M33-24v4M38-23v4M43-22v4M48-23v4M53-24v4M58-26v3" stroke="#3a1a40" stroke-width=".7"/><path d="M40-31h4l-2 2Z" fill="#f2a8d0"/></g>`;;
 /* герои книги Кэрролла (по Тенниелу, общественное достояние): девочка, Шляпник */
-const alice=()=>K.kid({skin:'#f6d6bd',hair:'#eac46e',hs:'long',c:'#79a6dc',c2:'#5a84c0',puff:'#8fb6e6',apron:'#fbf8f0',leg:'#f4f1ea',shoe:'#2a2530',hat:'band',hatC:'#24202c',aL:[30,30],aR:[15,5],look:.4});
-const hatter=()=>K.kid({skin:'#f3d8c4',hair:'#c86a3a',hs:'spik',body:'coat',c:'#3e6a5a',c2:'#2c4e42',collar:'#f2e6d0',leg:'#d8c27a',shoe:'#2a2228',hat:'top',hatC:'#5a3e5e',aL:[150,-30],aR:[20,10],mouth:'o'});
+const alice=()=>K.art('deja/characters/alice','-30 -104 60 108'),alice0=()=>K.kid({skin:'#f6d6bd',hair:'#eac46e',hs:'long',c:'#79a6dc',c2:'#5a84c0',puff:'#8fb6e6',apron:'#fbf8f0',leg:'#f4f1ea',shoe:'#2a2530',hat:'band',hatC:'#24202c',aL:[30,30],aR:[15,5],look:.4});
+const hatter=()=>K.art('deja/characters/hatter','-30 -116 60 120'),hatter0=()=>K.kid({skin:'#f3d8c4',hair:'#c86a3a',hs:'spik',body:'coat',c:'#3e6a5a',c2:'#2c4e42',collar:'#f2e6d0',leg:'#d8c27a',shoe:'#2a2228',hat:'top',hatC:'#5a3e5e',aL:[150,-30],aR:[20,10],mouth:'o'});
 const sh=(x,y,w)=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(w)}" ry="${f(w*.22)}" fill="#1a0f18" opacity=".35"/>`;
 const at=(x,y,sc,body,cl='kSw')=>`<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc)})"><g class="${cl}">${body}</g></g>`;
 function deja(W,H,h){const r=K.rng(31),wide=W>560,u=Math.max(.8,Math.min(1.25,Math.min(W,H*.9)/400));

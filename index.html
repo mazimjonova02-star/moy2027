@@ -565,6 +565,66 @@ a.tree{text-decoration:none;color:inherit}
 .road .st.e{min-height:46px}.road .st.e .pin{width:40px;height:40px;font-size:12px}
 a.bk{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding-right:10px}
 .nxs .it{align-items:center}.nxs .nxd{flex:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+/* ---- «Сегодня» по образцу: акварельные значки, полароид, настроение, полка миров ---- */
+.hrt{color:var(--acc);font-size:.8em}
+img.ui{display:block;flex:none;pointer-events:none}
+.qt{transform:rotate(-.35deg);box-shadow:0 10px 24px -18px #000a;clip-path:polygon(0 4px,3% 0,9% 3px,16% 0,24% 4px,33% 1px,41% 3px,50% 0,58% 4px,66% 1px,74% 3px,83% 0,91% 4px,97% 1px,100% 3px,100% calc(100% - 3px),96% 100%,88% calc(100% - 4px),79% 100%,70% calc(100% - 3px),61% 100%,52% calc(100% - 4px),43% 100%,34% calc(100% - 3px),25% 100%,16% calc(100% - 4px),8% 100%,0 calc(100% - 3px))}
+.qt blockquote::before{content:"“";font:700 1.6em/0 Georgia,serif;color:var(--acc);margin-right:6px;vertical-align:-.35em}
+.sts{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.sts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sts .st{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:76px;padding:12px}
+.sts .st:last-child:nth-child(odd){grid-column:auto}
+.sts .st .ui{width:44px;height:44px}
+.sts .sx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.sts .sx>span{font:600 15px/1.2 var(--fb);color:var(--ink)}
+.sts .sx b{font:500 14px/1.25 var(--fb);color:var(--mute);margin:0}
+.sts .sx b small{font:inherit;color:inherit}
+.sts .sx i{margin-top:3px}
+.tday{display:grid;gap:16px;margin-top:16px;align-items:start}
+.tday>.card,.tcol>.card{margin:0}
+.tcol{display:grid;gap:16px;align-content:start}
+@media(min-width:700px){.tday{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.tday{grid-template-columns:minmax(0,1.2fr) minmax(0,.95fr) minmax(0,1fr) minmax(0,1fr)}}
+.tday+.tgrid{margin-top:16px}
+/* полароид */
+#app .pol{position:relative;margin:0;padding:12px 12px 0;background:#fbf6ea!important;background-image:none!important;color:#4a3a30;border:0!important;border-radius:4px!important;transform:rotate(1.4deg);box-shadow:0 14px 30px -16px #000b,0 0 0 1px #0000000d}
+.pol .clip{position:absolute;top:-12px;left:26px;width:13px;height:40px;border:2.5px solid #a7a299;border-radius:8px;transform:rotate(10deg);z-index:2;box-shadow:inset 0 0 0 1px #fff6}
+.pls{position:relative;aspect-ratio:1/1;border-radius:3px;overflow:hidden;background:#152241}
+.pls .plsc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pls .plg{position:absolute;left:-10%;right:-10%;bottom:-22%;height:40%;border-radius:50%;background:radial-gradient(ellipse at 50% 20%,#ffffff40,#00000040 70%)}
+.pls .plh{position:absolute;bottom:6%;left:50%;transform:translateX(-78%)}
+.pls .plh1{transform:translateX(8%);bottom:7%}.pls .plh.solo{transform:translateX(-50%)}
+.pol figcaption{font-family:var(--fn)!important;color:#4a3a30!important;font:calc(17px*var(--fns,1))/1.25 var(--fn);text-align:center;padding:12px 6px 16px;color:#4a3a30;text-wrap:balance}
+@media(max-width:699px){.pol{max-width:290px;width:100%;justify-self:center}}
+.tday .dcf{min-height:170px}
+@media(min-width:1100px){.pls{aspect-ratio:4/5}}
+/* сад, карта дня, совет: значок в углу карточки */
+.gw{position:relative}.gwi,.tpi,.dci-i{position:absolute;right:12px;top:10px}
+.gw .wtr .ui{width:22px;height:22px}
+.dcf .ui{position:relative}
+.dci h2{margin:0 0 4px;padding-right:44px}
+.tcol .tip{margin-top:0}.tip h2{padding-right:44px;margin-bottom:0}.tip>p{margin:0}
+/* настроение */
+.mood .mds{display:flex;justify-content:space-between;gap:2px;margin-top:6px}.md .ui{width:100%;max-width:40px;height:auto}
+.md{display:grid;place-items:center;flex:1 1 0;min-width:0;max-width:52px;min-height:48px;padding:2px;border-radius:50%;opacity:.55;transition:opacity .2s,transform .2s}
+.md:hover{opacity:.85}.md.on{opacity:1;transform:scale(1.14);box-shadow:0 0 0 2px var(--fill)}
+.mood .hint{margin:8px 0 0;text-align:center}
+@media(prefers-reduced-motion:reduce){.md{transition:none}}
+/* полка миров */
+.es .esh{width:64px;height:84px;object-fit:contain;flex:none}
+.mws{margin-top:24px}
+.mwh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.mwh h2{margin:0}.mwh p{margin:0;flex:1 1 200px}.mwh .mini{color:var(--ib,var(--on));box-shadow:inset 0 0 0 1.5px currentColor;padding:0 14px;min-height:40px}
+.mwl{display:grid;grid-auto-flow:column;grid-auto-columns:128px;gap:12px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+@media(min-width:1100px){.mwl{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(0,1fr));overflow:visible}}
+.mw{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 12px;border-radius:16px;background:var(--card);color:var(--ink);text-align:center;scroll-snap-align:start;box-shadow:0 0 0 1px var(--line)}
+.mwi{display:grid;place-items:end center;width:100%;aspect-ratio:1/1;border-radius:11px;overflow:hidden;margin-bottom:4px}
+.mwi img{height:84%;max-width:94%;margin-bottom:-2%;transition:transform .3s}
+.mw:hover .mwi img{transform:translateY(-3px)}
+.mw b{font:calc(18px*var(--fns,1))/1.1 var(--fn)}
+.mw small{font-size:12px;line-height:1.25;color:var(--mute)}
+.mw.on{box-shadow:0 0 0 2.5px var(--fill)}
+@media(prefers-reduced-motion:reduce){.mwi img{transition:none}}
 </style>
 </head>
 <body>
@@ -765,6 +825,9 @@ uz:{
  idea:{health:'10 km yugurish',study:'Ingliz tili B2',money:'3 oylik zaxira',work:'Oʻz mahsulotimni boshlash',life:'24 ta kitob oʻqish'}
 }};
 let LANG='ru';
+/* «Сегодня» по образцу: приветствие, акварельные карточки, настроение, миры */
+Object.assign(I18N.ru,{gr:['Доброй ночи','Доброе утро','Добрый день','Добрый вечер'],st_goals:'Цели',st_goals_v:'{n} в работе',st_today:'сегодня',gd_my:'Мой сад',mood_t:'Моё настроение',mood_l:['Тяжело','Грустно','Ровно','Хорошо','Отлично'],pol_cap:'День, в котором я создаю свою мечту ♡',mw_t:'Мои миры',mw_p:'Выбери атмосферу своей вселенной',mw_all:'Все миры'});
+Object.assign(I18N.uz,{gr:['Xayrli tun','Xayrli tong','Xayrli kun','Xayrli kech'],st_goals:'Maqsadlar',st_goals_v:'{n} ta jarayonda',st_today:'bugun',gd_my:'Mening bogʻim',mood_t:'Kayfiyatim',mood_l:['Ogʻir','Gʻamgin','Bir tekis','Yaxshi','Ajoyib'],pol_cap:'Orzuimni yaratadigan kun ♡',mw_t:'Mening olamlarim',mw_p:'Koinotingiz kayfiyatini tanlang',mw_all:'Barcha olamlar'});
 /* апгрейд 2027: строки ядра для новых блоков (модули m/*.js приносят свои) */
 Object.assign(I18N.ru,{nx_t:'Следующий шаг по целям',nx_do:'Сделано',nx_e:'Незакрытых шагов нет',nav_more:'Ещё',more_t:'Все разделы',m_board_s:'Мечты на одном холсте',m_stats_s:'Графики и итоги',m_wins_s:'Цветы за твои шаги',m_set:'Настройки',m_set_s:'Язык, мир, данные',
  y_in:'День {n} из 365 · до конца года {l} {d}',
@@ -957,27 +1020,23 @@ function quoteSheet(){const ru=LANG==='ru',fav=S.lib.qfav.map(k=>{if(k[0]==='b'&
   const li=([k,tx,a,mine])=>`<li class="it"><div class="t"><q>${esc(tx)}</q><small>${esc(a)}</small></div><button type="button" class="mini${S.lib.qfav.includes(k)?' on':''}" data-act="qFav" data-k="${esc(k)}" aria-label="${esc(S.lib.qfav.includes(k)?t('q_unfav'):t('q_fav'))}">${STAR}</button>${mine?`<button type="button" class="mini" data-act="qDel" data-k="${esc(k)}" aria-label="${esc(t('del'))}">✕</button>`:''}</li>`;
   sheet(t('q_lib'),`<div class="add" style="flex-direction:column"><textarea name="qt" id="qTx" rows="3" placeholder="${esc(t('q_text'))}" aria-label="${esc(t('q_text'))}"></textarea><div class="add" style="margin:0"><input name="qa" id="qAu" placeholder="${esc(t('q_auth'))}" aria-label="${esc(t('q_auth'))}" autocomplete="off"><button class="btn" type="button" data-act="qAdd">${esc(t('q_add'))}</button></div></div>
    ${fav.length||own.length?`${fav.length?`<p class="fk" style="margin-top:8px">${esc(t('q_favs'))}</p><ul class="list ql">${fav.map(li).join('')}</ul>`:''}${own.length?`<p class="fk" style="margin-top:14px">${esc(t('q_own'))}</p><ul class="list ql">${own.map(li).join('')}</ul>`:''}`:`<p class="hint">${esc(t('q_none'))}</p>`}`)}
-function todayGame(){
-  const tk=todayK(),M=D(),g=S.game,pl=g.plant,st=stageOf(pl.w),dr=drops().avail,known=st>=3;
-  const qi=pickQuote(),Q=quoteAt(qi),ru=LANG==='ru',qk=quoteKey(qi),fav=S.lib.qfav.includes(qk);
-  const q=questOf(tk),qf=dayFacts(tk),[qa,qb]=q[2](qf),qd=q[1](qf);
-  let open=false;try{open=localStorage.getItem('moy2027.dc')===tk}catch(e){}
-  const ns=nextStop();
-  return `<figure class="qt"><blockquote>${esc(ru?Q[0]:Q[1])}</blockquote><figcaption>${esc(ru?Q[2]:Q[3])}</figcaption><button type="button" class="mini qr" data-act="quote" aria-label="${esc(t('q_more'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button><span class="qa"><button type="button" class="mini${fav?' on':''}" data-act="qFav" data-k="${esc(qk)}" aria-pressed="${fav}" aria-label="${esc(fav?t('q_unfav'):t('q_fav'))}">${STAR}</button><button type="button" class="mini" data-act="qLib" aria-label="${esc(t('q_lib'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button></span><span class="qk">${esc(t('q_t'))}</span></figure>
-  <div class="play">
-    <section class="card gw"><h2>${esc(t('g_t'))}</h2>
+function quoteH(){const qi=pickQuote(),Q=quoteAt(qi),ru=LANG==='ru',qk=quoteKey(qi),fav=S.lib.qfav.includes(qk);
+  return `<figure class="qt"><blockquote>${esc(ru?Q[0]:Q[1])}</blockquote><figcaption>${esc(ru?Q[2]:Q[3])}</figcaption><button type="button" class="mini qr" data-act="quote" aria-label="${esc(t('q_more'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button><span class="qa"><button type="button" class="mini${fav?' on':''}" data-act="qFav" data-k="${esc(qk)}" aria-pressed="${fav}" aria-label="${esc(fav?t('q_unfav'):t('q_fav'))}">${STAR}</button><button type="button" class="mini" data-act="qLib" aria-label="${esc(t('q_lib'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button></span><span class="qk">${esc(t('q_t'))}</span></figure>`}
+function gardenCard(){const M=D(),g=S.game,pl=g.plant,st=stageOf(pl.w),dr=drops().avail,known=st>=3;
+  return `<section class="card gw"><h2>${esc(t('gd_my'))}</h2><span class="gwi" aria-hidden="true">${UI('can',34)}</span>
       ${potSVG(st,pl.sp,V.wat)}
       <p class="gn">${known?`<b>${esc(flName(pl.sp))}</b> · ${esc(M.rar[pl.r])}`:`<b>${esc(M.stn[st])}</b> · ${esc(t('g_secret'))}`}</p>
       <div class="gp" role="img" aria-label="${pl.w}/${NEED}">${Array.from({length:NEED},(_,i)=>`<i class="${i<pl.w?'on':''}"></i>`).join('')}</div>
-      <button type="button" class="btn wtr" data-act="water"${dr?'':' aria-disabled="true"'}>${DROP}<span>${esc(t('g_water'))}</span><b>${dr}</b></button>
-    </section>
-    <section class="card dc${open?' open':''}"><button type="button" class="dcf" data-act="dcOpen"${open?' hidden':''}><span class="dcb" aria-hidden="true"></span><b>${esc(t('dc_t'))}</b><small>${esc(t('dc_tap'))}</small></button>
-      <div class="dci"${open?'':' hidden'}><p class="k">${esc(t('dc_t'))}</p><h3>${esc(M.qs[q[0]])}</h3>
+      <button type="button" class="btn wtr" data-act="water"${dr?'':' aria-disabled="true"'}>${UI('drop',22)}<span>${esc(t('g_water'))}</span><b>${dr}</b></button>
+    </section>`}
+function questCard(){const tk=todayK(),M=D(),q=questOf(tk),qf=dayFacts(tk),[qa,qb]=q[2](qf),qd=q[1](qf);
+  let open=false;try{open=localStorage.getItem('moy2027.dc')===tk}catch(e){}
+  return `<section class="card dc${open?' open':''}"><button type="button" class="dcf" data-act="dcOpen"${open?' hidden':''}><span class="dcb" aria-hidden="true"></span>${UI('lantern',52)}<b>${esc(t('dc_t'))}</b><small>${esc(t('dc_tap'))}</small></button>
+      <div class="dci"${open?'':' hidden'}><h2>${esc(t('dc_t'))}</h2><span class="dci-i" aria-hidden="true">${UI('lantern',40)}</span><h3>${esc(M.qs[q[0]])}</h3>
       <div class="pbar"><i style="width:${Math.min(100,qa/qb*100)}%"></i></div><p class="hint">${qd?'✓ '+esc(t('dc_done')):esc(Math.min(qa,qb)+' / '+qb+' · '+t('dc_rew'))}</p></div>
-    </section>
-  </div>
-  <section class="card tip"><p><span class="k">${esc(t('tip_t'))}</span>${esc(tipOf())}</p>${ns?`<a class="nx" href="#year"><span class="k">${esc(t('next_t'))}</span><b>${esc(ns[1].title)}</b> · ${esc(M.months[ns[1].m-1].toLowerCase())} · ${esc(ns[0].title)}</a>`:''}</section>`;
-}
+    </section>`}
+function tipCard(){const M=D(),ns=nextStop();
+  return `<section class="card tip"><h2>${esc(t('tip_t'))}</h2><span class="tpi" aria-hidden="true">${UI('feather',36)}</span><p>${esc(tipOf())}</p>${ns?`<a class="nx" href="#year"><span class="k">${esc(t('next_t'))}</span><b>${esc(ns[1].title)}</b> · ${esc(M.months[ns[1].m-1].toLowerCase())} · ${esc(ns[0].title)}</a>`:''}</section>`}
 function pathH(){
   const M=D(),cm=now0.getFullYear()===YEAR?now0.getMonth()+1:now0<new Date(YEAR,0,1)?0:13,ns=nextStop();
   if(!S.goals.some(g=>g.ms.length))return `<p class="empty">${esc(t('path_none'))}</p>`;
@@ -1417,7 +1476,8 @@ const ILL={
  wins:`<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="32" fill="var(--soft)"/><path d="M42 18l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="var(--main)"/><circle cx="68" cy="16" r="5" fill="var(--acc)"/><circle cx="14" cy="66" r="4" fill="var(--acc)"/></svg>`,
  ms:`<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M10 70h16V56h16V42h16V28h16" fill="none" stroke="var(--main)" stroke-width="5" stroke-linejoin="round"/><circle cx="74" cy="20" r="8" fill="var(--acc)"/><rect x="10" y="70" width="64" height="4" rx="2" fill="var(--soft)"/></svg>`
 };
-const es=(ill,title,hint,extra='')=>`<div class="es">${ILL[ill]}<div><b>${esc(title)}</b><p>${esc(hint)}</p>${extra}</div></div>`;
+/* пустой экран: в сказочном мире вместо значка — его герой акварелью */
+const es=(ill,title,hint,extra='')=>`<div class="es">${WHERO[world()]?wImg(WHERO[world()],'esh'):ILL[ill]}<div><b>${esc(title)}</b><p>${esc(hint)}</p>${extra}</div></div>`;
 
 /* ================= view state ================= */
 const now0=new Date();
@@ -1435,9 +1495,26 @@ const goalDone=g=>g.st==='done'||(!['dream','pause','later'].includes(g.st)&&(g.
 const goalLive=g=>!goalDone(g)&&g.st!=='dream'&&g.st!=='pause'&&g.st!=='later';
 function goalTag(id){const g=id&&S.goals.find(x=>x.id===id);return g?`<span class="gl">${GL}${esc(g.title)}</span>`:''}
 const taskTxt=x=>`<button type="button" class="tb" data-act="editTask" data-id="${x.id}">${x.p?'<span class="pri" aria-hidden="true">★</span>':''}${esc(x.title)}<br>${tagH(x.cat)} ${goalTag(x.goal)}</button>`;
+/* акварельные значки (assets/ui) и герои миров (assets/worlds): грузятся картинками, анимация живёт внутри svg */
+const UI=(n,w=44)=>`<img class="ui" src="assets/ui/${n}.svg" alt="" width="${w}" height="${w}" decoding="async">`;
+const WHERO={prince:'prince/characters/prince',deja:'deja/characters/alice',bloom:'bloom/characters/girl',forest:'forest/characters/puff',nora:'nora/characters/host',never:'never/characters/peter',emerald:'emerald/characters/dorothy'};
+/* пара героев для полароида: [рисунок, высота в % кадра] */
+const WPAIR={deja:[['deja/characters/alice',72],['deja/characters/white-rabbit',62]],bloom:[['bloom/characters/girl',72],['bloom/characters/robin',18]],forest:[['forest/characters/puff',46]],nora:[['nora/characters/host',72],['nora/characters/dragon',30]],never:[['never/characters/wendy',70],['never/characters/peter',74]],emerald:[['emerald/characters/dorothy',70],['emerald/characters/toto',22]]};
+const wImg=(p,cl='')=>`<img${cl?` class="${cl}"`:''} src="assets/worlds/${p}.svg" alt="" decoding="async" loading="lazy">`;
 function statsH(){const tk=todayK(),hs=dueHabits(tk),hd=hs.filter(h=>h.log[tk]).length,nh=hs.length,ag=avgGoal();
-  const c=(href,v,lab,bar)=>`<a class="st" href="${href}"><b>${v}</b><span>${esc(lab)}</span>${bar!=null?`<i><u style="width:${Math.round(bar*100)}%"></u></i>`:'<i style="visibility:hidden"></i>'}</a>`;
-  return `<div class="sts">${c('#goals',S.goals.filter(goalLive).length,t('st_act'))}${c('#goals',S.goals.filter(goalDone).length,t('st_done'))}${c('#habits',`${hd}<small> / ${nh}</small>`,t('st_hab'),nh?hd/nh:0)}${c('#wins',S.wins.length,t('st_wins'))}${c('#stats',Math.round(ag*100)+'<small>%</small>',t('st_year'),ag)}</div>`}
+  const c=(href,ic,lab,v,bar)=>`<a class="st" href="${href}">${UI(ic)}<span class="sx"><span>${esc(lab)}</span><b>${v}</b>${bar!=null?`<i><u style="width:${Math.round(bar*100)}%"></u></i>`:''}</span></a>`;
+  return `<div class="sts">${c('#goals','goal',t('st_goals'),esc(t('st_goals_v',{n:S.goals.filter(goalLive).length})))}${c('#habits','habit',t('habits'),`${hd} / ${nh} <small>${esc(t('st_today'))}</small>`)}${c('#wins','flower',t('st_wins'),S.wins.length)}${c('#stats','star',t('st_year'),Math.round(ag*100)+'%',ag)}</div>`}
+/* полароид дня: сцена мира; у старых тем — ночное небо принца */
+function polaroidH(){const w=world(),pr=WPAIR[w];
+  const art=pr?`<div class="pls" style="background:${WMETA[w][1]}"><i class="plg"></i>${pr.map(([p,h],i)=>wImg(p,'plh plh'+i+(pr.length<2?' solo':'')).replace('<img','<img style="height:'+h+'%"')).join('')}</div>`:`<div class="pls">${wImg('prince/stickers/scene','plsc')}</div>`;
+  return `<figure class="card pol"><span class="clip" aria-hidden="true"></span>${art}<figcaption>${esc(t('pol_cap'))}</figcaption></figure>`}
+/* настроение дня пишется туда же, где его держит дневник: S.days[день].mood 1..5 */
+function moodH(k){const m=(S.days[k]||{}).mood||0,L=D().mood_l;
+  return `<section class="card mood"><h2>${esc(t('mood_t'))}</h2><div class="mds">${L.map((l,i)=>`<button type="button" class="md${m===i+1?' on':''}" data-act="mood" data-k="${k}" data-id="${i+1}" aria-pressed="${m===i+1}" aria-label="${esc(l)}">${UI('mood'+(i+1),40)}</button>`).join('')}</div>${m?`<p class="hint">${esc(L[m-1])}</p>`:''}</section>`}
+/* полка миров внизу «Сегодня»: смена мира прямо отсюда */
+function worldsH(){const cur=world(),ks=WORLDS.filter(k=>FAIRY.includes(k)||k==='prince'||k===cur),N=D().worlds;
+  return `<section class="sec mws"><div class="mwh"><h2>${esc(t('mw_t'))}</h2><p>${esc(t('mw_p'))}</p><button type="button" class="mini" data-act="worlds">${esc(t('mw_all'))}</button></div>
+  <div class="mwl scroll">${ks.map(k=>`<button type="button" class="mw${k===cur?' on':''}" data-act="world" data-w="${k}" aria-pressed="${k===cur}"><span class="mwi" style="background:${WMETA[k][1]}">${WHERO[k]?wImg(WHERO[k]):''}</span><b>${esc(N[k][0])}</b><small>${esc(N[k][1])}</small></button>`).join('')}</div></section>`}
 const FKEYS=[['f0','fc_main','fc_p0'],['f1','fc_main','fc_p1'],['f2','fc_main','fc_p2'],['dev','fc_dev','fc_pd'],['me','fc_me','fc_pm']];
 function focusH(k){const d=S.days[k]||{},fd=d.fd||{},n=FKEYS.filter(([f])=>d[f]).length,dn=FKEYS.filter(([f])=>d[f]&&fd[f]).length;
   const row=([f,lab,ph])=>{const v=d[f]||'',on=!!(v&&fd[f]);return `<li class="it${on?' done':''}">${ck(on,`data-act="fcDo" data-id="${f}" data-k="${k}"`,t('fc_do')+': '+(v||t(lab)))}<input class="fx" id="fc_${f}" data-ch="focus" data-f="${f}" data-k="${k}" value="${esc(v)}" placeholder="${esc(t(ph))}" aria-label="${esc(t(lab))}" autocomplete="off" maxlength="140"></li>`};
@@ -1467,12 +1544,13 @@ function vToday(){
   const nxs=[];S.goals.filter(goalLive).forEach(g=>{const m=g.ms.filter(x=>!x.done).sort((a,b)=>(a.m||13)-(b.m||13))[0];if(m)nxs.push([g,m])});nxs.sort((a,b)=>(a[1].m||13)-(b[1].m||13)||(b[0].prio||0)-(a[0].prio||0));
   const overdue=S.tasks.filter(x=>!x.done&&x.date<tk).length;
   const wd=M.wdl[sel.getDay()],dayTxt=(isT?t('today')+', ':'')+wd;
-  const top=S.prefs.name?esc(t('hello',{n:S.prefs.name}))+' · '+esc(dayTxt.toLowerCase()):esc(dayTxt);
+  const hr=new Date().getHours(),gr=D().gr[hr<5?0:hr<12?1:hr<18?2:3],nm=(S.prefs.name||'').trim();
+  const top=isT?esc(t('today')+' '+fmtDay(sel)+', '+wd.toLowerCase()):esc(dayTxt);
   const curCat=S.cats.some(c=>c.id===V.lastCat)?V.lastCat:(S.cats[0]&&S.cats[0].id);
   return `<section class="hero"><div class="wrap">
     <div class="heroin"><div>
       <p class="sub" style="margin:0">${top}</p>
-      <h1>${esc(fmtDay(sel))}${sel.getFullYear()!==now0.getFullYear()?' '+sel.getFullYear():''}</h1>
+      <h1>${isT?esc(gr+(nm?', '+nm:'')+'!')+' <span class="hrt" aria-hidden="true">♡</span>':esc(fmtDay(sel))+(sel.getFullYear()!==now0.getFullYear()?' '+sel.getFullYear():'')}</h1>
       ${S.year.word?`<p class="sub">${esc(t('y_word'))}: <b style="font-weight:600">${esc(S.year.word)}</b></p>`:''}
       <p class="sub">${esc(yi.line)}</p>
       ${isT?`<p class="motto">${esc(D().motto[hashK(tk)%D().motto.length])}</p>`:''}
@@ -1483,10 +1561,10 @@ function vToday(){
     <div class="days scroll" id="days">${days.join('')}</div>
   </div></section>
   <div class="wrap">${S.year.done?'':S.meta.sample?`<div class="note nt2"><p>${esc(t('open_banner'))}<small>${esc(t('sample'))}</small></p><div class="nb"><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button><button class="mini" type="button" data-act="clearSample">${esc(t('clear'))}</button></div></div>`:`<div class="note"><p>${esc(t('open_banner'))}</p><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button></div>`}${S.year.done?sampleNote():''}
-  ${isT?statsH():''}
-  ${isT?todayGame():''}
+  ${isT?quoteH()+statsH():''}
+  ${isT?`<div class="tday">${focusH(V.sel)}${polaroidH()}<div class="tcol">${questCard()}${tipCard()}</div><div class="tcol">${gardenCard()}${moodH(tk)}</div></div>`:''}
   <div class="grid tgrid">
-    ${focusH(V.sel)}
+    ${isT?'':focusH(V.sel)}
     <section class="card"><h2>${esc(t('tasks'))}<span>${td}/${tasks.length}</span></h2>
       <form class="add" id="fTask"><input id="tTitle" name="title" placeholder="${esc(t('task_ph'))}" autocomplete="off" aria-label="${esc(t('task_ph'))}"><select id="tCat" name="cat" aria-label="${esc(t('sphere'))}">${catOpts(curCat)}</select><button class="btn" type="submit">${esc(t('add'))}</button></form>
       ${tasks.length?`<ul class="list">${tasks.map(x=>`<li class="it${x.done?' done':''}">${ck(x.done,`data-act="task" data-id="${x.id}"`,(x.done?t('task_undo'):t('task_do'))+': '+x.title)}${taskTxt(x)}${!x.done?`<button type="button" class="mini mv" data-act="tmr" data-id="${x.id}" title="${esc(t('plus1_t'))}" aria-label="${esc(t('plus1_t'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg><span>${esc(t('plus1'))}</span></button>`:''}<button type="button" class="mini" data-act="delTask" data-id="${x.id}" aria-label="${esc(t('del'))}">✕</button></li>`).join('')}</ul>`:es('tasks',t('e_tasks'),t('e_tasks_h'))}
@@ -1498,7 +1576,7 @@ function vToday(){
     <section class="card nxs"><h2>${esc(t('nx_t'))}<span>${nxs.length}</span></h2>
       ${nxs.length?`<ul class="list">${nxs.map(([g,m])=>`<li class="it"><div class="t">${esc(m.title)}<br><span class="tag"><i class="dot" style="background:${esc(cat(g.cat).color)}"></i>${esc(g.title)}${m.m?` · ${esc(M.mshort[m.m-1])}`:''}</span></div><button type="button" class="mini nxd" data-act="ms" data-g="${g.id}" data-id="${m.id}">${esc(t('nx_do'))}</button></li>`).join('')}</ul>`:es('ms',t('nx_e'),t('e_ms_h'),`<a class="btn" href="#goals">${esc(t('to_goals'))}</a>`)}
     </section>
-  </div></div>`;
+  </div>${isT?worldsH():''}</div>`;
 }
 
 function ideasH(){return `<p class="hint" style="margin-top:12px">${esc(t('ideas'))}</p><div class="ideas">${S.cats.filter(c=>D().idea[c.id]).map(c=>`<button type="button" data-act="idea" data-c="${esc(c.id)}"><i class="dot" style="background:${esc(c.color)}"></i>${esc(D().idea[c.id])}</button>`).join('')}</div>`}
@@ -1803,6 +1881,7 @@ document.addEventListener('click',e=>{
     case 'hab':{const k=b.dataset.k;V.pop=id;commit(['habits'],()=>{const h=find(S.habits,id);if(h.log[k])delete h.log[k];else h.log[k]=1});break}
     case 'ms':V.pop=id;commit(['goals'],()=>{const m=find(find(S.goals,b.dataset.g).ms,id);m.done=!m.done;m.at=m.done?todayK():null});break;
     case 'water':water();break;
+    case 'mood':{const k=b.dataset.k,n=+id;commit(['days'],()=>{const d=S.days[k]||(S.days[k]={});if(d.mood===n)delete d.mood;else d.mood=n});break}
     case 'quote':pickQuote(true);render();break;
     case 'dcOpen':try{localStorage.setItem('moy2027.dc',todayK())}catch(err){}render();{const x=$('.dci h3');if(x){x.tabIndex=-1;x.focus()}}break;
     case 'delMs':commit(['goals'],()=>{const g=find(S.goals,b.dataset.g);g.ms=g.ms.filter(m=>m.id!==id)},'t_ms_del');break;

@@ -35,15 +35,15 @@ function mapIsle(w,h){return `<rect width="${w}" height="${h}" rx="4" fill="#e9e
 <path d="M${f(w*.42)} ${f(h*.36)}l4-7 4 7Z" fill="#5a6a8a"/><g transform="translate(${f(w*.86)} ${f(h*.2)})">${K.star(0,0,6,'#d8a840')}</g>`}
 
 /* ---- сцена ---- */
-const b_croc=()=>`<path d="M-40 0C-36-6-30-6-26 0M-20 0C-16-6-10-6-6 0" fill="#4a7a52"/><path d="M-6 0C-4-10 4-12 10-10 14-14 20-14 22-10 34-10 46-8 52-4L54 0Z" fill="#4e8a5a"/><path d="M10-10C14-14 20-14 22-10Z" fill="#3e6e48"/>
+const b_croc=()=>K.art('never/characters/crocodile','-52 -18 114 24'),b_croc0=()=>`<path d="M-40 0C-36-6-30-6-26 0M-20 0C-16-6-10-6-6 0" fill="#4a7a52"/><path d="M-6 0C-4-10 4-12 10-10 14-14 20-14 22-10 34-10 46-8 52-4L54 0Z" fill="#4e8a5a"/><path d="M10-10C14-14 20-14 22-10Z" fill="#3e6e48"/>
 <circle cx="14" cy="-11" r="3" fill="#f2e6a0"/><circle cx="20" cy="-11" r="3" fill="#f2e6a0"/><g class="kBl"><ellipse cx="14.6" cy="-11" rx=".9" ry="2.2" fill="#1a2a1a"/><ellipse cx="20.6" cy="-11" rx=".9" ry="2.2" fill="#1a2a1a"/></g>
 <path d="M26-5l3 3 3-3 3 3 3-3 3 3 3-3 3 3" stroke="#f4f4ea" stroke-width="1.2" fill="none"/><circle cx="48" cy="-6" r="1" fill="#2a4a2a"/>
 <path d="M-50 2H60" stroke="#cfe0ff" stroke-width="1.2" opacity=".5"/>`;;
-const b_fairy=()=>`<circle r="22" fill="url(#kFy)"/><path d="M-1-2C-10-16-20-12-16-4-12 2-4 0-1-2ZM1-2C10-16 20-12 16-4 12 2 4 0 1-2Z" fill="#e8f4ff" opacity=".75"/><path d="M0-6C3-6 3 0 2 6L0 12-2 6C-3 0-3-6 0-6Z" fill="#c8f0b0"/><circle cy="-9" r="3.2" fill="#fbe6c8"/><path d="M-3-10C-3-14 3-14 3-10 2-12-2-12-3-10Z" fill="#f2d070"/>`;;
+const b_fairy=()=>K.art('never/characters/fairy','-130 -40 160 90'),b_fairy0=()=>`<circle r="22" fill="url(#kFy)"/><path d="M-1-2C-10-16-20-12-16-4-12 2-4 0-1-2ZM1-2C10-16 20-12 16-4 12 2 4 0 1-2Z" fill="#e8f4ff" opacity=".75"/><path d="M0-6C3-6 3 0 2 6L0 12-2 6C-3 0-3-6 0-6Z" fill="#c8f0b0"/><circle cy="-9" r="3.2" fill="#fbe6c8"/><path d="M-3-10C-3-14 3-14 3-10 2-12-2-12-3-10Z" fill="#f2d070"/>`;;
 /* герои Барри (пьеса 1904 / повесть 1911): мальчик в листьях и шапочке с пером, девочка в ночной рубашке, фея-огонёк, крокодил */
-const peter=()=>K.kid({skin:'#f2cfae',hair:'#a85a2a',hs:'spik',body:'tunic',c:'#5f9a52',c2:'#457a40',leg:'#4e8442',shoe:'#6a4a2a',hat:'cap',hatC:'#4f8a44',legs:'fly',aL:[160,10],aR:[95,10],belt:'#7a5232',look:.6,
+const peter=()=>K.art('never/characters/peter','-30 -112 64 116'),peter0=()=>K.kid({skin:'#f2cfae',hair:'#a85a2a',hs:'spik',body:'tunic',c:'#5f9a52',c2:'#457a40',leg:'#4e8442',shoe:'#6a4a2a',hat:'cap',hatC:'#4f8a44',legs:'fly',aL:[160,10],aR:[95,10],belt:'#7a5232',look:.6,
  mid:'<path d="M-6-60q3 4 0 8m6-6q3 4 0 8m-8 6q3 4 0 8m8-6q3 4 0 8" stroke="#8cc27a" stroke-width="1.1" fill="none" opacity=".8"/>'});
-const wendy=()=>K.kid({skin:'#f6d6bd',hair:'#7a4a2c',hs:'long',body:'gown',c:'#e6eefa',c2:'#b9c6e2',leg:'#f6d6bd',shoe:'#f6d6bd',legs:'fly',aL:[140,20],aR:[100,0],hat:'band',hatC:'#7aa0d8',look:.6});
+const wendy=()=>K.art('never/characters/wendy','-30 -104 60 108'),wendy0=()=>K.kid({skin:'#f6d6bd',hair:'#7a4a2c',hs:'long',body:'gown',c:'#e6eefa',c2:'#b9c6e2',leg:'#f6d6bd',shoe:'#f6d6bd',legs:'fly',aL:[140,20],aR:[100,0],hat:'band',hatC:'#7aa0d8',look:.6});
 /* светящееся облако: тёмное тело и подсвеченная луной кромка */
 function gcloud(x,y,w,c,e,o=1){return `<g opacity="${o}">${K.cloud(x,y+2,w,c,1)}${K.cloud(x-w*.03,y-2,w*.94,e,.55)}${K.cloud(x,y+3,w*.9,c,1)}</g>`}
 /* остров Нетинебудет: две вершины, лес, водопад, лагуна */

@@ -192,8 +192,7 @@ function planetView(p){const h=hist();
    <label class="bdb main" title="${esc(T('Фото с устройства','Qurilmadan rasm'))}"><input type="file" accept="image/*" multiple hidden data-bdf="1">${ic('photo')}<span>${esc(T('Фото','Rasm'))}</span></label>
    ${[['bdText','text','Текст','Matn','Текст, заголовок, цитата, стикер','Matn, sarlavha, iqtibos, stiker'],['bdLib','deco','Декор','Bezak','Звёзды, планеты, цветы, ленты, рамки','Yulduzlar, sayyoralar, gullar, lentalar, ramkalar'],['bdLink','link','Ссылка','Havola','Картинка или закладка по ссылке','Havola orqali rasm yoki xatcho‘p'],['bdLayers','layers','Слои','Qatlam','Порядок элементов','Elementlar tartibi'],['bdExp','save','Скачать','Saqlash','PNG, PDF, A4, A3, обои','PNG, PDF, A4, A3, fon'],['bdTip','help','Помощь','Yordam','Как пользоваться','Qanday foydalaniladi']].map(([a,k,ru,uz,tr,tu])=>`<button type="button" class="bdb" data-act="${a}" title="${esc(T(tr,tu))}">${ic(k)}<span>${esc(T(ru,uz))}</span></button>`).join('')}</div>
   ${canvasHTML(p,false,h)}
-  <details class="card vhelp"><summary>${esc(T('Как добавить фото из Pinterest','Pinterestdan rasm qanday qoʻshiladi'))}</summary><ol><li>${esc(T('Открой пин, нажми «…» → «Скачать изображение», потом «Фото».','Pinni och, «…» → «Rasmni yuklab olish», soʻng «Rasm».'))}</li><li>${esc(T('Или скопируй картинку и вставь её сюда (на ноутбуке Ctrl+V / ⌘V). Файл можно и просто перетащить на холст.','Yoki rasmni nusxala va shu yerga qoʻy (noutbukda Ctrl+V / ⌘V). Faylni xolstga tortib tashlash ham mumkin.'))}</li><li>${esc(T('Или нажми «Ссылка» и вставь адрес картинки.','Yoki «Havola»ni bosib, rasm manzilini qoʻy.'))}</li></ol>
-  <p class="hint">${esc(T('Фото хранятся только на этом устройстве и в твоей папке автосохранения. В интернет они не отправляются.','Rasmlar faqat shu qurilmada va avtosaqlash papkangda turadi. Internetga yuborilmaydi.'))}</p></details></div>`}
+</div>`}
 /* общая карта: все планеты в уменьшенном виде на одном листе, только просмотр */
 function allPlanet(){const list=ps().filter(p=>p.items.length);const k=.5,its=[];let col=0,yy=[.04,.04];
   list.forEach(p=>{const c=yy[0]<=yy[1]?0:1,ox=c*.5,oy0=yy[c],oy=oy0+.07;let maxY=0;its.push({id:p.id+'~_h',k:'txt',t:pName(p),st:'ribbon',c:p.c,fz:30,x:ox+.02,y:oy0,r:-1,pl:p.id});
@@ -618,7 +617,7 @@ const css=`
 .bdsl{flex:none;font:600 13px var(--fb);padding:0 8px;white-space:nowrap;opacity:.85}.bdw{padding:0 10px;gap:6px;display:inline-flex;align-items:center}.bdw.ok{background:#f5bd4c;color:#2a1d05}
 .bdtip{position:absolute;left:8px;top:8px;right:120px;max-width:340px;display:flex;gap:4px;align-items:flex-start;padding:10px 4px 10px 14px;border-radius:14px;background:#fff9ecf2;color:#2b2b45;box-shadow:0 10px 24px -12px #000a;font-size:14px;line-height:1.4}.bdtip p{margin:0;flex:1}
 @media(max-width:620px){.bdtip{right:8px;top:62px}}.bdtip{z-index:3}
-.vhelp{margin-top:16px}.vhelp summary{cursor:pointer;font-weight:600;min-height:28px}.vhelp ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+
 .bdf{border:0;padding:0;margin:14px 0 0;min-width:0}.bdf legend{font-size:14px;color:var(--mute);margin-bottom:6px;padding:0}
 .bdo{display:flex;flex-wrap:wrap;gap:8px}.bdo label,.bdo>button{position:relative;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);cursor:pointer;border:0;color:inherit;font:inherit}
 .bdo input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.bdo label:has(input:checked),.bdo>button.on{box-shadow:inset 0 0 0 2px var(--main)}.bdo label:has(input:focus-visible){outline:2px solid var(--main);outline-offset:2px}
