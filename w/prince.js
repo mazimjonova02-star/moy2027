@@ -32,7 +32,50 @@ css:`[data-w=prince]{--emp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .psc{transform-box:fill-box;transform-origin:0 50%;animation:mwSc 3.2s ease-in-out infinite}@keyframes mwSc{50%{transform:rotate(-9deg) scaleX(1.08)}}
 .pss{animation:mwSs 9s linear infinite}.pcl{animation:mwCl 26s ease-in-out infinite alternate}@keyframes mwCl{to{transform:translateX(-26px)}}.pdu{animation:mwDu 9s linear infinite}@keyframes mwDu{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}.prg{transform-box:fill-box;transform-origin:center;animation:mwRg 3.2s ease-in-out infinite alternate}@keyframes mwRg{from{opacity:.55;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}.pbr{transform-box:fill-box;transform-origin:50% 100%;animation:mwBr 4.6s ease-in-out infinite alternate}@keyframes mwBr{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg) scaleY(1.015)}}.pft{transform-box:fill-box;transform-origin:100% 100%;animation:mwFt 3.8s ease-in-out infinite alternate}@keyframes mwFt{to{transform:rotate(-7deg)}}.pfe{transform-box:fill-box;transform-origin:50% 100%;animation:mwFe 6s ease-in-out infinite}@keyframes mwFe{0%,90%,100%{transform:none}94%{transform:rotate(-14deg)}}@keyframes mwSs{0%,86%{transform:translate(0,0);opacity:0}88%{opacity:1}96%,100%{transform:translate(-150px,70px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.pt,.phs,.psc,.pss,.pcl,.pdu,.prg,.pft,.pfe,.pbr{animation:none}}
-[data-w=prince] .brand{display:flex;align-items:center;gap:8px}[data-w=prince] .brand::before{content:"";width:24px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M2 16 1 5 7 10 12 2 17 10 23 5 22 16Z' fill='none' stroke='%23f2c048' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 18.5H21' stroke='%23f2c048' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}`,
+[data-w=prince] .brand{display:flex;align-items:center;gap:8px}[data-w=prince] .brand::before{content:"";width:24px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M2 16 1 5 7 10 12 2 17 10 23 5 22 16Z' fill='none' stroke='%23f2c048' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 18.5H21' stroke='%23f2c048' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+.vbf{transform-box:fill-box;transform-origin:center;animation:vBf 5.5s ease-in-out infinite alternate}@keyframes vBf{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(6px,-9px) rotate(4deg)}}
+.vsun{transform-box:fill-box;transform-origin:center;animation:vSun 90s linear infinite}@keyframes vSun{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.vbf,.vsun{animation:none}}
+[data-w=prince][data-pal=gold]{--ib:#3b2c17;--mb:#76634a;--inbg:#fbf6ec;--shbg:#fffdf8;--soft:#f6ead2;--softink:#3b2c17;--shelf:#d9c39a;--shelf2:#a88a5c}
+[data-w=prince][data-pal=gold] body{background:#fbf6ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='300'%3E%3Cg fill='%23c9a04a'%3E%3Ccircle cx='20' cy='30' r='1'/%3E%3Ccircle cx='140' cy='70' r='.8' opacity='.6'/%3E%3Ccircle cx='230' cy='20' r='1.2' opacity='.7'/%3E%3Ccircle cx='90' cy='160' r='.9' opacity='.5'/%3E%3Ccircle cx='200' cy='210' r='1' opacity='.6'/%3E%3Cpath d='M170 130c.4 3 .9 3.5 4 4-3.1.5-3.6 1-4 4-.4-3-.9-3.5-4-4 3.1-.5 3.6-1 4-4z' opacity='.6'/%3E%3C/g%3E%3C/svg%3E")}
+[data-w=prince][data-pal=bord] body{background:#4b1220 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='300'%3E%3Cg fill='%23e3b45a'%3E%3Ccircle cx='20' cy='30' r='1'/%3E%3Ccircle cx='140' cy='70' r='.8' opacity='.6'/%3E%3Ccircle cx='230' cy='20' r='1.2' opacity='.7'/%3E%3Ccircle cx='90' cy='160' r='.9' opacity='.5'/%3E%3Cpath d='M170 130c.4 3 .9 3.5 4 4-3.1.5-3.6 1-4 4-.4-3-.9-3.5-4-4 3.1-.5 3.6-1 4-4z' opacity='.6'/%3E%3C/g%3E%3C/svg%3E")}
+[data-w=prince][data-pal=gold] :is(.card,.goal,.qt,.tree,.mo){background:#fffdf8 var(--grain);box-shadow:inset 0 0 0 5px #fffdf8,inset 0 0 0 6.5px #d8ae5c,inset 0 0 0 8px #fffdf8,inset 0 0 0 8.8px #ecd6a4,0 14px 28px -20px #8a5a1a80}
+[data-w=prince][data-pal=bord] :is(.card,.goal,.qt,.tree,.mo){background:#fbf3e6 var(--grain);box-shadow:inset 0 0 0 5px #fbf3e6,inset 0 0 0 6.5px #c99a45,inset 0 0 0 8px #fbf3e6,inset 0 0 0 8.8px #e6cc96,0 14px 30px -16px #000a}
+[data-w=prince][data-pal=gold] :is(.day,.chip,.kpi,.lang){background:#fffdf8;box-shadow:inset 0 0 0 1px #ead9b6}
+[data-w=prince][data-pal=gold] .yb{background:#ead9b6}
+[data-w=prince][data-pal=gold] .yb i,[data-w=prince][data-pal=bord] .yb i{background:linear-gradient(90deg,#c9a04a,#e48aa0)}
+[data-w=prince][data-pal=gold] :is(.day.on,.chip.on){background:#9a6b1c;color:#fffaf0}
+[data-w=prince][data-pal=bord] :is(.day.on,.chip.on){background:#e3b45a;color:#2a1006}
+[data-w=prince][data-pal=gold] .note{background:#fffdf8;color:#3b2c17;box-shadow:inset 0 0 0 1px #d8ae5c}
+[data-w=prince][data-pal=gold] .dcf{background:#c9a04a;color:#2a1d05}
+[data-w=prince][data-pal=gold] .pin{background:#fffdf8}`,
+/* 18.12: винтажные палитры. gold — слоновая кость, золото и розовые цветы; bord — бордо и золото. Ночь (navy) — прежняя сцена scene(). */
+vin(W,H,h,pal){const r=h.rng(18),f=h.f,wide=W>560,anim=!h.rm,G=pal==='gold';
+const sky=G?['#fffaf0','#f6ead2']:['#5e1828','#3f0d19'],pl=G?['#fff4e6','#f2d2c4','#d9a68c']:['#f3dfbf','#d6b07a','#9c6a3a'],dot=G?'#c9a04a':'#e3b45a';
+const u=(id,x,y,w,hh,ex)=>`<use href="#vs-${id}" x="${f(x-w/2)}" y="${f(y-hh/2)}" width="${f(w)}" height="${f(hh)}"${ex||''}/>`;
+let dots='';for(let i=0;i<46;i++){const x=r()*W,y=r()*H*.85;dots+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(.5+r()*1.1)}" fill="${dot}" opacity="${f(.25+r()*.5)}"${i%3?'':` class="pt" style="animation-delay:-${f(r()*5)}s"`}/>`}
+const hang=(x,L,s)=>`<g class="phs" style="transform-origin:${f(x)}px 0;animation-delay:-${f(r()*5)}s"><path d="M${f(x)} 0V${f(L-s*.4)}" stroke="${dot}" stroke-width=".8" opacity=".8"/>${u('star',x,L,s,s)}</g>`;
+const bf=(x,y,s,rot,d)=>`<g class="vbf" style="animation-delay:-${d}s"><g transform="rotate(${rot} ${f(x)} ${f(y)})">${u('bfly',x,y,s,s*.8)}</g></g>`;
+/* планета с розами и принцем */
+const planet=(cx,top,R)=>{let fl='';[-.62,-.38,.3,.55,.74].forEach((a,i)=>{const t=a,x=cx+Math.sin(t)*R*.98,y=top+R-Math.cos(t)*R*.98,s=R*(i%2?.26:.34);fl+=u('flw',x,y,s,s,` transform="rotate(${f(t*50)} ${f(x)} ${f(y)})"`)});
+  return `<radialGradient id="vgP" cx=".38" cy=".25" r=".8"><stop offset="0" stop-color="${pl[0]}"/><stop offset=".55" stop-color="${pl[1]}"/><stop offset="1" stop-color="${pl[2]}"/></radialGradient>
+<circle cx="${f(cx)}" cy="${f(top+R)}" r="${f(R)}" fill="url(#vgP)"/><circle cx="${f(cx)}" cy="${f(top+R)}" r="${f(R-4)}" fill="none" stroke="${dot}" stroke-width="1" stroke-dasharray="2 3" opacity=".7"/>
+<circle cx="${f(cx)}" cy="${f(top+R)}" r="${f(R+1)}" fill="none" stroke="${dot}" stroke-width="1.4"/>
+<image href="assets/worlds/prince/decorations/rose-dome.svg" x="${f(cx+R*.28)}" y="${f(top-R*.42)}" width="${f(R*.32)}" height="${f(R*.45)}"/>
+<image href="assets/worlds/prince/characters/prince.svg" x="${f(cx-R*.42)}" y="${f(top-R*1.02)}" width="${f(R*.78)}" height="${f(R*1.03)}"/>${fl}`};
+let g='';
+if(wide){const sun=Math.min(120,H*.36),R=Math.min(96,H*.28),px=W*.64;
+  g+=u('sun',px-R*2.3,sun*.5+2,sun,sun,anim?' class="vsun"':'');
+  g+=planet(px,H*.42,R);
+  g+=bf(px-R*1.3,H*.36,46,-16,0)+bf(px+R*.9,H*.1,34,12,2);
+  g+=hang(W*.5,60,24)+hang(px+R*1.4,96,20)+hang(W*.4,30,14);
+  g+=u('star',px-R*1.1,H*.62,16,16,' class="pt"')+u('star',W*.92,H*.62,14,14,' class="pt" style="animation-delay:-2s"');
+}else{const sun=Math.min(130,W*.34);
+  g+=u('sun',W-sun*.42,sun*.42,sun,sun,anim?' class="vsun"':'');
+  g+=planet(W*.48,104,Math.min(54,W*.14));
+  g+=bf(W*.17,58,44,-14,0)+bf(W*.34,132,30,10,3);
+  g+=hang(W*.09,30,16)+hang(W*.66,22,14)+u('star',W*.78,150,16,16,' class="pt"');}
+return `<linearGradient id="vgK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><rect width="${W}" height="${H}" fill="url(#vgK)"/>${dots}${g}`},
 scene(W,H,h){const ART={prince:'<image href="assets/worlds/prince/characters/prince.svg" x="-26" y="-104" width="82" height="108"/>',fox:'<image href="assets/worlds/prince/characters/fox.svg" x="-37" y="-74" width="73" height="79"/>',rose:'<image href="assets/worlds/prince/decorations/rose-dome.svg" x="-20" y="-53" width="40" height="56"/>'};const r=h.rng(27),f=h.f,wide=W>560,tall=!wide&&!!h.rit,anim=!h.rm;
 const st5=(R,k)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?R*k:R;d+=(i?'L':'M')+f(Math.cos(a)*q)+' '+f(Math.sin(a)*q)}return d+'Z'};
 const gold=(x,y,R,rot,o)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})" opacity="${o||1}"><path d="${st5(R,.45)}" fill="url(#pgS)" stroke="#b97a1e" stroke-width="${f(R*.05)}" stroke-linejoin="round"/><path d="${st5(R*.72,.45)}" fill="none" stroke="#fff1bf" stroke-width="${f(Math.max(.8,R*.045))}" stroke-dasharray="${f(R*.12)} ${f(R*.1)}" opacity=".9"/><circle cx="${f(-R*.25)}" cy="${f(-R*.3)}" r="${f(R*.12)}" fill="#fff8dc" opacity=".7"/></g>`;
