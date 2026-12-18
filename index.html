@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>(function(){var w='prince',p='gold';try{p=localStorage.getItem('moy2027.pal')||p}catch(e){}if(!/^(gold|bord|navy)$/.test(p))p='gold';document.documentElement.setAttribute('data-w',w);document.documentElement.setAttribute('data-pal',p);var s=document.createElement('script');s.src='w/'+w+'.js';s.id='wjs';s.async=true;document.head.appendChild(s)})()</script>
+<script>(function(){var w='prince',p='gold';try{p=localStorage.getItem('moy2027.pal')||p}catch(e){}if(!/^(gold|bord|blue|navy)$/.test(p))p='gold';document.documentElement.setAttribute('data-w',w);document.documentElement.setAttribute('data-pal',p);var s=document.createElement('script');s.src='w/'+w+'.js';s.id='wjs';s.async=true;document.head.appendChild(s)})()</script>
 <style>
 :root{--fb:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--fh:var(--fb);--hs:1;--dw:600;--r:18px;--bad:#d63a12;
 --bg:#07071a;--card:#131433;--ink:#eef0ff;--mute:#a4a8d4;--line:#25275a;--main:#ffd3ea;--onm:#1b1030;--fill:#ff8fc8;--onf:#1b1030;--acc:#8fdcff;--hdr:#0d0f33;--onh:#eef1ff;color-scheme:dark}
@@ -609,6 +609,7 @@ img.ui{display:block;flex:none;pointer-events:none}
 /* ===== 18.12: палитры «Маленького принца» (золото по умолчанию, бордо, ночь) ===== */
 :root[data-w=prince][data-pal=gold]{color-scheme:light;--bg:#fbf6ec;--card:#fffdf8;--ink:#3b2c17;--mute:#76634a;--line:#ead9b6;--main:#9a6b1c;--onm:#fffaf0;--fill:#9a6b1c;--onf:#fffaf0;--acc:#d9879c;--hdr:#fbf6ec;--onh:#3b2c17;--gold:#c9a04a}
 :root[data-w=prince][data-pal=bord]{color-scheme:dark;--bg:#4b1220;--card:#fbf3e6;--ink:#3a1a1f;--mute:#76565a;--line:#e8d3b8;--main:#8f2a3a;--onm:#fff6ea;--fill:#8f2a3a;--onf:#fff6ea;--acc:#e3b45a;--hdr:#4b1220;--onh:#f7e8cf;--gold:#d9a94e}
+:root[data-w=prince][data-pal=blue]{color-scheme:dark;--bg:#1b2840;--card:#f8f3e8;--ink:#1f2a3d;--mute:#5d6577;--line:#e2d6bd;--main:#23406b;--onm:#fff8ea;--fill:#23406b;--onf:#fff8ea;--acc:#c9a04a;--hdr:#1b2840;--onh:#f3e6c9;--gold:#d4ad5c}
 :root[data-w=prince]{--gold:#e3b45a;--sbw:256px}
 /* ===== боковая панель ===== */
 .side{position:fixed;z-index:40;top:0;bottom:0;left:0;width:var(--sbw);display:flex;flex-direction:column;gap:6px;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));background:var(--card) var(--grain,none);color:var(--ink);box-shadow:inset -1px 0 0 var(--line),inset -6px 0 0 var(--card),inset -7px 0 0 var(--gold);overflow-y:auto;overscroll-behavior:contain}
@@ -653,12 +654,13 @@ img.ui{display:block;flex:none;pointer-events:none}
 .rq{margin:0;position:relative;padding:14px 14px 14px 40px;border-radius:14px;border:1px solid var(--line)}.rq svg{position:absolute;left:10px;top:12px;width:22px;height:22px}
 .rq blockquote{margin:0;font:calc(17px*var(--fns,1))/1.35 var(--fn,var(--fh));color:var(--ink)}
 /* ===== палитра в настройках ===== */
-.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.pals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .pal{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);text-align:center;line-height:1.2}
 .pal.on{border-color:var(--fill);box-shadow:0 0 0 2px var(--fill)}
 .pv{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 2px #c9a04a}
 .pv-gold{background:radial-gradient(circle at 70% 30%,#e9b84c 0 18%,transparent 19%),radial-gradient(circle at 30% 72%,#f1a9b9 0 14%,transparent 15%),#fbf6ec}
 .pv-bord{background:radial-gradient(circle at 70% 30%,#e3b45a 0 18%,transparent 19%),#4b1220}
+.pv-blue{background:radial-gradient(circle at 70% 30%,#d4ad5c 0 18%,transparent 19%),radial-gradient(circle at 30% 72%,#f1a9b9 0 12%,transparent 13%),#1b2840}
 .pv-navy{background:radial-gradient(circle at 70% 30%,#f6c453 0 14%,transparent 15%),radial-gradient(circle at 30% 70%,#fff 0 4%,transparent 5%),#152241}
 /* ===== широкий экран: блоки сеткой разного размера ===== */
 @media(min-width:1300px){.grid.tgrid{columns:3}}
@@ -680,7 +682,7 @@ img.ui{display:block;flex:none;pointer-events:none}
   <div class="sdh"><span class="sbrand" aria-hidden="true">Мой 2027</span><button type="button" class="icon sdx" data-act="side" id="sdx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <nav id="nav" aria-label="Menu"><a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg><span></span></a><a href="#goals" data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span></span></a><a href="#habits" data-v="habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 15l2.5 2.5 4.5-5"/></svg><span></span></a><a href="#stats" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span></span></a><p class="sdl" id="sdl">Ещё</p><a href="#year" data-v="year"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="20" cy="7.5" r="1" fill="currentColor"/></svg><span></span></a><a href="#wins" data-v="wins" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="2.2"/><path d="M12 5.8C11 3 13 2 12 2M9.8 8C7 7 6 9 6.6 10.4 7.4 12 9.6 10.6 10.4 9.8M14.2 8C17 7 18 9 17.4 10.4 16.6 12 14.4 10.6 13.6 9.8M12 10.2V21M12 17c-2.6-2.6-5-2.4-6-2 .6 2.6 3 3.6 6 2M12 15c2-2.4 4.4-2.6 5.6-2.2-.4 2.4-2.8 3.4-5.6 2.2"/></svg><span></span></a><a href="#board" data-v="board" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg><span></span></a><a href="#mem" data-v="mem" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2"/></svg><span></span></a><a href="#capsule" data-v="capsule" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M7 12h10"/></svg><span></span></a><a href="#letters" data-v="letters" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span></span></a></nav>
   <div class="sdf"><div class="lang" role="group" aria-label="Til / Язык"><button type="button" data-act="lang" data-l="uz">UZ</button><button type="button" data-act="lang" data-l="ru">RU</button></div><button id="gear" class="icon" type="button" data-act="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
-  <svg class="sdart" viewBox="0 0 220 150" aria-hidden="true"><use href="#vs-sun" x="118" y="6" width="96" height="96"/><use href="#vs-bfly" x="16" y="62" width="58" height="48" transform="rotate(-14 45 86)"/><use href="#vs-star" x="92" y="94" width="26" height="26"/><use href="#vs-star" x="70" y="22" width="16" height="16"/><use href="#vs-flw" x="150" y="92" width="52" height="52"/></svg>
+  <svg class="sdart" viewBox="0 0 220 150" aria-hidden="true"><use href="#vs-sun" x="118" y="6" width="96" height="96"/><use href="#vs-bfly" x="16" y="62" width="58" height="48" transform="rotate(-14 45 86)"/><use href="#vs-book" x="78" y="96" width="62" height="50"/><use href="#vs-flw" x="150" y="92" width="52" height="52"/></svg>
 </aside>
 <div id="scrim" class="scrim" data-act="side" hidden></div>
 <aside id="rcol" class="rcol" aria-label="Месяц"></aside>
@@ -1297,7 +1299,8 @@ const CHK={space:'<circle class="o" cx="14" cy="14" r="10"/><path class="s" d="M
 const WH={rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},f:n=>Math.round(n*10)/10};
 /* 18.12: остался один мир «Маленький принц», вид меняется палитрой prefs.pal (gold|bord|navy) */
 const world=()=>'prince';
-const PALS=['gold','bord','navy'],pal=()=>PALS.includes(S.prefs.pal)?S.prefs.pal:'gold',PALC={gold:'#fbf6ec',bord:'#4b1220',navy:'#152241'};
+/* gold, bord, blue — современный винтаж без принца; navy — «Маленький принц», ночное небо */
+const PALS=['gold','bord','blue','navy'],pal=()=>PALS.includes(S.prefs.pal)?S.prefs.pal:'gold',PALC={gold:'#fbf6ec',bord:'#4b1220',blue:'#1b2840',navy:'#152241'};
 const wDone={};let skyKey='';
 const saveData=()=>{try{return !!(navigator.connection&&navigator.connection.saveData)}catch(e){return false}};
 function loadWorld(w){
@@ -1553,6 +1556,7 @@ function statsH(){const tk=todayK(),hs=dueHabits(tk),hd=hs.filter(h=>h.log[tk]).
   return `<div class="sts">${c('#goals','goal',t('st_goals'),esc(t('st_goals_v',{n:S.goals.filter(goalLive).length})))}${c('#habits','habit',t('habits'),`${hd} / ${nh} <small>${esc(t('st_today'))}</small>`)}${c('#wins','flower',t('st_wins'),S.wins.length)}${c('#stats','star',t('st_year'),Math.round(ag*100)+'%',ag)}</div>`}
 /* полароид дня: сцена мира; у старых тем — ночное небо принца */
 function polaroidH(){const w=world(),pr=WPAIR[w];
+  if(pal()!=='navy')return `<figure class="card pol"><span class="clip" aria-hidden="true"></span><div class="pls vpol"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#vs-sun" x="96" y="8" width="96" height="96"/><use href="#vs-book" x="14" y="112" width="130" height="104"/><use href="#vs-flw" x="128" y="140" width="64" height="64"/><use href="#vs-flw" x="150" y="104" width="40" height="40"/><use href="#vs-bfly" x="16" y="28" width="72" height="58" transform="rotate(-12 52 57)"/></svg></div><figcaption>${esc(t('pol_cap'))}</figcaption></figure>`;
   const art=pr?`<div class="pls" style="background:${WMETA[w][1]}"><i class="plg"></i>${pr.map(([p,h],i)=>wImg(p,'plh plh'+i+(pr.length<2?' solo':'')).replace('<img','<img style="height:'+h+'%"')).join('')}</div>`:`<div class="pls">${wImg('prince/stickers/scene','plsc')}</div>`;
   return `<figure class="card pol"><span class="clip" aria-hidden="true"></span>${art}<figcaption>${esc(t('pol_cap'))}</figcaption></figure>`}
 /* настроение дня пишется туда же, где его держит дневник: S.days[день].mood 1..5 */
@@ -1830,8 +1834,8 @@ VIEWS_LIST.push('mem','capsule','letters');
 function moreSheet(){const v=view(),ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
   sheet(t('more_t'),`<div class="mg">${MORE.filter(m=>!(S.prefs.hide||[]).includes(m[0])).map(([vw,i,lab,mob,sub])=>`<a href="#${vw}" class="${mob?'mob':''}" data-act="close"${v===vw?' aria-current="page"':''}>${ic(i)}<span>${esc(lab?t(lab):TB('Карта желаний','Orzular xaritasi'))}<br><small>${esc(t(sub))}</small></span></a>`).join('')}<a href="#${v}" data-act="settings">${ic('set')}<span>${esc(t('m_set'))}<br><small>${esc(t('m_set_s'))}</small></span></a></div>`)}
 
-Object.assign(I18N.ru,{nav_today:'Главная',nav_stats:'Итоги',nav_board:'Карта желаний',nav_menu:'Меню',rc_t:'Этот месяц',rc_hide:'Свернуть месяц',rc_show:'Показать месяц',rc_steps:'Шаги к целям',rc_tasks:'Дела',st_pal:'Оформление',pal_gold:'Золото и белый',pal_bord:'Бордо',pal_navy:'Ночное небо'});
-Object.assign(I18N.uz,{nav_today:'Bosh sahifa',nav_stats:'Natijalar',nav_board:'Orzular xaritasi',nav_menu:'Menyu',rc_t:'Shu oy',rc_hide:'Oyni yigʻish',rc_show:'Oyni koʻrsatish',rc_steps:'Maqsad qadamlari',rc_tasks:'Ishlar',st_pal:'Bezak',pal_gold:'Oltin va oq',pal_bord:'Bordo',pal_navy:'Tungi osmon'});
+Object.assign(I18N.ru,{nav_today:'Главная',nav_stats:'Итоги',nav_board:'Карта желаний',nav_menu:'Меню',rc_t:'Этот месяц',rc_hide:'Свернуть месяц',rc_show:'Показать месяц',rc_steps:'Шаги к целям',rc_tasks:'Дела',st_pal:'Оформление',pal_gold:'Золото и белый',pal_bord:'Бордо',pal_navy:'Маленький принц, ночь',pal_blue:'Тёмно-синий'});
+Object.assign(I18N.uz,{nav_today:'Bosh sahifa',nav_stats:'Natijalar',nav_board:'Orzular xaritasi',nav_menu:'Menyu',rc_t:'Shu oy',rc_hide:'Oyni yigʻish',rc_show:'Oyni koʻrsatish',rc_steps:'Maqsad qadamlari',rc_tasks:'Ishlar',st_pal:'Bezak',pal_gold:'Oltin va oq',pal_bord:'Bordo',pal_navy:'Kichkina shahzoda, tun',pal_blue:'Toʻq koʻk'});
 /* ================= 18.12: боковая панель и правая колонка месяца ================= */
 function sideOpen(o){const sd=$('#side');if(!sd||sd.classList.contains('open')===o)return;sd.classList.toggle('open',o);$('#scrim').hidden=!o;$('#burger').setAttribute('aria-expanded',o);
   const mob=!matchMedia('(min-width:960px)').matches;if(mob)document.documentElement.classList.toggle('lock',o);
@@ -1852,7 +1856,7 @@ function rcolH(v){const el=$('#rcol');if(!el)return;let off=false;try{off=localS
   <div class="rcal">${wd.map(w=>`<b>${esc(w)}</b>`).join('')}${cells}</div>
   <div class="rprog"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--fill)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/><text x="36" y="41" text-anchor="middle">${p}%</text></svg>
    <dl><dt>${esc(t('rc_steps'))}</dt><dd>${md}/${ms.length}</dd><dt>${esc(t('rc_tasks'))}</dt><dd>${td}/${tks.length}</dd></dl></div>
-  <figure class="rq"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#vs-star"/></svg><blockquote>${esc(mo)}</blockquote></figure>`}
+  <figure class="rq"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#vs-flw"/></svg><blockquote>${esc(mo)}</blockquote></figure>`}
 function render(){
   const v=view(),y=window.scrollY,ae=document.activeElement&&document.activeElement.id;
   const mo=MORE.find(m=>m[0]===v);
