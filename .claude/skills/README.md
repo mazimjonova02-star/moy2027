@@ -57,6 +57,8 @@ creative-director → world-builder → illustration-studio → scrapbook-design
 - `index.html` — всё ядро: CSS в `<style>`, разметка, один `<script>` со словарём `I18N`, состоянием `S`, роутером по `location.hash`, рендером строками шаблонов и делегированием кликов через `data-act`.
 - `w/<id>.js` — миры, грузятся лениво только выбранный. Сейчас: `prince deja hygge bloom space diary forest romance calm` (список `WORLDS` в index.html).
 - `m/*.js`, `b/board.js` — планируемые ленивые модули (апгрейд экранов, карта желаний). Если их ещё нет, новый крупный функционал всё равно выносится туда, а не в ядро.
+- `m/ladder.js` — экран «Цели» (18.12): «Карта года» год → месяц → день, блоки-диаграммы `prefs.lb`, подсказки «разложить за меня» (`goal.nosplit`, `habit.goal`) и прогноз (`goal.nofc`). Старый список карточек — `V.lv='list'`.
+- 18.12: мир один — `prince`, вид задаёт `prefs.pal` (`gold` по умолчанию, `bord`, `navy`) → `data-pal` на `<html>`; светлые палитры рисуют сцену `vin()` в `w/prince.js`, стикеры `#vs-sun #vs-star #vs-bfly #vs-flw #vs-book` лежат в index.html. Меню — боковая панель `#side`, справа `#rcol` «Этот месяц» (≥1400px).
 - `sw.js` — офлайн-кэш. `VERSION` поднимать на каждом релизе, новые обязательные файлы добавлять в `CORE`.
 - `manifest.webmanifest`, иконки — PWA.
 
