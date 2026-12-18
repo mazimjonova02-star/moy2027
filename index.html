@@ -730,7 +730,7 @@ ru:{
  py:['','новое начало','союз и терпение','творчество и общение','труд и фундамент','перемены и свобода','дом, семья и забота','учёба и поиск себя','деньги, сила и результат','завершение и отпускание'],
  t_year:'Год открыт',open_banner:'Открой 2027: шесть шагов, аркан года и готовые цели.',
  y_word:'Слово года',y_map:'Карта года',y_map_p:'Каждый день — клетка. Закрываешь привычки и дела, и она загорается.',y_lit:'светится {a} из {b}',y_warm:'разминка',y_l0:'пусто',y_l1:'начало',y_l2:'почти',y_l3:'всё',y_arc:'Аркан года',y_wheel:'Колесо баланса',y_wheel_b:'Обновить колесо',y_dreams:'Три мечты',y_none:'Пройди ритуал, и здесь появятся аркан, колесо баланса и мечты.',y_redo:'Пройти ритуал заново',y_noarc:'Добавь дату рождения в ритуале, чтобы узнать аркан года.',year_aria:'Карта года: отмечено {a} из {b} дней',y_flip:'Перевернуть карту',
- folder_t:'Папка на компьютере',folder_h:'Chrome или Edge на компьютере будут сами сохранять данные файлом в выбранную папку, плюс копию за каждый день.',folder_pick:'Выбрать папку',folder_on:'Сохраняю в папку «{n}»',folder_re:'Разрешить доступ к папке снова',folder_off:'Отключить',folder_na:'В этом окне сохранение в папку недоступно. Открой сайт по своей ссылке в Chrome на компьютере.',t_folder:'Папка подключена',
+ folder_t:'Папка на компьютере',folder_h:'Chrome или Edge на компьютере будут сами сохранять данные файлом в выбранную папку, плюс копию за каждый день.',folder_pick:'Выбрать папку',folder_on:'Сохраняю в папку «{n}»',folder_re:'Разрешить доступ к папке снова',t_folder_lost:'В папку больше не сохраняется. Открой настройки и разреши доступ снова, в браузере всё на месте.',folder_off:'Отключить',folder_na:'В этом окне сохранение в папку недоступно. Открой сайт по своей ссылке в Chrome на компьютере.',t_folder:'Папка подключена',
  nav_wins:'Сад',
  q_t:'Твоя цитата на сегодня',q_more:'Другая цитата',
  g_t:'Твой росток',g_water:'Полить',g_secret:'что вырастет — секрет',g_need:'Капель нет. Закрой задачу или отметь привычку — и капля придёт.',g_bloomed:'Расцвёл цветок «{f}». Он уже в твоём саду',
@@ -805,7 +805,7 @@ uz:{
  py:['','yangi boshlanish','hamkorlik va sabr','ijod va muloqot','mehnat va poydevor','oʻzgarish va erkinlik','uy, oila va gʻamxoʻrlik','oʻqish va oʻzini izlash','pul, kuch va natija','yakunlash va qoʻyib yuborish'],
  t_year:'Yil ochildi',open_banner:'2027-ni oching: oltita qadam, yil arkani va tayyor maqsadlar.',
  y_word:'Yil soʻzi',y_map:'Yil xaritasi',y_map_p:'Har bir kun — bitta katak. Odat va vazifalarni bajarsangiz, u yonadi.',y_lit:'{b} tadan {a} tasi yonadi',y_warm:'tayyorgarlik',y_l0:'boʻsh',y_l1:'boshlanish',y_l2:'deyarli',y_l3:'hammasi',y_arc:'Yil arkani',y_wheel:'Muvozanat gʻildiragi',y_wheel_b:'Gʻildirakni yangilash',y_dreams:'Uchta orzu',y_none:'Marosimdan oʻting, bu yerda arkan, muvozanat gʻildiragi va orzular paydo boʻladi.',y_redo:'Marosimdan qayta oʻtish',y_noarc:'Yil arkanini bilish uchun marosimda tugʻilgan sanani kiriting.',year_aria:'Yil xaritasi: {b} kundan {a} kunda belgi bor',y_flip:'Kartani aylantirish',
- folder_t:'Kompyuterdagi papka',folder_h:'Kompyuterdagi Chrome yoki Edge maʼlumotlarni tanlangan papkaga oʻzi saqlaydi, har kun uchun nusxa ham.',folder_pick:'Papkani tanlash',folder_on:'«{n}» papkasiga saqlanmoqda',folder_re:'Papkaga yana ruxsat berish',folder_off:'Oʻchirish',folder_na:'Bu oynada papkaga saqlab boʻlmaydi. Saytni oʻz havolangiz orqali kompyuterdagi Chromeʼda oching.',t_folder:'Papka ulandi',
+ folder_t:'Kompyuterdagi papka',folder_h:'Kompyuterdagi Chrome yoki Edge maʼlumotlarni tanlangan papkaga oʻzi saqlaydi, har kun uchun nusxa ham.',folder_pick:'Papkani tanlash',folder_on:'«{n}» papkasiga saqlanmoqda',folder_re:'Papkaga yana ruxsat berish',t_folder_lost:'Papkaga endi saqlanmayapti. Sozlamalarni ochib, ruxsatni qayta bering, brauzerda hammasi joyida.',folder_off:'Oʻchirish',folder_na:'Bu oynada papkaga saqlab boʻlmaydi. Saytni oʻz havolangiz orqali kompyuterdagi Chromeʼda oching.',t_folder:'Papka ulandi',
  nav_wins:'Bogʻ',
  q_t:'Bugungi iqtibosingiz',q_more:'Boshqa iqtibos',
  g_t:'Niholingiz',g_water:'Sugʻorish',g_secret:'nima oʻsishi — sir',g_need:'Tomchi yoʻq. Vazifani bajaring yoki odatni belgilang — tomchi keladi.',g_bloomed:'«{f}» gulladi. U endi bogʻingizda',
@@ -1140,7 +1140,9 @@ function seed(lang){
    Local-first: localStorage now; optional cloud (page db) when available.
    One document per section, so moving to Supabase/Firebase later swaps only this layer. */
 const Local={
-  load(){try{const s=JSON.parse(localStorage.getItem(LKEY));return s&&s.schema?migrate(s):null}catch(e){return null}},
+  load(){let raw=null;try{raw=localStorage.getItem(LKEY);const s=JSON.parse(raw);if(s&&s.schema)return migrate(s)}catch(e){}
+    /* битую запись не затираем образцом молча: сначала копия рядом */
+    if(raw)try{localStorage.setItem(LKEY+'.broken.'+Date.now(),raw)}catch(e){}return null},
   save(s){try{localStorage.setItem(LKEY,JSON.stringify(s));return true}catch(e){return false}}
 };
 const DEFNAMES=['Здоровье','Учёба','Финансы','Работа','Личное'],DEFIDS=['health','study','money','work','life'];
@@ -1206,7 +1208,7 @@ const FS={h:null,ok:false,t:0,
   async off(){FS.h=null;FS.ok=false;try{await FS.idb('readwrite',st=>st.delete('dir'))}catch(e){}},
   schedule(){if(FS.ok){clearTimeout(FS.t);FS.t=setTimeout(FS.write,1200)}},
   async put(name,txt){const fh=await FS.h.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(txt);await w.close()},
-  async write(){if(!FS.ok)return;try{const txt=exportText();await FS.put('moy2027-data.json',txt);await FS.put('moy2027-'+todayK()+'.json',txt);FS.photos()}catch(e){FS.ok=false}},
+  async write(){if(!FS.ok)return;try{const txt=exportText();await FS.put('moy2027-data.json',txt);await FS.put('moy2027-'+todayK()+'.json',txt);FS.photos()}catch(e){FS.ok=false;toast(t('t_folder_lost'),false)}},
   async photos(){if(!FS.ok||!S.board)return;try{const d=await FS.h.getDirectoryHandle('photos',{create:true});for(const x of bAll()){if(!x.im)continue;
     let fh=null;try{fh=await d.getFileHandle(x.im+'.webp')}catch(e){}
     if(fh){const ok=await IMG.get(x.im).catch(()=>null);if(!ok){await IMG.put(x.im,await fh.getFile());if(view()==='board'||view()==='year')loadBoardImgs()}continue}
@@ -1222,7 +1224,14 @@ const folderH=()=>!FS.supported()?`<p class="hint">${esc(t('folder_na'))}</p>`:
 
 /* ================= mutations + undo ================= */
 const undoStack=[];
+/* две вкладки: та, что отстала, перечитывает данные, а не затирает чужие правки своей старой копией */
+let stale=false;
+function reloadLocal(){const n=Local.load();stale=false;if(!n)return;S=n;LANG=S.prefs.lang;undoStack.length=0;applyPrefs();render()}
+addEventListener('storage',e=>{if(e.key===LKEY){stale=true;if(document.hidden)reloadLocal()}});
+addEventListener('focus',()=>{if(stale)reloadLocal()});
+document.addEventListener('visibilitychange',()=>{if(stale&&!document.hidden)reloadLocal()});
 function commit(secs,fn,msgKey){
+  if(stale)reloadLocal();
   undoStack.push(JSON.stringify(S));if(undoStack.length>40)undoStack.shift();
   fn();const ts=Date.now();secs.forEach(s=>{S.stamp[s]=ts;dirty.add(s)});
   persist();render();if(msgKey)toast(t(msgKey));
