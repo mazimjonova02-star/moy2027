@@ -1738,7 +1738,8 @@ const IMG={u:{},db(mode,fn){return new Promise((res,rej)=>{const r=indexedDB.ope
   put(id,b){return IMG.db('readwrite',st=>st.put(b,id))},get(id){return IMG.db('readonly',st=>st.get(id))},
   async url(id){if(IMG.u[id])return IMG.u[id];try{const b=await IMG.get(id);if(b){IMG.u[id]=URL.createObjectURL(b);return IMG.u[id]}}catch(e){}return ''}};
 async function shrink(blob){const bm=await createImageBitmap(blob),k=Math.min(1,1200/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
-  const out=await new Promise(r=>c.toBlob(r,'image/webp',.82));return{b:out&&out.type==='image/webp'?out:await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),ar:c.height/c.width}}
+  const out=await new Promise(r=>c.toBlob(r,'image/webp',.82));/* без webp (Safari) прозрачные картинки идут в png, иначе jpeg залил бы фон чёрным */
+  return{b:out&&out.type==='image/webp'?out:await new Promise(r=>c.toBlob(r,/png|webp|gif|svg/.test(blob.type||'')?'image/png':'image/jpeg',.85)),ar:c.height/c.width}}
 function fixBoard(s){let b=s.board;if(!b||typeof b!=='object'||Array.isArray(b))b=s.board={items:[]};if(!Array.isArray(b.items))b.items=[];if(!Array.isArray(b.ps))b.ps=[];
   b.ps=b.ps.filter(p=>p&&p.id);b.ps.forEach(p=>{if(!Array.isArray(p.items))p.items=[]});
   /* старая одна доска (и то, что могла добавить старая версия сайта) переезжает на планету «Мои мечты»; лист был 4:5, теперь y в долях ширины */

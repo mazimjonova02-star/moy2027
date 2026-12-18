@@ -51,7 +51,7 @@ more:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle c
 lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',unlock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
 group:'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/>',ungroup:'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
 multi:'<rect x="3" y="3" width="12" height="12" rx="2" stroke-dasharray="3 2"/><path d="M14 14l7 3-3 1-1 3z"/>',opac:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
-goal:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',check:'<path d="M5 12l5 5 9-10"/>'};
+goal:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',check:'<path d="M5 12l5 5 9-10"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',eyeoff:'<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.8M6.2 6.3C3.6 8 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.6-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const tb=(act,k,lab,extra='')=>`<button type="button" class="bdi" data-act="${act}" aria-label="${esc(lab)}" title="${esc(lab)}"${extra}>${ic(k)}</button>`;
 
@@ -105,7 +105,14 @@ plane:['i','0 0 160 80',`<path d="M4 54C20 50 30 52 40 48" stroke="${BR}" stroke
 lamp:['i','0 0 60 140',`<circle cx="30" cy="30" r="24" fill="${G}" opacity=".22"/><path d="M30 46v88M20 134h20" stroke="${K}" stroke-width="4" stroke-linecap="round"/><path d="M20 22h20l-4 24H24z" fill="${G2}" stroke="${K}" stroke-width="2.5"/><path d="M16 22 30 10 44 22z" fill="${K}"/>`,.1,'Фонарь','Fonar'],
 box:['i','0 0 100 80',`<path d="M10 22 50 8l40 14v44L50 78 10 66z" fill="#c9a074"/><path d="M10 22l40 12 40-12M50 34v44" stroke="#9a7450" stroke-width="2" fill="none"/><circle cx="28" cy="46" r="3" fill="#5a4030"/><circle cx="34" cy="58" r="3" fill="#5a4030"/><circle cx="70" cy="48" r="3" fill="#5a4030"/>`,.16,'Коробка с барашком','Qoʻzichoqli quti'],
 nightsky:['i','0 0 160 100',`<rect width="160" height="100" rx="10" fill="#182957"/>`+[[20,20,2],[50,60,1.5],[90,18,2.2],[130,40,1.6],[110,80,1.4],[30,84,1.8],[70,40,1.2],[146,14,1.4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${G2}"/>`).join('')+`<path d="M120 20A16 16 0 1 0 136 42 13 13 0 1 1 120 20Z" fill="${G}"/>`+spark(60,24,7,G)+`<path d="M0 92Q80 70 160 92V100H0Z" fill="#101b3c"/>`,.36,'Звёздное небо','Yulduzli osmon']};
-const DCAT=[['mine','Мои','Meniki'],['s','Космос','Koinot'],['p','Планеты и луны','Sayyoralar'],['i','Маленький принц','Kichkina shahzoda'],['f','Цветы и листья','Gullar'],['t','Ленты и стикеры','Lenta va stikerlar'],['c','Рамки и уголки','Ramkalar'],['k','Значки','Belgilar']];
+/* акварельные наклейки: файлы assets/scrap/<ключ>.svg, их рисует node tools/art/scrap.js. [ключ, viewBox, ширина на листе, ru, uz] */
+const ART=[['daisy','0 0 120 150',.2,'Ромашки','Romashkalar'],['lavender','0 0 90 160',.13,'Лаванда','Lavanda'],['rose','0 0 92 130',.14,'Роза','Atirgul'],['branch','0 0 140 70',.24,'Веточка','Novda'],['bow','0 0 140 112',.2,'Бант','Bant'],['butterfly','0 0 120 100',.16,'Бабочка','Kapalak'],
+ ['washi','0 0 160 50',.26,'Лента васи','Vashi lenta'],['clip','0 0 70 80',.07,'Скрепка','Qisqich'],['paper','0 0 160 130',.42,'Рваная бумага','Yirtiq qogʻoz'],['envelope','0 0 120 90',.18,'Конверт','Konvert'],['moonstamp','0 0 100 120',.14,'Марка с луной','Oyli marka'],['landstamp','0 0 130 100',.2,'Марка с пейзажем','Manzarali marka'],
+ ['books','0 0 130 104',.2,'Стопка книг','Kitoblar'],['cup','0 0 110 100',.16,'Чашка','Piyola'],['saturn','0 0 140 104',.2,'Планета с кольцом','Halqali sayyora'],['moon','0 0 96 100',.12,'Полумесяц','Hilol'],['stars','0 0 120 100',.16,'Звёзды','Yulduzlar'],['heart','0 0 80 80',.09,'Сердечко','Yurakcha']];
+const ARTK=Object.fromEntries(ART.map(a=>[a[0],a]));
+const artAR=k=>{const v=(ARTK[k]?ARTK[k][1]:'0 0 1 1').split(' ');return v[3]/v[2]};
+const artImg=(k,cls='ag')=>ARTK[k]?`<img class="${cls}" src="assets/scrap/${k}.svg" alt="" draggable="false" style="aspect-ratio:${ARTK[k][1].split(' ')[2]}/${ARTK[k][1].split(' ')[3]}">`:'';
+const DCAT=[['mine','Мои','Meniki'],['w','Акварель','Akvarel'],['s','Космос','Koinot'],['p','Планеты и луны','Sayyoralar'],['i','Маленький принц','Kichkina shahzoda'],['f','Цветы и листья','Gullar'],['t','Ленты и стикеры','Lenta va stikerlar'],['c','Рамки и уголки','Ramkalar'],['k','Значки','Belgilar']];
 const DPRINCE=['bell','rose','boy','fox','b612','baobab','volcano','box','lamp','nightsky','tinyp'];
 const decSVG=(k,cls='')=>{const d=DEC[k];return d?`<svg viewBox="${d[1]}" xmlns="http://www.w3.org/2000/svg" class="dg${cls}" aria-hidden="true">${d[2]}</svg>`:''};
 const decAR=k=>{const v=(DEC[k]?DEC[k][1]:'0 0 1 1').split(' ');return v[3]/v[2]};
@@ -140,7 +147,7 @@ const byId=id=>items().find(x=>x.id===id);
 const top=()=>items().reduce((m,x)=>Math.max(m,x.z||0),0)+1;
 const hist=()=>{const id=hashId();return B.hist[id]||(B.hist[id]={U:[],R:[]})};
 const snap=()=>JSON.stringify(items());
-function bc(fn){const p=cur();if(!p)return;const h=hist();h.U.push(snap());if(h.U.length>60)h.U.shift();h.R=[];commit(['board'],()=>fn(p))}
+function bc(fn){const p=cur();if(!p)return;B.saved=Date.now();const h=hist();h.U.push(snap());if(h.U.length>60)h.U.shift();h.R=[];commit(['board'],()=>fn(p))}
 function undo(){const h=hist(),p=cur();if(!p||!h.U.length)return;h.R.push(snap());const s=JSON.parse(h.U.pop());B.sel=B.sel.filter(id=>s.some(x=>x.id===id));commit(['board'],()=>{p.items=s})}
 function redo(){const h=hist(),p=cur();if(!p||!h.R.length)return;h.U.push(snap());const s=JSON.parse(h.R.pop());B.sel=B.sel.filter(id=>s.some(x=>x.id===id));commit(['board'],()=>{p.items=s})}
 const selItems=()=>B.sel.map(byId).filter(Boolean);
@@ -149,19 +156,22 @@ function expand(ids){const its=items(),out=new Set(ids);ids.forEach(id=>{const x
 
 /* ---------- отрисовка элемента ---------- */
 const FR=[['pol','Polaroid','Polaroid'],['ins','Instant','Instant'],['vin','Винтаж','Vintaj'],['none','Без рамки','Ramkasiz']];
-const TST=[['h','Заголовок','Sarlavha'],['p','Текст','Matn'],['q','Цитата','Iqtibos'],['note','Рукописная заметка','Qoʻlda yozilgan'],['sticky','Цветной стикер','Rangli stiker'],['ribbon','Лента','Lenta'],['tape','Скотч','Skotch'],['stamp','Штамп','Muhr'],['card','Карточка','Kartochka']];
+const TST=[['h','Заголовок','Sarlavha'],['p','Текст','Matn'],['q','Цитата','Iqtibos'],['note','Рукописная заметка','Qoʻlda yozilgan'],['sticky','Цветной стикер','Rangli stiker'],['ribbon','Лента','Lenta'],['tape','Скотч','Skotch'],['stamp','Штамп','Muhr'],['card','Карточка','Kartochka'],['list','Список с галочками','Belgili roʻyxat']];
 const TCOL=['','#2b2b45','#182957','#b9832a','#cf4a64','#6f8f5a','#5d86b8','#b69a79','#fff9ec'];
 const STKC=['#f9da8c','#f6c7cf','#cfe0c3','#c9dcef','#e6d6f2','#f6e8c5'];
+/* список с галочками: «+ дело» или «[x] дело» — сделано, остальные строки — пустой квадрат */
+const listText=t=>String(t||'').split('\n').map(l=>{l=l.trim();if(!l)return '';const d=/^(\+|\[x\]|☑|✓|v )/i.test(l);return (d?'☑ ':'☐ ')+l.replace(/^(\+|\[[x ]?\]|☑|☐|✓|-|•|v )\s*/i,'')}).join('\n');
 function photoTag(x,cls){return `<img alt="${esc(x.cap||T('Фото желания','Orzu surati'))}" ${x.src?`src="${esc(x.src)}" referrerpolicy="no-referrer"`:`data-im="${x.im}"`}${cls?` class="${cls}"`:''} draggable="false">`}
-function itemHTML(x,ro){const lk=x.lk?' lk':'',sel=!ro&&B.sel.includes(x.id)?' sel':'',k=x.k;
+function itemHTML(x,ro){const lk=(x.lk?' lk':'')+(x.hi?' hi':''),sel=!ro&&B.sel.includes(x.id)?' sel':'',k=x.k;
   let st=`left:${(x.x*L).toFixed(1)}px;top:${(x.y*L).toFixed(1)}px;--r:${x.r||0}deg;z-index:${x.z||1}`;if(x.o!=null&&x.o<1)st+=`;opacity:${x.o}`;
   let inner='';const g=x.g&&St().goals.find(q=>q.id===x.g);
-  if(k==='img'){const f=x.f||'pol',fa=x.fa||x.ar||1,ox=x.ox!=null?x.ox:50,oy=x.oy!=null?x.oy:50,zm=x.zm||1;st+=`;width:${(x.w*L).toFixed(1)}px`;
+  if(k==='img'){const f=x.f||'none',fa=x.fa||x.ar||1,ox=x.ox!=null?x.ox:50,oy=x.oy!=null?x.oy:50,zm=x.zm||1;st+=`;width:${(x.w*L).toFixed(1)}px`;
     const gl=g&&g.title!==x.cap?`<small>◎ ${esc(g.title)}</small>`:'',cap=x.cap||g?`<span class="vc">${esc(x.cap||(g?'◎ '+g.title:''))}${x.cap?gl:''}</span>`:'';
     inner=`<div class="fr f-${f}">${f==='pol'?'<i class="tp"></i>':''}<div class="ph" style="aspect-ratio:1/${fa}">${photoTag(x)}</div>${f==='vin'?'<i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>':''}${cap}</div>`;
     inner=inner.replace('<img ',`<img style="object-position:${ox}% ${oy}%;transform-origin:${ox}% ${oy}%;transform:scale(${zm})" `)}
-  else if(k==='txt'){const s=x.st||'card';st+=`;font-size:${x.fz||56}px`;if(x.c)st+=`;--tc:${x.c}`;inner=`<div class="tx t-${s}">${esc(x.t||'')}</div>`}
+  else if(k==='txt'){const s=x.st||'card';st+=`;font-size:${x.fz||56}px`;if(x.c)st+=`;--tc:${x.c}`;inner=`<div class="tx t-${s}">${esc(s==='list'?listText(x.t):x.t||'')}</div>`}
   else if(k==='dec'){st+=`;width:${(x.w*L).toFixed(1)}px`;inner=decSVG(x.d)}
+  else if(k==='art'){st+=`;width:${(x.w*L).toFixed(1)}px`;inner=artImg(x.a)}
   else if(k==='stk'){st+=`;width:${(x.w*L).toFixed(1)}px`;inner=stkSVG(x.s||0)}
   else if(k==='lnk'){st+=`;width:${(x.w*L).toFixed(1)}px`;let h='';try{h=new URL(x.u).hostname.replace(/^www\./,'')}catch(e){}inner=`<div class="lkc"><span class="lki">${star5(12,12,10,G).replace('<path','<svg viewBox="0 0 24 24" aria-hidden="true"><path')}</svg></span><b>${esc(x.t||h)}</b><small>${esc(h)}</small></div>`}
   const hd=ro||x.lk?'':'<i class="hd hd-s" data-hd="s"></i><i class="hd hd-r" data-hd="r"></i>';
@@ -180,24 +190,24 @@ function universe(){const all=PRE.map(pr=>ps().find(p=>p.id===pr.k)||{id:pr.k,k:
 
 /* ---------- экран планеты ---------- */
 function canvasHTML(p,ro,h){const pp=PAPER[p.pp]||PAPER.cream,its=p.items.slice().sort((a,b)=>(a.z||0)-(b.z||0));
-  return `<div class="bdv${ro?' ro':''}" id="bdv"><div class="bds pp-${esc(p.pp||'cream')}" id="bds" style="--pp:${pp[0]};--pi:${pp[1]};height:${B.H[p.id]||PH}px">${its.map(x=>itemHTML(x,ro)).join('')}</div>
-  ${ro?'':`<div class="bdz bdu">${tb('bdUndo','undo',T('Отменить (Ctrl+Z)','Bekor qilish (Ctrl+Z)'),h.U.length?'':' disabled')}${tb('bdRedo','redo',T('Повторить (Ctrl+Shift+Z)','Qaytarish (Ctrl+Shift+Z)'),h.R.length?'':' disabled')}</div>`}
+  return `<div class="bdv${ro?' ro':''}" id="bdv"><div class="bds pp-${esc(p.pp||'cream')}" id="bds" style="--pp:${pp[0]};--pi:${pp[1]};height:${B.H[p.id]||PH}px">${its.filter(x=>!ro||!x.hi).map(x=>itemHTML(x,ro)).join('')}</div>
+  ${ro?'':`<div class="bdz bdu">${tb('bdUndo','undo',T('Отменить (Ctrl+Z)','Bekor qilish (Ctrl+Z)'),h.U.length?'':' disabled')}${tb('bdRedo','redo',T('Повторить (Ctrl+Shift+Z)','Qaytarish (Ctrl+Shift+Z)'),h.R.length?'':' disabled')}<span class="bdsv${B.saved&&Date.now()-B.saved<2500?' on':''}" role="status" title="${esc(T('Всё сохраняется само на этом устройстве и в аккаунте, если ты вошла','Hammasi oʻzi shu qurilmada va akkauntga kirgan boʻlsang, akkauntda saqlanadi'))}">${ic('check')}<span>${esc(T('Сохранено','Saqlandi'))}</span></span></div>`}
   <div class="bdz">${tb('bdZo','minus',T('Отдалить','Uzoqlashtirish'))}<button type="button" class="bdi bdzl" data-act="bdFit" title="${esc(T('Вписать в экран','Ekranga sigʻdirish'))}">100%</button>${tb('bdZi','plus',T('Приблизить','Yaqinlashtirish'))}</div>
   ${!ro&&!localStorage.getItem('moy2027.bdtip')?`<div class="bdtip" role="note"><p>${esc(T('Один палец двигает холст, два пальца меняют масштаб. Нажми на элемент, чтобы выбрать его: тяни, а уголки меняют размер и поворот. Двойное касание открывает подпись или текст.','Bir barmoq xolstni suradi, ikki barmoq masshtabni oʻzgartiradi. Elementni tanlash uchun bos: sur, burchaklar oʻlcham va burilishni oʻzgartiradi. Ikki marta bosish imzo yoki matnni ochadi.'))}</p>${tb('bdTipX','x',T('Понятно','Tushunarli'))}</div>`:''}
   ${ro?'':`<div class="bdsel" id="bdsel" role="toolbar" aria-label="${esc(T('Выбранный элемент','Tanlangan element'))}"${B.sel.length?'':' hidden'}>${selBar()}</div>`}</div>`}
 function planetView(p){const h=hist();
   return `<section class="hero bdh"><div class="wrap"><p class="sub" style="margin:0"><a class="bk" href="#board">← ${esc(T('Вселенная','Koinot'))}</a></p>
   <div class="bdt"><span class="bdp" style="--c:${esc(p.c)}">${planetSVG(p,99)}</span><div><h1>${esc(pName(p))}</h1>${pDesc(p)?`<p class="sub">${esc(pDesc(p))}</p>`:''}</div>${tb('bdMenu','more',T('Планета: название, цвет, бумага','Sayyora: nomi, rangi, qogʻoz'))}</div></div></section>
-  <div class="wrap"><div class="bdbar" role="toolbar" aria-label="${esc(T('Инструменты','Asboblar'))}">
+  <div class="wrap bdwrap"><div class="bdbar" role="toolbar" aria-label="${esc(T('Инструменты','Asboblar'))}">
    <label class="bdb main" title="${esc(T('Фото с устройства','Qurilmadan rasm'))}"><input type="file" accept="image/*" multiple hidden data-bdf="1">${ic('photo')}<span>${esc(T('Фото','Rasm'))}</span></label>
    ${[['bdText','text','Текст','Matn','Текст, заголовок, цитата, стикер','Matn, sarlavha, iqtibos, stiker'],['bdLib','deco','Декор','Bezak','Звёзды, планеты, цветы, ленты, рамки','Yulduzlar, sayyoralar, gullar, lentalar, ramkalar'],['bdLink','link','Ссылка','Havola','Картинка или закладка по ссылке','Havola orqali rasm yoki xatcho‘p'],['bdLayers','layers','Слои','Qatlam','Порядок элементов','Elementlar tartibi'],['bdExp','save','Скачать','Saqlash','PNG, PDF, A4, A3, обои','PNG, PDF, A4, A3, fon'],['bdTip','help','Помощь','Yordam','Как пользоваться','Qanday foydalaniladi']].map(([a,k,ru,uz,tr,tu])=>`<button type="button" class="bdb" data-act="${a}" title="${esc(T(tr,tu))}">${ic(k)}<span>${esc(T(ru,uz))}</span></button>`).join('')}</div>
-  ${canvasHTML(p,false,h)}
+  <div class="bdgrid"><aside class="bdside bdleft" aria-label="${esc(T('Украшения','Bezaklar'))}">${libPanel()}</aside>${canvasHTML(p,false,h)}<aside class="bdside bdright" aria-label="${esc(T('Слои','Qatlamlar'))}">${layersPanel()}</aside></div>
 </div>`}
 /* общая карта: все планеты в уменьшенном виде на одном листе, только просмотр */
 function allPlanet(){const list=ps().filter(p=>p.items.length);const k=.5,its=[];let col=0,yy=[.04,.04];
   list.forEach(p=>{const c=yy[0]<=yy[1]?0:1,ox=c*.5,oy0=yy[c],oy=oy0+.07;let maxY=0;its.push({id:p.id+'~_h',k:'txt',t:pName(p),st:'ribbon',c:p.c,fz:30,x:ox+.02,y:oy0,r:-1,pl:p.id});
-    p.items.forEach(x=>{const n=Object.assign({},x,{id:p.id+'~'+x.id,x:ox+x.x*k,y:oy+x.y*k,pl:p.id});if(n.w)n.w=x.w*k;if(x.k==='txt')n.fz=(x.fz||56)*k;its.push(n);
-      const hh=x.k==='img'?(x.fa||x.ar||1)*x.w*1.25:x.k==='txt'?(x.fz||56)/L*1.6:x.w*decAR(x.d||'star');maxY=Math.max(maxY,x.y+hh)});
+    p.items.filter(x=>!x.hi).forEach(x=>{const n=Object.assign({},x,{id:p.id+'~'+x.id,x:ox+x.x*k,y:oy+x.y*k,pl:p.id});if(n.w)n.w=x.w*k;if(x.k==='txt')n.fz=(x.fz||56)*k;its.push(n);
+      const hh=x.k==='img'?(x.fa||x.ar||1)*x.w*1.25:x.k==='txt'?(x.fz||56)/L*1.6:x.k==='art'?x.w*artAR(x.a):x.w*decAR(x.d||'star');maxY=Math.max(maxY,x.y+hh)});
     yy[c]=oy+Math.max(.4,maxY*k)+.06;col++});
   let z=1;its.forEach(x=>x.z=z++);
   return {id:'all',n:T('Все желания','Barcha orzular'),c:'#f5bd4c',t:'star',pp:'cream',items:its}}
@@ -211,7 +221,9 @@ function allView(){const p=allPlanet();
 function pinRoute(){const m=location.hash.match(/^#board\/pin\/([\w-]+)/);if(!m)return false;const g=St().goals.find(q=>q.id===m[1]);
   let pid=g&&g.wish&&ps().some(p=>p.id===g.wish.p)?g.wish.p:null;if(g&&!pid){const hit=ps().find(p=>p.items.some(x=>x.g===g.id));pid=hit?hit.id:(PRE.find(pr=>pr.cat.includes(g.cat))||PRE[0]).k}
   history.replaceState(null,'',g?'#board/'+pid:'#board');if(g)B.pin=g.id;return true}
-function vBoardM(){fixBoard(St());pinRoute();const id=hashId();
+function vBoardM(){fixBoard(St());pinRoute();
+  /* раньше каждое фото получало рамку-полароид само; теперь фото чистые, рамка — по желанию. Один раз снимаем старую рамку по умолчанию */
+  {const bd=St().board;if(!bd.nf){bd.nf=1;ps().forEach(p=>p.items.forEach(x=>{if(x.k==='img'&&(x.f==='pol'||!x.f))x.f='none'}));Promise.resolve().then(()=>commit(['board'],()=>{}))}}const id=hashId();
   if(id!==B.last){B.last=id;B.sel=[];B.crop='';B.multi=false}
   let html;
   if(!id)html=universe();
@@ -235,7 +247,7 @@ function selBar(){const xs=selItems();if(!xs.length)return '';
    +tb('bdSz','minus',T('Меньше','Kichikroq'),' data-d="-1"')+tb('bdSz','plus',T('Больше','Kattaroq'),' data-d="1"')+tb('bdRot','rl',T('Повернуть влево','Chapga burish'),' data-d="-1"')+tb('bdRot','rr',T('Повернуть вправо','Oʻngga burish'),' data-d="1"')
    +tb('bdLock','lock',T('Закрепить на месте','Joyida qulflash'))+tb('bdDel','del',T('Удалить','Oʻchirish'));
   return h}
-function paintSel(){const st=$('#bds');if(st)st.classList.toggle('ms',B.sel.length>1);document.querySelectorAll('#bds .vi').forEach(el=>el.classList.toggle('sel',B.sel.includes(el.dataset.bid)));const s=$('#bdsel');if(s){s.innerHTML=selBar();s.hidden=!B.sel.length}}
+function paintSel(){const st=$('#bds');if(st)st.classList.toggle('ms',B.sel.length>1);document.querySelectorAll('#bds .vi').forEach(el=>el.classList.toggle('sel',B.sel.includes(el.dataset.bid)));const s=$('#bdsel');if(s){s.innerHTML=selBar();s.hidden=!B.sel.length}paintLayers()}
 function select(ids,add){ids=expand(ids);if(add){const set=new Set(B.sel);const on=ids.every(id=>set.has(id));ids.forEach(id=>on?set.delete(id):set.add(id));B.sel=[...set]}else B.sel=ids;if(B.crop&&!B.sel.includes(B.crop))B.crop='';paintSel()}
 
 /* ---------- зум и панорама ---------- */
@@ -256,7 +268,7 @@ function fit(){const vp=$('#bdv'),st=$('#bds');if(!vp||!st)return;const vw=vp.cl
 function sizeStage(){const st=$('#bds');if(!st)return;let mb=0;st.querySelectorAll('.vi').forEach(el=>{mb=Math.max(mb,el.offsetTop+el.offsetHeight)});const H=Math.round(Math.max(PH,mb+260));B.H[hashId()]=H;st.style.height=H+'px'}
 function after(){if(view()!=='board')return;const id=hashId();
   if(!id){drawOrbit();return}
-  if(!$('#bds'))return;if(B.pin){const gid=B.pin;B.pin='';const ex=items().find(x=>x.g===gid);if(ex){select([ex.id])}else{const g=St().goals.find(q=>q.id===gid);if(g){Promise.resolve().then(()=>{if(g.im)add([place({k:'img',im:g.im,ar:1,w:.34,f:'pol',cap:g.title,g:g.id},1.3)]);else add([place({k:'txt',t:'◎ '+g.title,st:'sticky',c:'#f9da8c',fz:40,g:g.id},.2)])})}}}
+  if(!$('#bds'))return;if(B.pin){const gid=B.pin;B.pin='';const ex=items().find(x=>x.g===gid);if(ex){select([ex.id])}else{const g=St().goals.find(q=>q.id===gid);if(g){Promise.resolve().then(()=>{if(g.im)add([place({k:'img',im:g.im,ar:1,w:.34,f:'none',cap:g.title,g:g.id},1.15)]);else add([place({k:'txt',t:'◎ '+g.title,st:'sticky',c:'#f9da8c',fz:40,g:g.id},.2)])})}}}
   sizeStage();const first=!zs();if(first){fit();const vp=$('#bdv').getBoundingClientRect(),nav=$('#nav'),nr=nav&&nav.getBoundingClientRect(),bottom=nr&&nr.top>innerHeight/2?nr.top:innerHeight,bar=($('.bdbar')||$('#bdv')).getBoundingClientRect(),hd=$('header');
     const need=vp.bottom-(bottom-8),maxUp=bar.top-((hd&&hd.getBoundingClientRect().bottom)||0)-6;if(need>0)window.scrollBy(0,Math.min(need,maxUp))}else{clampPan();applyT()}B.fresh=''}
 function drawOrbit(){const g=$('.ugrid'),sv=$('.uvl');if(!g||!sv)return;const R=g.getBoundingClientRect(),pts=[...g.querySelectorAll('.pl svg')].map(s=>{const r=s.getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2]});
@@ -280,13 +292,13 @@ function place(it,hw){const vp=$('#bdv'),st=$('#bds'),Z=zs();let w=(it.w||.4)*L,
 function add(list){B.pend=[];const p=cur();if(!p||!list.length)return;let z=top();list.forEach(it=>{it.id=uid();it.z=z++;if(it.r==null)it.r=Math.round((Math.random()*8)-4)});
   B.fresh=list[list.length-1].id;B.sel=list.map(x=>x.id);B.crop='';bc(()=>{p.items.push(...list)})}
 async function addFiles(files,own){const out=[];for(const f of files){if(!f||!f.type||!f.type.startsWith('image/'))continue;
-  try{const {b,ar}=await shrink(f),id=uid();await IMG.put(id,b);out.push(place({k:'img',im:id,ar,w:own?.28:.38,f:own?'none':'pol',own:own?1:undefined},ar*1.2))}catch(e){}}
+  try{const {b,ar}=await shrink(f),id=uid();await IMG.put(id,b);out.push(place({k:'img',im:id,ar,w:own?.28:.38,f:'none',own:own?1:undefined},ar))}catch(e){}}
   if(!out.length){toast(T('Не получилось добавить фото','Rasmni qoʻshib boʻlmadi'),false);return}
   add(out);FS.photos()}
 async function addUrl(u,title){u=(u||'').trim();if(!/^https?:\/\//.test(u)){toast(T('Нужна ссылка, которая начинается с http','http bilan boshlanadigan havola kerak'),false);return}
   try{const r=await fetch(u,{mode:'cors'});const bl=await r.blob();if(!bl.type.startsWith('image/'))throw 0;await addFiles([bl]);return}catch(e){}
   const ar=await new Promise(res=>{const i=new Image();i.onload=()=>res(i.naturalHeight/i.naturalWidth||1);i.onerror=()=>res(0);i.src=u;setTimeout(()=>res(0),8000)});
-  if(ar){add([place({k:'img',src:u,ar,w:.38,f:'pol'},ar*1.2)]);toast(T('Картинка по ссылке грузится из интернета. Надёжнее сохранить её и добавить файлом.','Havoladagi rasm internetdan yuklanadi. Saqlab, fayl qilib qoʻshish ishonchliroq.'),false);return}
+  if(ar){add([place({k:'img',src:u,ar,w:.38,f:'none'},ar)]);toast(T('Картинка по ссылке грузится из интернета. Надёжнее сохранить её и добавить файлом.','Havoladagi rasm internetdan yuklanadi. Saqlab, fayl qilib qoʻshish ishonchliroq.'),false);return}
   add([place({k:'lnk',u,t:(title||'').trim(),w:.42,r:-2},.3)]);toast(T('Это не картинка, поэтому она добавлена как закладка.','Bu rasm emas, shuning uchun xatcho‘p sifatida qo‘shildi.'),false)}
 
 /* ---------- листы (sheet) ---------- */
@@ -298,27 +310,36 @@ function textSheet(x){const s=x?x.st||'card':'h',c=x?x.c||'':'';
    <fieldset class="bdf"><legend>${esc(T('Цвет','Rang'))}</legend><div class="bdo">${TCOL.map(v=>opt('c',v,c,v?`<i class="sw" style="background:${v}"></i>`:`<i class="sw au">A</i>`,` aria-label="${esc(v||T('Авто','Avto'))}"`)).concat(STKC.map(v=>opt('c',v,c,`<i class="sw" style="background:${v}"></i>`))).join('')}</div><p class="hint">${esc(T('Для стикера, ленты и скотча цвет означает цвет бумаги.','Stiker, lenta va skotch uchun rang qogʻoz rangini bildiradi.'))}</p></fieldset>`,
    fd=>{const tt=String(fd.get('t')||'').trim().slice(0,160);if(!tt)return false;const st=String(fd.get('st')||'h'),cc=String(fd.get('c')||'');
      if(x)bc(()=>{const y=byId(x.id);if(y){y.t=tt;y.st=st;y.c=cc}});
-     else{const fz={h:80,p:40,q:48,note:44,sticky:42,ribbon:52,tape:46,stamp:42,card:56}[st]||56;add([place({k:'txt',t:tt,st,c:cc,fz,w:.5,r:st==='p'?0:-2},.15)])}},x?t('save'):T('Добавить','Qoʻshish'))}
-function libSheet(cat){cat=cat||B.lc||'s';B.lc=cat;const tabs=DCAT.map(([k,ru,uz])=>`<button type="button" class="chip${k===cat?' on':''}" data-act="bdLibC" data-c="${k}" aria-pressed="${k===cat}">${esc(T(ru,uz))}</button>`).join('');
-  let grid='';
+     else{const fz={h:80,p:40,q:48,list:40,note:44,sticky:42,ribbon:52,tape:46,stamp:42,card:56}[st]||56;add([place({k:'txt',t:tt,st,c:cc,fz,w:.5,r:st==='p'?0:-2},.15)])}},x?t('save'):T('Добавить','Qoʻshish'))}
+function libGrid(cat){let grid='';
   if(cat==='mine'){const seen=new Set(),own=[];ps().forEach(p=>p.items.forEach(x=>{if(x.own&&x.im&&!seen.has(x.im)){seen.add(x.im);own.push(x)}}));
     grid=`<label class="bdlu"><input type="file" accept="image/*" multiple hidden data-bdf="own">${ic('plus')}<span>${esc(T('Загрузить своё изображение','Oʻz rasmingni yuklash'))}</span></label>`+own.map(x=>`<button type="button" data-act="bdOwn" data-im="${esc(x.im)}" aria-label="${esc(T('Добавить ещё раз','Yana qoʻshish'))}"><img alt="" src="${esc(IMG.u[x.im]||'')}"></button>`).join('');
     grid+=`<p class="hint" style="grid-column:1/-1">${esc(T('Свои картинки (PNG с прозрачным фоном, рисунки, наклейки) встают без рамки.','Oʻz rasmlaring (shaffof fonli PNG, chizmalar, stikerlar) ramkasiz qoʻyiladi.'))}</p>`}
+  else if(cat==='w')grid=ART.map(a=>`<button type="button" data-act="bdArt" data-a="${a[0]}" aria-label="${esc(T(a[3],a[4]))}" title="${esc(T(a[3],a[4]))}">${artImg(a[0],'')}</button>`).join('');
   else if(cat==='k')grid=STK.map((_,i)=>`<button type="button" data-act="bdStk" data-i="${i}" aria-label="${i+1}" style="color:var(--acc)">${stkSVG(i)}</button>`).join('');
   else{const keys=cat==='i'?DPRINCE:Object.keys(DEC).filter(k=>DEC[k][0]===cat);grid=keys.map(k=>`<button type="button" data-act="bdDec" data-d="${k}" aria-label="${esc(T(DEC[k][4],DEC[k][5]))}" title="${esc(T(DEC[k][4],DEC[k][5]))}">${decSVG(k)}</button>`).join('')}
-  sheet(T('Декор','Bezak'),`<div class="bdtabs" role="group">${tabs}</div><div class="bdlib">${grid}</div>`);
-  if(cat==='mine')$('#shB').querySelectorAll('img[src=""]').forEach(()=>{});}
+  return grid}
+function libSheet(cat){cat=cat||B.lc||'w';B.lc=cat;const tabs=DCAT.map(([k,ru,uz])=>`<button type="button" class="chip${k===cat?' on':''}" data-act="bdLibC" data-c="${k}" aria-pressed="${k===cat}">${esc(T(ru,uz))}</button>`).join('');
+  sheet(T('Декор','Bezak'),`<div class="bdtabs" role="group">${tabs}</div><div class="bdlib">${libGrid(cat)}</div>`)}
+/* боковая панель украшений (широкий экран) */
+function libPanel(){const cat=B.lc||'w';return `<div class="bdph"><h2>${esc(T('Украшения','Bezaklar'))}</h2></div><div class="bdcat" role="group">${DCAT.map(([k,ru,uz])=>`<button type="button" class="${k===cat?'on':''}" data-act="bdLibP" data-c="${k}" aria-pressed="${k===cat}">${esc(T(ru,uz))}</button>`).join('')}</div><div class="bdlib">${libGrid(cat)}</div>`}
+/* быстрое добавление: фото, текст, украшение, ссылка */
+function addSheet(){sheet(T('Добавить на страницу','Sahifaga qoʻshish'),`<div class="bdadd"><label><input type="file" accept="image/*" multiple hidden data-bdf="1">${ic('photo')}<span>${esc(T('Фото с устройства','Qurilmadan rasm'))}</span></label>${[['bdText','text','Текст или список','Matn yoki roʻyxat'],['bdLib','deco','Украшение','Bezak'],['bdLink','link','Картинка по ссылке','Havola orqali rasm']].map(([a,k,ru,uz])=>`<button type="button" data-act="${a}">${ic(k)}<span>${esc(T(ru,uz))}</span></button>`).join('')}</div>`)}
 function linkSheet(x){sheet(x?T('Ссылка','Havola'):T('Картинка или ссылка','Rasm yoki havola'),`<label class="fl">${esc(T('Адрес','Manzil'))}<input name="u" type="url" inputmode="url" placeholder="https://" value="${esc(x?x.u:'')}" required></label><label class="fl">${esc(T('Название (для закладки)','Nomi (xatcho‘p uchun)'))}<input name="t" maxlength="60" value="${esc(x?x.t||'':'')}"></label><p class="hint">${esc(T('Если это адрес картинки, она встанет как фото. Любая другая ссылка станет бумажной закладкой, её можно открыть из панели. В Pinterest: долгое нажатие на картинку → «Копировать адрес изображения».','Agar bu rasm manzili boʻlsa, u foto boʻlib qoʻyiladi. Boshqa havola qogʻoz xatcho‘p boʻladi, uni paneldan ochish mumkin. Pinterestda: rasmni uzoq bosing → «Rasm manzilini nusxalash».'))}</p>${x?'':`<div class="acts"><button type="button" class="btn ghost" data-act="bdGoalL">${ic('goal')}${esc(T('Прикрепить цель к карте','Maqsadni xaritaga biriktirish'))}</button></div>`}`,
   fd=>{const u=String(fd.get('u')||'').trim(),tt=String(fd.get('t')||'').trim();if(x){if(!/^https?:\/\//.test(u))return false;bc(()=>{const y=byId(x.id);if(y){y.u=u;y.t=tt}})}else addUrl(u,tt)},x?t('save'):T('Добавить','Qoʻshish'))}
 function capSheet(x){sheet(T('Подпись','Imzo'),`<label class="fl">${esc(T('Подпись','Imzo'))}<input name="c" maxlength="60" value="${esc(x.cap||'')}"></label><label class="fl">${esc(T('Связать с целью','Maqsad bilan bogʻlash'))}<select name="g"><option value="">—</option>${St().goals.map(g=>`<option value="${g.id}"${x.g===g.id?' selected':''}>${esc(g.title)}</option>`).join('')}</select></label>`,
   fd=>{bc(()=>{const y=byId(x.id);if(y){y.cap=String(fd.get('c')||'').trim();y.g=String(fd.get('g')||'')}})})}
-function frameSheet(x){sheet(T('Рамка','Ramka'),`<div class="bdo bdfr">${FR.map(([v,ru,uz])=>`<button type="button" class="${(x.f||'pol')===v?'on':''}" data-act="bdFr" data-f="${v}" aria-pressed="${(x.f||'pol')===v}"><span class="fr f-${v}">${v==='pol'?'<i class="tp"></i>':''}<span class="ph"></span>${v==='vin'?'<i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>':''}</span>${esc(T(ru,uz))}</button>`).join('')}</div><p class="hint">${esc(T('Фото не обрезается само: чтобы выбрать кадр и сдвинуть фото внутри рамки, нажми «Кадр» на панели.','Rasm oʻzi qirqilmaydi: kadrni tanlash va rasmni ramka ichida surish uchun paneldagi «Kadr»ni bos.'))}</p>`)}
+function frameSheet(x){sheet(T('Рамка','Ramka'),`<div class="bdo bdfr">${FR.map(([v,ru,uz])=>`<button type="button" class="${(x.f||'none')===v?'on':''}" data-act="bdFr" data-f="${v}" aria-pressed="${(x.f||'none')===v}"><span class="fr f-${v}">${v==='pol'?'<i class="tp"></i>':''}<span class="ph"></span>${v==='vin'?'<i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>':''}</span>${esc(T(ru,uz))}</button>`).join('')}</div><p class="hint">${esc(T('Фото не обрезается само: чтобы выбрать кадр и сдвинуть фото внутри рамки, нажми «Кадр» на панели.','Rasm oʻzi qirqilmaydi: kadrni tanlash va rasmni ramka ichida surish uchun paneldagi «Kadr»ni bos.'))}</p>`)}
 function opSheet(){const xs=selItems();if(!xs.length)return;const v=Math.round((xs[0].o!=null?xs[0].o:1)*100);
   sheet(T('Прозрачность','Shaffoflik'),`<label class="fl">${esc(T('Видимость','Koʻrinish'))}: <output id="bdOpV">${v}%</output><input type="range" name="o" min="10" max="100" step="5" value="${v}" data-bdop="1"></label>`,fd=>{const o=+fd.get('o')/100;bc(()=>selItems().forEach(x=>{if(o>=1)delete x.o;else x.o=o}))})}
-function layersSheet(){const its=items().slice().sort((a,b)=>(b.z||0)-(a.z||0));
-  const lab=x=>x.k==='img'?(x.cap||T('Фото','Rasm')):x.k==='txt'?x.t:x.k==='lnk'?(x.t||x.u):x.k==='dec'?T(DEC[x.d]?DEC[x.d][4]:'Декор',DEC[x.d]?DEC[x.d][5]:'Bezak'):T('Значок','Belgi');
-  const th=x=>x.k==='img'?`<img alt="" src="${esc(x.src||IMG.u[x.im]||'')}">`:x.k==='dec'?decSVG(x.d):x.k==='stk'?stkSVG(x.s||0):x.k==='txt'?'<b>Aa</b>':ic('link');
-  sheet(T('Слои','Qatlamlar'),its.length?`<p class="hint">${esc(T('Сверху то, что лежит выше всего.','Eng yuqorida turgani tepada.'))}</p><ul class="bdl">${its.map((x,i)=>`<li class="${B.sel.includes(x.id)?'on':''}"><button type="button" class="bdls" data-act="bdLSel" data-id="${x.id}"><span class="th">${th(x)}</span><span class="lt">${esc(String(lab(x)).slice(0,40))}</span>${x.lk?ic('lock'):''}${x.o!=null&&x.o<1?`<small>${Math.round(x.o*100)}%</small>`:''}</button>${tb('bdLz','up',T('Выше','Yuqoriroq'),` data-id="${x.id}" data-d="1"${i===0?' disabled':''}`)}${tb('bdLz','down',T('Ниже','Pastroq'),` data-id="${x.id}" data-d="-1"${i===its.length-1?' disabled':''}`)}</li>`).join('')}</ul>`:`<p class="empty">${esc(T('На планете пока пусто.','Sayyorada hozircha boʻsh.'))}</p>`)}
+function layersList(){const its=items().slice().sort((a,b)=>(b.z||0)-(a.z||0));
+  const lab=x=>x.k==='img'?(x.cap||T('Фото','Rasm')):x.k==='txt'?(x.st==='list'?listText(x.t):x.t):x.k==='lnk'?(x.t||x.u):x.k==='dec'?T(DEC[x.d]?DEC[x.d][4]:'Декор',DEC[x.d]?DEC[x.d][5]:'Bezak'):x.k==='art'?(ARTK[x.a]?T(ARTK[x.a][3],ARTK[x.a][4]):T('Наклейка','Stiker')):T('Значок','Belgi');
+  const th=x=>x.k==='img'?`<img alt="" src="${esc(x.src||IMG.u[x.im]||'')}">`:x.k==='dec'?decSVG(x.d):x.k==='art'?artImg(x.a,''):x.k==='stk'?stkSVG(x.s||0):x.k==='txt'?'<b>Aa</b>':ic('link');
+  if(!its.length)return `<p class="empty">${esc(T('На странице пока пусто.','Sahifada hozircha boʻsh.'))}</p>`;
+  return `<ul class="bdl">${its.map((x,i)=>`<li class="${B.sel.includes(x.id)?'on':''}${x.hi?' off':''}" draggable="true" data-lid="${x.id}"><button type="button" class="bdls" data-act="bdLSel" data-id="${x.id}"><span class="th">${th(x)}</span><span class="lt">${esc(String(lab(x)||'').slice(0,40))}</span>${x.lk?ic('lock'):''}${x.o!=null&&x.o<1?`<small>${Math.round(x.o*100)}%</small>`:''}</button>${tb('bdHide',x.hi?'eyeoff':'eye',x.hi?T('Показать','Koʻrsatish'):T('Спрятать','Yashirish'),` data-id="${x.id}" aria-pressed="${!x.hi}"`)}${tb('bdLz','up',T('Выше','Yuqoriroq'),` data-id="${x.id}" data-d="1"${i===0?' disabled':''}`)}${tb('bdLz','down',T('Ниже','Pastroq'),` data-id="${x.id}" data-d="-1"${i===its.length-1?' disabled':''}`)}</li>`).join('')}</ul>`}
+function layersSheet(){sheet(T('Слои','Qatlamlar'),`<p class="hint">${esc(T('Сверху то, что лежит выше всего. Глаз прячет слой, не удаляя его.','Eng yuqorida turgani tepada. Koʻz qatlamni oʻchirmasdan yashiradi.'))}</p><div id="bdls">${layersList()}</div>`)}
+function layersPanel(){return `<div class="bdph"><h2>${esc(T('Слои','Qatlamlar'))}</h2></div><div id="bdlp">${layersList()}</div><button type="button" class="btn bdlad" data-act="bdAdd">${ic('plus')}${esc(T('Добавить слой','Qatlam qoʻshish'))}</button>`}
+const paintLayers=()=>{['#bdlp','#bdls'].forEach(q=>{const e=$(q);if(e)e.innerHTML=layersList()})};
 function planetSheet(p){sheet(T('Планета','Sayyora'),`<label class="fl">${esc(T('Название','Nomi'))}<input name="n" maxlength="40" value="${esc(pName(p))}" required></label>
   <label class="fl">${esc(T('Описание','Tavsif'))}<textarea name="d" rows="2" maxlength="160">${esc(pDesc(p))}</textarea></label>
   <fieldset class="bdf"><legend>${esc(T('Цвет планеты','Sayyora rangi'))}</legend><div class="bdo">${PCOL.map(c=>opt('c',c,p.c,`<i class="sw" style="background:${c}"></i>`,` aria-label="${c}"`)).join('')}</div></fieldset>
@@ -364,14 +385,14 @@ const bgOf=el=>{const c=getComputedStyle(el).backgroundColor;return c&&c!=='rgba
 async function drawItem(ctx,el,x,S2){const w=el.offsetWidth,h=el.offsetHeight,r=(parseFloat(el.style.getPropertyValue('--r'))||0)*Math.PI/180;
   ctx.save();ctx.globalAlpha=x.o!=null?x.o:1;ctx.translate(el.offsetLeft+w/2,el.offsetTop+h/2);ctx.rotate(r);ctx.translate(-w/2,-h/2);
   const shadow=(b,y)=>{ctx.shadowColor='rgba(16,27,60,.32)';ctx.shadowBlur=b;ctx.shadowOffsetY=y},noSh=()=>{ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0};
-  if(x.k==='img'){const fr=el.querySelector('.fr'),f=x.f||'pol',ph=el.querySelector('.ph'),im=el.querySelector('.ph img'),pr=rel(ph,el),frr=rel(fr,el);
-    const bg=bgOf(fr);if(bg){shadow(26,12);ctx.fillStyle=bg;ctx.fillRect(frr.x,frr.y,frr.w,frr.h);noSh()}else{shadow(20,10);ctx.fillStyle='#ddd';ctx.fillRect(pr.x,pr.y,pr.w,pr.h);noSh()}
+  if(x.k==='img'){const fr=el.querySelector('.fr'),f=x.f||'none',ph=el.querySelector('.ph'),im=el.querySelector('.ph img'),pr=rel(ph,el),frr=rel(fr,el);
+    const bg=bgOf(fr);if(bg){shadow(26,12);ctx.fillStyle=bg;ctx.fillRect(frr.x,frr.y,frr.w,frr.h);noSh()}
     let src=im&&(im.currentSrc||im.src);let img=src?await loadImg(src):null;
     ctx.save();ctx.beginPath();ctx.rect(pr.x,pr.y,pr.w,pr.h);ctx.clip();
     if(img){const iw=img.naturalWidth,ih=img.naturalHeight,s0=Math.max(pr.w/iw,pr.h/ih),zm=x.zm||1,ox=(x.ox!=null?x.ox:50)/100,oy=(x.oy!=null?x.oy:50)/100;
       const bx=(pr.w-iw*s0)*ox,by=(pr.h-ih*s0)*oy,px=pr.w*ox,py=pr.h*oy;if(f==='vin'&&'filter' in ctx)ctx.filter='sepia(.35) saturate(.85) contrast(.95)';
       ctx.drawImage(img,pr.x+px+(bx-px)*zm,pr.y+py+(by-py)*zm,iw*s0*zm,ih*s0*zm);ctx.filter='none'}
-    else{ctx.fillStyle='#e8e2d6';ctx.fillRect(pr.x,pr.y,pr.w,pr.h)}ctx.restore();
+    else if(f!=='none'){ctx.fillStyle='#e8e2d6';ctx.fillRect(pr.x,pr.y,pr.w,pr.h)}ctx.restore();
     el.querySelectorAll('.cn').forEach(c=>{const q=rel(c,el),cl2=c.classList;ctx.fillStyle='#2b2530';ctx.beginPath();
       const a=cl2.contains('a'),b=cl2.contains('b'),d=cl2.contains('d');const X=q.x,Y=q.y,W=q.w,H=q.h;
       if(a){ctx.moveTo(X,Y);ctx.lineTo(X+W,Y);ctx.lineTo(X,Y+H)}else if(b){ctx.moveTo(X,Y);ctx.lineTo(X+W,Y);ctx.lineTo(X+W,Y+H)}else if(d){ctx.moveTo(X+W,Y);ctx.lineTo(X+W,Y+H);ctx.lineTo(X,Y+H)}else{ctx.moveTo(X,Y);ctx.lineTo(X+W,Y+H);ctx.lineTo(X,Y+H)}ctx.fill()});
@@ -392,6 +413,7 @@ async function drawItem(ctx,el,x,S2){const w=el.offsetWidth,h=el.offsetHeight,r=
   else if(x.k==='lnk'){const c=el.querySelector('.lkc'),q=rel(c,el);shadow(16,8);ctx.fillStyle=bgOf(c)||'#fff9ec';ctx.fillRect(q.x,q.y,q.w,q.h);noSh();
     const b=c.querySelector('b'),sm=c.querySelector('small'),bq=rel(b,el),sq=rel(sm,el);[[b,bq],[sm,sq]].forEach(([e,qq])=>{const cs=getComputedStyle(e);ctx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;ctx.fillStyle=cs.color;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(e.textContent,qq.x,qq.y+qq.h/2,qq.w)});
     const ii=c.querySelector('.lki svg');if(ii){const q2=rel(c.querySelector('.lki'),el);const im=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ii.outerHTML.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')));if(im)ctx.drawImage(im,q2.x,q2.y,q2.w,q2.h)}}
+  else if(x.k==='art'){const im=el.querySelector('img'),img=im?await loadImg(im.src):null;if(img)ctx.drawImage(img,0,0,w,h)}
   else{const sv=el.querySelector('svg');if(sv){const col=getComputedStyle(el).color,q={x:0,y:0,w,h};let s=sv.outerHTML.replace(/currentColor/g,col);if(!/xmlns=/.test(s))s=s.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');
     s=s.replace('<svg ',`<svg width="${Math.ceil(q.w*S2)}" height="${Math.ceil(q.h*S2)}" `);const im=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s));if(im){if(x.k==='stk'){ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=6;ctx.shadowOffsetY=3}ctx.drawImage(im,q.x,q.y,q.w,q.h)}}}
   ctx.restore()}
@@ -416,7 +438,7 @@ async function exportMap(sz,fm){const st=$('#bds');if(!st)return;toast(T('Гот
   if(p.pp==='night'){for(let i=0;i<W*H/9000;i++){ctx.fillStyle=`rgba(249,218,140,${(Math.random()*.6+.2).toFixed(2)})`;ctx.beginPath();ctx.arc(Math.random()*W,Math.random()*H,Math.random()*1.6*s+.5,0,7);ctx.fill()}}
   ctx.fillStyle=ctx.createPattern(noise(),'repeat');ctx.fillRect(0,0,W,H);
   ctx.setTransform(s,0,0,s,ox-x0*s,oy-y0*s);
-  const its=p.items;for(const el of els){const x=its.find(q=>q.id===el.dataset.bid);if(x)await drawItem(ctx,el,x,s)}
+  const its=p.items;for(const el of els){const x=its.find(q=>q.id===el.dataset.bid);if(x&&!x.hi)await drawItem(ctx,el,x,s)}
   ctx.setTransform(1,0,0,1,0,0);
   const name='moy2027-'+(p.id==='all'?'vse-zhelaniya':PREK[p.k]||p.k==='dream'?p.k:'planeta')+(sz==='fit'?'':'-'+sz);
   if(fm==='pdf'){const jb=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)),jpg=new Uint8Array(await jb.arrayBuffer());
@@ -433,6 +455,10 @@ function act(a,b){const p=cur(),xs=selItems(),one=xs.length===1?xs[0]:null;
      ()=>{const id=p.id;location.hash='#board';commit(['board'],()=>{St().board.ps=ps().filter(q=>q.id!==id)},null);toast(T('Планета удалена','Sayyora oʻchirildi'))},T('Удалить','Oʻchirish'));return;
    case 'bdText':textSheet();return;
    case 'bdLib':libSheet();return;
+   case 'bdLibP':B.lc=b.dataset.c;{const e=$('.bdleft');if(e)e.innerHTML=libPanel()}return;
+   case 'bdArt':closeSheet();{const a=b.dataset.a;if(ARTK[a])add([place({k:'art',a,w:ARTK[a][2],r:0},artAR(a))])}return;
+   case 'bdAdd':addSheet();return;
+   case 'bdHide':{const id=b.dataset.id;bc(()=>{const y=byId(id);if(y){if(y.hi)delete y.hi;else{y.hi=1;B.sel=B.sel.filter(q=>q!==id)}}})}return;
    case 'bdLibC':libSheet(b.dataset.c);return;
    case 'bdDec':closeSheet();{const d=b.dataset.d,w=DEC[d][3];add([place({k:'dec',d,w,r:0},decAR(d))])}return;
    case 'bdStk':closeSheet();add([place({k:'stk',s:+b.dataset.i,w:.14},1)]);return;
@@ -441,9 +467,9 @@ function act(a,b){const p=cur(),xs=selItems(),one=xs.length===1?xs[0]:null;
    case 'bdUndo':undo();return;case 'bdRedo':redo();return;
    case 'bdMulti':B.multi=!B.multi;paintSel();toast(B.multi?T('Нажимай на элементы, чтобы выбрать несколько','Bir nechtasini tanlash uchun elementlarni bos'):T('Выбор по одному','Bittadan tanlash'),false);return;
    case 'bdLayers':layersSheet();return;
-   case 'bdLSel':select([b.dataset.id]);layersSheet();return;
+   case 'bdLSel':select([b.dataset.id]);return;
    case 'bdLz':{const id=b.dataset.id,d=+b.dataset.d,its=items().slice().sort((q,w)=>(q.z||0)-(w.z||0)),i=its.findIndex(x=>x.id===id),j=i+d;if(j<0||j>=its.length)return;
-     bc(()=>{[its[i],its[j]]=[its[j],its[i]];its.forEach((x,k)=>x.z=k+1)});layersSheet();return}
+     bc(()=>{[its[i],its[j]]=[its[j],its[i]];its.forEach((x,k)=>x.z=k+1)});paintLayers();return}
    case 'bdExp':expSheet();return;
    case 'bdTip':localStorage.removeItem('moy2027.bdtip');render();return;
    case 'bdTipX':localStorage.setItem('moy2027.bdtip','1');{const tp=$('.bdtip');if(tp)tp.remove()}return;
@@ -452,7 +478,7 @@ function act(a,b){const p=cur(),xs=selItems(),one=xs.length===1?xs[0]:null;
    case 'bdFit':fit();return;
    case 'bdGoalL':goalLinkSheet();return;
    case 'bdGoalPin':closeSheet();{const g=St().goals.find(q=>q.id===b.dataset.id);if(!g)return;const it={k:'txt',t:'◎ '+g.title,st:'sticky',c:'#f9da8c',fz:40,g:g.id};
-     if(g.im){add([place({k:'img',im:g.im,ar:1,w:.34,f:'pol',cap:g.title,g:g.id},1.3)]);return}add([place(it,.2)])}return;
+     if(g.im){add([place({k:'img',im:g.im,ar:1,w:.34,f:'none',cap:g.title,g:g.id},1.15)]);return}add([place(it,.2)])}return;
   }
   if(!xs.length)return;
   switch(a){
@@ -542,9 +568,14 @@ document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.bdop
 document.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.bdf;if(!f)return;const fs=[...e.target.files];e.target.value='';if(f==='own')closeSheet();addFiles(fs,f==='own')});
 document.addEventListener('paste',e=>{if(!onPl()||isAll()||!$('#sheet').hidden||e.target.closest('input,textarea'))return;const fs=[...(e.clipboardData&&e.clipboardData.items||[])].filter(i=>i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean);
   if(fs.length){e.preventDefault();addFiles(fs)}else{const tx=e.clipboardData&&e.clipboardData.getData('text');if(tx&&/^https?:\/\//.test(tx.trim())){e.preventDefault();addUrl(tx)}}});
-document.addEventListener('dragover',e=>{if(onPl()&&!isAll()){e.preventDefault();$('#bdv').classList.add('over')}});
+document.addEventListener('dragstart',e=>{const li=e.target.closest&&e.target.closest('.bdl li[data-lid]');if(!li)return;B.drag=li.dataset.lid;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/x-bdl',B.drag)}catch(_){}});
+document.addEventListener('dragover',e=>{if(B.drag){if(e.target.closest&&e.target.closest('.bdl')){e.preventDefault();document.querySelectorAll('.bdl li.dz').forEach(q=>q.classList.remove('dz'));const li=e.target.closest('li[data-lid]');if(li)li.classList.add('dz')}return}if(onPl()&&!isAll()){e.preventDefault();$('#bdv').classList.add('over')}});
 document.addEventListener('dragleave',()=>{const v=$('#bdv');v&&v.classList.remove('over')});
-document.addEventListener('drop',e=>{if(!onPl()||isAll())return;e.preventDefault();$('#bdv').classList.remove('over');const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(fs.length)addFiles(fs);else{const u=e.dataTransfer&&(e.dataTransfer.getData('text/uri-list')||e.dataTransfer.getData('text'));if(u)addUrl(u.split('\n')[0])}});
+document.addEventListener('dragend',()=>{B.drag='';document.querySelectorAll('.bdl li.dz').forEach(q=>q.classList.remove('dz'))});
+document.addEventListener('drop',e=>{if(B.drag){e.preventDefault();const li=e.target.closest&&e.target.closest('.bdl li[data-lid]'),from=B.drag;B.drag='';if(!li||li.dataset.lid===from)return paintLayers();
+  const its=items().slice().sort((a,b)=>(b.z||0)-(a.z||0)),fi=its.findIndex(x=>x.id===from),ti=its.findIndex(x=>x.id===li.dataset.lid);if(fi<0||ti<0)return;
+  bc(()=>{const [m]=its.splice(fi,1);its.splice(ti,0,m);its.forEach((x,k)=>x.z=its.length-k)});return}
+  if(!onPl()||isAll())return;e.preventDefault();$('#bdv').classList.remove('over');const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(fs.length)addFiles(fs);else{const u=e.dataTransfer&&(e.dataTransfer.getData('text/uri-list')||e.dataTransfer.getData('text'));if(u)addUrl(u.split('\n')[0])}});
 
 /* ---------- стили ---------- */
 const css=`
@@ -591,7 +622,7 @@ const css=`
 .f-pol{background:#fffdf8;padding:5% 5% 19%;box-shadow:0 18px 30px -16px #101b3c99,0 1px 2px #0002}
 .f-ins{background:linear-gradient(180deg,#fbfaf7,#f1eee6);padding:7% 7% 25%;border-radius:2.5cqw;box-shadow:0 16px 28px -16px #101b3c99,0 1px 2px #0002}.f-ins .ph{border-radius:1cqw}
 .f-vin{background:#efe2c4;padding:7%;box-shadow:0 14px 24px -14px #5a3a1a99;outline:1px solid #c9b48a;outline-offset:-3.5%}.f-vin .ph img{filter:sepia(.35) saturate(.85) contrast(.95)}
-.f-none .ph{box-shadow:0 14px 26px -14px #101b3c88;border-radius:1cqw}
+.f-none .ph{box-shadow:none;border-radius:0}
 .f-none .ph{background:transparent}
 .tp{position:absolute;left:30%;top:-4%;width:40%;height:9%;background:#f9da8cb8;transform:rotate(-4deg);z-index:1}
 .cn{position:absolute;width:12%;aspect-ratio:1;background:#2b2530;z-index:1}.cn.a{left:3%;top:3%;clip-path:polygon(0 0,100% 0,0 100%)}.cn.b{right:3%;top:3%;clip-path:polygon(0 0,100% 0,100% 100%)}.cn.c{left:3%;bottom:3%;clip-path:polygon(0 0,100% 100%,0 100%)}.cn.d{right:3%;bottom:3%;clip-path:polygon(100% 0,100% 100%,0 100%)}
@@ -631,11 +662,40 @@ const css=`
 .bdlu{grid-column:span 2;display:flex;gap:8px;font:600 14px var(--fb);background:color-mix(in srgb,var(--main) 18%,transparent)}.bdlu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 .bdl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}.bdl li{display:flex;align-items:center;gap:2px;border-radius:12px}.bdl li.on{background:color-mix(in srgb,var(--main) 16%,transparent)}
 .bdls{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:2px 6px;border-radius:12px}.bdls .lt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bdls svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
-.bdl .th{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,#182957 6%,#fff9ec);overflow:hidden}.bdl .th img{width:100%;height:100%;object-fit:cover}.bdl .th svg{width:30px;height:30px}.bdl .th b{font-family:var(--fh)}
+.bdl .th{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,#182957 6%,#fff9ec);overflow:hidden}.bdl .th img{width:100%;height:100%;object-fit:cover}.bdl .th svg{width:30px;height:30px}.bdl .th b{font-family:var(--fh)}.bdl .th img[src*=scrap]{object-fit:contain;padding:3px}
 .bdl .bdi svg,.bdsel .bdi svg,.bdz .bdi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bdgw{display:flex;justify-content:center;margin-bottom:6px}.bdgw img{max-height:140px;max-width:70%;border:6px solid #fffdf8;border-bottom-width:20px;box-shadow:0 10px 20px -12px #0009;transform:rotate(-2deg)}
 .btn.bad,#shB .acts .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn.bad{color:var(--bad)}#shB .acts .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}.btn.bad svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
 @media(prefers-reduced-motion:reduce){.pl svg,.vi.new,.bdsel{animation:none}}
+.vi-art .ag{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px #101b3c22)}
+.vi.hi{visibility:hidden}
+.t-list{font-family:var(--fn);text-align:left;line-height:1.5;padding:.5em .9em .6em;background:#f6ecd6;color:var(--tc,#2b2b45);box-shadow:0 10px 18px -12px #0008;clip-path:polygon(0 2%,8% 0,22% 1.5%,40% 0,58% 1.2%,76% 0,92% 1.6%,100% 0,99% 50%,100% 100%,84% 98.5%,64% 100%,44% 98.4%,24% 100%,6% 98.6%,0 100%,1% 50%)}
+.bdts .t-list{padding:2px 8px;clip-path:none}
+.bdsv{display:inline-flex;align-items:center;gap:4px;padding:0 10px 0 6px;font:600 12px/1 var(--fb);opacity:.72;white-space:nowrap}.bdsv svg{width:15px;height:15px;fill:none;stroke:#9fd49a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bdsv.on{opacity:1;animation:bdsv .9s ease-out}@keyframes bdsv{0%{transform:scale(.9);opacity:.4}40%{transform:scale(1.06);opacity:1}100%{transform:none}}
+.bdl .bdi[data-act=bdHide]{background:transparent;color:inherit}.bdl li.off .th,.bdl li.off .lt{opacity:.4}.bdl li.dz{box-shadow:inset 0 3px 0 var(--acc)}.bdl li[draggable]{cursor:grab}
+.bdadd{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bdadd>*{min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;background:color-mix(in srgb,#182957 6%,#fff9ec);color:inherit;font:600 14px var(--fb);cursor:pointer;text-align:center;padding:8px}.bdadd svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bdside{display:none}
+@media(min-width:1100px){
+ .bdwrap{max-width:1600px}
+ .bdgrid{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;gap:16px;align-items:start;margin-top:10px}.bdgrid .bdv{margin-top:0}
+ .bdside{display:flex;flex-direction:column;gap:10px;position:sticky;top:12px;max-height:clamp(380px,calc(100dvh - 210px),1100px);overflow:auto;scrollbar-width:thin;padding:14px 12px;border-radius:var(--r);color:var(--ib);background:color-mix(in srgb,var(--ib) 6%,transparent);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);backdrop-filter:blur(6px)}
+ .bdph h2{margin:0 4px;font:var(--dw) 22px/1.1 var(--fh);color:var(--ib)}
+ .bdcat{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--ib) 14%,transparent)}
+ .bdcat button{min-height:34px;padding:0 11px;border:1px solid color-mix(in srgb,var(--ib) 14%,transparent);border-radius:999px;background:transparent;color:inherit;font:500 13px var(--fb);cursor:pointer}
+ .bdcat button:hover{background:color-mix(in srgb,var(--ib) 8%,transparent)}.bdcat button.on{background:var(--main);color:var(--onm);font-weight:600}
+ .bdside .bdlib{grid-template-columns:1fr 1fr;margin-top:0;min-height:0}
+ .bdside .bdlib>button,.bdside .bdlu{height:96px;background:color-mix(in srgb,var(--ib) 9%,transparent);color:var(--ib);border:1px solid color-mix(in srgb,var(--ib) 10%,transparent);transition:transform .15s}
+ .bdside .bdlib>button:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+ .bdside .bdlib img,.bdside .bdlib svg{max-height:72px}.bdside .hint{color:var(--mb)}
+ .bdright .bdl li{border:1px solid color-mix(in srgb,var(--ib) 12%,transparent);padding:2px}.bdright .bdl li.on{border-color:var(--acc)}
+ .bdright .bdls{color:var(--ib)}.bdright .bdl .bdi{min-width:34px;height:40px;background:transparent}
+ .bdright .bdl .bdi[data-act=bdLz]{display:none}.bdright .bdl li:hover .bdi[data-act=bdLz],.bdright .bdl li.on .bdi[data-act=bdLz]{display:inline-grid}
+ .bdright .empty{color:var(--mb)}
+ .bdlad{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;width:100%;margin:4px 0 0;border:0;cursor:pointer;font:600 15px var(--fb)}.bdlad svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+}
+@media(max-width:519px){.bdsv{padding:0 8px}.bdsv>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.bdsv.on{animation:none}}
 `;
 const s=document.createElement('style');s.id='bdcss';s.textContent=css;document.head.appendChild(s);
 window.BOARD={view:vBoardM,act};
