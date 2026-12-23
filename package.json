@@ -1,0 +1,6 @@
+{
+  "name": "moy2027",
+  "private": true,
+  "description": "Зависимости только для functions/ (Cloudflare Pages Functions). Сам сайт работает без сборки.",
+  "dependencies": { "@anthropic-ai/sdk": "^1.25.0" }
+}

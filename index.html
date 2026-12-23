@@ -1446,7 +1446,7 @@ function arcFull(a){const M=D(),X=arcX(),A=M.arc[a.n-1];
   <p class="ayn">${esc(u.note)} ${esc(t('r2_how'))}</p></div>`}
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('ayd')){(V.arcOpen||(V.arcOpen={}))[d.dataset.k]=d.open}},true);
 /* матрица судьбы: m/matrix.js, грузится при первом открытии «Года», считается из даты рождения */
-function mtxCard(b){if(self.MTX)return MTX.card({birth:b,lang:LANG,arc:D().arc,esc,year:YEAR,goals:S.goals.filter(g=>!goalDone(g))});
+function mtxCard(b){if(self.MTX)return MTX.card({birth:b,lang:LANG,arc:D().arc,esc,year:YEAR,goals:S.goals.filter(g=>!goalDone(g))})+(a=>a?a.html():'')(need('ask',()=>{},()=>{}));
   if(!mtxCard.l){mtxCard.l=1;const sc=document.createElement('script');sc.src='m/matrix.js';sc.onload=()=>{if(view()==='year')render()};sc.onerror=()=>{mtxCard.l=0;sc.remove()};document.head.appendChild(sc)}
   return ''}
 function arcAddHab(i){const y=S.year||{},a=arcana(y.birth),X=arcX();if(!a||!X)return;const[c,ti]=X.a[a.n-1].h[i]||[];if(!ti||hasTitle(S.habits,ti))return;
@@ -2163,7 +2163,7 @@ addEventListener('hashchange',()=>{const hh=location.hash.slice(1);if(sbOn()&&/(
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* мост для модулей m/*.js (ядро живёт в блоке, наружу только это) */
-self.M27={moodH,get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,wheelSVG,heatHTML,SB,SBH,cloud,dirty,flush,setSync,SECTIONS,OBJS,LISTS,defPrefs,fixGame,fresh,acBtn,Local,applyPrefs,persist,exportText,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
+self.M27={moodH,get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,arcana,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,wheelSVG,heatHTML,SB,SBH,cloud,dirty,flush,setSync,SECTIONS,OBJS,LISTS,defPrefs,fixGame,fresh,acBtn,Local,applyPrefs,persist,exportText,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
 applyPrefs();
 render();
 if(S.habits.some(h=>h.rm))need('goals');
