@@ -194,12 +194,12 @@ i18n:{ru:{l_t:'Цели {y}',l_sub:'Год → месяц → день. Отме
   ms_m:'Oy qadamlari',ms_m_e:'Bu oyga qadam yoʻq.',ms_m_ph:'Shu oy uchun qadam',ms_d:'Kunlik ishlar',ms_d_e:'Hozircha kunlik ish yoʻq.',ms_d_ph:'Kun uchun ish',
   fc_q:'Yil oxirigacha prognozni koʻrsataymi?',fc_qp:'Shu sur’atda yoki bu maqsadni har kuni belgilasang, nima chiqishini hisoblayman.',fc_yes:'Ha, koʻrsat',fc_no:'Bu maqsad uchun emas',
   fc_t:'Prognoz: {g}',fc_now:'Hozir belgilar: {n}',fc_pace:'Sening sur’atingda (haftasiga {w}) 31-dekabrgacha: ≈{n}',fc_daily:'Har kuni belgilasang: {n}',fc_tip:'Prognoz har yangi belgidan keyin qayta hisoblanadi.',fc_tip0:'Hozircha belgi yoʻq: maqsad boʻyicha birinchi ishni belgila, sur’at chizigʻi jonlanadi.'}},
-css:`.ltool{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}.ltool .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.ltool svg{width:18px;height:18px}
+css:`.ltool{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}.ltool .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.ltool .btn.ghost{background:var(--card)}.ltool svg{width:18px;height:18px}
 .lgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-items:start}
 .lgrid .lb-table{grid-column:1/-1}
 .lbh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.lbh h2{margin:0}.lbh .hint{margin-top:4px}.lbc{display:flex;flex:none;margin:-8px -8px 0 0}.lbc .icon{color:var(--mute)}.lbc svg{width:18px;height:18px}
 .ltw{margin:0 -6px;padding:0 6px}.lt{border-collapse:separate;border-spacing:3px;width:100%;min-width:720px;font-size:13px}
-.lt th{font-weight:600;color:var(--mute);text-align:center;padding:2px}.lt th.cur{color:var(--fill)}.lt .lgh{text-align:left}
+.lt th{font-weight:600;color:var(--mute);text-align:center;padding:2px}.lt th.cur{color:var(--ink);font-weight:700}.lt .lgh{text-align:left}
 .lt tbody th{text-align:left;max-width:220px}.lg{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;text-align:left;color:var(--ink);font-weight:600;font-size:14px;line-height:1.25;width:100%}.lg .dot{width:9px;height:9px;border-radius:50%;flex:none}
 .lc{width:100%;min-width:40px;min-height:44px;border-radius:10px;display:grid;place-items:center;font-variant-numeric:tabular-nums;color:var(--ink)}.lc b{font-weight:600;font-size:12px}.lc i{font-style:normal;color:var(--mute);opacity:.6}
 .lc-e,.lleg .lc-e{background:color-mix(in srgb,var(--line) 45%,transparent)}.lc-p{background:color-mix(in srgb,var(--line) 70%,transparent)}.lc-h,.lleg .lc-h{background:color-mix(in srgb,var(--gold,var(--fill)) 40%,var(--card))}.lc-f,.lleg .lc-f{background:var(--fill);color:var(--onf)}.lc-m,.lleg .lc-m{background:color-mix(in srgb,var(--acc) 35%,var(--card));box-shadow:inset 0 0 0 1.5px var(--acc)}

@@ -422,7 +422,7 @@ ul.list{list-style:none;margin:0;padding:0}
 /* ---- quote, garden widget, day card, tip, road, garden page ---- */
 :root{--fn:var(--fh);--fns:1;--ib:var(--ink);--mb:var(--mute);--inbg:var(--bg);--shbg:var(--bg);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .18 .5 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 body{color:var(--ib)}
-.card,.goal,.qt,.bed,.tree,.sp,.mo,.rcard,.wb,.sheet form,.pm,.pin,.sugg button,.ideas button,input,select,textarea,.datef{color:var(--ink)}
+.card,.goal,.qt,.bed,.tree,.mo,.rcard,.wb,.sheet form,.pm,.pin,.sugg button,.ideas button,input,select,textarea,.datef{color:var(--ink)}
 input,select,textarea,.datef{background-color:var(--inbg)}.sheet form{background:var(--shbg)}
 .sec>h2{color:var(--ib)}.sec>p,.ylegend,.sms small,.sec>.empty{color:var(--mb)}.rit{color:var(--ib)}.rbody>p,.rbody .fl,.rtop .mini{color:var(--ib)}.rdots i{background:color-mix(in srgb,var(--ib) 20%,transparent)}.rdots i.on{background:var(--ib)}
 .qt{position:relative;margin:16px 0 0;background:var(--card);border-radius:var(--r);padding:30px 56px 16px 18px}
@@ -569,6 +569,10 @@ img.ui{display:block;flex:none;pointer-events:none}
 @media(min-width:700px){.tday{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1100px){.tday{grid-template-columns:minmax(0,1.2fr) minmax(0,.95fr) minmax(0,1fr) minmax(0,1fr)}}
 .tday+.tgrid{margin-top:16px}
+.mine{display:grid;gap:16px;margin:16px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}.mine>.card{margin:0}
+.mgl{list-style:none;margin:0;padding:0;display:grid;gap:12px}.mgl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;color:inherit;text-decoration:none;min-height:44px}.mgl small{grid-column:1/-1;color:var(--mute);font-size:14px;line-height:1.4}.mgl i{grid-column:1/-1;height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}.mgl u{display:block;height:100%;background:var(--fill)}
+.mwp{display:block;color:inherit;text-decoration:none;min-height:44px}.mwp+.mwp{margin-top:14px}.mwp>b{display:block;margin-bottom:8px;font-size:15px}
+.wns{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}.wn{padding:7px 12px;border-radius:4px;color:#2a2438;font-size:14px;line-height:1.3;box-shadow:0 3px 8px -5px #0008}
 /* полароид */
 #app .pol{position:relative;margin:0;padding:12px 12px 0;background:#fbf6ea!important;background-image:none!important;color:#4a3a30;border:0!important;border-radius:4px!important;transform:rotate(1.4deg);box-shadow:0 14px 30px -16px #000b,0 0 0 1px #0000000d}
 .pol .clip{position:absolute;top:-12px;left:26px;width:13px;height:40px;border:2.5px solid #a7a299;border-radius:8px;transform:rotate(10deg);z-index:2;box-shadow:inset 0 0 0 1px #fff6}
@@ -1653,7 +1657,7 @@ function vToday(){
     <div class="days scroll" id="days">${days.join('')}</div>
   </div></section>
   <div class="wrap">${S.year.done?'':S.meta.sample?`<div class="note nt2"><p>${esc(t('open_banner'))}<small>${esc(t('sample'))}</small></p><div class="nb"><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button><button class="mini" type="button" data-act="clearSample">${esc(t('clear'))}</button></div></div>`:`<div class="note"><p>${esc(t('open_banner'))}</p><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button></div>`}${S.year.done?sampleNote():''}
-  ${isT?quoteH()+statsH():''}
+  ${isT?mineH()+quoteH()+statsH():''}
   ${isT?`<div class="tday">${focusH(V.sel)}${polaroidH()}<div class="tcol">${questCard()}${tipCard()}</div><div class="tcol">${gardenCard()}${moodH(tk)}</div></div>`:''}
   <div class="grid tgrid">
     ${isT?'':focusH(V.sel)}
@@ -1842,8 +1846,17 @@ function loadBoardImgs(){document.querySelectorAll('img[data-im]').forEach(async
 /* сам редактор (вселенная планет, холст, декор, экспорт) лежит в b/board.js и грузится только здесь */
 function vBoard(){self.BX=self.BX||{get S(){return S},get LANG(){return LANG},TB,esc,t,uid,view,IMG,FS,catName,gProg,$,shrink};if(window.BOARD)return BOARD.view();if(!vBoard.l){vBoard.l=1;const sc=document.createElement('script');sc.src='b/board.js';sc.onload=()=>{if(view()==='board')render()};sc.onerror=()=>{vBoard.l=0;if(view()==='board')render()};document.head.appendChild(sc)}
   return `<section class="hero"><div class="wrap"><p class="sub" style="margin:0"><a class="bk" href="#year">← ${esc(t('nav_year'))}</a></p><h1>${esc(TB('Карта желаний','Orzular xaritasi'))}</h1><p class="sub">${esc(vBoard.l?TB('Открываю вселенную…','Koinot ochilmoqda…'):TB('Не получилось загрузить карту. Проверь интернет и обнови страницу.','Xaritani yuklab boʻlmadi. Internetni tekshirib, sahifani yangilang.'))}</p></div></section>`}
-function boardCard(){const it=bAll(),ph=it.filter(x=>x.k==='img').slice(-4);
-  return `<section class="card vcard"><h2>${esc(TB('Карта желаний','Orzular xaritasi'))}</h2><a class="vprev" href="#board" aria-label="${esc(TB('Открыть карту желаний','Orzular xaritasini ochish'))}">${ph.length?ph.map((x,i)=>`<img alt="" ${x.src?`src="${esc(x.src)}" referrerpolicy="no-referrer"`:`data-im="${x.im}"`} style="--i:${i}">`).join(''):`<span class="empty">${esc(TB('Собери вселенную желаний: у каждой сферы жизни своя планета.','Orzular koinotini yigʻ: hayotning har bir sohasi oʻz sayyorasiga ega.'))}</span>`}</a><div class="acts"><a class="btn" href="#board">${esc(it.length?TB('Открыть вселенную','Koinotni ochish'):TB('Собрать карту','Xarita yigʻish'))}</a></div></section>`}
+/* желания словами: стикеры и надписи с планет, без заголовков */
+const wishTx=p=>p.items.filter(x=>x.k==='txt'&&x.st!=='h'&&(x.t||'').trim());
+const wishNm=p=>{const h=p.items.find(x=>x.k==='txt'&&x.st==='h');return (p.n||(h&&h.t)||'').trim()};
+const wishCut=s=>{s=s.trim().split('\n')[0];const a=[...s];return a.length>46?a.slice(0,45).join('')+'…':s};
+const wishTag=x=>`<span class="wn" style="background:${/^#[0-9a-f]{3,8}$/i.test(x.c||'')&&x.st==='sticky'?x.c:'#f9da8c'}">${esc(wishCut(x.t))}</span>`;
+/* «Главная»: цели и желания видно сразу, без захода в разделы */
+function mineH(){const ps=(S.board.ps||[]).filter(p=>wishTx(p).length),gs=S.goals.filter(g=>!goalDone(g)&&g.st!=='dream').sort((a,b)=>(b.prio||0)-(a.prio||0)).slice(0,5);
+  if(!ps.length&&!gs.length)return '';
+  return `<div class="mine">${gs.length?`<section class="card"><h2>${esc(TB('Мои цели','Maqsadlarim'))}<span>${S.goals.filter(g=>!goalDone(g)&&g.st!=='dream').length}</span></h2><ul class="mgl">${gs.map(g=>{const p=Math.round(gProg(g)*100);return `<li><a href="#goals"><b>${esc(g.title)}</b><span>${p}%</span>${g.desc?`<small>${esc(g.desc)}</small>`:''}<i><u style="width:${p}%"></u></i></a></li>`}).join('')}</ul></section>`:''}${ps.length?`<section class="card"><h2>${esc(TB('Мои желания','Orzularim'))}<span>${ps.reduce((a,p)=>a+wishTx(p).length,0)}</span></h2>${ps.map(p=>`<a class="mwp" href="#board/${esc(p.id)}">${wishNm(p)?`<b>${esc(wishCut(wishNm(p)))}</b>`:''}<span class="wns">${wishTx(p).slice(0,8).map(wishTag).join('')}</span></a>`).join('')}</section>`:''}</div>`}
+function boardCard(){const it=bAll(),ph=it.filter(x=>x.k==='img').slice(-4),tx=(S.board.ps||[]).flatMap(wishTx).slice(0,14);
+  return `<section class="card vcard"><h2>${esc(TB('Карта желаний','Orzular xaritasi'))}</h2><a class="vprev" href="#board" aria-label="${esc(TB('Открыть карту желаний','Orzular xaritasini ochish'))}">${ph.length?ph.map((x,i)=>`<img alt="" ${x.src?`src="${esc(x.src)}" referrerpolicy="no-referrer"`:`data-im="${x.im}"`} style="--i:${i}">`).join(''):tx.length?`<span class="wns">${tx.map(wishTag).join('')}</span>`:`<span class="empty">${esc(TB('Собери вселенную желаний: у каждой сферы жизни своя планета.','Orzular koinotini yigʻ: hayotning har bir sohasi oʻz sayyorasiga ega.'))}</span>`}</a><div class="acts"><a class="btn" href="#board">${esc(it.length?TB('Открыть вселенную','Koinotni ochish'):TB('Собрать карту','Xarita yigʻish'))}</a></div></section>`}
 const dView=n=>{const m=need('diary');return m?m.views[n]():`<section class="hero"><div class="wrap"><h1>${esc(t('nav_'+n))}</h1></div></section>${loadH()}`};
 const VIEWS={mem:()=>dView('mem'),capsule:()=>dView('capsule'),letters:()=>dView('letters'),today:vToday,year:vYear2,goals:()=>{if(V.lv!=='list'){const l=need('ladder');return l?l.view():`<section class="hero"><div class="wrap"><h1>${esc(t('nav_goals'))}</h1></div></section>${loadH()}`}const m=need('goals');const h=m?m.goals():vGoals();return V.lv==='list'?h.replace('</h1>','</h1><p class="sub"><button type="button" class="bk" data-act="lLadder">← '+esc(t('nav_goals'))+'</button></p>'):h},habits:()=>{const m=need('goals');return m?m.habits():vHabits()},stats:()=>{const m=need('stats');return m?m.view():vStats()},wins:vWins,board:vBoard};
 let vinT=0;
