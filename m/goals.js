@@ -238,9 +238,9 @@ css:`.gtt{margin:0;font:inherit}.gtog{display:block;width:100%;text-align:left;b
 .gx{position:relative}.gx .gph{margin:-4px -4px 12px;border-radius:12px;overflow:hidden;background:var(--line);aspect-ratio:16/9}
 .gx .gph img{width:100%;height:100%;object-fit:cover;display:block}
 .gmeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 2px}
-.sp{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--fill) 18%,transparent);color:var(--ink)}
-.st-dream .sp{background:color-mix(in srgb,#8a73c9 25%,transparent)}.st-done .sp{background:color-mix(in srgb,#6f9b54 30%,transparent)}
-.st-pause .sp,.st-later .sp{background:var(--line)}.st-pause,.st-later{opacity:.85}
+.gmeta .sp{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--fill) 18%,transparent);color:var(--ink)}
+.st-dream .gmeta .sp{background:color-mix(in srgb,#8a73c9 25%,transparent)}.st-done .gmeta .sp{background:color-mix(in srgb,#6f9b54 30%,transparent)}
+.st-pause .gmeta .sp,.st-later .gmeta .sp{background:var(--line)}.st-pause,.st-later{opacity:.85}
 .tag.late{color:var(--acc)}.tag.pr2{color:var(--acc)}
 .gd{margin:8px 0 0;color:var(--mute);font-size:15px;white-space:pre-line}
 .gres{margin:8px 0 0;font-family:var(--fn);font-size:calc(17px*var(--fns))}.gres span{display:block;font:600 12px var(--fb);color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
