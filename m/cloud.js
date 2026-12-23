@@ -271,7 +271,7 @@ function paint(){const el=document.getElementById('acct');if(!el)return;const f=
   if(f==='clMail'||f==='clPass'){const i=document.getElementById(f);if(i)i.focus()}else if(onSy){const i=el.querySelector('[data-act="clSync"]');if(i)i.focus()}}
 function openAcct(){setTimeout(()=>{const b=document.getElementById('acB');if(b)b.click()},300)}
 
-A.reg('cloud',{
+A.reg('cloud',{token,
   acct,hash:fromHash,
   act(a,b){
     if(a==='clGo'){byPass(val('clMail'),val('clPass'));return true}

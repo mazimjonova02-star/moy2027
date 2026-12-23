@@ -7,11 +7,13 @@ function calc(b){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(b||'');if(!m||!+m[2]||
     tl=r(A+B),tr=r(B+C),br=r(C+Dn),bl=r(Dn+A),
     c2=r(C+E),d2=r(Dn+E),mid=r(c2+d2),
     sky=r(B+Dn),earth=r(A+C),self=r(sky+earth),ml=r(tl+br),fm=r(tr+bl),soc=r(ml+fm),spirit=r(self+soc),planet=r(soc+spirit);
+  /* чакры сверху вниз: [физика, энергия, эмоции] */
+  const ph=[A,r(A+r(A+E)),r(A+E),r(r(A+E)+E),E,c2,C],en=[B,r(B+r(B+E)),r(B+E),r(r(B+E)+E),E,d2,Dn],ch=ph.map((p,i)=>[p,en[i],r(p+en[i])]);
   /* круг возрастов: 8 вершин по 10 лет */
   const V=[A,tl,B,tr,C,br,Dn,bl];
   const age=n=>{n=((n%80)+80)%80;const i=Math.floor(n/10),p=V[i],q=V[(i+1)%8],h=r(p+q),b2=r(p+h),e2=r(h+q);
     return [p,r(p+b2),b2,r(b2+h),r(b2+h),h,r(h+e2),e2,r(e2+q),r(e2+q)][n%10]};
-  return{A,B,C,D:Dn,E,tl,tr,br,bl,money:r(mid+c2),love:r(mid+d2),mid,sky,earth,self,ml,fm,soc,spirit,planet,age,by:+m[1],bm:B,bd:+m[3]}}
+  return{A,B,C,D:Dn,E,tl,tr,br,bl,money:r(mid+c2),love:r(mid+d2),mid,sky,earth,self,ml,fm,soc,spirit,planet,ch,age,by:+m[1],bm:B,bd:+m[3]}}
 const T={
 ru:[
 ['Умение начинать и зажигать других идеей','Деньги приходят через инициативу: своё предложение, презентация, первый шаг без разрешения.','Говори прямо, чего хочешь. Не жди, что угадают.'],
