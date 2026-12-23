@@ -816,7 +816,7 @@ ru:{
  y_word:'Слово года',y_map:'Карта года',y_map_p:'Каждый день — клетка. Закрываешь привычки и дела, и она загорается.',y_lit:'светится {a} из {b}',y_warm:'разминка',y_l0:'пусто',y_l1:'начало',y_l2:'почти',y_l3:'всё',y_arc:'Аркан года',y_wheel:'Колесо баланса',y_wheel_b:'Обновить колесо',y_dreams:'Три мечты',y_none:'Пройди ритуал, и здесь появятся аркан, колесо баланса и мечты.',y_redo:'Пройти ритуал заново',y_noarc:'Добавь дату рождения в ритуале, чтобы узнать аркан года.',year_aria:'Карта года: отмечено {a} из {b} дней',y_flip:'Перевернуть карту',
  folder_t:'Папка на компьютере',folder_h:'Chrome или Edge на компьютере будут сами сохранять данные файлом в выбранную папку, плюс копию за каждый день.',folder_pick:'Выбрать папку',folder_on:'Сохраняю в папку «{n}»',folder_re:'Разрешить доступ к папке снова',t_folder_lost:'В папку больше не сохраняется. Открой настройки и разреши доступ снова, в браузере всё на месте.',folder_off:'Отключить',folder_na:'В этом окне сохранение в папку недоступно. Открой сайт по своей ссылке в Chrome на компьютере.',t_folder:'Папка подключена',
  nav_wins:'Сад',
- q_t:'Твоя цитата на сегодня',q_more:'Другая цитата',
+ fx_t:'Факт дня из истории',fx_more:'Ещё факт',q_t:'Твоя цитата на сегодня',q_more:'Другая цитата',
  g_t:'Твой росток',g_water:'Полить',g_secret:'что вырастет — секрет',g_need:'Капель нет. Закрой задачу или отметь привычку — и капля придёт.',g_bloomed:'Расцвёл цветок «{f}». Он уже в твоём саду',
  g_how:'Капли дают дела: задача — 1, привычка — 1, веха — 3, карта дня — ещё 3. Восемь капель, и росток зацветает.',
  p_drop:['капля','капли','капель'],p_fl:['цветок','цветка','цветов'],p_tree:['дерево','дерева','деревьев'],
@@ -891,7 +891,7 @@ uz:{
  y_word:'Yil soʻzi',y_map:'Yil xaritasi',y_map_p:'Har bir kun — bitta katak. Odat va vazifalarni bajarsangiz, u yonadi.',y_lit:'{b} tadan {a} tasi yonadi',y_warm:'tayyorgarlik',y_l0:'boʻsh',y_l1:'boshlanish',y_l2:'deyarli',y_l3:'hammasi',y_arc:'Yil arkani',y_wheel:'Muvozanat gʻildiragi',y_wheel_b:'Gʻildirakni yangilash',y_dreams:'Uchta orzu',y_none:'Marosimdan oʻting, bu yerda arkan, muvozanat gʻildiragi va orzular paydo boʻladi.',y_redo:'Marosimdan qayta oʻtish',y_noarc:'Yil arkanini bilish uchun marosimda tugʻilgan sanani kiriting.',year_aria:'Yil xaritasi: {b} kundan {a} kunda belgi bor',y_flip:'Kartani aylantirish',
  folder_t:'Kompyuterdagi papka',folder_h:'Kompyuterdagi Chrome yoki Edge maʼlumotlarni tanlangan papkaga oʻzi saqlaydi, har kun uchun nusxa ham.',folder_pick:'Papkani tanlash',folder_on:'«{n}» papkasiga saqlanmoqda',folder_re:'Papkaga yana ruxsat berish',t_folder_lost:'Papkaga endi saqlanmayapti. Sozlamalarni ochib, ruxsatni qayta bering, brauzerda hammasi joyida.',folder_off:'Oʻchirish',folder_na:'Bu oynada papkaga saqlab boʻlmaydi. Saytni oʻz havolangiz orqali kompyuterdagi Chromeʼda oching.',t_folder:'Papka ulandi',
  nav_wins:'Bogʻ',
- q_t:'Bugungi iqtibosingiz',q_more:'Boshqa iqtibos',
+ fx_t:'Tarixdan kun fakti',fx_more:'Yana bir fakt',q_t:'Bugungi iqtibosingiz',q_more:'Boshqa iqtibos',
  g_t:'Niholingiz',g_water:'Sugʻorish',g_secret:'nima oʻsishi — sir',g_need:'Tomchi yoʻq. Vazifani bajaring yoki odatni belgilang — tomchi keladi.',g_bloomed:'«{f}» gulladi. U endi bogʻingizda',
  g_how:'Tomchilar ishlardan keladi: vazifa — 1, odat — 1, bosqich — 3, kun kartasi — yana 3. Sakkiz tomchi va nihol gullaydi.',
  p_drop:'tomchi',p_fl:'gul',p_tree:'daraxt',
@@ -1104,6 +1104,11 @@ function quoteSheet(){const ru=LANG==='ru',fav=S.lib.qfav.map(k=>{if(k[0]==='b'&
   const li=([k,tx,a,mine])=>`<li class="it"><div class="t"><q>${esc(tx)}</q><small>${esc(a)}</small></div><button type="button" class="mini${S.lib.qfav.includes(k)?' on':''}" data-act="qFav" data-k="${esc(k)}" aria-label="${esc(S.lib.qfav.includes(k)?t('q_unfav'):t('q_fav'))}">${STAR}</button>${mine?`<button type="button" class="mini" data-act="qDel" data-k="${esc(k)}" aria-label="${esc(t('del'))}">✕</button>`:''}</li>`;
   sheet(t('q_lib'),`<div class="add" style="flex-direction:column"><textarea name="qt" id="qTx" rows="3" placeholder="${esc(t('q_text'))}" aria-label="${esc(t('q_text'))}"></textarea><div class="add" style="margin:0"><input name="qa" id="qAu" placeholder="${esc(t('q_auth'))}" aria-label="${esc(t('q_auth'))}" autocomplete="off"><button class="btn" type="button" data-act="qAdd">${esc(t('q_add'))}</button></div></div>
    ${fav.length||own.length?`${fav.length?`<p class="fk" style="margin-top:8px">${esc(t('q_favs'))}</p><ul class="list ql">${fav.map(li).join('')}</ul>`:''}${own.length?`<p class="fk" style="margin-top:14px">${esc(t('q_own'))}</p><ul class="list ql">${own.map(li).join('')}</ul>`:''}`:`<p class="hint">${esc(t('q_none'))}</p>`}`)}
+/* факт дня: m/facts.js, один факт на день, кнопка листает дальше только до перезагрузки */
+function factH(){const F=self.FACTS;
+  if(!F){if(!factH.l){factH.l=1;const sc=document.createElement('script');sc.src='m/facts.js';sc.onload=()=>{if(view()==='today')render()};sc.onerror=()=>{factH.l=0;sc.remove()};document.head.appendChild(sc)}return ''}
+  const d=new Date(),n=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)+(V.fx||0);
+  return `<figure class="qt fct" id="fct"><blockquote aria-live="polite">${esc(F[n*37%F.length][LANG==='ru'?0:1])}</blockquote><button type="button" class="mini qr" data-act="fact" aria-label="${esc(t('fx_more'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button><span class="qk">${esc(t('fx_t'))}</span></figure>`}
 function quoteH(){const qi=pickQuote(),Q=quoteAt(qi),ru=LANG==='ru',qk=quoteKey(qi),fav=S.lib.qfav.includes(qk);
   return `<figure class="qt"><blockquote>${esc(ru?Q[0]:Q[1])}</blockquote><figcaption>${esc(ru?Q[2]:Q[3])}</figcaption><button type="button" class="mini qr" data-act="quote" aria-label="${esc(t('q_more'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button><span class="qa"><button type="button" class="mini${fav?' on':''}" data-act="qFav" data-k="${esc(qk)}" aria-pressed="${fav}" aria-label="${esc(fav?t('q_unfav'):t('q_fav'))}">${STAR}</button><button type="button" class="mini" data-act="qLib" aria-label="${esc(t('q_lib'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button></span><span class="qk">${esc(t('q_t'))}</span></figure>`}
 function gardenCard(){const M=D(),g=S.game,pl=g.plant,st=stageOf(pl.w),dr=drops().avail,known=st>=3;
@@ -1668,7 +1673,7 @@ function vToday(){
     <div class="days scroll" id="days">${days.join('')}</div>
   </div></section>
   <div class="wrap">${S.year.done?'':S.meta.sample?`<div class="note nt2"><p>${esc(t('open_banner'))}<small>${esc(t('sample'))}</small></p><div class="nb"><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button><button class="mini" type="button" data-act="clearSample">${esc(t('clear'))}</button></div></div>`:`<div class="note"><p>${esc(t('open_banner'))}</p><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button></div>`}${S.year.done?sampleNote():''}
-  ${isT?`<div id="synw">${syncNote()}</div>`+mineH()+quoteH()+statsH():''}
+  ${isT?`<div id="synw">${syncNote()}</div>`+factH()+mineH()+quoteH()+statsH():''}
   ${isT?`<div class="tday">${focusH(V.sel)}${polaroidH()}<div class="tcol">${questCard()}${tipCard()}</div><div class="tcol">${gardenCard()}${moodH(tk)}</div></div>`:''}
   <div class="grid tgrid">
     ${isT?'':focusH(V.sel)}
@@ -2032,6 +2037,7 @@ document.addEventListener('click',e=>{
     case 'water':water();break;
     case 'mood':{const k=b.dataset.k,n=+id;commit(['days'],()=>{const d=S.days[k]||(S.days[k]={});if(d.mood===n)delete d.mood;else d.mood=n});break}
     case 'quote':pickQuote(true);render();break;
+    case 'fact':V.fx=(V.fx||0)+1;render();break;
     case 'dcOpen':try{localStorage.setItem('moy2027.dc',todayK())}catch(err){}render();{const x=$('.dci h3');if(x){x.tabIndex=-1;x.focus()}}break;
     case 'delMs':commit(['goals'],()=>{const g=find(S.goals,b.dataset.g);g.ms=g.ms.filter(m=>m.id!==id)},'t_ms_del');break;
     case 'gm':V.gm=+b.dataset.m;render();break;
