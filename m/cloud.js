@@ -169,7 +169,7 @@ A.reg('cloud',{
     if(a==='clOut'){signOut();return true}
   },
   submit(f,e){if(document.activeElement&&document.activeElement.id==='clMail'){e.preventDefault();sendLink(document.activeElement.value);return true}},
-  css:`.clerr{color:#c0392b;font-weight:600;margin:8px 0 0}.clok{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft,#0000000d);line-height:1.4}`,
+  css:`.clerr{color:#c0392b;font-weight:600;margin:8px 0 0}.clok{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft,#0000000d);color:var(--softink,var(--ink));line-height:1.4}`,
   i18n:{
     ru:{cl_t:'Аккаунт',cl_h:'Войди по почте, и цели, привычки, дни и фото станут одинаковыми на телефоне и на компьютере. Без входа всё хранится только в этом браузере.',
       cl_mail:'Почта',cl_link:'Прислать ссылку для входа',cl_again:'Прислать ещё раз',cl_sending:'Отправляю…',
