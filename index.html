@@ -764,7 +764,7 @@ ru:{
  wdl:['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'],
  p_day:['день','дня','дней'],p_goal:['цель','цели','целей'],p_ms:['веха','вехи','вех'],
  brand:'Мой 2027',nav_today:'Сегодня',nav_goals:'Цели',nav_habits:'Привычки',nav_stats:'Аналитика',
- s_local:'В браузере',s_saving:'Сохраняю…',s_ok:'Синхронизировано',s_err:'Нет синхронизации',s_nosave:'Не сохраняется',
+ s_local:'В браузере',s_saving:'Сохраняю…',s_ok:'Синхронизировано',s_err:'Нет синхронизации',sy_out:'Записи хранятся только в этом браузере. Войди по почте, и они сохранятся в аккаунте.',sy_in:'Войти',sy_err:'Последние изменения пока не попали в аккаунт. В этом браузере они сохранены.',sy_see:'Проверить',s_nosave:'Не сохраняется',
  settings:'Настройки',close:'Закрыть',save:'Сохранить',cancel:'Отмена',undo:'Отменить',del:'Удалить',edit:'Изменить',add:'Добавить',
  hello:'Привет, {n}',today:'Сегодня',
  y_before:'До 2027 осталось {n} {d}. Самое время разложить год по полочкам.',y_after:'2027 позади. Загляни в «Успехи».',y_in:'День {n} из 365 · прошло {p}% года',
@@ -839,7 +839,7 @@ uz:{
  wdl:['yakshanba','dushanba','seshanba','chorshanba','payshanba','juma','shanba'],
  p_day:'kun',p_goal:'maqsad',p_ms:'bosqich',
  brand:'Mening 2027',nav_today:'Bugun',nav_goals:'Maqsadlar',nav_habits:'Odatlar',nav_stats:'Tahlil',
- s_local:'Brauzerda',s_saving:'Saqlanmoqda…',s_ok:'Sinxronlandi',s_err:'Sinxronlash yoʻq',s_nosave:'Saqlanmayapti',
+ s_local:'Brauzerda',s_saving:'Saqlanmoqda…',s_ok:'Sinxronlandi',s_err:'Sinxronlash yoʻq',sy_out:'Yozuvlar faqat shu brauzerda saqlanadi. Pochta orqali kiring, shunda ular akkauntda saqlanadi.',sy_in:'Kirish',sy_err:'Soʻnggi oʻzgarishlar hali akkauntga yetib bormadi. Ular shu brauzerda saqlangan.',sy_see:'Tekshirish',s_nosave:'Saqlanmayapti',
  settings:'Sozlamalar',close:'Yopish',save:'Saqlash',cancel:'Bekor qilish',undo:'Qaytarish',del:'Oʻchirish',edit:'Tahrirlash',add:'Qoʻshish',
  hello:'Salom, {n}',today:'Bugun',
  y_before:'2027-yilgacha {n} {d} qoldi. Yilni rejalashtirish uchun eng zoʻr payt.',y_after:'2027-yil ortda qoldi. «Yutuqlar»ga qarang.',y_in:'365 kundan {n}-kun · yilning {p}% oʻtdi',
@@ -1248,7 +1248,12 @@ LANG=S.prefs.lang;
 const dirty=new Set();
 const cloud={db:null,base:null,ready:false,busy:false,t:0};
 let syncState=['','s_local'];
-function setSync(st,k){syncState=[st,k];const el=$('#sync');el.className='sync '+st;el.textContent=el.title=t(k)}
+function setSync(st,k){syncState=[st,k];const el=$('#sync');el.className='sync '+st;el.textContent=el.title=t(k);const n=$('#synw');if(n&&k!=='s_saving')n.innerHTML=syncNote()}
+/* «Главная»: видно сразу, если записи не уходят в аккаунт (точка статуса в шапке на телефоне и компьютере скрыта) */
+function syncNote(){
+  if(!sbOn()||S.meta.sample)return '';
+  const inn=!!localStorage.getItem('moy2027.sb'),bad=syncState[0]==='err';if(inn&&!bad)return '';
+  return `<div class="note" role="status"><p>${esc(t(inn?'sy_err':'sy_out'))}</p><button type="button" class="btn" data-act="settings">${esc(t(inn?'sy_see':'sy_in'))}</button></div>`}
 function persist(){
   const ok=Local.save(S);FS.schedule();
   if(cloud.ready){setSync('','s_saving');clearTimeout(cloud.t);cloud.t=setTimeout(flush,700)}
@@ -1657,7 +1662,7 @@ function vToday(){
     <div class="days scroll" id="days">${days.join('')}</div>
   </div></section>
   <div class="wrap">${S.year.done?'':S.meta.sample?`<div class="note nt2"><p>${esc(t('open_banner'))}<small>${esc(t('sample'))}</small></p><div class="nb"><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button><button class="mini" type="button" data-act="clearSample">${esc(t('clear'))}</button></div></div>`:`<div class="note"><p>${esc(t('open_banner'))}</p><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button></div>`}${S.year.done?sampleNote():''}
-  ${isT?mineH()+quoteH()+statsH():''}
+  ${isT?`<div id="synw">${syncNote()}</div>`+mineH()+quoteH()+statsH():''}
   ${isT?`<div class="tday">${focusH(V.sel)}${polaroidH()}<div class="tcol">${questCard()}${tipCard()}</div><div class="tcol">${gardenCard()}${moodH(tk)}</div></div>`:''}
   <div class="grid tgrid">
     ${isT?'':focusH(V.sel)}
