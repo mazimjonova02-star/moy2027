@@ -629,6 +629,7 @@ img.ui{display:block;flex:none;pointer-events:none}
 .side nav a[aria-current=page]{background:var(--fill);color:var(--onf)}.side nav a[aria-current=page] svg{color:currentColor}
 .side nav a[hidden]{display:none}
 .sdl{margin:14px 12px 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:8px}.sdl::after{content:"";flex:1;height:1px;background:var(--line)}
+.acb{margin-top:auto;width:100%;min-height:44px;padding:8px 12px;border-radius:12px;background:var(--fill);color:var(--onf);font-weight:600;font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}.acb.in{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap}.acb:not([hidden])+.sdf{margin-top:12px}
 .sdf{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
 .side .lang{background:color-mix(in srgb,var(--gold) 14%,transparent)}.side .lang button{color:var(--ink)}.side .lang button.on{background:var(--fill);color:var(--onf)}
 .side .icon{color:var(--ink)}
@@ -726,6 +727,7 @@ body[data-v=goals] #sky use[href="#vs-sun"]{filter:saturate(calc(.35 + var(--gp,
 <aside id="side" class="side" aria-label="Menu">
   <div class="sdh"><span class="sbrand" aria-hidden="true">Мой 2027</span><button type="button" class="icon sdx" data-act="side" id="sdx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <nav id="nav" aria-label="Menu"><a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg><span></span></a><a href="#goals" data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span></span></a><a href="#habits" data-v="habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 15l2.5 2.5 4.5-5"/></svg><span></span></a><a href="#stats" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span></span></a><p class="sdl" id="sdl">Ещё</p><a href="#year" data-v="year"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="20" cy="7.5" r="1" fill="currentColor"/></svg><span></span></a><a href="#wins" data-v="wins" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="2.2"/><path d="M12 5.8C11 3 13 2 12 2M9.8 8C7 7 6 9 6.6 10.4 7.4 12 9.6 10.6 10.4 9.8M14.2 8C17 7 18 9 17.4 10.4 16.6 12 14.4 10.6 13.6 9.8M12 10.2V21M12 17c-2.6-2.6-5-2.4-6-2 .6 2.6 3 3.6 6 2M12 15c2-2.4 4.4-2.6 5.6-2.2-.4 2.4-2.8 3.4-5.6 2.2"/></svg><span></span></a><a href="#board" data-v="board" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg><span></span></a><a href="#mem" data-v="mem" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2"/></svg><span></span></a><a href="#capsule" data-v="capsule" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M7 12h10"/></svg><span></span></a><a href="#letters" data-v="letters" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span></span></a></nav>
+  <button type="button" id="acB" class="acb" data-act="acct" hidden></button>
   <div class="sdf"><div class="lang" role="group" aria-label="Til / Язык"><button type="button" data-act="lang" data-l="uz">UZ</button><button type="button" data-act="lang" data-l="ru">RU</button></div><button id="gear" class="icon" type="button" data-act="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <svg class="sdart" viewBox="0 0 220 150" aria-hidden="true"><use href="#vs-sun" x="118" y="6" width="96" height="96"/><use href="#vs-bfly" x="16" y="62" width="58" height="48" transform="rotate(-14 45 86)"/><use href="#vs-book" x="78" y="96" width="62" height="50"/><use href="#vs-flw" x="150" y="92" width="52" height="52"/></svg>
 </aside>
@@ -748,7 +750,7 @@ body[data-v=goals] #sky use[href="#vs-sun"]{filter:saturate(calc(.35 + var(--gp,
 /* ================= аккаунт (Supabase) =================
    SB — адрес проекта и публичный ключ клиента (секретов тут нет, доступ режут правила RLS в supabase/setup.sql).
    Пока SB.url пустой, входа нет и всё живёт локально. Вся логика входа и синка — в m/cloud.js, грузится лениво. */
-const SB={url:'https://heundhirdehnwebzeogd.supabase.co',key:'sb_publishable_k5XpqZf395cuEjAtSh5z3g_Mg1gB-C0'};
+const SB={url:'https://heundhirdehnwebzeogd.supabase.co',key:'sb_publishable_k5XpqZf395cuEjAtSh5z3g_Mg1gB-C0',google:''}/* google: Client ID из Google Cloud (публичный); пусто — кнопки Google нет */;
 const SBH=/(^|&)(access_token|error_description)=/.test(location.hash.slice(1))?location.hash.slice(1):'';
 if(SBH)try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){location.hash='today'}
 const sbOn=()=>!!SB.url&&!window.claude;
@@ -764,7 +766,7 @@ ru:{
  wdl:['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'],
  p_day:['день','дня','дней'],p_goal:['цель','цели','целей'],p_ms:['веха','вехи','вех'],
  brand:'Мой 2027',nav_today:'Сегодня',nav_goals:'Цели',nav_habits:'Привычки',nav_stats:'Аналитика',
- s_local:'В браузере',s_saving:'Сохраняю…',s_ok:'Синхронизировано',s_err:'Нет синхронизации',sy_out:'Записи хранятся только в этом браузере. Войди по почте, и они сохранятся в аккаунте.',sy_in:'Войти',sy_err:'Последние изменения пока не попали в аккаунт. В этом браузере они сохранены.',sy_see:'Проверить',s_nosave:'Не сохраняется',
+ s_local:'В браузере',s_saving:'Сохраняю…',s_ok:'Синхронизировано',s_err:'Нет синхронизации',sy_out:'Записи хранятся только в этом браузере. Войди, и они сохранятся в твоём аккаунте.',sy_new:'Заведи аккаунт, и твои записи будут на телефоне и на компьютере.',cl_enter:'Войти или создать аккаунт',cl_acc:'Аккаунт',sy_err:'Последние изменения пока не попали в аккаунт. В этом браузере они сохранены.',sy_see:'Проверить',s_nosave:'Не сохраняется',
  settings:'Настройки',close:'Закрыть',save:'Сохранить',cancel:'Отмена',undo:'Отменить',del:'Удалить',edit:'Изменить',add:'Добавить',
  hello:'Привет, {n}',today:'Сегодня',
  y_before:'До 2027 осталось {n} {d}. Самое время разложить год по полочкам.',y_after:'2027 позади. Загляни в «Успехи».',y_in:'День {n} из 365 · прошло {p}% года',
@@ -839,7 +841,7 @@ uz:{
  wdl:['yakshanba','dushanba','seshanba','chorshanba','payshanba','juma','shanba'],
  p_day:'kun',p_goal:'maqsad',p_ms:'bosqich',
  brand:'Mening 2027',nav_today:'Bugun',nav_goals:'Maqsadlar',nav_habits:'Odatlar',nav_stats:'Tahlil',
- s_local:'Brauzerda',s_saving:'Saqlanmoqda…',s_ok:'Sinxronlandi',s_err:'Sinxronlash yoʻq',sy_out:'Yozuvlar faqat shu brauzerda saqlanadi. Pochta orqali kiring, shunda ular akkauntda saqlanadi.',sy_in:'Kirish',sy_err:'Soʻnggi oʻzgarishlar hali akkauntga yetib bormadi. Ular shu brauzerda saqlangan.',sy_see:'Tekshirish',s_nosave:'Saqlanmayapti',
+ s_local:'Brauzerda',s_saving:'Saqlanmoqda…',s_ok:'Sinxronlandi',s_err:'Sinxronlash yoʻq',sy_out:'Yozuvlar faqat shu brauzerda saqlanadi. Kiring, shunda ular akkauntingizda saqlanadi.',sy_new:'Akkaunt oching, yozuvlaringiz telefonda ham, kompyuterda ham boʻladi.',cl_enter:'Kirish yoki akkaunt ochish',cl_acc:'Akkaunt',sy_err:'Soʻnggi oʻzgarishlar hali akkauntga yetib bormadi. Ular shu brauzerda saqlangan.',sy_see:'Tekshirish',s_nosave:'Saqlanmayapti',
  settings:'Sozlamalar',close:'Yopish',save:'Saqlash',cancel:'Bekor qilish',undo:'Qaytarish',del:'Oʻchirish',edit:'Tahrirlash',add:'Qoʻshish',
  hello:'Salom, {n}',today:'Bugun',
  y_before:'2027-yilgacha {n} {d} qoldi. Yilni rejalashtirish uchun eng zoʻr payt.',y_after:'2027-yil ortda qoldi. «Yutuqlar»ga qarang.',y_in:'365 kundan {n}-kun · yilning {p}% oʻtdi',
@@ -1248,12 +1250,15 @@ LANG=S.prefs.lang;
 const dirty=new Set();
 const cloud={db:null,base:null,ready:false,busy:false,t:0};
 let syncState=['','s_local'];
-function setSync(st,k){syncState=[st,k];const el=$('#sync');el.className='sync '+st;el.textContent=el.title=t(k);const n=$('#synw');if(n&&k!=='s_saving')n.innerHTML=syncNote()}
+function setSync(st,k){syncState=[st,k];const el=$('#sync');el.className='sync '+st;el.textContent=el.title=t(k);const n=$('#synw');if(n&&k!=='s_saving')n.innerHTML=syncNote();acBtn()}
+const signed=()=>{try{return JSON.parse(localStorage.getItem('moy2027.sb'))}catch(e){return null}};
+function acBtn(){const b=$('#acB');if(!b)return;b.hidden=!sbOn();const x=signed();b.textContent=x?x.email||t('cl_acc'):t('cl_enter');b.classList.toggle('in',!!x)}
+function acctSheet(){sheet(t('cl_acc'),`<div id="acct">${acctH()}</div>`)}
 /* «Главная»: видно сразу, если записи не уходят в аккаунт (точка статуса в шапке на телефоне и компьютере скрыта) */
 function syncNote(){
-  if(!sbOn()||S.meta.sample)return '';
-  const inn=!!localStorage.getItem('moy2027.sb'),bad=syncState[0]==='err';if(inn&&!bad)return '';
-  return `<div class="note" role="status"><p>${esc(t(inn?'sy_err':'sy_out'))}</p><button type="button" class="btn" data-act="settings">${esc(t(inn?'sy_see':'sy_in'))}</button></div>`}
+  if(!sbOn())return '';
+  const inn=!!signed(),bad=syncState[0]==='err';if(inn&&!bad)return '';
+  return `<div class="note" role="status"><p>${esc(t(inn?'sy_err':S.meta.sample?'sy_new':'sy_out'))}</p><button type="button" class="btn" data-act="acct">${esc(t(inn?'sy_see':'cl_enter'))}</button></div>`}
 function persist(){
   const ok=Local.save(S);FS.schedule();
   if(cloud.ready){setSync('','s_saving');clearTimeout(cloud.t);cloud.t=setTimeout(flush,700)}
@@ -1521,6 +1526,7 @@ function ritFinish(){
 }
 
 function applyPrefs(){
+  acBtn();
   WS=S.prefs.ws?1:0;
   applyWorld();
   $('#skip').textContent=t('skip');
@@ -1983,7 +1989,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e}
 function settingsSheet(){
   const p=S.prefs,M=D();
   sheet(t('settings'),
-    `${sbOn()?`<div class="sh" id="acct">${acctH()}</div>`:''}<div class="sh"><h3>${esc(t('st_lang'))}</h3><div class="seg">${[['uz','Oʻzbekcha'],['ru','Русский']].map(([l,n])=>`<button type="button" class="${LANG===l?'on':''}" data-act="lang" data-l="${l}" aria-pressed="${LANG===l}">${n}</button>`).join('')}</div></div>
+    `${sbOn()?`<div class="sh"><h3>${esc(t('cl_acc'))}</h3><div id="acct">${acctH()}</div></div>`:''}<div class="sh"><h3>${esc(t('st_lang'))}</h3><div class="seg">${[['uz','Oʻzbekcha'],['ru','Русский']].map(([l,n])=>`<button type="button" class="${LANG===l?'on':''}" data-act="lang" data-l="${l}" aria-pressed="${LANG===l}">${n}</button>`).join('')}</div></div>
     <div class="sh"><h3>${esc(t('st_pal'))}</h3><div class="pals">${PALS.map(k=>`<button type="button" class="pal${pal()===k?' on':''}" data-act="pal" data-p="${k}" aria-pressed="${pal()===k}"><i class="pv pv-${k}" aria-hidden="true"></i>${esc(t('pal_'+k))}</button>`).join('')}</div>
       ${field(t('st_name'),`<input id="pName" data-ch="pName" value="${esc(p.name)}" placeholder="${esc(t('name_ph'))}" autocomplete="given-name">`)}
       <div class="acts"><button type="button" class="btn ghost" data-act="ritual">${esc(t('ritual_btn'))}</button></div>
@@ -2042,6 +2048,7 @@ document.addEventListener('click',e=>{
     case 'delHab':closeSheet();commit(['habits'],()=>{S.habits=S.habits.filter(h=>h.id!==id)},'t_hab_del');break;
     case 'delWin':commit(['wins'],()=>{S.wins=S.wins.filter(w=>w.id!==id)},'t_win_del');break;
     case 'settings':settingsSheet();break;
+    case 'acct':sideOpen(false);acctSheet();break;
     case 'worlds':closeSheet();openCat();break;
     case 'close':closeSheet();break;
     case 'undo':undo();break;
@@ -2145,7 +2152,7 @@ addEventListener('hashchange',()=>{const hh=location.hash.slice(1);if(sbOn()&&/(
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* мост для модулей m/*.js (ядро живёт в блоке, наружу только это) */
-self.M27={moodH,get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,wheelSVG,heatHTML,SB,SBH,cloud,dirty,flush,setSync,SECTIONS,OBJS,LISTS,defPrefs,fixGame,Local,applyPrefs,persist,exportText,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
+self.M27={moodH,get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,wheelSVG,heatHTML,SB,SBH,cloud,dirty,flush,setSync,SECTIONS,OBJS,LISTS,defPrefs,fixGame,fresh,acBtn,Local,applyPrefs,persist,exportText,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
 applyPrefs();
 render();
 if(S.habits.some(h=>h.rm))need('goals');

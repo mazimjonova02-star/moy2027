@@ -1,4 +1,4 @@
-/* Мой 2027 · модуль «Аккаунт»: вход по ссылке на почту и синхронизация через Supabase.
+/* Мой 2027 · модуль «Аккаунт»: вход (Google, почта с паролем, запасная ссылка на почту) и синхронизация через Supabase.
    Без SDK: только fetch к трём адресам проекта (auth, rest, storage). Таблица и правила доступа — supabase/setup.sql.
    Local-first: данные всегда живут в браузере, облако догоняет. Конфликты — last-write-wins по ts раздела,
    кроме первого входа на устройстве: там списки и словари объединяются, чтобы ничего не пропало.
@@ -45,6 +45,63 @@ async function sendLink(email){
   }catch(e){err='cl_off'}
   busy=false;paint();
 }
+/* что включено в Supabase: регистрация без письма (mailer_autoconfirm) и Google */
+let cfg=null,cfgP=null,mode='in',see=false,setPw=false;
+function loadCfg(){
+  if(cfg||cfgP)return;
+  cfgP=fetch(B()+'/auth/v1/settings',{headers:{apikey:A.SB.key},cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){cfg={up:!!j.mailer_autoconfirm&&!j.disable_signup,g:!!(j.external&&j.external.google)&&!!A.SB.google};paint()}}).catch(()=>{}).finally(()=>{cfgP=null});
+}
+/* ответ с токенами → сессия и первая синхронизация */
+async function enter(j){
+  ses={at:j.access_token,rt:j.refresh_token,exp:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),id:j.user&&j.user.id||jwt(j.access_token).sub||'',email:j.user&&j.user.email||jwt(j.access_token).email||'',last:0};
+  if(!ses.id){ses=null;err='cl_fail';return}
+  saveSes();A.acBtn();sent=null;err='';try{localStorage.removeItem(PKEY)}catch(e){}
+  A.toast(t('cl_in'),false);await sync();
+}
+const post=(path,body)=>fetch(B()+'/auth/v1/'+path,{method:'POST',headers:{apikey:A.SB.key,'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});
+const why=async r=>{let j={};try{j=await r.json()}catch(e){}const c=j.error_code||j.code||j.msg||'';
+  return r.status===429?'cl_busy':/user_already_exists|email_exists/.test(c)?'cl_have':/weak_password/.test(c)?'cl_weak':/invalid_credentials|invalid_grant/.test(c)?'cl_wrong':/email_address_invalid|validation_failed/.test(c)?'cl_bad':/email_not_confirmed/.test(c)?'cl_unconf':'cl_fail'};
+async function byPass(email,pw){
+  email=(email||'').trim();pw=pw||'';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err='cl_bad';paint();return}
+  if(pw.length<(isUp()?8:1)){err=pw?'cl_weak':'cl_nopw';paint();return}
+  if(!navigator.onLine){err='cl_off';paint();return}
+  if(busy)return;busy=true;err='';paint();
+  try{
+    const r=isUp()?await post('signup',{email,password:pw}):await post('token?grant_type=password',{email,password:pw});
+    if(r.ok){const j=await r.json();if(j.access_token){busy=false;await enter(j)}else err='cl_unconf'}
+    else{err=await why(r);if(err==='cl_have')mode='in'}
+  }catch(e){err='cl_off'}
+  busy=false;paint();
+}
+const isUp=()=>mode==='up'&&!!(cfg&&cfg.up);
+async function savePass(pw){
+  if((pw||'').length<8){err='cl_weak';paint();return}
+  busy=true;err='';paint();
+  try{const r=await api('/auth/v1/user',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+    if(r.ok){setPw=false;A.toast(t('cl_pwok'),false)}else{const e=await why(r);err=e==='cl_fail'?'cl_pwfail':e}}
+  catch(e){err='cl_off'}
+  busy=false;paint();
+}
+/* Google Identity Services: Google отдаёт id_token прямо сайту, секретный ключ не нужен */
+let gP=null,gInit=false,gRaw='';
+const gsi=()=>gP||(gP=new Promise((res,rej)=>{const x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=res;x.onerror=()=>{gP=null;x.remove();rej()};document.head.appendChild(x)}));
+async function gBtn(){
+  const el=document.getElementById('clG');if(!el||el.childElementCount)return;
+  try{await gsi();
+    if(!gInit){gInit=true;gRaw=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
+      const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(gRaw)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+      google.accounts.id.initialize({client_id:A.SB.google,nonce:h,callback:byGoogle})}
+    const e2=document.getElementById('clG');if(e2&&!e2.childElementCount)google.accounts.id.renderButton(e2,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'pill',locale:A.LANG,width:Math.min(380,Math.max(220,e2.clientWidth))});
+  }catch(e){const x=document.getElementById('clG');if(x)x.textContent=t('cl_goff')}
+}
+async function byGoogle(c){
+  busy=true;err='';paint();
+  try{const r=await post('token?grant_type=id_token',{provider:'google',id_token:c.credential,nonce:gRaw});
+    if(r.ok){busy=false;await enter(await r.json())}else err='cl_fail'}
+  catch(e){err='cl_off'}
+  busy=false;paint();
+}
 async function fromHash(h){
   const q=new URLSearchParams(h);
   if(q.get('error')||q.get('error_description')){err=q.get('error_code')==='otp_expired'?'cl_stale':'cl_fail';openAcct();return}
@@ -58,10 +115,11 @@ async function fromHash(h){
   await sync(true);
 }
 function jwt(at){try{return JSON.parse(decodeURIComponent(escape(atob(at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return{}}}
-function signOut(){
+async function signOut(){
+  if(A.cloud.ready&&A.dirty.size&&navigator.onLine)try{await A.flush()}catch(e){}
   const rt=ses&&ses.rt,at=ses&&ses.at;
   if(at)fetch(B()+'/auth/v1/logout',{method:'POST',headers:{apikey:A.SB.key,Authorization:'Bearer '+at}}).catch(()=>{});
-  ses=null;saveSes();const c=A.cloud;c.ready=false;c.db=null;A.setSync('','s_local');A.toast(t('cl_out'),false);paint();void rt;
+  ses=null;saveSes();setPw=false;mode='in';const c=A.cloud;c.ready=false;c.db=null;A.setSync('','s_local');A.toast(t('cl_out'),false);paint();void rt;
 }
 
 /* ---------- разделы ---------- */
@@ -89,6 +147,12 @@ async function sync(first){
     A.setSync('','s_saving');
     const r=await api('/rest/v1/sections?select=name,ts');if(!r.ok)throw new Error('list '+r.status);
     const heads=await r.json(),rem={};heads.forEach(h=>{rem[h.name]=+h.ts||0});
+    /* на этом устройстве записи другого аккаунта: не смешиваем. Копия остаётся в браузере, начинаем с чистого листа */
+    if(S.meta.sbLinked&&S.meta.sbLinked!==ses.id){
+      await backup();const f=A.fresh(),pal=S.prefs.pal,lang=S.prefs.lang;
+      A.dirty.clear();clearTimeout(c.t);A.SECTIONS.forEach(s=>{S[s]=f[s]});S.stamp={};S.meta=f.meta;
+      S.prefs=Object.assign(A.defPrefs(),{pal,lang});A.applyPrefs();A.render();
+    }
     const firstHere=!S.meta.sbLinked||S.meta.sbLinked!==ses.id;
     /* первый вход: всё, что тут накоплено без отметки времени, тоже уходит в аккаунт (но любая правка с другого устройства новее) */
     if(firstHere&&!S.meta.sample)A.SECTIONS.forEach(s=>{if(!S.stamp[s]&&S[s]!=null)S.stamp[s]=1});
@@ -139,7 +203,8 @@ async function photos(){
   if(!ses||phBusy||!navigator.onLine)return;phBusy=true;let got=0;
   try{
     const loc=new Set((await idb('readonly',st=>st.getAllKeys())||[]).filter(okId)),rem=await listRemote();
-    for(const id of loc)if(!rem.has(id)){const b=await idb('readonly',st=>st.get(id));if(b)await up(id,b)}
+    const mine=JSON.stringify(A.SECTIONS.map(s=>A.S[s])); /* чужие и забытые фото из этого браузера в аккаунт не отправляем */
+    for(const id of loc)if(!rem.has(id)&&mine.includes(id)){const b=await idb('readonly',st=>st.get(id));if(b)await up(id,b)}
     for(const id of rem)if(!loc.has(id)&&okId(id)){const r=await api('/storage/v1/object/authenticated/photos/'+ses.id+'/'+id);if(r.ok){const blob=new Blob([await r.arrayBuffer()],{type:r.headers.get('content-type')||''});await idb('readwrite',st=>st.put(blob,id));got++}}
   }catch(e){}
   phBusy=false;if(got)A.render();
@@ -149,37 +214,52 @@ const I=A.IMG;if(I&&!I._sb){const put=I.put.bind(I);I.put=(id,b)=>put(id,b).then
 
 /* ---------- экран ---------- */
 const ago=ts=>{if(!ts)return '—';const m=Math.round((Date.now()-ts)/6e4);return m<1?t('cl_now'):m<60?t('cl_min',{n:m}):new Date(ts).toLocaleString(A.LANG==='uz'?'uz-Latn':'ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
-function acct(){
+const inp=(id,type,lab,ac,val)=>`<label class="fl">${esc(t(lab))}<input id="${id}" type="${type}" autocomplete="${ac}" autocapitalize="off" spellcheck="false"${id==='clMail'?' inputmode="email" placeholder="name@gmail.com"':''} value="${esc(val||'')}"></label>`;
+const pwBox=(lab,ac,val)=>`<div class="clpw">${inp('clPass',see?'text':'password',lab,ac,val)}<button type="button" class="mini" data-act="clSee" aria-pressed="${see}">${esc(t(see?'cl_hide':'cl_show'))}</button></div>`;
+function acct(v={}){
   const e=err?`<p class="clerr" role="alert">${esc(t(err))}</p>`:'';
-  if(ses)return `<h3>${esc(t('cl_t'))}</h3><p class="hint"><strong>${esc(ses.email||'')}</strong><br>${esc(t('cl_last',{t:ago(ses.last)}))}</p>${e}
-    <div class="acts"><button type="button" class="btn" data-act="clSync">${esc(t('cl_sync'))}</button><button type="button" class="btn ghost" data-act="clOut">${esc(t('cl_signout'))}</button></div>`;
-  return `<h3>${esc(t('cl_t'))}</h3><p class="hint">${esc(t('cl_h'))}</p>
-    ${sent&&Date.now()-sent.at<36e5?`<p class="clok" role="status">${esc(t('cl_sent',{e:sent.e}))}</p>`:''}${e}
-    <label class="fl">${esc(t('cl_mail'))}<input id="clMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@gmail.com" value="${esc(sent?sent.e:'')}"></label>
-    <div class="acts"><button type="button" class="btn" data-act="clLink"${busy?' disabled':''}>${esc(busy?t('cl_sending'):sent?t('cl_again'):t('cl_link'))}</button></div>`;
+  if(ses)return `<p class="hint"><strong>${esc(ses.email||'')}</strong><br>${esc(t('cl_last',{t:ago(ses.last)}))}</p>${setPw?pwBox('cl_newpw','new-password',v.p):''}${e}
+    <div class="acts">${setPw?`<button type="button" class="btn" data-act="clPwSave"${busy?' disabled':''}>${esc(t('cl_pwsave'))}</button>`:`<button type="button" class="btn" data-act="clSync">${esc(t('cl_sync'))}</button><button type="button" class="btn ghost" data-act="clPw">${esc(t('cl_setpw'))}</button>`}<button type="button" class="btn ghost" data-act="clOut">${esc(t('cl_signout'))}</button></div>${setPw?`<p class="hint">${esc(t('cl_pwh'))}</p>`:''}`;
+  loadCfg();const u=isUp(),mail=v.m!=null?v.m:sent?sent.e:'';
+  return `<p class="hint">${esc(t('cl_h'))}</p>
+    ${cfg&&cfg.g?`<div id="clG" class="clg"></div><p class="clor"><span>${esc(t('cl_or'))}</span></p>`:''}
+    ${cfg&&cfg.up?`<div class="seg cltab"><button type="button" class="${u?'':'on'}" data-act="clMode" data-m="in" aria-pressed="${!u}">${esc(t('cl_login'))}</button><button type="button" class="${u?'on':''}" data-act="clMode" data-m="up" aria-pressed="${u}">${esc(t('cl_new'))}</button></div>`:''}
+    ${inp('clMail','email','cl_mail','username',mail)}${pwBox(u?'cl_pwnew':'cl_pass',u?'new-password':'current-password',v.p)}${e}
+    <div class="acts"><button type="button" class="btn" data-act="clGo"${busy?' disabled':''}>${esc(t(busy?'cl_wait':u?'cl_create':'cl_login'))}</button></div>
+    ${sent&&Date.now()-sent.at<36e5?`<p class="clok" role="status">${esc(t('cl_sent',{e:sent.e}))}</p>`:''}
+    ${u?'':`<button type="button" class="cllk" data-act="clLink"${busy?' disabled':''}>${esc(t('cl_link'))}</button>`}`;
 }
-function paint(){const el=document.getElementById('acct');if(el){const f=document.activeElement&&document.activeElement.id;el.innerHTML=acct();if(f==='clMail'){const i=document.getElementById('clMail');if(i)i.focus()}}}
-function openAcct(){setTimeout(()=>{const b=document.querySelector('[data-act="settings"]');if(b)b.click();setTimeout(()=>{const el=document.getElementById('acct');if(el)el.scrollIntoView({block:'center'})},60)},300)}
+const val=id=>{const i=document.getElementById(id);return i?i.value:null};
+function paint(){const el=document.getElementById('acct');if(!el)return;const f=document.activeElement&&document.activeElement.id;
+  const g=document.getElementById('clG');el.innerHTML=acct({m:val('clMail'),p:val('clPass')});
+  const g2=document.getElementById('clG');if(g&&g2&&g.childElementCount)g2.replaceWith(g);else if(g2)gBtn();
+  if(f==='clMail'||f==='clPass'){const i=document.getElementById(f);if(i)i.focus()}}
+function openAcct(){setTimeout(()=>{const b=document.getElementById('acB');if(b)b.click()},300)}
 
 A.reg('cloud',{
   acct,hash:fromHash,
-  act(a){
-    if(a==='clLink'){const i=document.getElementById('clMail');sendLink(i&&i.value);return true}
+  act(a,b){
+    if(a==='clGo'){byPass(val('clMail'),val('clPass'));return true}
+    if(a==='clMode'){mode=b&&b.dataset.m==='up'?'up':'in';err='';paint();return true}
+    if(a==='clSee'){see=!see;paint();return true}
+    if(a==='clPw'){setPw=true;err='';paint();const i=document.getElementById('clPass');if(i)i.focus();return true}
+    if(a==='clPwSave'){savePass(val('clPass'));return true}
+    if(a==='clLink'){sendLink(val('clMail'));return true}
     if(a==='clSync'){err='';sync().then(paint);return true}
     if(a==='clOut'){signOut();return true}
   },
-  submit(f,e){if(document.activeElement&&document.activeElement.id==='clMail'){e.preventDefault();sendLink(document.activeElement.value);return true}},
-  css:`.clerr{color:#c0392b;font-weight:600;margin:8px 0 0}.clok{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft,#0000000d);color:var(--softink,var(--ink));line-height:1.4}`,
+  submit(f,e){const id=document.activeElement&&document.activeElement.id;if(id==='clMail'||id==='clPass'){e.preventDefault();ses?savePass(val('clPass')):byPass(val('clMail'),val('clPass'));return true}},
+  css:`.clpw{position:relative}.clpw input{padding-right:104px}.clpw .mini{position:absolute;right:4px;bottom:0;min-height:44px;padding:0 10px;font-size:14px}.clg{min-height:44px;margin-top:14px;display:flex;justify-content:center}.clor{display:flex;align-items:center;gap:12px;margin:14px 0 0;font-size:14px;color:var(--mute)}.clor::before,.clor::after{content:"";flex:1;height:1px;background:var(--line)}.cltab button{flex:1;min-height:44px}.cllk{display:block;width:100%;min-height:44px;margin-top:6px;background:none;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px}.clerr{color:var(--bad,#c0392b);font-weight:600;margin:8px 0 0}.clok{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft,#0000000d);color:var(--softink,var(--ink));line-height:1.4}`,
   i18n:{
-    ru:{cl_t:'Аккаунт',cl_h:'Войди по почте, и цели, привычки, дни и фото станут одинаковыми на телефоне и на компьютере. Без входа всё хранится только в этом браузере.',
-      cl_mail:'Почта',cl_link:'Прислать ссылку для входа',cl_again:'Прислать ещё раз',cl_sending:'Отправляю…',
+    ru:{cl_h:'У каждого аккаунта свои записи. Они открываются на телефоне и на компьютере.',cl_or:'или',cl_login:'Войти',cl_new:'Создать аккаунт',cl_create:'Создать аккаунт',cl_pass:'Пароль',cl_pwnew:'Придумай пароль, от 8 знаков',cl_show:'Показать',cl_hide:'Скрыть',cl_wait:'Минутку…',cl_setpw:'Задать пароль',cl_newpw:'Новый пароль, от 8 знаков',cl_pwsave:'Сохранить пароль',cl_pwh:'С ним войдёшь на другом устройстве без писем.',cl_pwok:'Пароль сохранён.',cl_pwfail:'Пароль не сохранился. Выйди, войди снова и повтори.',cl_have:'Такой аккаунт уже есть. Войди с паролем или по ссылке.',cl_weak:'Пароль слишком простой. Нужно 8 знаков или больше.',cl_nopw:'Введи пароль.',cl_wrong:'Почта или пароль не подходят.',cl_unconf:'Эта почта ещё не подтверждена. Войди по ссылке из письма.',cl_busy:'Слишком много попыток. Подожди пару минут.',cl_goff:'Кнопка Google не загрузилась. Войди по почте.',
+      cl_mail:'Почта',cl_link:'Войти без пароля, по ссылке на почту',
       cl_sent:'Письмо ушло на {e}. Открой ссылку из него на устройстве, где хочешь войти. Нет письма — загляни в «Спам».',
       cl_bad:'Похоже, в почте опечатка.',cl_off:'Нет интернета. Попробуй, когда появится связь.',cl_rate:'Писем было слишком много. Подожди минут 20 и попробуй снова.',cl_fail:'Не получилось. Попробуй ещё раз чуть позже.',
       cl_stale:'Ссылка устарела или уже открыта. Запроси новую.',cl_expired:'Вход истёк. Войди снова, данные на месте.',
       cl_in:'Вход выполнен. Синхронизирую…',cl_out:'Аккаунт на этом устройстве закрыт. Данные остались здесь.',cl_merged:'Данные этого устройства и аккаунта объединены.',
       cl_last:'Последняя синхронизация: {t}',cl_now:'только что',cl_min:'{n} мин назад',cl_sync:'Синхронизировать',cl_signout:'Выйти'},
-    uz:{cl_t:'Akkaunt',cl_h:'Pochta orqali kiring — maqsadlar, odatlar, kunlar va rasmlar telefonda ham, kompyuterda ham bir xil boʻladi. Kirmasangiz, hammasi faqat shu brauzerda saqlanadi.',
-      cl_mail:'Pochta',cl_link:'Kirish havolasini yuborish',cl_again:'Yana yuborish',cl_sending:'Yuborilmoqda…',
+    uz:{cl_h:'Har bir akkauntning oʻz yozuvlari bor. Ular telefonda ham, kompyuterda ham ochiladi.',cl_or:'yoki',cl_login:'Kirish',cl_new:'Akkaunt ochish',cl_create:'Akkaunt ochish',cl_pass:'Parol',cl_pwnew:'Parol oʻylab toping, kamida 8 belgi',cl_show:'Koʻrsatish',cl_hide:'Yashirish',cl_wait:'Bir daqiqa…',cl_setpw:'Parol qoʻyish',cl_newpw:'Yangi parol, kamida 8 belgi',cl_pwsave:'Parolni saqlash',cl_pwh:'U bilan boshqa qurilmada xatsiz kirasiz.',cl_pwok:'Parol saqlandi.',cl_pwfail:'Parol saqlanmadi. Chiqib, qayta kiring va takrorlang.',cl_have:'Bunday akkaunt bor. Parol yoki havola bilan kiring.',cl_weak:'Parol juda oddiy. Kamida 8 belgi kerak.',cl_nopw:'Parolni kiriting.',cl_wrong:'Pochta yoki parol mos emas.',cl_unconf:'Bu pochta hali tasdiqlanmagan. Xatdagi havola orqali kiring.',cl_busy:'Urinishlar juda koʻp. Bir necha daqiqa kuting.',cl_goff:'Google tugmasi yuklanmadi. Pochta orqali kiring.',
+      cl_mail:'Pochta',cl_link:'Parolsiz, pochtadagi havola orqali kirish',
       cl_sent:'Xat {e} manziliga yuborildi. Qaysi qurilmada kirmoqchi boʻlsangiz, havolani oʻsha yerda oching. Xat kelmasa, «Spam»ni tekshiring.',
       cl_bad:'Pochtada xato borga oʻxshaydi.',cl_off:'Internet yoʻq. Aloqa paydo boʻlganda urinib koʻring.',cl_rate:'Xatlar juda koʻp boʻldi. 20 daqiqacha kutib, qayta urinib koʻring.',cl_fail:'Boʻlmadi. Birozdan keyin yana urinib koʻring.',
       cl_stale:'Havola eskirgan yoki allaqachon ochilgan. Yangisini soʻrang.',cl_expired:'Kirish muddati tugadi. Qayta kiring, maʼlumotlar joyida.',
