@@ -1,0 +1,12 @@
+# Настройки Cloudflare Pages. Панель Cloudflare их не меняет, правим здесь.
+name = "moy2027"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+# Бесплатный ИИ Cloudflare для чата «Спроси матрицу»
+[ai]
+binding = "AI"
+
+# Модель чата. Поменять модель: только эта строка (см. functions/api/ask.js)
+[vars]
+ASK_MODEL = "@cf/google/gemma-4-26b-a4b-it"
