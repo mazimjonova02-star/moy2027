@@ -73,9 +73,12 @@ const BF={table:bTable,prog:bProg,months:bMonths,pace:bPace,ring:bRing,days:bDay
 /* ---------- подсказки ---------- */
 function askCard(){const g=goals().filter(g=>!g.ms.length&&!g.nosplit&&!A.goalDone(g)).slice(-1)[0];if(!g)return '';
   return `<div class="lask"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#vs-star"/></svg><div><p><b>${esc(t('ask_t',{g:g.title}))}</b><br>${esc(t('ask_p'))}</p><div class="nb"><button type="button" class="btn" data-act="lSplit" data-id="${g.id}">${esc(t('ask_yes'))}</button><button type="button" class="btn ghost" data-act="lSelf" data-id="${g.id}">${esc(t('ask_no'))}</button></div></div></div>`}
+/* цели в картинках: первое, что видно на экране */
+function gallery(G){return G.length?`<section class="card lgal"><h2>${esc(t('lg_t'))}</h2><ul>${G.map(g=>`<li>${A.phH('goal',g.id,g.im,'lgp',g.title,A.cat(g.cat).color)}<button type="button" class="lgo" data-act="lOpen" data-id="${g.id}"><b>${esc(g.title)}</b><small>${pc(A.gProg(g))}%</small></button></li>`).join('')}</ul></section>`:''}
 function view(){const M=D(),G=goals(),bl=blocks();
   return `<section class="hero"><div class="wrap"><h1>${esc(t('l_t',{y:Y}))}</h1><p class="sub">${esc(t('l_sub'))}</p></div></section>
   <div class="wrap"><div class="ltool"><button type="button" class="btn" data-act="lGoal">${svgI(IC.plus)}${esc(t('l_add'))}</button><button type="button" class="btn ghost" data-act="lBlocks">${svgI(IC.grid)}${esc(t('l_blocks'))}</button><button type="button" class="btn ghost" data-act="lHelp">${svgI(IC.bulb)}${esc(t('l_help'))}</button><a class="btn ghost" href="#goals" data-act="lList">${svgI(IC.list)}${esc(t('l_list'))}</a></div>
+  ${gallery(G)}
   ${askCard()}
   <div class="lgrid">${bl.map(b=>BF[b]()).join('')}</div></div>`}
 
@@ -135,6 +138,7 @@ function act(a,b){const id=b.dataset.id,v=V();
     case 'lBlocks':blocksSheet();return true;
     case 'lHelp':helpSheet();return true;
     case 'lList':v.lv='list';render();return true;
+    case 'lOpen':v.lv='list';v.gst='';v.cf='';v.gq='';v.gopen=v.gopen||{};v.gopen[id]=1;v.newGoal=id;render();return true;
     case 'lLadder':v.lv='';render();return true;
     case 'lbTog':{const bl=blocks(),k=b.dataset.b,on=bl.includes(k);if(on&&bl.length===1)return true;setBlocks(on?bl.filter(x=>x!==k):bl.concat(k));blocksSheet();return true}
     case 'lbDel':setBlocks(blocks().filter(x=>x!==b.dataset.b));return true;
@@ -156,7 +160,7 @@ function submit(f,e){if(f.id!=='shF')return false;const ae=document.activeElemen
 function after(v){if(v==='goals')reopen();else V().lm=null}
 
 A.reg('ladder',{view,act,submit,after,
-i18n:{ru:{l_t:'Цели {y}',l_sub:'Год → месяц → день. Отмечай шаги и дела, проценты и графики посчитаются сами.',l_add:'Цель',l_blocks:'Добавить блок',l_help:'Подсказка',l_list:'Карточки целей',l_goal:'Цель',
+i18n:{ru:{l_t:'Цели {y}',l_sub:'Год → месяц → день. Отмечай шаги и дела, проценты и графики посчитаются сами.',l_add:'Цель',l_blocks:'Добавить блок',l_help:'Подсказка',l_list:'Карточки целей',l_goal:'Цель',lg_t:'Мои цели в фото',
   lb_table:'Карта года',lb_table_s:'Нажми на месяц напротив цели, чтобы записать шаг месяца и дела на дни.',lb_noG:'Целей пока нет. Начни с одной: чего ты хочешь к декабрю?',
   lg_f:'всё сделано',lg_h:'в процессе',lg_m:'месяц прошёл, не сделано',lg_e:'пусто',lg_done:'сделано',lg_plan:'запланировано',
   lb_prog:'Прогресс целей',lb_prog_s:'Сколько процентов каждой цели уже пройдено.',lb_months:'Месяцы: где двигаюсь, где стою',lb_months_s:'Сделанные шаги и дела по месяцам на фоне плана.',lb_months_n:'Лучше всего шло в месяце «{b}», меньше всего сделано в «{w}».',
@@ -175,7 +179,7 @@ i18n:{ru:{l_t:'Цели {y}',l_sub:'Год → месяц → день. Отме
   ms_m:'Шаги месяца',ms_m_e:'На этот месяц шагов нет.',ms_m_ph:'Шаг на этот месяц',ms_d:'Дела на дни',ms_d_e:'Дел на дни пока нет.',ms_d_ph:'Дело на день',
   fc_q:'Показать прогноз до конца года?',fc_qp:'Посчитаю, что получится, если идти в таком темпе или отмечать эту цель каждый день.',fc_yes:'Да, покажи',fc_no:'Не для этой цели',
   fc_t:'Прогноз: {g}',fc_now:'Сейчас отметок: {n}',fc_pace:'В твоём темпе ({w} в неделю) к 31 декабря: ≈{n}',fc_daily:'Если отмечать каждый день: {n}',fc_tip:'Прогноз пересчитывается от каждой новой галочки.',fc_tip0:'Пока отметок нет: отметь первое дело по цели, и линия темпа оживёт.'},
- uz:{l_t:'{y}-yil maqsadlari',l_sub:'Yil → oy → kun. Qadam va ishlarni belgila, foiz va grafiklar oʻzi hisoblanadi.',l_add:'Maqsad',l_blocks:'Blok qoʻshish',l_help:'Yordam',l_list:'Maqsad kartalari',l_goal:'Maqsad',
+ uz:{l_t:'{y}-yil maqsadlari',l_sub:'Yil → oy → kun. Qadam va ishlarni belgila, foiz va grafiklar oʻzi hisoblanadi.',l_add:'Maqsad',l_blocks:'Blok qoʻshish',l_help:'Yordam',l_list:'Maqsad kartalari',l_goal:'Maqsad',lg_t:'Maqsadlarim rasmlarda',
   lb_table:'Yil xaritasi',lb_table_s:'Oy qadami va kunlik ishlarni yozish uchun maqsad qarshisidagi oyni bos.',lb_noG:'Hozircha maqsad yoʻq. Bittasidan boshla: dekabrgacha nimani xohlaysan?',
   lg_f:'hammasi bajarildi',lg_h:'jarayonda',lg_m:'oy oʻtdi, bajarilmagan',lg_e:'boʻsh',lg_done:'bajarildi',lg_plan:'rejalashtirilgan',
   lb_prog:'Maqsadlar progressi',lb_prog_s:'Har bir maqsadning necha foizi bosib oʻtildi.',lb_months:'Oylar: qayerda olgʻa, qayerda toʻxtadim',lb_months_s:'Oylar boʻyicha bajarilgan qadam va ishlar rejaga nisbatan.',lb_months_n:'Eng yaxshi oy: «{b}», eng kam bajarilgan: «{w}».',
@@ -194,7 +198,9 @@ i18n:{ru:{l_t:'Цели {y}',l_sub:'Год → месяц → день. Отме
   ms_m:'Oy qadamlari',ms_m_e:'Bu oyga qadam yoʻq.',ms_m_ph:'Shu oy uchun qadam',ms_d:'Kunlik ishlar',ms_d_e:'Hozircha kunlik ish yoʻq.',ms_d_ph:'Kun uchun ish',
   fc_q:'Yil oxirigacha prognozni koʻrsataymi?',fc_qp:'Shu sur’atda yoki bu maqsadni har kuni belgilasang, nima chiqishini hisoblayman.',fc_yes:'Ha, koʻrsat',fc_no:'Bu maqsad uchun emas',
   fc_t:'Prognoz: {g}',fc_now:'Hozir belgilar: {n}',fc_pace:'Sening sur’atingda (haftasiga {w}) 31-dekabrgacha: ≈{n}',fc_daily:'Har kuni belgilasang: {n}',fc_tip:'Prognoz har yangi belgidan keyin qayta hisoblanadi.',fc_tip0:'Hozircha belgi yoʻq: maqsad boʻyicha birinchi ishni belgila, sur’at chizigʻi jonlanadi.'}},
-css:`.ltool{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}.ltool .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.ltool .btn.ghost{background:var(--card)}.ltool svg{width:18px;height:18px}
+css:`.lgal{margin:0 0 16px}.lgal ul{list-style:none;margin:0;padding:2px;display:grid;gap:16px 12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.lgal li{min-width:0}.lgp{width:100%;aspect-ratio:4/3}.lgo{display:block;width:100%;min-height:44px;padding:8px 2px 0;text-align:left;color:var(--ink)}.lgo b{display:block;font-size:14px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}.lgo small{color:var(--mute);font-size:13px}
+@media(max-width:600px){.lgal ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}.lgal li{scroll-snap-align:start}}
+.ltool{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}.ltool .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.ltool .btn.ghost{background:var(--card)}.ltool svg{width:18px;height:18px}
 .lgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-items:start}
 .lgrid .lb-table{grid-column:1/-1}
 .lbh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.lbh h2{margin:0}.lbh .hint{margin-top:4px}.lbc{display:flex;flex:none;margin:-8px -8px 0 0}.lbc .icon{color:var(--mute)}.lbc svg{width:18px;height:18px}

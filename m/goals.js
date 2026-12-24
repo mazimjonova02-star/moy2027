@@ -29,13 +29,14 @@ function goalCard(g){const M=D(),p=A.gProg(g),st=stOf(g),c=A.cat(g.cat),v=V();
   const dueTx=g.due?(st==='done'?fmtDay(parse(g.due)):due<0?t('g_late',{d:fmtDay(parse(g.due))}):t('g_due',{d:fmtDay(parse(g.due)),n:due})):'';
   const open=!!(v.gopen&&v.gopen[g.id])||v.gadd===g.id||v.gcel===g.id,nx=steps.find(m=>!m.done);
   if(!open)return `<article class="goal gx gmin st-${st}" data-q="${esc((g.title+' '+(g.desc||'')).toLowerCase())}" id="g_${g.id}">
+    ${A.phH('goal',g.id,g.im,'phw',g.title,c.color)}
     <h2 class="gtt"><button type="button" class="gtog" data-act="gTog" data-id="${g.id}" aria-expanded="false"><span class="gh"><span class="gn">${esc(g.title)}</span><span class="pct">${pct(p)}</span></span><span class="gmeta"><span class="sp">${esc(t('gs_'+st))}</span>${dueTx?`<span class="tag${due!=null&&due<0&&st!=='done'?' late':''}">${esc(dueTx)}</span>`:''}</span></button></h2>
     <div class="pbar"><i style="width:${p*100}%;background:${esc(c.color)}"></i></div>
     ${nx?`<ul class="list ms gnx"><li class="it">${ck(false,`data-act="ms" data-g="${g.id}" data-id="${nx.id}"`,nx.title)}<div class="t"><small>${esc(t('g_next'))}</small>${esc(nx.title)}</div></li></ul>`:''}
     <button type="button" class="mini gmore" data-act="gTog" data-id="${g.id}" aria-expanded="false">${esc(t('g_more'))} ▾</button>
   </article>`;
   return `<article class="goal gx st-${st}${v.gcel===g.id?' cel':''}" data-q="${esc((g.title+' '+(g.desc||'')).toLowerCase())}" id="g_${g.id}">
-    ${g.im?`<div class="gph"><img data-im="${esc(g.im)}" alt="" loading="lazy"></div>`:''}
+    ${A.phH('goal',g.id,g.im,'phw',g.title,c.color)}
     <h2 class="gtt"><button type="button" class="gtog" data-act="gTog" data-id="${g.id}" aria-expanded="true"><span class="gh"><span class="gn">${esc(g.title)}</span><span class="pct">${pct(p)}</span></span></button></h2>
     <div class="gmeta"><span class="sp">${esc(t('gs_'+st))}</span>${tagH(g.cat)}${g.prio?`<span class="tag pr${g.prio}">${'★'.repeat(g.prio)} ${esc(t('gp_'+g.prio))}</span>`:''}${dueTx?`<span class="tag${due!=null&&due<0&&st!=='done'?' late':''}">${esc(dueTx)}</span>`:''}</div>
     ${g.desc?`<p class="gd">${esc(g.desc)}</p>`:''}
@@ -105,7 +106,7 @@ function sheetG(g,preset){const M=D(),pr=preset||{},x=g||{};let im=x.im||pr.im||
         commit(['goals'],()=>S().goals.push(ng),'t_goal_add');V().newGoal=ng.id}
     });
   A.loadImgs&&A.loadImgs();loadImgs()}
-function loadImgs(){document.querySelectorAll('#shB img[data-im],#app .gph img[data-im]').forEach(async el=>{if(el.src)return;try{const u=await A.IMG.url(el.dataset.im);if(u)el.src=u}catch(e){}})}
+function loadImgs(){document.querySelectorAll('#shB img[data-im]').forEach(async el=>{if(el.src)return;try{const u=await A.IMG.url(el.dataset.im);if(u)el.src=u}catch(e){}})}
 
 /* ---------- привычки ---------- */
 function fqTx(h){const f=A.fqOf(h),M=D();
@@ -122,7 +123,7 @@ function habCard(h){const M=D(),tt=new Date(),tk=key(tt),st=A.hStart(h),s=A.stre
   const r=[];for(let i=6;i>=0;i--){const d=addDays(tt,-i),k=key(d),on=!!h.log[k],due=A.isDue(h,d,st);
     r.push(`<button type="button" class="hd${on?' on':''}${k===tk?' today':''}${due?'':' off'}" data-act="hab" data-id="${h.id}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(h.title)}, ${esc(fmtDay(d))}">${esc(M.wd[d.getDay()])}<span>${on?CHECK:''}</span>${on&&k===tk?`<svg class="hfl${A.V.pop===h.id?' gr':''}" viewBox="0 0 100 100" aria-hidden="true"><use href="#vs-flw"/></svg>`:''}<small>${d.getDate()}</small></button>`)}
   const tot=Object.keys(h.log).filter(k=>h.log[k]).length;
-  return `<article class="card hab hx" style="--hc:${esc(hCol(h))}"><div class="gh">${icH(h)}<button type="button" class="hti" data-act="hOpen" data-id="${h.id}"><b>${esc(h.title)}</b><small>${esc(fqTx(h))}</small></button><button type="button" class="mini" data-act="editHab" data-id="${h.id}">${esc(t('edit'))}</button></div>
+  return `<article class="card hab hx" style="--hc:${esc(hCol(h))}">${A.phH('hab',h.id,h.im,'phw',h.title,hCol(h))}<div class="gh">${icH(h)}<button type="button" class="hti" data-act="hOpen" data-id="${h.id}"><b>${esc(h.title)}</b><small>${esc(fqTx(h))}</small></button><button type="button" class="mini" data-act="editHab" data-id="${h.id}">${esc(t('edit'))}</button></div>
     <div class="row7 scroll">${r.join('')}</div>
     <div class="stk"><div><b>${s}</b>${esc(wk?t('h_streak_w'):t('streak'))}</div><div><b>${b}</b>${esc(t('record'))}</div><div><b>${Math.round(A.rate(h)*100)}%</b>${esc(t('d30'))}</div></div>
     ${h.tg?`<div class="htg"><span>${esc(t('h_tg',{a:Math.min(tot,h.tg),b:h.tg}))}</span><div class="pbar"><i style="width:${Math.min(100,tot/h.tg*100)}%;background:var(--hc)"></i></div></div>`:''}
@@ -235,8 +236,7 @@ function after(v){loadImgs();if(v==='goals'){const q=document.getElementById('gQ
 
 A.reg('goals',{goals,habits,sheet:sheetG,hsheet:sheetH,act,change,input,submit,after,
 css:`.gtt{margin:0;font:inherit}.gtog{display:block;width:100%;text-align:left;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer;min-height:44px;border-radius:10px}.gtog .gmeta{display:flex}.gtog .gn{flex:1;color:var(--ink);font:600 18px/1.2 var(--fb);overflow-wrap:anywhere}.gtog:focus-visible{outline:2px solid var(--acc);outline-offset:3px}.gnx{margin-top:8px}.gnx .t small{display:block;font-size:12px;opacity:.7;font-weight:500}.gmore{margin-top:6px}.gmin .pbar{margin-top:8px}.gtool{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.gtool input{flex:1 1 200px}.gtool select{flex:0 1 170px;width:auto}
-.gx{position:relative}.gx .gph{margin:-4px -4px 12px;border-radius:12px;overflow:hidden;background:var(--line);aspect-ratio:16/9}
-.gx .gph img{width:100%;height:100%;object-fit:cover;display:block}
+.gx{position:relative}.gx .phw,.hx .phw{margin:0 0 12px}
 .gmeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 2px}
 .gmeta .sp{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--fill) 18%,transparent);color:var(--ink)}
 .st-dream .gmeta .sp{background:color-mix(in srgb,#8a73c9 25%,transparent)}.st-done .gmeta .sp{background:color-mix(in srgb,#6f9b54 30%,transparent)}
