@@ -29,14 +29,14 @@ function goalCard(g){const M=D(),p=A.gProg(g),st=stOf(g),c=A.cat(g.cat),v=V();
   const dueTx=g.due?(st==='done'?fmtDay(parse(g.due)):due<0?t('g_late',{d:fmtDay(parse(g.due))}):t('g_due',{d:fmtDay(parse(g.due)),n:due})):'';
   const open=!!(v.gopen&&v.gopen[g.id])||v.gadd===g.id||v.gcel===g.id,nx=steps.find(m=>!m.done);
   if(!open)return `<article class="goal gx gmin st-${st}" data-q="${esc((g.title+' '+(g.desc||'')).toLowerCase())}" id="g_${g.id}">
-    ${A.phH('goal',g.id,g.im,'phw',g.title,c.color)}
+    ${A.phH('goal',g.id,g.im,'phw',g.title,c.color,(g.ims||[]).length)}
     <h2 class="gtt"><button type="button" class="gtog" data-act="gTog" data-id="${g.id}" aria-expanded="false"><span class="gh"><span class="gn">${esc(g.title)}</span><span class="pct">${pct(p)}</span></span><span class="gmeta"><span class="sp">${esc(t('gs_'+st))}</span>${dueTx?`<span class="tag${due!=null&&due<0&&st!=='done'?' late':''}">${esc(dueTx)}</span>`:''}</span></button></h2>
     <div class="pbar"><i style="width:${p*100}%;background:${esc(c.color)}"></i></div>
     ${nx?`<ul class="list ms gnx"><li class="it">${ck(false,`data-act="ms" data-g="${g.id}" data-id="${nx.id}"`,nx.title)}<div class="t"><small>${esc(t('g_next'))}</small>${esc(nx.title)}</div></li></ul>`:''}
     <button type="button" class="mini gmore" data-act="gTog" data-id="${g.id}" aria-expanded="false">${esc(t('g_more'))} ▾</button>
   </article>`;
   return `<article class="goal gx st-${st}${v.gcel===g.id?' cel':''}" data-q="${esc((g.title+' '+(g.desc||'')).toLowerCase())}" id="g_${g.id}">
-    ${A.phH('goal',g.id,g.im,'phw',g.title,c.color)}
+    ${A.phH('goal',g.id,g.im,'phw',g.title,c.color)}${(g.ims||[]).length?`<div class="gims">${g.ims.map(i=>`<button type="button" data-act="ph" data-p="goal" data-id="${g.id}" aria-label="${esc(t('ph_ed'))}"><img data-im="${esc(i)}" alt=""></button>`).join('')}</div>`:''}
     <h2 class="gtt"><button type="button" class="gtog" data-act="gTog" data-id="${g.id}" aria-expanded="true"><span class="gh"><span class="gn">${esc(g.title)}</span><span class="pct">${pct(p)}</span></span></button></h2>
     <div class="gmeta"><span class="sp">${esc(t('gs_'+st))}</span>${tagH(g.cat)}${g.prio?`<span class="tag pr${g.prio}">${'★'.repeat(g.prio)} ${esc(t('gp_'+g.prio))}</span>`:''}${dueTx?`<span class="tag${due!=null&&due<0&&st!=='done'?' late':''}">${esc(dueTx)}</span>`:''}</div>
     ${g.desc?`<p class="gd">${esc(g.desc)}</p>`:''}
@@ -236,6 +236,7 @@ function after(v){loadImgs();if(v==='goals'){const q=document.getElementById('gQ
 
 A.reg('goals',{goals,habits,sheet:sheetG,hsheet:sheetH,act,change,input,submit,after,
 css:`.gtt{margin:0;font:inherit}.gtog{display:block;width:100%;text-align:left;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer;min-height:44px;border-radius:10px}.gtog .gmeta{display:flex}.gtog .gn{flex:1;color:var(--ink);font:600 18px/1.2 var(--fb);overflow-wrap:anywhere}.gtog:focus-visible{outline:2px solid var(--acc);outline-offset:3px}.gnx{margin-top:8px}.gnx .t small{display:block;font-size:12px;opacity:.7;font-weight:500}.gmore{margin-top:6px}.gmin .pbar{margin-top:8px}.gtool{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.gtool input{flex:1 1 200px}.gtool select{flex:0 1 170px;width:auto}
+.gims{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:-4px 0 12px}.gims button{padding:0;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--line)}.gims img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}
 .gx{position:relative}.gx .phw,.hx .phw{margin:0 0 12px}
 .gmeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 2px}
 .gmeta .sp{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--fill) 18%,transparent);color:var(--ink)}
