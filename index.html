@@ -570,6 +570,7 @@ img.ui{display:block;flex:none;pointer-events:none}
 .sts .sx b{font:500 14px/1.25 var(--fb);color:var(--mute);margin:0}
 .sts .sx b small{font:inherit;color:inherit}
 .sts .sx i{margin-top:3px}
+.ppl{margin:0 0 16px;border-radius:var(--r);overflow:hidden;background:var(--card);color:var(--ink);box-shadow:0 0 0 1.5px var(--gold,var(--line))}#ppl{height:252px;background:var(--line)}@media(min-width:760px){#ppl{height:300px}}#ppc{margin:0;padding:10px 16px;min-height:44px;font-weight:600;text-align:center}
 .tday{display:grid;gap:16px;margin-top:16px;align-items:start}
 .tday>.card,.tcol>.card{margin:0}
 .tcol{display:grid;gap:16px;align-content:start}
@@ -1112,6 +1113,9 @@ function quoteSheet(){const ru=LANG==='ru',fav=S.lib.qfav.map(k=>{if(k[0]==='b'&
   sheet(t('q_lib'),`<div class="add" style="flex-direction:column"><textarea name="qt" id="qTx" rows="3" placeholder="${esc(t('q_text'))}" aria-label="${esc(t('q_text'))}"></textarea><div class="add" style="margin:0"><input name="qa" id="qAu" placeholder="${esc(t('q_auth'))}" aria-label="${esc(t('q_auth'))}" autocomplete="off"><button class="btn" type="button" data-act="qAdd">${esc(t('q_add'))}</button></div></div>
    ${fav.length||own.length?`${fav.length?`<p class="fk" style="margin-top:8px">${esc(t('q_favs'))}</p><ul class="list ql">${fav.map(li).join('')}</ul>`:''}${own.length?`<p class="fk" style="margin-top:14px">${esc(t('q_own'))}</p><ul class="list ql">${own.map(li).join('')}</ul>`:''}`:`<p class="hint">${esc(t('q_none'))}</p>`}`)}
 /* факт дня: m/facts.js, один факт на день, кнопка листает дальше только до перезагрузки */
+/* «Планета принца» (m/planet.js): место держим сразу, сам рисунок приезжает, когда браузер свободен */
+function planetH(){if(!MOD.planet&&!planetH.l){planetH.l=1;(self.requestIdleCallback||(f=>setTimeout(f,900)))(()=>need('planet',null,()=>{planetH.l=0}))}
+  return `<section class="ppl" aria-label="${esc(t('pp_t'))}"><div id="ppl"></div><p id="ppc" aria-live="polite"></p></section>`}
 function factH(){const F=self.FACTS;
   if(!F){if(!factH.l){factH.l=1;const sc=document.createElement('script');sc.src='m/facts.js';sc.onload=()=>{if(view()==='today')render()};sc.onerror=()=>{factH.l=0;sc.remove()};document.head.appendChild(sc)}return ''}
   const d=new Date(),n=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)+(V.fx||0);
@@ -1683,7 +1687,7 @@ function vToday(){
     <div class="days scroll" id="days">${days.join('')}</div>
   </div></section>
   <div class="wrap">${S.year.done?'':S.meta.sample?`<div class="note nt2"><p>${esc(t('open_banner'))}<small>${esc(t('sample'))}</small></p><div class="nb"><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button><button class="mini" type="button" data-act="clearSample">${esc(t('clear'))}</button></div></div>`:`<div class="note"><p>${esc(t('open_banner'))}</p><button class="btn" type="button" data-act="ritual">${esc(t('r_open'))}</button></div>`}${S.year.done?sampleNote():''}
-  ${isT?`<div id="synw">${syncNote()}</div>`+(S.year.im?'':phH('hero','','','phhero',t('nav_today')))+factH()+mineH()+quoteH()+statsH():''}
+  ${isT?`<div id="synw">${syncNote()}</div>`+(S.year.im?'':phH('hero','','','phhero',t('nav_today')))+planetH()+factH()+mineH()+quoteH()+statsH():''}
   ${isT?`<div class="tday">${focusH(V.sel)}${polaroidH()}<div class="tcol">${questCard()}${tipCard()}</div><div class="tcol">${gardenCard()}${moodH(tk)}</div></div>`:''}
   <div class="grid tgrid">
     ${isT?'':focusH(V.sel)}
@@ -1916,8 +1920,8 @@ VIEWS_LIST.push('mem','capsule','letters');
 function moreSheet(){const v=view(),ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
   sheet(t('more_t'),`<div class="mg">${MORE.filter(m=>!(S.prefs.hide||[]).includes(m[0])).map(([vw,i,lab,mob,sub])=>`<a href="#${vw}" class="${mob?'mob':''}" data-act="close"${v===vw?' aria-current="page"':''}>${ic(i)}<span>${esc(lab?t(lab):TB('Карта желаний','Orzular xaritasi'))}<br><small>${esc(t(sub))}</small></span></a>`).join('')}<a href="#${v}" data-act="settings">${ic('set')}<span>${esc(t('m_set'))}<br><small>${esc(t('m_set_s'))}</small></span></a></div>`)}
 
-Object.assign(I18N.ru,{nav_today:'Главная',nav_stats:'Итоги',nav_board:'Карта желаний',nav_menu:'Меню',rc_t:'Этот месяц',rc_hide:'Свернуть месяц',rc_show:'Показать месяц',rc_steps:'Шаги к целям',rc_tasks:'Дела',st_pal:'Оформление',pal_gold:'Золото и белый',pal_bord:'Бордо',pal_navy:'Маленький принц, ночь',pal_blue:'Тёмно-синий'});
-Object.assign(I18N.uz,{nav_today:'Bosh sahifa',nav_stats:'Natijalar',nav_board:'Orzular xaritasi',nav_menu:'Menyu',rc_t:'Shu oy',rc_hide:'Oyni yigʻish',rc_show:'Oyni koʻrsatish',rc_steps:'Maqsad qadamlari',rc_tasks:'Ishlar',st_pal:'Bezak',pal_gold:'Oltin va oq',pal_bord:'Bordo',pal_navy:'Kichkina shahzoda, tun',pal_blue:'Toʻq koʻk'});
+Object.assign(I18N.ru,{pp_t:'Планета принца',nav_today:'Главная',nav_stats:'Итоги',nav_board:'Карта желаний',nav_menu:'Меню',rc_t:'Этот месяц',rc_hide:'Свернуть месяц',rc_show:'Показать месяц',rc_steps:'Шаги к целям',rc_tasks:'Дела',st_pal:'Оформление',pal_gold:'Золото и белый',pal_bord:'Бордо',pal_navy:'Маленький принц, ночь',pal_blue:'Тёмно-синий'});
+Object.assign(I18N.uz,{pp_t:'Shahzoda sayyorasi',nav_today:'Bosh sahifa',nav_stats:'Natijalar',nav_board:'Orzular xaritasi',nav_menu:'Menyu',rc_t:'Shu oy',rc_hide:'Oyni yigʻish',rc_show:'Oyni koʻrsatish',rc_steps:'Maqsad qadamlari',rc_tasks:'Ishlar',st_pal:'Bezak',pal_gold:'Oltin va oq',pal_bord:'Bordo',pal_navy:'Kichkina shahzoda, tun',pal_blue:'Toʻq koʻk'});
 /* ================= 18.12: боковая панель и правая колонка месяца ================= */
 function sideOpen(o){const sd=$('#side');if(!sd||sd.classList.contains('open')===o)return;sd.classList.toggle('open',o);$('#scrim').hidden=!o;$('#burger').setAttribute('aria-expanded',o);
   const mob=!matchMedia('(min-width:960px)').matches;if(mob)document.documentElement.classList.toggle('lock',o);
