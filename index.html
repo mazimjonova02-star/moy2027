@@ -360,6 +360,7 @@ ul.list{list-style:none;margin:0;padding:0}
 .wlegend span{display:inline-flex;align-items:center;gap:8px}
 .wlegend i{width:14px;height:14px;border-radius:4px;background:var(--wn)}
 .wlegend i.w{width:18px;height:0;border-radius:0;background:none;border-top:4.5px solid var(--ink)}
+#intro{position:fixed;inset:0;z-index:95;background:var(--bg)}
 .rit{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 .rit[hidden]{display:none}
 .rsky{position:fixed;inset:0;pointer-events:none}
@@ -928,7 +929,7 @@ Object.assign(I18N.ru,{nx_t:'Следующий шаг по целям',nx_do:'�
  q_fav:'В избранное',q_unfav:'Убрать из избранного',q_lib:'Мои цитаты',q_add:'Добавить',q_text:'Цитата',q_auth:'Автор (можно пусто)',q_favs:'Избранные',q_own:'Свои',q_none:'Пока пусто. Отметь звёздочкой цитату, которая отзывается, или добавь свою.',t_q_add:'Цитата добавлена',t_q_del:'Цитата удалена',q_me:'я',
  edit_task:'Задача',task_l:'Что сделать',date_l:'Дата',goal_l2:'Цель',no_goal:'Без цели',prio_l:'Важная задача',del_task:'Удалить задачу',t_saved:'Сохранено',
  nav_mem:'Дневник',nav_capsule:'Капсула времени',nav_letters:'Письма в будущее',m_mem_s:'Календарь воспоминаний',m_cap_s:'Моменты года',m_let_s:'Откроются в свой день',
- set_ws:'Неделя начинается с',set_mon:'Понедельника',set_sun:'Воскресенья',set_secs:'Разделы в меню',set_secs_h:'Спрятанный раздел исчезает из меню, данные в нём остаются.',set_file:'Скачать файлом',set_wipe_t:'Стереть все записи?',set_wipe_p:'Удалятся цели, привычки, задачи, планы, дневник, письма и сад. Язык, мир и сферы останутся. Сначала лучше скачать файл с данными. Сразу после очистки можно нажать «Вернуть».',
+ set_in:'Заставка «2027»',in_day:'Раз в день',in_off:'Выключена',in_play:'Посмотреть сейчас',set_ws:'Неделя начинается с',set_mon:'Понедельника',set_sun:'Воскресенья',set_secs:'Разделы в меню',set_secs_h:'Спрятанный раздел исчезает из меню, данные в нём остаются.',set_file:'Скачать файлом',set_wipe_t:'Стереть все записи?',set_wipe_p:'Удалятся цели, привычки, задачи, планы, дневник, письма и сад. Язык, мир и сферы останутся. Сначала лучше скачать файл с данными. Сразу после очистки можно нажать «Вернуть».',
  pj_t:'Дневник растений',pj_p:'Каждый цветок вырос из твоих шагов. Открой его, чтобы подписать и вспомнить, что помогло.',pj_cap_e:'без подписи',pj_more:'Показать ещё {n}',pj_when:'Расцвёл {d}',pj_help:'Что помогло вырасти',pj_help_n:'С {d}: задач {a}, отметок привычек {b}, шагов целей {c}.',pj_cap:'Подпись',pj_cap_ph:'Например: неделя, когда снова начались пробежки',
  yt_all:'Обзор',yt_q:'Кварталы',yt_m:'Месяц',yt_w:'Неделя',ld:'Загружаю…',t_offline:'Раздел не загрузился. Проверь интернет и попробуй ещё раз.'});
 Object.assign(I18N.uz,{nx_t:'Maqsadlar boʻyicha keyingi qadam',nx_do:'Bajarildi',nx_e:'Yopilmagan qadamlar yoʻq',nav_more:'Yana',more_t:'Barcha boʻlimlar',m_board_s:'Orzular bitta tuvalda',m_stats_s:'Grafiklar va natijalar',m_wins_s:'Qadamlaringiz uchun gullar',m_set:'Sozlamalar',m_set_s:'Til, dunyo, maʼlumotlar',
@@ -940,7 +941,7 @@ Object.assign(I18N.uz,{nx_t:'Maqsadlar boʻyicha keyingi qadam',nx_do:'Bajarildi
  q_fav:'Sevimlilarga',q_unfav:'Sevimlilardan olib tashlash',q_lib:'Mening iqtiboslarim',q_add:'Qoʻshish',q_text:'Iqtibos',q_auth:'Muallif (boʻsh boʻlishi mumkin)',q_favs:'Sevimlilar',q_own:'Oʻzimniki',q_none:'Hozircha boʻsh. Yoqqan iqtibosni yulduzcha bilan belgilang yoki oʻzingiznikini qoʻshing.',t_q_add:'Iqtibos qoʻshildi',t_q_del:'Iqtibos oʻchirildi',q_me:'men',
  edit_task:'Vazifa',task_l:'Nima qilish kerak',date_l:'Sana',goal_l2:'Maqsad',no_goal:'Maqsadsiz',prio_l:'Muhim vazifa',del_task:'Vazifani oʻchirish',t_saved:'Saqlandi',
  nav_mem:'Kundalik',nav_capsule:'Vaqt kapsulasi',nav_letters:'Kelajakka maktublar',m_mem_s:'Xotiralar kalendari',m_cap_s:'Yil lahzalari',m_let_s:'Oʻz kunida ochiladi',
- set_ws:'Hafta boshlanadi',set_mon:'Dushanbadan',set_sun:'Yakshanbadan',set_secs:'Menyudagi boʻlimlar',set_secs_h:'Yashirilgan boʻlim menyudan yoʻqoladi, undagi maʼlumotlar qoladi.',set_file:'Fayl qilib yuklab olish',set_wipe_t:'Barcha yozuvlar oʻchirilsinmi?',set_wipe_p:'Maqsadlar, odatlar, vazifalar, rejalar, kundalik, maktublar va bogʻ oʻchadi. Til, dunyo va sohalar qoladi. Avval maʼlumotlar faylini yuklab olgan maʼqul. Tozalagandan keyin darhol «Qaytarish»ni bosish mumkin.',
+ set_in:'«2027» animatsiyasi',in_day:'Kuniga bir marta',in_off:'Oʻchirilgan',in_play:'Hozir koʻrish',set_ws:'Hafta boshlanadi',set_mon:'Dushanbadan',set_sun:'Yakshanbadan',set_secs:'Menyudagi boʻlimlar',set_secs_h:'Yashirilgan boʻlim menyudan yoʻqoladi, undagi maʼlumotlar qoladi.',set_file:'Fayl qilib yuklab olish',set_wipe_t:'Barcha yozuvlar oʻchirilsinmi?',set_wipe_p:'Maqsadlar, odatlar, vazifalar, rejalar, kundalik, maktublar va bogʻ oʻchadi. Til, dunyo va sohalar qoladi. Avval maʼlumotlar faylini yuklab olgan maʼqul. Tozalagandan keyin darhol «Qaytarish»ni bosish mumkin.',
  pj_t:'Oʻsimliklar kundaligi',pj_p:'Har bir gul qadamlaringizdan oʻsgan. Imzo qoʻyish va nima yordam berganini eslash uchun oching.',pj_cap_e:'imzosiz',pj_more:'Yana {n} tasini koʻrsatish',pj_when:'{d} da gulladi',pj_help:'Oʻsishga nima yordam berdi',pj_help_n:'{d} dan beri: vazifalar {a}, odat belgilari {b}, maqsad qadamlari {c}.',pj_cap:'Imzo',pj_cap_ph:'Masalan: yana yugurishni boshlagan hafta',
  yt_all:'Umumiy',yt_q:'Choraklar',yt_m:'Oy',yt_w:'Hafta',ld:'Yuklanmoqda…',t_offline:'Boʻlim yuklanmadi. Internetni tekshirib, qayta urinib koʻring.'});
 const D=()=>I18N[LANG];
@@ -2010,6 +2011,7 @@ function settingsSheet(){
       ${field(t('st_name'),`<input id="pName" data-ch="pName" value="${esc(p.name)}" placeholder="${esc(t('name_ph'))}" autocomplete="given-name">`)}
       <div class="acts"><button type="button" class="btn ghost" data-act="ritual">${esc(t('ritual_btn'))}</button></div>
     </div>
+    <div class="sh"><h3>${esc(t('set_in'))}</h3><div class="seg">${[[0,'in_day'],[1,'in_off']].map(([v,k])=>`<button type="button" class="${(p.nointro||0)===v?'on':''}" data-act="setIn" data-v="${v}" aria-pressed="${(p.nointro||0)===v}">${esc(t(k))}</button>`).join('')}</div><div class="acts"><button type="button" class="btn ghost" data-act="intro">${esc(t('in_play'))}</button></div></div>
     <div class="sh"><h3>${esc(t('set_ws'))}</h3><div class="seg">${[[0,'set_mon'],[1,'set_sun']].map(([v,k])=>`<button type="button" class="${(p.ws||0)===v?'on':''}" data-act="setWs" data-v="${v}" aria-pressed="${(p.ws||0)===v}">${esc(t(k))}</button>`).join('')}</div></div>
     <div class="sh"><h3>${esc(t('set_secs'))}</h3><p class="hint">${esc(t('set_secs_h'))}</p><div class="rbs chips light" style="margin-top:8px">${MORE.map(([vw,,lab])=>{const on=!(p.hide||[]).includes(vw);return `<button type="button" class="chip${on?' on':''}" style="${on?'':'opacity:.7'}" data-act="togSec" data-v="${vw}" aria-pressed="${on}">${on?'✓ ':''}${esc(lab?t(lab):TB('Карта желаний','Orzular xaritasi'))}</button>`}).join('')}</div></div>
     <div class="sh"><h3>${esc(t('st_cats'))}</h3><p class="hint">${esc(t('st_cats_h'))}</p>
@@ -2075,6 +2077,8 @@ document.addEventListener('click',e=>{
     case 'side':sideOpen(!$('#side').classList.contains('open'));break;
     case 'rcol':try{localStorage.setItem('moy2027.rc',b.dataset.on)}catch(err){}rcolH(view());break;
     case 'rcDay':V.sel=b.dataset.k;if(view()==='today')render();else location.hash='today';break;
+    case 'setIn':setPrefs({nointro:+b.dataset.v});break;
+    case 'intro':closeSheet();introPlay();break;
     case 'pal':setPrefs({pal:b.dataset.p});break;
     case 'world':{const fm=$('#sheet form'),sy=fm?fm.scrollTop:0;setWorld(b.dataset.w);if(!$('#sheet').hidden){settingsSheet();$('#sheet form').scrollTop=sy}break}
     case 'ritual':closeSheet();ritual(+b.dataset.s||0);break;
@@ -2167,12 +2171,28 @@ document.addEventListener('submit',e=>{
 });
 addEventListener('hashchange',()=>{const hh=location.hash.slice(1);if(sbOn()&&/(^|&)(access_token|error_description)=/.test(hh)){try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){}const go=()=>MOD.cloud&&MOD.cloud.hash(hh);MOD.cloud?go():need('cloud',go,()=>{})}const ap=$('#app');ap.classList.remove('vin');render();void ap.offsetWidth;ap.classList.add('vin');clearTimeout(vinT);vinT=setTimeout(()=>ap.classList.remove('vin'),900);try{window.scrollTo(0,0)}catch(e){}});
 
+/* заставка дня (m/intro.js): подложка встаёт до первой отрисовки; модуль не успел за 1,5 с — сразу показываем планер */
+function introPlay(){
+  if($('#intro'))return;
+  const el=document.createElement('div');el.id='intro';el.setAttribute('aria-hidden','true');document.body.appendChild(el);
+  let off=0;const drop=()=>{off=1;el.remove()},tm=setTimeout(drop,1500);
+  const go=()=>{if(off)return;const f=document.fonts&&document.fonts.load?document.fonts.load('600 40px "Cormorant Garamond"','2027 Цели').catch(()=>{}):0;
+    Promise.race([f,new Promise(r=>setTimeout(r,500))]).then(()=>{if(off)return;clearTimeout(tm);MOD.intro.play(el,()=>{mvLast='';motionIn(view())})})};
+  if(need('intro',go,()=>{clearTimeout(tm);drop()}))go();
+}
+function introBoot(){
+  if(S.prefs.nointro||view()!=='today'||location.hash.includes('=')||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  try{if(localStorage.getItem('moy2027.in')===todayK())return;localStorage.setItem('moy2027.in',todayK())}catch(e){return}
+  introPlay();
+}
+
 /* PWA: active when hosted on its own domain; skipped inside sandboxed viewers */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* мост для модулей m/*.js (ядро живёт в блоке, наружу только это) */
 self.M27={moodH,phH,shrink,loadBoardImgs,get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,arcana,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,wheelSVG,heatHTML,SB,SBH,cloud,dirty,flush,setSync,SECTIONS,OBJS,LISTS,defPrefs,fixGame,fresh,acBtn,Local,applyPrefs,persist,exportText,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
 applyPrefs();
+introBoot();
 render();
 if(S.habits.some(h=>h.rm))need('goals');
 initCloud();
