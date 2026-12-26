@@ -2171,20 +2171,24 @@ document.addEventListener('submit',e=>{
 });
 addEventListener('hashchange',()=>{const hh=location.hash.slice(1);if(sbOn()&&/(^|&)(access_token|error_description)=/.test(hh)){try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){}const go=()=>MOD.cloud&&MOD.cloud.hash(hh);MOD.cloud?go():need('cloud',go,()=>{})}const ap=$('#app');ap.classList.remove('vin');render();void ap.offsetWidth;ap.classList.add('vin');clearTimeout(vinT);vinT=setTimeout(()=>ap.classList.remove('vin'),900);try{window.scrollTo(0,0)}catch(e){}});
 
-/* заставка дня (m/intro.js): подложка встаёт до первой отрисовки; модуль не успел за 1,5 с — сразу показываем планер */
-function introPlay(){
+/* заставка дня (m/intro.js): подложка встаёт до первой отрисовки; модуль не успел за 3 с или по подложке тапнули — сразу показываем планер */
+function introPlay(shown){
   if($('#intro'))return;
   const el=document.createElement('div');el.id='intro';el.setAttribute('aria-hidden','true');document.body.appendChild(el);
-  let off=0;const drop=()=>{off=1;el.remove()},tm=setTimeout(drop,1500);
+  let off=0;const drop=()=>{off=1;el.remove()},tm=setTimeout(drop,3000);el.onclick=drop;
   const go=()=>{if(off)return;const f=document.fonts&&document.fonts.load?document.fonts.load('600 40px "Cormorant Garamond"','2027 Цели').catch(()=>{}):0;
-    Promise.race([f,new Promise(r=>setTimeout(r,500))]).then(()=>{if(off)return;clearTimeout(tm);MOD.intro.play(el,()=>{mvLast='';motionIn(view())})})};
+    Promise.race([f,new Promise(r=>setTimeout(r,500))]).then(()=>{if(off)return;clearTimeout(tm);el.onclick=null;if(shown)shown();MOD.intro.play(el,()=>{mvLast='';motionIn(view())})})};
   if(need('intro',go,()=>{clearTimeout(tm);drop()}))go();
 }
+/* раз в день при первом открытии: на любом экране и когда вернулись во вкладку, открытую со вчера. День отмечаем, только когда заставка правда пошла */
+let inTry='';
 function introBoot(){
-  if(S.prefs.nointro||view()!=='today'||location.hash.includes('=')||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  try{if(localStorage.getItem('moy2027.in')===todayK())return;localStorage.setItem('moy2027.in',todayK())}catch(e){return}
-  introPlay();
+  const d=todayK();
+  if(inTry===d||S.prefs.nointro||location.hash.includes('=')||document.hidden||!$('#sheet').hidden||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  try{if(localStorage.getItem('moy2027.in')===d)return}catch(e){return}
+  inTry=d;introPlay(()=>{try{localStorage.setItem('moy2027.in',d)}catch(e){}});
 }
+document.addEventListener('visibilitychange',introBoot);
 
 /* PWA: active when hosted on its own domain; skipped inside sandboxed viewers */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
