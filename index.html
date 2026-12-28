@@ -10,9 +10,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Мой 2027">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon-96.png?v=3" sizes="96x96" type="image/png">
+<link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var w='prince',p='gold';try{p=localStorage.getItem('moy2027.pal')||p}catch(e){}if(!/^(gold|bord|blue|navy)$/.test(p))p='gold';document.documentElement.setAttribute('data-w',w);document.documentElement.setAttribute('data-pal',p);var s=document.createElement('script');s.src='w/'+w+'.js';s.id='wjs';s.async=true;document.head.appendChild(s)})()</script>
 <style>
@@ -1617,17 +1617,17 @@ function goalTag(id){const g=id&&S.goals.find(x=>x.id===id);return g?`<span clas
 const taskTxt=x=>`<button type="button" class="tb" data-act="editTask" data-id="${x.id}">${x.p?'<span class="pri" aria-hidden="true">★</span>':''}${esc(x.title)}<br>${tagH(x.cat)} ${goalTag(x.goal)}</button>`;
 /* акварельные значки (assets/ui) и герои миров (assets/worlds): грузятся картинками, анимация живёт внутри svg */
 const UI=(n,w=44)=>`<img class="ui" src="assets/ui/${n}.svg" alt="" width="${w}" height="${w}" decoding="async">`;
-const WHERO={prince:'prince/characters/prince',deja:'deja/characters/alice',bloom:'bloom/characters/girl',forest:'forest/characters/puff',nora:'nora/characters/host',never:'never/characters/peter',emerald:'emerald/characters/dorothy'};
+const WHERO={prince:'prince/characters/prince.webp',deja:'deja/characters/alice',bloom:'bloom/characters/girl',forest:'forest/characters/puff',nora:'nora/characters/host',never:'never/characters/peter',emerald:'emerald/characters/dorothy'};
 /* пара героев для полароида: [рисунок, высота в % кадра] */
 const WPAIR={deja:[['deja/characters/alice',72],['deja/characters/white-rabbit',62]],bloom:[['bloom/characters/girl',72],['bloom/characters/robin',18]],forest:[['forest/characters/puff',46]],nora:[['nora/characters/host',72],['nora/characters/dragon',30]],never:[['never/characters/wendy',70],['never/characters/peter',74]],emerald:[['emerald/characters/dorothy',70],['emerald/characters/toto',22]]};
-const wImg=(p,cl='')=>`<img${cl?` class="${cl}"`:''} src="assets/worlds/${p}.svg" alt="" decoding="async" loading="lazy">`;
+const wImg=(p,cl='')=>`<img${cl?` class="${cl}"`:''} src="assets/worlds/${p}${/\.webp$/.test(p)?'':'.svg'}" alt="" decoding="async" loading="lazy">`;
 function statsH(){const tk=todayK(),hs=dueHabits(tk),hd=hs.filter(h=>h.log[tk]).length,nh=hs.length,ag=avgGoal();
   const c=(href,ic,lab,v,bar)=>`<a class="st" href="${href}">${UI(ic)}<span class="sx"><span>${esc(lab)}</span><b>${v}</b>${bar!=null?`<i><u style="width:${Math.round(bar*100)}%"></u></i>`:''}</span></a>`;
   return `<div class="sts">${c('#goals','goal',t('st_goals'),esc(t('st_goals_v',{n:S.goals.filter(goalLive).length})))}${c('#habits','habit',t('habits'),`${hd} / ${nh} <small>${esc(t('st_today'))}</small>`)}${c('#wins','flower',t('st_wins'),S.wins.length)}${c('#stats','star',t('st_year'),Math.round(ag*100)+'%',ag)}</div>`}
 /* полароид дня: сцена мира; у старых тем — ночное небо принца */
 function polaroidH(){const w=world(),pr=WPAIR[w];
   if(pal()!=='navy')return `<figure class="card pol"><span class="clip" aria-hidden="true"></span><div class="pls vpol"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#vs-sun" x="96" y="8" width="96" height="96"/><use href="#vs-book" x="14" y="112" width="130" height="104"/><use href="#vs-flw" x="128" y="140" width="64" height="64"/><use href="#vs-flw" x="150" y="104" width="40" height="40"/><use href="#vs-bfly" x="16" y="28" width="72" height="58" transform="rotate(-12 52 57)"/></svg></div><figcaption>${esc(t('pol_cap'))}</figcaption></figure>`;
-  const art=pr?`<div class="pls" style="background:${WMETA[w][1]}"><i class="plg"></i>${pr.map(([p,h],i)=>wImg(p,'plh plh'+i+(pr.length<2?' solo':'')).replace('<img','<img style="height:'+h+'%"')).join('')}</div>`:`<div class="pls">${wImg('prince/stickers/scene','plsc')}</div>`;
+  const art=pr?`<div class="pls" style="background:${WMETA[w][1]}"><i class="plg"></i>${pr.map(([p,h],i)=>wImg(p,'plh plh'+i+(pr.length<2?' solo':'')).replace('<img','<img style="height:'+h+'%"')).join('')}</div>`:`<div class="pls">${wImg('prince/stickers/scene.webp','plsc')}</div>`;
   return `<figure class="card pol"><span class="clip" aria-hidden="true"></span>${art}<figcaption>${esc(t('pol_cap'))}</figcaption></figure>`}
 /* настроение дня пишется туда же, где его держит дневник: S.days[день].mood 1..5 */
 function moodH(k){const m=(S.days[k]||{}).mood||0,L=D().mood_l;
