@@ -27,11 +27,33 @@ const craters=n=>{const c=[];for(let i=0;i<n;i++){const th=1.2+rn()*1.9,ph=rn()*
 const pit=(cs,d)=>{let h=0;for(const[c,r]of cs){const x=sqrt(max(0,2-2*dt(c,d)))/r;if(x<1.5)h+=r*(x<1?(x*x-1)*.42+.1:.1*(1-(x-1)*2))}return h};
 /* точка на планете: полярный угол th, азимут ph (0 — к камере) */
 const spot=(th,ph)=>{const d=[sin(th)*sin(ph),cos(th),sin(th)*cos(ph)];return[d,[d[0]*R,d[1]*R-R,d[2]*R]]};
-function world(){const m=mesh(),cs=craters(26),gr=d=>ss(1.32,1.1,Math.acos(min(1,d[1]))+(ns(d[0]*5,d[1]*5,d[2]*5)-.5)*.35);
-  const PR=[.46,-.30];/* принц: полярный угол и азимут */const pd=spot(...PR)[0];
-  globe(m,[0,-R,0],R,(d,th)=>{const g=gr(d);return(ns(d[0]*4+9,d[1]*4,d[2]*4)-.5)*.045*(1-g*.6)*ss(0,.25,th)+pit(cs,d)*(1-g)+g*.008},(d,th)=>{const g=gr(d),n=ns(d[0]*9,d[1]*9,d[2]*9)*.6+ns(d[0]*31,d[1]*31,d[2]*31)*.4,x=pit(cs,d);let c=mc([.33,.27,.62],[.56,.46,.78],n);c=mc(c,[.2,.15,.45],cl(-x*9));let q=mc([.10,.27,.17],[.24,.46,.22],n);const sh=min(ss(0,.17,th)*.75+.25,ss(0,.1,sqrt(2-2*dt(d,pd)))*.7+.3);return mc(c,[q[0]*sh,q[1]*sh,q[2]*sh],g)},120,90,1.5);
-  for(let i=0;i<8200;i++){const th=.06+pow(rn(),.6)*1.12,ph=rn()*6.283,[d,p]=spot(th,ph);if(gr(d)<.5)continue;const h=(.08+rn()*.15)*(1-th*.35),s=nm(cx(d,[rn()-.5,rn()-.5,rn()-.5])),l=nm(cx(d,s)),c=mc([.18,.44,.20],[.62,.80,.36],rn()),b=m.n,o=ad(p,d,-.01);
-    const n=nm(ad(d,l,.5));vert(m,ad(o,s,.015),n,[c[0]*.4,c[1]*.4,c[2]*.4]);vert(m,ad(o,s,-.015),n,[c[0]*.4,c[1]*.4,c[2]*.4]);vert(m,ad(ad(o,d,h),l,(rn()-.3)*.07),n,c,h*.35);m.i.push(b,b+1,b+2)}
+const PR=[.47,-2.62];/* принц: полярный угол и азимут. Стоит за розой, лицом к ней и к камере */
+const gr=d=>ss(1.32,1.1,Math.acos(min(1,d[1]))+(ns(d[0]*5,d[1]*5,d[2]*5)-.5)*.35);
+/* трава: кустиками по 7, каждая травинка в два сгиба клонится по ветру и под своим весом; нормаль почти как у земли, поэтому свет ложится мягко, без иголок */
+function grass(nT){const m=mesh(),pd=spot(...PR)[0];
+  for(let i=0;i<nT;i++){const th0=.03+pow(rn(),.62)*1.14,ph0=rn()*6.283,g0=spot(th0,ph0)[0];if(gr(g0)<.5)continue;
+    const w=ns(g0[0]*3+7,g0[1]*3,g0[2]*3),wd=nm(cx(g0,[.35+w,.25,-1+w])),tone=ns(g0[0]*6,g0[1]*6+3,g0[2]*6),tall=.6+.75*ns(g0[0]*8+2,g0[1]*8,g0[2]*8);
+    for(let q=0;q<7;q++){const d=nm(ad(g0,[rn()-.5,rn()-.5,rn()-.5],.085)),p=[d[0]*R,d[1]*R-R,d[2]*R],near=dt(d,pd);
+      const h=(.11+rn()*.14)*tall*(near>.997?.45:1),be=.30+rn()*.55,dir=nm(ad(ad(wd,cx(d,wd),(rn()-.5)*1.9),d,0)),s=nm(cx(d,dir)),k=.0065+rn()*.0055,l=rn(),
+        c=mc(mc([.17,.40,.17],[.42,.62,.24],tone*.75+l*.35),[.66,.76,.34],l>.86?.4:0),b=m.n,o=ad(p,d,-.012),n=nm(ad(ad(d,dir,-.22),s,(l-.5)*.5)),
+        a1=ad(ad(o,d,h*.55),dir,h*be*.28),a2=ad(ad(o,d,h*(1-.32*be)),dir,h*be*1.05),dk=[c[0]*.42,c[1]*.48,c[2]*.42],md=[c[0]*.82,c[1]*.84,c[2]*.8];
+      vert(m,ad(o,s,k),n,dk);vert(m,ad(o,s,-k),n,dk);vert(m,ad(a1,s,k*.85),n,md,h*.07);vert(m,ad(a1,s,-k*.85),n,md,h*.07);vert(m,a2,n,c,h*.22);
+      m.i.push(b,b+1,b+2,b+1,b+3,b+2,b+2,b+3,b+4)}}
+  return m}
+/* ---- принц: сетка из Blender (m/prince3d.js), пряди волос достраиваем здесь ---- */
+const PK=.192,unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),und=(s,n)=>{const b=unb(s),k=b.length/2,o=new Int32Array(k);for(let i=0;i<k;i++){const z=b[i]|b[i+k]<<8;o[i]=(z>>1^-(z&1))+(i<n?0:o[i-n])}return o};
+function boy(D){const v=und(D.v,3),f=und(D.f,3),c=unb(D.c),nn=new Float32Array(D.n*3),m=mesh(),at=(a,i)=>[a[i*3]/455-4,a[i*3+1]/455-4,a[i*3+2]/455-.5];
+  for(let i=3;i<c.length;i++)c[i]+=c[i-3];
+  for(let i=0;i<f.length;i+=3){const a=at(v,f[i]),q=cx(sb(at(v,f[i+1]),a),sb(at(v,f[i+2]),a));for(let j=0;j<3;j++)for(let k=0;k<3;k++)nn[f[i+j]*3+k]+=q[k];m.i.push(f[i],f[i+1],f[i+2])}
+  let i=0;for(const[g,k]of D.g)for(let e=i+k;i<e;i++)vert(m,at(v,i),nm([nn[i*3],nn[i*3+1],nn[i*3+2]]),[c[i*3]/255,c[i*3+1]/255,c[i*3+2]/255],g);
+  const h=und(D.h,3),K=D.k,C=[0,.12,6.38];
+  for(let l=0;l<h.length/3/K;l++){const b=m.n,li=rn();for(let j=0;j<K;j++){const p=at(h,l*K+j),t=j/(K-1),T=nm(sb(at(h,l*K+min(K-1,j+1)),at(h,l*K+max(0,j-1)))),e=nm(sb(p,C)),B=nm(cx(T,e)),U=cx(B,T),w=.185*(1-.96*pow(t,1.5))*(.8+.5*sin(PI*min(1,t*1.1)));
+      for(let q=0;q<5;q++){const a=q*1.2566+.94,x=cos(a),y=sin(a),n=nm(ad(ad(ad([0,0,0],B,x),U,y*1.3),e,.35)),up=y>.5?1:0;vert(m,ad(ad(p,B,x*w),U,y*w*.6),n,mc(mc([.52,.30,.07],[.93,.63,.20],min(1,t*1.5+.12+li*.25)),[1,.84,.45],(up*.5+t*.4)*(.4+li*.6)),1)}
+      if(j)for(let q=0;q<5;q++){const a=b+(j-1)*5+q,r=b+(j-1)*5+(q+1)%5;m.i.push(a,r,a+5,r,r+5,a+5)}}}
+  return m}
+function world(){const m=mesh(),cs=craters(26);
+  const pd=spot(...PR)[0];
+  globe(m,[0,-R,0],R,(d,th)=>{const g=gr(d);return(ns(d[0]*4+9,d[1]*4,d[2]*4)-.5)*.045*(1-g*.6)*ss(0,.25,th)+pit(cs,d)*(1-g)+g*.008},(d,th)=>{const g=gr(d),n=ns(d[0]*9,d[1]*9,d[2]*9)*.6+ns(d[0]*31,d[1]*31,d[2]*31)*.4,x=pit(cs,d);let c=mc([.33,.27,.62],[.56,.46,.78],n);c=mc(c,[.2,.15,.45],cl(-x*9));let q=mc([.09,.24,.10],[.19,.38,.14],n);const sh=min(ss(0,.17,th)*.75+.25,ss(0,.1,sqrt(2-2*dt(d,pd)))*.7+.3);return mc(c,[q[0]*sh,q[1]*sh,q[2]*sh],g)},120,90,1.5);
   for(let i=0;i<64;i++){const th=.2+rn()*.68,ph=rn()*6.283,[d,p]=spot(th,ph);if(gr(d)<.6||dt(d,pd)>.993)continue;const s=nm(cx(d,[.3,.2,1])),l=cx(d,s),h=.09+rn()*.1,o=ad(p,d,h),z=.035+rn()*.03,c=[[.98,.62,.72],[1,.93,.86],[.96,.78,.45],[.85,.5,.75]][i%4];
     for(let k=0;k<5;k++){const a=k*1.2566,f=ad(ad([0,0,0],s,cos(a)),l,sin(a)),g=ad(ad([0,0,0],s,-sin(a)),l,cos(a)),b=m.n;vert(m,o,d,[c[0]*.6,c[1]*.5,c[2]*.5],.02);vert(m,ad(ad(ad(o,f,z*.75),g,z*.42),d,.012),d,c,.02);vert(m,ad(ad(o,f,z*1.25),d,.004),d,c,.02);vert(m,ad(ad(ad(o,f,z*.75),g,-z*.42),d,.012),d,c,.02);m.i.push(b,b+1,b+2,b,b+2,b+3)}
     const q=ad(o,d,.016);surf(m,(u,v)=>ad(ad(ad(q,s,z*.3*sin(v*PI)*cos(u*6.28)),l,z*.3*sin(v*PI)*sin(u*6.28)),d,z*.22*cos(v*PI)),6,4,[1,.78,.25],q,()=>.02)}
@@ -41,18 +63,6 @@ function world(){const m=mesh(),cs=craters(26),gr=d=>ss(1.32,1.1,Math.acos(min(1
   const leaf=(y,az,L,w,dr)=>{const f=[sin(az),0,cos(az)],s=[cos(az),0,-sin(az)];surf(m,(u,v)=>{const q=(u-.5)*2,k=w*pow(sin(PI*min(1,v*.97+.015)),.8)*(1-v*.35),o=[f[0]*L*v,y+L*(.75*v-dr*v*v)-abs(q)*-.05*k/w-.02*sin(v*22)*abs(q)*.3,f[2]*L*v];return ad(o,s,q*k)},10,14,(u,v)=>mc([.12,.32,.16],[.38,.6,.27],abs(u-.5)<.06?1:.25+.5*v),{up:[f[0]*-.3,1,f[2]*-.3]})};
   leaf(.52,1.15,.52,.15,.5);leaf(.8,-1.75,.46,.13,.55);leaf(.34,-.1,.36,.1,.6);leaf(1.04,2.9,.34,.09,.6);
   for(let i=0;i<5;i++){const a=i*1.2566+.3;surf(m,(u,v)=>{const q=(u-.5)*2,k=.055*(1-v)*(.5+v*1.5),r=.02+.17*sin(v*1.7),an=a+q*k/(r+.03);return[sin(an)*r,HEAD-.05+.02*v-.1*v*v,cos(an)*r]},6,8,[.2,.42,.2],{up:[0,1,0]})}
-  /* принц со спины: стоит на своём склоне и смотрит на розу */
-  const[up,g]=spot(...PR),f=nm(ad([-up[0],0,-up[2]],up,(up[0]*up[0]+up[2]*up[2])/1)),ri=nm(cx(up,f)),fw=cx(ri,up),K=1.02,L=(x,y,z)=>ad(ad(ad(g,ri,x*K),up,y*K),fw,z*K),
-  ball=(x,y,z,a,b,c,co,mod,nu=16,nv=12)=>surf(m,(u,v)=>{const s=sin(v*PI),k=mod?mod(u,v):1;return L(x+a*k*s*cos(u*6.283),y+b*k*cos(v*PI),z+c*k*s*sin(u*6.283))},nu,nv,co,L(x,y,z));
-  for(const s of[-1,1]){tube(v=>L(s*.055,v*.24,0),.026,8,3,[.86,.78,.6]);ball(s*.055,.02,.025,.036,.028,.06,[.28,.16,.12]);tube(v=>L(s*(.1+.09*sin(v*2)),.66-.3*v,.02+.05*v),v=>.042-.01*v,8,8,[.12,.36,.36]);ball(s*.185,.35,.075,.028,.03,.028,[.95,.76,.62])}
-  surf(m,(u,v)=>{const a=u*6.283,r=mix(.21,.082,pow(v,.7))*(1+.05*(1-v)*sin(a*7));return L(cos(a)*r,.17+.53*v,sin(a)*r*.86)},42,14,(u,v)=>mc([.08,.27,.3],[.2,.5,.46],v*.8+.15*sin(u*44)),(u,v)=>L(0,.17+.53*v,0));
-  ball(0,.7,0,.088,.04,.08,[.12,.36,.36]);ball(0,.86,.012,.135,.14,.135,[.96,.78,.64]);
-  ball(0,.9,-.02,.152,.148,.15,[.74,.44,.12]);
-  /* волосы: пряди от макушки вниз и в стороны, кончики отлетают */
-  for(let i=0;i<150;i++){const y=1-(i+.5)/150*1.45,k=sqrt(1-y*y),a=i*2.4,d=[cos(a)*k,y,sin(a)*k];if(d[2]>.55&&y<.35)continue;const t=nm(ad(ad([(rn()-.5)*1.1,-1+(y>.8?rn()*1.6:0),(rn()-.5)*1.1],d,y),[.35,0,-.1],.6)),s=nm(cx(d,t)),l=.10+rn()*.075,z=.026+rn()*.016,li=.16+rn()*.3,c=rn();
-    surf(m,(u,v)=>{const h=.150*(1+.10*sin(v*2.6)+li*v*v*.7),q=(u-.5)*2*z*pow(1-v,.7)*(.55+1.4*v*(1-v)*2),p=ad(ad(ad([0,.9,-.02],d,h-abs(u-.5)*.018),t,l*v),s,q);return L(p[0],p[1],p[2])},4,6,(u,v)=>mc(mc([.70,.40,.10],[.98,.76,.30],v*.9+c*.25),[1,.88,.52],abs(u-.5)<.2?.35*v:0),L(0,.88,-.02))}
-  surf(m,(u,v)=>{const a=u*6.283,b=v*6.283,r=.088+.036*cos(b);return L(cos(a)*r,.735+.036*sin(b),sin(a)*r)},22,10,[.96,.66,.16],(u)=>L(cos(u*6.283)*.088,.735,sin(u*6.283)*.088));
-  for(const q of[0,1])surf(m,(u,v)=>L(-.06-v*(.66-.16*q),.74+.05*q+.12*v-(u-.5)*.05,-.09-.12*v-.05*q-(u-.5)*(.075+.03*v)),6,22,(u,v)=>mc([.98,.7,.2],[.86,.46,.1],cl(q*.6+abs(u-.5)*.5)),{up:ad(up,fw,-.5)},(u,v)=>v*.16+.0001);
   return m}
 function glass(){const m=mesh(),H=1.42,r=.6,P=(u,v)=>{const a=u*6.283,k=v<.6?[r,H*v/.6]:[r*cos((v-.6)/.4*PI/2),H+r*sin((v-.6)/.4*PI/2)];return[sin(a)*k[0],k[1]+.01,cos(a)*k[0]]};
   surf(m,P,48,40,[1,1,1],(u,v)=>[0,min(H,P(u,v)[1])-.001,0]);
@@ -64,6 +74,8 @@ vec3 tone(vec3 c){c*=1.12;c=c*(1.+c*.12)/(1.+c*.42);return sqrt(clamp(c,0.,1.));
 const VS={
 sky:`attribute vec2 a;varying vec2 q;void main(){q=a;gl_Position=vec4(a,.9999,1.);}`,
 obj:`attribute vec3 a,n,c;attribute float w;uniform mat4 M;uniform vec3 O;uniform float T,Q;varying vec3 N,C,P;varying float K;void main(){float cz=cos(Q),sz=sin(Q);mat2 r=mat2(cz,sz,-sz,cz);vec3 p=a,m=n;p.xy=r*p.xy;m.xy=r*m.xy;p+=O;if(O.y==0.&&Q==0.)p+=w*vec3(sin(T*3.+a.x*4.+a.z*3.+w*22.),sin(T*4.3+w*26.)*.7*step(.03,w),cos(T*2.6+a.z*5.));N=m;C=c;P=p;K=w;gl_Position=M*vec4(p,1.);}`,
+/* принц: H — матрица тела, J — головы; w: 0 тело, 1 голова, 2 концы шарфа (машут тем сильнее, чем дальше от шеи) */
+boy:`attribute vec3 a,n,c;attribute float w;uniform mat4 M,H,J;uniform float T;varying vec3 N,C,P;varying float K;void main(){vec3 p=a;if(w>1.5){float q=max(0.,-a.x-.35);p+=q*vec3(0.,.16*sin(T*4.2+a.x*1.7),.13*sin(T*5.1+a.x*2.1));}mat4 G=(w>.5&&w<1.5)?J:H;vec4 o=G*vec4(p,1.);N=mat3(G[0].xyz,G[1].xyz,G[2].xyz)*n;C=c;P=o.xyz;K=w;gl_Position=M*o;}`,
 /* лепесток: a = (поперёк −1…1, вдоль 0…1, номер); форма от бутона к раскрытому, наружные раскрываются первыми */
 rose:`attribute vec3 a;uniform mat4 M;uniform float B,T;varying vec3 N,P;varying vec4 D;
 vec3 f(float u,float v,float i,float k,float o){float A=mix(.62,mix(.06,.98,pow(k,1.15)),o),b=mix(-1.5,mix(-.55,.62,pow(k,1.3)),o),l=mix(mix(.34,.47,k),mix(.40,1.0,pow(k,1.05)),o);if(abs(b)<.03)b=.03;
@@ -81,7 +93,7 @@ txt:`attribute vec3 a;attribute vec2 t;uniform mat4 M;varying vec2 q;void main()
 const FS={
 sky:`precision mediump float;varying vec2 q;uniform vec3 X,Y,Z;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}void main(){vec3 d=normalize(Z+X*q.x+Y*q.y);float y=d.y;vec3 c=mix(vec3(.030,.030,.135),vec3(.006,.010,.045),smoothstep(-.1,.75,y));c=mix(c,vec3(.23,.075,.19),smoothstep(.22,-.35,y)*.34);c=mix(c,vec3(.022,.018,.085),smoothstep(-.3,-.95,y)*.92);
 float n=sin(d.x*3.1+d.y*4.)*sin(d.z*3.7-d.y*2.+1.)+.5*sin(d.x*7.3-d.z*5.);c+=vec3(.060,.022,.085)*smoothstep(.15,1.3,n)*.8;gl_FragColor=vec4(sqrt(c)*.86+(h(gl_FragCoord.xy)-.5)*.012,1.);}`,
-obj:LIT+`varying vec3 N,C,P;varying float K;uniform vec3 E;uniform float B,F;void main(){vec3 n=normalize(N),v=normalize(E-P);vec3 b=C*C;b*=1.-.62*B*F*smoothstep(1.35,.25,length(P.xz-vec2(-.35,-.2)))*smoothstep(1.2,.5,P.y);float d=dot(n,S),l=smoothstep(-.35,1.,d);vec3 c=b*(l*vec3(1.75,1.5,1.22)+mix(vec3(.16,.10,.26),vec3(.26,.30,.62),n.y*.5+.5));
+obj:LIT+`varying vec3 N,C,P;varying float K;uniform vec3 E;uniform float B,F;void main(){vec3 n=normalize(N),v=normalize(E-P);vec3 b=C*C;b*=1.-.62*B*smoothstep(1.35,.25,length(P.xz-vec2(-.35,-.2)))*smoothstep(1.2,.5,P.y);float d=dot(n,S),l=smoothstep(-.35,1.,d);vec3 c=b*(l*vec3(1.75,1.5,1.22)+mix(vec3(.16,.10,.26),vec3(.26,.30,.62),n.y*.5+.5));
 float g=exp(-dot(P-vec3(0.,1.5,0.),P-vec3(0.,1.5,0.))*.22);c+=b*g*B*vec3(1.1,.45,.42);float f=pow(1.-max(dot(n,v),0.),3.);c+=f*vec3(.30,.26,.52)*(.3+l)*F;c+=pow(max(dot(n,normalize(S+v)),0.),30.)*.10*l;gl_FragColor=vec4(tone(c),1.);}`,
 rose:LIT+`varying vec3 N,P;varying vec4 D;uniform vec3 E;uniform float B;void main(){vec3 v=normalize(E-P),n=normalize(N);float s=dot(n,v);if(s<0.){n=-n;s=-s;}float u=D.x,w=D.y,k=D.z,o=D.w,e=max(smoothstep(.88,1.,w),smoothstep(.84,1.,abs(u))*smoothstep(.2,.6,w));
 vec3 b=mix(vec3(.10,.0,.018),vec3(.36,.003,.028),smoothstep(.05,.7,w));b=mix(b,vec3(.56,.012,.050),smoothstep(.5,1.,w)*.75);b=mix(b,vec3(.95,.26,.30),e*.42);b*=1.-.10*smoothstep(.6,1.,sin(u*26.+sin(w*7.))*.5+.5)*(1.-e);
@@ -103,10 +115,17 @@ function play(el,done){
   const prog=(v,f)=>{const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,VS[v]],[g.FRAGMENT_SHADER,FS[f||v]]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw Error(v+f+g.getShaderInfoLog(h));g.attachShader(p,h)}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(v+g.getProgramInfoLog(p));const l={},a={};return{p,u:n=>l[n]!==undefined?l[n]:l[n]=g.getUniformLocation(p,n),a:n=>a[n]!==undefined?a[n]:a[n]=g.getAttribLocation(p,n)}};
   const buf=(d,t=g.ARRAY_BUFFER,h=g.STATIC_DRAW)=>{const b=g.createBuffer();g.bindBuffer(t,b);g.bufferData(t,d,h);return b},on=[];
   const attr=(p,b,st,l)=>{on.splice(0).forEach(i=>g.disableVertexAttribArray(i));g.bindBuffer(g.ARRAY_BUFFER,b);let o=0;for(const[n,k]of l){const i=p.a(n);if(i>=0){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,k,g.FLOAT,false,st*4,o*4);on.push(i)}o+=k}};
-  let X;try{X={sky:prog('sky'),obj:prog('obj'),rose:prog('rose'),gls:prog('obj','gls'),spr:prog('spr'),txt:prog('txt')}}catch(e){fin();return}
+  let X;try{X={sky:prog('sky'),obj:prog('obj'),boy:prog('boy','obj'),rose:prog('rose'),gls:prog('obj','gls'),spr:prog('spr'),txt:prog('txt')}}catch(e){fin();return}
   const up=m=>({b:buf(new Float32Array(m.v)),i:buf(new Uint16Array(m.i),g.ELEMENT_ARRAY_BUFFER),n:m.i.length}),OB=[['a',3],['n',3],['c',3],['w',1]];
-  const wd=up(world()),gl=up(glass()),mo=mesh(),MO=[-16,87.5,9],mc2=craters(44).map(([c,r])=>[nm([c[0],c[1]+rn()*1.6-.6,c[2]]),r]);
+  const wd=up(world()),gs=[],gl=up(glass()),mo=mesh(),MO=[-16,87.5,9],mc2=craters(44).map(([c,r])=>[nm([c[0],c[1]+rn()*1.6-.6,c[2]]),r]);
   globe(mo,[0,0,0],4.2,d=>pit(mc2,d)*.15+(ns(d[0]*5,d[1]*5,d[2]*5)-.5)*.006,d=>mc([.78,.68,.58],[1,.93,.78],cl(ns(d[0]*3,d[1]*3,d[2]*3)*1.2+pit(mc2,d)*2.4)),150,100,1);const moon=up(mo);
+  /* принц приезжает отдельным файлом и встаёт на место, пока камера ещё летит среди звёзд */
+  let pr=0;if(A.need)A.need('prince3d',()=>{if(!end)try{pr=up(boy(A.MOD.prince3d))}catch(e){}},()=>{});
+  const[pu,pg]=spot(...PR),pf=nm(ad([-pu[0],0,-pu[2]],pu,pu[0]*pu[0]+pu[2]*pu[2])),
+  /* поза: наклон назад p и поворот y вокруг точки o (координаты модели: x вбок, −y вперёд, z вверх) */
+  rot=(p,y,o)=>{const c=cos(p),s=sin(p),C=cos(y),S=sin(y),r=[[C,S,0],[-S*c,C*c,-s],[-S*s,C*s,c]];return{r,t:[0,1,2].map(i=>o[i]-r[0][i]*o[0]-r[1][i]*o[1]-r[2][i]*o[2])}},
+  mul=(a,b)=>{const f=v=>ad(ad(ad([0,0,0],a.r[0],v[0]),a.r[1],v[1]),a.r[2],v[2]);return{r:b.r.map(f),t:ad(f(b.t),a.t)}},m4=a=>new Float32Array([...a.r[0],0,...a.r[1],0,...a.r[2],0,...a.t,1]),
+  bx=nm(cx(pu,pf)),BW={r:[bx,pf.map(q=>-q),pu].map(v=>v.map(q=>q*PK)),t:ad(pg,pu,-.01)};
   /* роза */
   const rv=[],ri=[];for(let i=0;i<NP;i++)for(let j=0;j<=15;j++)for(let k=0;k<=22;k++){rv.push(k/11-1,1-pow(1-j/15,1.6),i);if(j<15&&k<22){const a=i*368+j*23+k;ri.push(a,a+1,a+23,a+1,a+24,a+23)}}
   const rb=buf(new Float32Array(rv)),rx=buf(new Uint16Array(ri),g.ELEMENT_ARRAY_BUFFER),fs=buf(new Float32Array([-1,-1,3,-1,-1,3]));
@@ -133,6 +152,8 @@ function play(el,done){
   let slow=0,last=0,fr=0;
   function frame(now){
     if(!t0)t0=now;const t=(now-t0)/1000;raf=requestAnimationFrame(frame);
+    /* траву сажаем по грядке за кадр, пока планета ещё точка: старт без задержки */
+    if(gs.length<14){gs.push(up(grass(375)));last=0}
     /* слабый телефон: сначала снижаем чёткость, а если и так меньше 9 кадров в секунду, сразу открываем сайт */
     if(last&&now-last<1e3){slow=slow*.9+(now-last)*.1;if(++fr>14&&slow>38){if(dp>1){dp=max(1,dp*.72);size();fr=0;slow=0}else if(fr>24&&slow>110){fin();return}}}last=now;
     const c=cam(t),c0=cam(t-.035),M=mat(c),V=sb(c.E,c0.E),B=ss(4.05,6.15,t),G=[c.as,1];
@@ -145,7 +166,10 @@ function play(el,done){
     g.disable(g.BLEND);g.depthMask(true);g.clear(g.DEPTH_BUFFER_BIT);
     p=use(X.obj);g.uniform3fv(p.u('E'),c.E);g.uniform1f(p.u('T'),t);g.uniform1f(p.u('B'),B);g.uniform1f(p.u('Q'),0);
     if(t<2.6){g.uniform3fv(p.u('O'),MO);g.uniform1f(p.u('F'),.4);draw(p,moon,OB)}
-    g.uniform3fv(p.u('O'),[0,0,0]);g.uniform1f(p.u('F'),1);draw(p,wd,OB);
+    g.uniform3fv(p.u('O'),[0,0,0]);g.uniform1f(p.u('F'),1);draw(p,wd,OB);g.uniform1f(p.u('F'),.25);for(const q of gs)draw(p,q,OB);
+    if(pr){/* смотрит на бутон, провожает взглядом колпак, потом любуется раскрытой розой */
+      const b=mul(BW,rot(.02*sin(t*1.6)+.06*ss(3.6,4.6,t),.10+.02*sin(t*1.1),[0,0,0])),h=mul(b,rot(tr(t,[[0,.05],[3.55,.10],[4.4,.62],[5.6,.42],[8,.46]])+.02*sin(t*1.3),tr(t,[[3,.10],[4.4,-.10],[6,.12]]),[0,.2,5.05]));
+      p=use(X.boy);g.uniform3fv(p.u('E'),c.E);g.uniform1f(p.u('T'),t);g.uniform1f(p.u('B'),B*.5);g.uniform1f(p.u('F'),1);g.uniformMatrix4fv(p.u('H'),false,m4(b));g.uniformMatrix4fv(p.u('J'),false,m4(h));draw(p,pr,OB)}
     p=use(X.rose);g.uniform3fv(p.u('E'),c.E);g.uniform1f(p.u('B'),B);g.uniform1f(p.u('T'),t);attr(p,rb,3,[['a',3]]);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,rx);g.drawElements(g.TRIANGLES,ri.length,g.UNSIGNED_SHORT,0);
     g.enable(g.BLEND);g.depthMask(false);spr(sbf,ns0,V);if(t<4)spr(cbf,cs.length/11);
     /* колпак: качнулся и ушёл вверх, мимо камеры */
