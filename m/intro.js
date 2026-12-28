@@ -4,7 +4,8 @@
    Подложку #intro ставит ядро (introBoot). Нет WebGL — заставка просто не показывается. */
 (function(A){
 const W={ru:['Мечты','Привычки','Итоги','План дня','Цели'],uz:['Orzular','Odatlar','Yakunlar','Kun rejasi','Maqsadlar']},END=8.2,R=3.4,HEAD=1.5,NP=42;
-const css=`#intro{cursor:pointer;transition:opacity .6s ease-in}#intro.out{opacity:0;pointer-events:none}#intro canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}`;
+const css=`#intro{cursor:pointer;transition:opacity .6s ease-in}#intro.out{opacity:0;pointer-events:none}#intro canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#intro .inS{position:absolute;left:50%;bottom:calc(36px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px 0 20px;border:0;border-radius:25px;background:#fff3d6;color:#3a2350;font:600 17px/1 inherit;font-family:inherit;box-shadow:0 10px 30px -8px #0009;animation:inS .5s ease-out both;cursor:pointer}#intro .inS:focus-visible{outline:3px solid #f6c453;outline-offset:3px}#intro .inS svg{width:20px;height:20px}@keyframes inS{from{opacity:0}}`;
 const {sin,cos,PI,abs,max,min,sqrt,pow,exp,log,floor}=Math;
 /* ---- мелочи: векторы, плавные дорожки камеры ---- */
 const ad=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],sb=(a,b)=>ad(a,b,-1),dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cx=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nm=a=>{const l=sqrt(dt(a,a))||1;return[a[0]/l,a[1]/l,a[2]/l]};
@@ -108,7 +109,7 @@ txt:`precision mediump float;varying vec2 q;uniform sampler2D I;uniform vec4 C;v
 function play(el,done){
   const cv=document.createElement('canvas'),g=cv.getContext('webgl',{antialias:true,alpha:false,powerPreference:'high-performance'});
   let end=0,raf=0,tm=0,t0=0;
-  const fin=()=>{if(end)return;end=1;clearTimeout(tm);removeEventListener('keydown',fin);removeEventListener('resize',size);el.classList.add('out');done();setTimeout(()=>{cancelAnimationFrame(raf);el.remove();if(g){const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}},g?620:0)};
+  let hush=null,bt=null;const fin=e=>{if(end||(e&&e.type==='keydown'&&bt&&e.target===bt&&/^(Enter| |Tab)$/.test(e.key)))return;end=1;if(e&&hush)hush();clearTimeout(tm);removeEventListener('keydown',fin);removeEventListener('resize',size);el.classList.add('out');done();setTimeout(()=>{cancelAnimationFrame(raf);el.remove();if(g){const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}},g?620:0)};
   if(!g){fin();return}
   let W0,H0,dp=min(devicePixelRatio||1,2);function size(){W0=el.clientWidth;H0=el.clientHeight;cv.width=W0*dp;cv.height=H0*dp;g.viewport(0,0,cv.width,cv.height)}
   el.appendChild(cv);size();addEventListener('resize',size);
@@ -150,10 +151,16 @@ function play(el,done){
   const draw=(p,o,l)=>{attr(p,o.b,10,l);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,o.i);g.drawElements(g.TRIANGLES,o.n,g.UNSIGNED_SHORT,0)};
   const cT=cam(6.9),nT=[-cT.f[0],-cT.f[1],-cT.f[2]],HC=[0,HEAD+.12,0];
   let slow=0,last=0,fr=0;
+  /* музыка: если браузер уже разрешил звук, играет сама с текущей секунды; иначе кнопка «С музыкой», и полёт начинается заново под мелодию */
+  let sn=null;if(A.need){const got=()=>{if(!end&&!A.S.prefs.nomus){sn=A.MOD.sound;sn.state()}};A.MOD.sound?got():A.need('sound',got,()=>{})}
+  const tune=t=>{if(!sn)return;if(sn.state()==='running'){hush=sn.music(t);sn=null;if(bt){bt.remove();bt=null}}
+    else if(!bt&&t>.5&&t<6){el.removeAttribute('aria-hidden');cv.setAttribute('aria-hidden','true');bt=document.createElement('button');bt.type='button';bt.className='inS';bt.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 15.5V4.6L17 2.5v10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="4.9" cy="15.6" rx="2.7" ry="2.1" fill="currentColor"/><ellipse cx="14.9" cy="13.4" rx="2.7" ry="2.1" fill="currentColor"/></svg>'+A.esc(A.t('sn_b'));
+      bt.addEventListener('click',e=>{e.stopPropagation();const m=sn;if(!m)return;sn=null;m.wake().then(()=>{if(end)return;clearTimeout(tm);tm=setTimeout(fin,END*1000-300);t0=0;last=0;fr=0;hush=m.music(0)}).catch(()=>{});bt.remove();bt=null});el.appendChild(bt)}};
   function frame(now){
     if(!t0)t0=now;const t=(now-t0)/1000;raf=requestAnimationFrame(frame);
     /* траву сажаем по грядке за кадр, пока планета ещё точка: старт без задержки */
     if(gs.length<14){gs.push(up(grass(375)));last=0}
+    tune(t);
     /* слабый телефон: сначала снижаем чёткость, а если и так меньше 9 кадров в секунду, сразу открываем сайт */
     if(last&&now-last<1e3){slow=slow*.9+(now-last)*.1;if(++fr>14&&slow>38){if(dp>1){dp=max(1,dp*.72);size();fr=0;slow=0}else if(fr>24&&slow>110){fin();return}}}last=now;
     const c=cam(t),c0=cam(t-.035),M=mat(c),V=sb(c.E,c0.E),B=ss(4.05,6.15,t),G=[c.as,1];
