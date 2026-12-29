@@ -68,6 +68,8 @@ const FX={
   clay:(c,t)=>pluck(c,bus,t,hz([57,59,62,64,66][Math.random()*5|0]),.030,WOOD,.35,Math.random()-.5),
   crack:(c,t)=>{for(let i=0;i<3;i++)pluck(c,bus,t+i*.035*Math.random(),hz(45+Math.random()*9),.06,WOOD,.3,Math.random()-.5);pluck(c,bus,t+.02,hz([86,90,93][Math.random()*3|0]),.018,BELL,1)},
   open:(c,t)=>[62,66,69,74,78,81,86,90].forEach((n,i)=>pluck(c,bus,t+i*.06,hz(n),.045,i%2?BOX:HARP,.8,(i-3.5)*.13)),
+  /* салют: глухой хлопок издалека и россыпь колокольчиков */
+  boom:(c,t)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(34,t+.30);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(g).connect(bus);o.start(t);o.stop(t+.6);for(let i=0;i<6;i++)pluck(c,bus,t+.12+i*.07+Math.random()*.05,hz([86,88,90,93,95,98][Math.random()*6|0]),.014,BELL,1,Math.random()*1.4-.7)},
   joy:(c,t)=>[74,78,81,86,90].forEach((n,i)=>pluck(c,bus,t+i*.075,hz(n),.05,BOX,.8,(i-2)*.15))};
 function fx(k){if(A.S.prefs.noclk||V.m||!AC||document.hidden)return;const n=performance.now();if(n-lastT<45)return;lastT=n;wake().then(c=>{FX[k](c,c.currentTime+.005);if(!cur)rest(5)}).catch(()=>{})}
 /* какое касание что значит; поля ввода молчат, чтобы не щёлкать под руку */
