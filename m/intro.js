@@ -133,7 +133,7 @@ function play(el,done){
   const wd=up(once('w',world)),gs=[],gl=up(once('d',glass)),mo=mesh(),MO=[-16,87.5,9],mc2=craters(44).map(([c,r])=>[nm([c[0],c[1]+rn()*1.6-.6,c[2]]),r]);
   globe(mo,[0,0,0],4.2,d=>pit(mc2,d)*.15+(ns(d[0]*5,d[1]*5,d[2]*5)-.5)*.006,d=>mc([.78,.68,.58],[1,.93,.78],cl(ns(d[0]*3,d[1]*3,d[2]*3)*1.2+pit(mc2,d)*2.4)),150,100,1);const moon=up(mo);
   /* принц приезжает отдельным файлом и встаёт на место, пока камера ещё летит среди звёзд */
-  let pr=0;if(A.need)A.need('prince3d',()=>{if(!end)try{pr=up(boy(A.MOD.prince3d))}catch(e){}},()=>{});
+  let pr=0;{const f=()=>{if(!end)try{pr=up(boy(A.MOD.prince3d))}catch(e){}};if(A.need&&A.need('prince3d',f,()=>{}))f()}
   const[pu,pg]=spot(...PR),pf=nm(ad([-pu[0],0,-pu[2]],pu,pu[0]*pu[0]+pu[2]*pu[2])),
   bx=nm(cx(pu,pf)),BW={r:[bx,pf.map(q=>-q),pu].map(v=>v.map(q=>q*PK)),t:ad(pg,pu,-.01)};
   /* роза */
