@@ -180,6 +180,8 @@ function start(host){
   const g=cv.getContext('webgl',{antialias:true,alpha:false,powerPreference:'high-performance'});if(!g||!g.getParameter(g.MAX_VERTEX_TEXTURE_IMAGE_UNITS)){host.remove();return null}
   const{prog,buf,attr,up,OB}=glk(g),small=innerWidth<900||matchMedia('(pointer:coarse)').matches;
   let X={},me={},pr=0,fx=0,hd=0,ready=0,dead=0,raf=0,qual=small?1:3,dp=min(devicePixelRatio||1,small?1.35:1.6),fixQ=0;
+  /* устройство уже подобрало себе качество в прошлый раз: начинаем с него, раз в неделю пробуем заново лучшее */
+  try{const m=JSON.parse(localStorage.getItem('moy2027.gq'));if(m&&Date.now()-m.t<6048e5&&m.q>=0&&m.d>.3){qual=min(qual,m.q);dp=min(dp,m.d)}}catch(e){}
   const fs=buf(new Float32Array([-1,-1,3,-1,-1,3]));let rb,rx,rn_,hm,gb=[],fb,ab,starB,starN;
   const SP=[['a',3],['s',4],['c',4]],QD=[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]],add=(a,p,z,w,c)=>{for(const[x,y]of QD)a.push(p[0],p[1],p[2],x,y,z,w,c[0],c[1],c[2],c[3])},dyn=g.createBuffer();
   const kitF=(f,x)=>f.replace(K.LIT,CM).replace('uniform vec3 E;','').replace(/uniform float B,F;/,'uniform float B,F;').replace(/gl_FragColor=vec4\(tone\(c\),1\.\);/,'gl_FragColor=vec4(tone(fog(c*(.12+.88*DL)+c*LC*.12,P)),1.);');
@@ -298,7 +300,7 @@ function start(host){
     let d=last?(now-last)/1000:0;tune(last?now-last:0);last=now;d=min(d,.06);if(W.pause&&!sky&&land===1&&!fixQ&&W.sheet())d=min(d,.016);tm+=d;
     if(!W.sheet())step(d);render_();W.ui.tick()}
   /* слабое устройство: сначала чёткость, потом гуще трава становится реже */
-  let slow=16,fr=0;const tune=ms=>{if(fixQ||!ms||ms>500)return;slow=slow*.94+ms*.06;if(++fr>50&&slow>24){fr=0;slow=17;if(dp>1.05)dp=max(1,dp*.8),size();else if(qual>0)qual--;else if(dp>.62)dp*=.82,size();else if(slow>120)W.fail()}};
+  let slow=16,fr=0,warm=0;const keepQ=()=>{try{localStorage.setItem('moy2027.gq',JSON.stringify({q:qual,d:dp,t:Date.now()}))}catch(e){}},tune=ms=>{if(fixQ||!ms||ms>500)return;/* первые секунды догружаются модули и текстуры, это не повод ронять качество */if((warm+=ms)<2500)return;slow=slow*.94+ms*.06;if(++fr>50&&slow>24){fr=0;slow=17;if(dp>1.05)dp=max(1,dp*.8),size();else if(qual>0)qual--;else if(dp>.62)dp*=.82,size();else if(slow>120){W.fail();return}else return;keepQ()}};
   let q=null;/* текущий шейдер: им пользуются помощники ниже */
   const O=(x,y,z,s,r,c1,c2)=>{g.uniform4f(q.u('O'),x,y,z,s);g.uniformMatrix3fv(q.u('R'),false,fl9(typeof r==='number'?yR(r):r));g.uniform3fv(q.u('C1'),c1||[1,1,1]);g.uniform3fv(q.u('C2'),c2||[1,1,1])};
     /* планета с рельефом: шар, предметы, трава; l — подробность 0…2 */
@@ -319,18 +321,14 @@ function start(host){
   const bl_=[];const ballOf=i=>{const k=i%6;if(!bl_[k]){const m=NY.ball();for(let j=0;j<m.n;j++){const o=j*10+6;if(m.v[j*10+1]<.92)for(let e=0;e<3;e++)m.v[o+e]*=NY.CL[k][e]}bl_[k]=up(m)}return bl_[k]};
   function render_(){
     C=camera();M=mat(C,.07,460);U=palette();const E=C.E,t=tm;g.viewport(0,0,cv.width,cv.height);
-    g.enable(g.DEPTH_TEST);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.disable(g.BLEND);g.depthMask(true);g.clear(g.DEPTH_BUFFER_BIT);g.depthMask(false);
-    q=use(X.sky);g.uniform3fv(q.u('X'),C.r.map(v=>v*C.h*C.as));g.uniform3fv(q.u('Y'),C.u.map(v=>v*C.h));g.uniform3fv(q.u('Z'),C.f);const nt=ss(.05,-.22,U.s);g.uniform1f(q.u('NT'),nt);attr(q,fs,2,[['a',2]]);g.drawArrays(g.TRIANGLES,0,3);
+    g.enable(g.DEPTH_TEST);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.disable(g.BLEND);g.depthMask(true);g.clear(g.DEPTH_BUFFER_BIT);
     const spr=(b,n,v,m)=>{if(!n)return;const p=X.spr;g.useProgram(p.p);g.uniformMatrix4fv(p.u('M'),false,m||M);g.uniform3fv(p.u('V'),v||[0,0,0]);g.uniform2f(p.u('G'),C.as,1);attr(p,b,11,SP);g.drawArrays(g.TRIANGLES,0,n)},now1=a=>{if(!a.length)return;g.bindBuffer(g.ARRAY_BUFFER,dyn);g.bufferData(g.ARRAY_BUFFER,new Float32Array(a),g.DYNAMIC_DRAW);spr(dyn,a.length/11)};
-    if(nt>.02){g.enable(g.BLEND);const c0=Object.assign({},C,{E:[0,0,0]});spr(starB,floor(starN*nt/6)*6,0,mat(c0,.07,460));
-      const sh=(t%9)/.9;if(sh<1&&!rm()){const a=[],b=(t/9|0)*2.4;for(let i=0;i<14;i++){const j=sh-i*.018,p=nm([sin(b)+j*.5,.75-j*.28,cos(b)-j*.3]);add(a,ad(E,p,250),1.9-.12*i,0,[1,.95,.8,(1-i/14)*sin(PI*sh)*nt])}now1(a)}g.disable(g.BLEND)}
-    g.depthMask(true);
     /* соседние миры далеко в небе */
     q=use(X.obj);g.uniform1f(q.u('X'),1);g.uniform1f(q.u('B'),.05);
     for(const f of FAR){const c=[f[0],f[1],f[2]],R=yR(t*.02+f[0]);if(!seen(...c,f[3]*2))continue;skin(f.D,c,f[3],R,-1,0,.05);if(f[4]){q=use(X.obj);g.uniform1f(q.u('X'),1);g.uniform1f(q.u('B'),.05);g.uniform1f(q.u('FG'),1/460);O(...c,f[3],.4);draw(q,me.ring)}}
     q=use(X.obj);
-    /* земля, скалы, деревья */
-    g.uniform1f(q.u('X'),0);g.uniform1f(q.u('B'),0);O(0,0,0,1,0);draw(q,me.land);g.uniform1f(q.u('X'),1);g.uniform1f(q.u('DT'),1.5);draw(q,me.rock);g.uniform1f(q.u('DT'),0);
+    /* деревья: ближнее рисуем раньше земли и неба, чтобы видеокарта не красила закрытое дважды */
+    g.uniform1f(q.u('X'),1);g.uniform1f(q.u('B'),0);g.uniform1f(q.u('DT'),0);
     for(const[x,z,s,r,k]of TREES){const y=gnd(x,z);if(!seen(x,y+3*s,z,4*s))continue;O(x,y-.06,z,s,r,0,LF[SEA===3?k===1?1:2:SEA===2&&k===0?1:k].map((v,i)=>SEA===3?v*[1.05,k?.78:.95,.8][i]:v));draw(q,hypot(x-E[0],z-E[2])<16?me.tree2:me.tree)}
     const dk=.06+.10*(1-U.dl);
     /* планеты: сначала закрытые, потом шары, предметы и трава, чтобы реже менять шейдер */
@@ -363,6 +361,14 @@ function start(host){
     if(skT<.75){q=use(X.grass);g.uniform3f(q.u('PP'),P.x,P.y,P.z);g.uniform2fv(q.u('BD'),new Float32Array(BED.flatMap((b,i)=>i<=HB.length?b:[999,999])));const G=(i,l,h,c,o)=>{g.uniform4f(q.u('L'),l,h,c,o);const b=gb[i];attr(q,b.b,5,[['a',3],['b',2]]);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,b.i);g.drawElements(g.TRIANGLES,b.n,g.UNSIGNED_SHORT,0)};
       G(0,13,.30,0,0);if(qual>1)G(1,8.5,.24,0,5);if(qual>0)G(1,20,.33,0,3);if(qual>1){G(2,20,.31,0,9)}G(1,46,.40,qual>1?5:3,0);if(qual>0)G(2,46,.40,5,7);G(0,112,.62,15,0);if(qual>2){G(1,34,.36,4,11);G(2,112,.60,15,31)}
       q=use(X.flw);const Fl=(l)=>{g.uniform4f(q.u('L'),l,0,0,0);attr(q,fb.b,7,[['a',3],['b',4]]);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,fb.i);g.drawElements(g.TRIANGLES,fb.n,g.UNSIGNED_SHORT,0)};Fl(26);if(qual>0)Fl(62)}
+    /* земля, скалы, потом небо в просветах */
+    q=use(X.obj);
+    g.uniform1f(q.u('X'),0);g.uniform1f(q.u('B'),0);O(0,0,0,1,0);draw(q,me.land);g.uniform1f(q.u('X'),1);g.uniform1f(q.u('DT'),1.5);draw(q,me.rock);g.uniform1f(q.u('DT'),0);
+    g.depthMask(false);g.depthFunc(g.LEQUAL);g.depthRange(1,1);
+    q=use(X.sky);g.uniform3fv(q.u('X'),C.r.map(v=>v*C.h*C.as));g.uniform3fv(q.u('Y'),C.u.map(v=>v*C.h));g.uniform3fv(q.u('Z'),C.f);const nt=ss(.05,-.22,U.s);g.uniform1f(q.u('NT'),nt);attr(q,fs,2,[['a',2]]);g.drawArrays(g.TRIANGLES,0,3);
+    if(nt>.02){g.enable(g.BLEND);const c0=Object.assign({},C,{E:[0,0,0]});spr(starB,floor(starN*nt/6)*6,0,mat(c0,.07,460));
+      const sh=(t%9)/.9;if(sh<1&&!rm()){const a=[],b=(t/9|0)*2.4;for(let i=0;i<14;i++){const j=sh-i*.018,p=nm([sin(b)+j*.5,.75-j*.28,cos(b)-j*.3]);add(a,ad(E,p,250),1.9-.12*i,0,[1,.95,.8,(1-i/14)*sin(PI*sh)*nt])}now1(a)}g.disable(g.BLEND)}
+    g.depthRange(0,1);g.depthFunc(g.LESS);g.depthMask(true);
     /* прозрачное */
     g.enable(g.BLEND);q=use(X.wat);draw(q,me.pond);g.depthMask(false);q=use(X.fall);draw(q,me.fall);
     q=use(X.gls);g.uniformMatrix4fv(q.u('M'),false,Mr);g.uniform3fv(q.u('E'),sb(E,[0,y0,0]));g.uniform3f(q.u('O'),0,.0001,0);g.uniform1f(q.u('Q'),.00001);g.uniform1f(q.u('A'),.55+.35*U.dl);if(W.avg<.7)draw(q,me.glass);
