@@ -204,5 +204,5 @@ function play(el,done){
   const ws=i=>{const a=i*1.2566,h=[[0,.74],[.56,.46],[.44,-.60],[-.44,-.60],[-.58,.46]][i];return ad(ad(ad(HC,cT.r,h[0]),cT.u,h[1]),nT,.42)};
   raf=requestAnimationFrame(frame);tm=setTimeout(fin,END*1000-300);el.addEventListener('click',fin);addEventListener('keydown',fin);
 }
-A.reg('intro',{css,play,kit:{VS,FS,SKY,LIT,R,HEAD,PR,PK,BEDS,ad,sb,dt,cx,nm,mix,cl,ss,mc,tr,ns,rn,mesh,vert,globe,craters,pit,spot,gr,boy,bed,rot,mul,m4,petals,glk,world:()=>once('w',world),glass:()=>once('d',glass)}});
+A.reg('intro',{css,play,kit:{VS,FS,SKY,LIT,R,HEAD,PR,PK,BEDS,ad,sb,dt,cx,nm,mix,cl,ss,mc,tr,ns,rn,mesh,vert,surf,globe,craters,pit,spot,gr,boy,bed,rot,mul,m4,petals,glk,world:()=>once('w',world),glass:()=>once('d',glass)}});
 })(self.M27);
