@@ -12,13 +12,13 @@ const rad=y=>max(0,(1-(y-.9)/(H-.9)))*2.75;
 const spot=i=>{const k=.12+.70*((i*.618+.1)%1),y=.9+k*(H-1.6),a=i*1.71+.35;return[sin(a)*(rad(y)+.08),y,cos(a)*(rad(y)+.08)]};
 function fir(small){const{mesh,vert,surf,rn,ad,nm,cx,mc,ns}=self.M27.MOD.intro.kit,m=mesh();
   surf(m,(u,v)=>{const a=u*TAU,r=.20*(1-v*.85)+.12*pow(1-v,8);return[sin(a)*r,v*H*.96,cos(a)*r]},9,8,(u,v)=>mc([.16,.10,.07],[.34,.22,.15],ns(u*9,v*30,2)),{up:[0,.2,0]},()=>0);
-  const n=small?230:420;for(let i=0;i<n;i++){const k=pow(i/n,.86),y=.75+k*(H-1.0),L=max(.22,rad(y)*(.86+.2*rn())*(i%3?1:.58)),a=i*2.39996+rn()*.3,f=[sin(a),0,cos(a)],s=[f[2],0,-f[0]],dr=.34*L*(1-k*.55),
-      P=v=>[f[0]*L*v,y+.16*L*v-dr*v*v+.16*L*pow(v,4),f[2]*L*v],q=Math.max(5,Math.round((small?11:15)*L/2.4)+3);
+  const n=small?190:330;for(let i=0;i<n;i++){const k=pow(i/n,1.3),y=.75+k*(H-1.0),L=max(.22,rad(y)*(.86+.2*rn())*(i%3?1:.58)),a=i*2.39996+rn()*.3,f=[sin(a),0,cos(a)],s=[f[2],0,-f[0]],dr=.34*L*(1-k*.55),
+      P=v=>[f[0]*L*v,y+.16*L*v-dr*v*v+.16*L*pow(v,4),f[2]*L*v],q=Math.max(5,Math.round((small?9:12)*L/2.4)+3);
     for(let j=0;j<q;j++){const v=.16+.84*j/(q-1),o=P(v),z=(.26+.24*(1-v))*(.62+.38*(1-k));for(const e of[-1,1,0]){if(!e&&j%2)continue;const d=nm(ad(ad(ad([0,0,0],f,e?.75:1),s,e*.95),[0,1,0],e?-.10:.42)),t=nm(cx(d,[0,1,0])),b=m.n,w=.075,N=nm([f[0]*.7,.75,f[2]*.7]),sn=max(0,ns(o[0]*1.6+9,o[1]*2.2,o[2]*1.6)-.40)*2.6*(e?.8:1.3),g=.55+.5*v+.25*rn(),c=mc([.10*g,.34*g,.20*g],[.95,1,1.04],min(1,sn)),c2=mc([.20*g,.52*g,.28*g],[1,1.04,1.08],min(1,sn*1.25));
         vert(m,ad(o,t,-w),N,c,.012);vert(m,ad(o,t,w),N,c,.012);vert(m,ad(ad(o,d,z),t,w*.55),N,c2,.02);vert(m,ad(ad(o,d,z),t,-w*.55),N,c2,.02);m.i.push(b,b+1,b+2,b,b+2,b+3)}}}
   return m}
 function balls(){const{mesh,globe,mc}=A.MOD.intro.kit,m=mesh();const one=(p,r,c)=>{const b=m.n;globe(m,[0,0,0],1,()=>0,d=>mc(c,[1,1,1],pow(max(0,d[0]*-.45+d[1]*.72+d[2]*.52),9)*.9),12,9,1);for(let i=b;i<m.n;i++){const o=i*10;for(let k=0;k<3;k++)m.v[o+k]=p[k]+m.v[o+k]*r}};
-  for(let i=0;i<54;i++){const y=1.05+(i*.381966%1)*(H-2.4),a=i*1.883+1.1,r=rad(y)*1.0;one([sin(a)*r,y-.12,cos(a)*r],.085+.05*(i%3)/2,CL[i%6])}return m}
+  for(let i=0;i<54;i++){const y=1.05+(i*.381966%1)*(H-2.4),a=i*1.883+1.1,r=rad(y)*.92;one([sin(a)*r,y-.12,cos(a)*r],.085+.05*(i%3)/2,CL[i%6])}return m}
 function ball(){const{mesh,globe,surf,mc}=A.MOD.intro.kit,m=mesh();globe(m,[0,0,0],1,()=>0,d=>mc([.86,.86,.86],[1.25,1.25,1.25],pow(max(0,d[0]*-.45+d[1]*.72+d[2]*.52),7)),20,14,1);surf(m,(u,v)=>{const a=u*TAU;return[sin(a)*.24,.93+.22*v,cos(a)*.24]},10,2,[1.1,.85,.45],[0,1,0]);return m}
 function star(){const{mesh,vert,nm,cx,sb}=A.MOD.intro.kit,m=mesh(),P=[];for(let i=0;i<10;i++){const a=i*PI/5,r=i%2?.20:.50;P.push([sin(a)*r,cos(a)*r,0])}for(const z of[.13,-.13])for(let i=0;i<10;i++){const a=P[i],b=P[(i+1)%10],c=[0,0,z],n=nm(cx(sb(a,c),sb(b,c)).map(v=>v*(z>0?-1:1))),k=m.n;for(const p of[a,b,c])vert(m,p,n,p===c?[1.2,1.02,.55]:[1,.72,.22],0);m.i.push(k,k+1,k+2)}return m}
 /* подарки под ёлкой */
