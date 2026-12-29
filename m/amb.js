@@ -23,6 +23,8 @@ const BIRD=[(t,p)=>{const f=2500+R()*500;for(let i=0;i<3+R()*3;i++)tone(t+i*.16,
  cricket=(t,p,f)=>{for(let j=0;j<2+R()*2;j++)for(let i=0;i<3;i++)tone(t+j*.42+i*.038,.026,[[0,f],[1,f*1.01]],.0052,p,.1)},
  frog=(t,p)=>{for(let i=0;i<2;i++)tone(t+i*.3,.17,[[0,170],[.5,235],[1,190]],.010,p,.2,'triangle')},
  baa=(t,p,v)=>{for(let i=0;i<4;i++)tone(t+i*.12,.13,[[0,310-i*8],[.5,345-i*9],[1,300-i*8]],v,p,.4,'sawtooth')},
+ /* дикие гуси: мягкий двойной клич, стая отвечает вразнобой */
+ honk=(t,p,v)=>{const f=.92+R()*.2;tone(t,.13,[[0,400*f],[.4,470*f],[1,440*f]],v,p,.7,'triangle');tone(t+.15,.24,[[0,520*f],[.35,590*f],[1,470*f]],v*1.15,p,.8,'triangle')},
  chime=(n,v)=>{const t=C.currentTime;for(let i=0;i<n;i++)k.pluck(C,na,t+i*.12+R()*.3,k.hz([86,88,90,93,95,98][R()*6|0]),v||.010,k.BELL,1,R()*1.4-.7)};
 /* ---- музыка: аккорд на такт, поверх шкатулка ходит по ре-мажорной пентатонике и садится на аккордовые ноты ---- */
 const DAY=[[[50,57,66],[47,54,62],[43,59,62],[45,57,64]],[[50,57,66],[42,57,61],[43,55,62],[45,59,64]],[[43,59,66],[45,57,64],[47,54,62],[43,55,62]]],
@@ -48,6 +50,7 @@ function beat(){if(!C||document.hidden||S.muted||C.state!=='running')return;cons
   const Y=A.MOD.yard,it=Y?Y.things():[];let fd=99,fp=0,sd=99,sp=0;for(const[o,x,z]of it){const a=x-P.x,b=z-P.z,h=hypot(a,b),n=max(-.8,min(.8,(a*cos(P.yaw)+b*sin(P.yaw))/max(h,2)));if(o==='fire'&&h<fd){fd=h;fp=n}if(o==='sheep'&&h<sd){sd=h;sp=n}}
   soft(L.fire.g,fd<16?.16/(1+Math.pow(fd/2.6,2)):0,.4);if(L.fire.p)soft(L.fire.p,fp,.3);if(fd<14)for(let i=0;i<3;i++)if(R()<.55)puff(C.currentTime+R()*.5,1400+R()*2600,2.5,.16*R()/(1+fd*.5),.03+R()*.03,fp);
   soft(L.fly.g,(P.glide||0)*.11,.25);soft(L.fly.f,500+(P.glide||0)*700,.4);if(sd<22&&due('baa',9,20))baa(C.currentTime+.05,sp,.030/(1+sd*.18));
+  const bd=A.MOD.birds&&A.MOD.birds.ear();if(bd&&bd.d<45&&sky<.5){const v=.018/(1+max(0,bd.d-5)*.09);if(bd.air){for(let i=0;i<3;i++)puff(C.currentTime+.02+i*.165+R()*.04,360+R()*160,.8,.055/(1+max(0,bd.d-5)*.22),.15,R()*.8-.4);if(due('hk',3.5,8)){const n=1+(R()*3|0);for(let i=0;i<n;i++)honk(C.currentTime+.05+i*(.42+R()*.2),i?R()*1.2-.6:bd.pan,v)}}else if(bd.d<16&&due('hq',7,16))honk(C.currentTime+.05,bd.pan,v*.6)}
   const t=C.currentTime+.05,q=()=>R()*1.6-.8;if(sky>.5){if(due('star',4,9))chime(3,.008);return}
   if(night){if(due('cr1',.9,1.5))cricket(t,-.6,4250);if(due('cr2',1.3,2.4))cricket(t,.5,4620);if(due('owl',16,34))owl(t,q());if(d<30&&due('frog',3,8))frog(t,pan)}
   else{if(due('b1',2.2,6))BIRD[R()*2|0](t,q());if(due('b2',7,16))BIRD[2+(R()*2|0)](t,q())}

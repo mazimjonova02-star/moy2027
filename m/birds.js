@@ -52,6 +52,8 @@ const palm=s=>{const c=g.C,P=g.P;return g.cam3?[P.x+cos(P.yaw)*.22*s,P.y+1.15,P.
 A.reg('birds',{mesh,step,get at(){return AT||(AT=place())},get ride(){return ride},
   go(){const e=eng();if(!e||ride)return;if(g!==e)init(e);const P=e.P;if(st==='home'||!Q)off(9e9);Q.x=P.x;Q.z=P.z;Q.y=P.y;Q.k=.12;Q.vy=1;h=P.yaw;tk=0;st='fly';ride=.01;flown(1);e.still();e.say('open');e.puff([P.x,P.y+.4,P.z],40);if(!hint){hint=1;const u=A.MOD.world.w.ui;setTimeout(()=>{if(ride&&A.MOD.world.w)A.MOD.world.w.ui.tell(T(matchMedia('(pointer:coarse)').matches?'bd_ht':'bd_h'),8000)},1800)}},
   drop(){if(!ride)return;ride=0;st='home';wait=60;const P=g.P;P.vx=sin(h)*5;P.vz=-cos(h)*5;P.vy=1.2;P.air=1;P.jumps=1;g.say('drop');g.puff([P.x,P.y+1.6,P.z],30)},
+  /* для звука: насколько близко стая, летит ли она и с какой стороны */
+  ear(){if(!g||!B.length)return null;const P=g.P,b=B[0],a=b.x-P.x,c=b.z-P.z,d=hypot(a,b.y-P.y,c);return{d,air:b.up>.5,ride:ride>0,pan:max(-.7,min(.7,(a*cos(P.yaw)+c*sin(P.yaw))/max(d,4)))}},
   shut(){g=null;ride=0;st='home'},
   draw(D){if(!B.length||!g||g.bn)return;vis=0;for(const k of['bbod','bwA','bwB','bfol'])D.need(k);D.B(.13);
     for(const b of B){if(!D.seen(b.x,b.y,b.z,1.4))continue;vis++;const rest=1-b.up,S_=S*(1-.24*rest),pk=rest>.6?max(0,sin(D.t*.6+b.pe*2.7)-.55)*1.5:0,R=ax(b.yw,(b.pi||0)*b.up-pk*.9+rest*.20),fl=sin(b.f),y=b.y-fl*.05*b.up;D.O(b.x,y,b.z,S_,R);D.draw('bbod',b.x,b.z);

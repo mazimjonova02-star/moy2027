@@ -80,7 +80,7 @@ function start(){
   let mx=0,my=0,tx=0,ty=0,spin=0,sv=0,scr=scrollY,docH=1,rose=0,dome=0,hop=-9,wave=-9,puff=-9,flies=[],T0=performance.now();
   const size=()=>{W0=innerWidth;H0=innerHeight;cv.width=W0*dp|0;cv.height=H0*dp|0;g.viewport(0,0,cv.width,cv.height);docH=document.documentElement.scrollHeight;wake()};
   const pose=v=>{const p=Object.assign({f:0,B:0,dm:0,look:0,ring:0},POSE[v]||POSE.today);if(p.B)p.B=v==='goals'?.42+.58*avg():p.B;
-    if(W0>=960){p.x=v==='today'?(W0<1400?.70:.655):v==='goals'?.80:v==='wins'?.86:.74;p.y=v==='today'||v==='goals'?.25:.30;p.D*=v==='today'?1.3:v==='goals'?1.45:v==='wins'?1.6:1.18;if(v==='goals')p.z=4}else p.x=v==='today'?.52:.62;return p};
+    if(W0>=960){p.x=v==='today'?(W0<1400?.70:.655):v==='goals'?.80:v==='wins'?.86:.74;/* справа колонка месяца */if(W0>=1400&&v!=='today')p.x-=v==='goals'?.05:.10;p.y=v==='today'||v==='goals'?.25:.30;p.D*=v==='today'?1.3:v==='goals'?1.45:v==='wins'?1.6:1.18;if(v==='goals')p.z=4}else p.x=v==='today'?.52:.62;return p};
   const go=(v,now)=>{if(v===view)return;view=v;const p=pose(v);if(!cur||rm()){cur=p;from=null}else{from=Object.assign({},cur);let dz=((p.z-from.z)%360+540)%360-180;p.z=from.z+dz;to=p;tT=performance.now();wave=-9}wake()};
   const lerp=(a,b,k)=>{const o={};for(const n of['e','z','y','x','f','B','dm','look','ring'])o[n]=mix(a[n],b[n],k);o.t=mc(a.t,b.t,k);o.D=exp(mix(log(a.D),log(b.D),k)+.42*sin(PI*k));return o};
   const camera=(p,ox,oy)=>{const e=(p.e+ty*5)*rad,z=(p.z+tx*9+spin)*rad,E=ad(p.t,[cos(e)*sin(z),sin(e),cos(e)*cos(z)],p.D),f=nm(sb(p.t,E)),r=[cos(z),0,-sin(z)],u=cx(r,f),h=Math.tan(21*rad*(W0<H0?1.28:1));return{E,f,r,u,h,as:W0/H0,ox,oy}};
