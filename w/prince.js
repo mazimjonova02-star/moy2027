@@ -37,7 +37,7 @@ css:`[data-w=prince]{--emp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 [data-w=prince]{--edge:#b78a45;--edge2:#7d5a2a;--key:#a56f18;--slab:0 1px 0 #e9cf98,0 7px 0 var(--edge),0 9px 0 var(--edge2),0 30px 34px -16px #000c}
 [data-w=prince] .hero{padding-top:200px}[data-w=prince] body[data-v=today] .hero{padding-top:clamp(236px,37svh,330px)}
 [data-w=prince] body[data-v=board] .hero{padding-top:120px}[data-w=prince] body[data-v=board] .hero:has(.bdt){padding-top:16px}
-@media(min-width:960px){[data-w=prince] .hero,[data-w=prince] body[data-v=board] .hero{padding-top:96px}[data-w=prince] body[data-v=today] .hero{padding-top:150px;padding-bottom:56px}[data-w=prince] .hero .wrap>:is(h1,.sub,.motto),[data-w=prince] .heroin>div:first-child{max-width:460px}}
+@media(min-width:960px){[data-w=prince] .hero,[data-w=prince] body[data-v=board] .hero{padding-top:96px}[data-w=prince] body[data-v=today] .hero{padding-top:150px;padding-bottom:56px}[data-w=prince] .hero .wrap>:is(h1,.sub,.motto),[data-w=prince] .heroin>div:first-child{max-width:460px}@media(max-width:1500px){[data-w=prince] .hero .wrap>.sub,[data-w=prince] .hero .sub{max-width:360px}}@media(max-width:1100px){[data-w=prince] .hero .wrap>.sub,[data-w=prince] .hero .sub{max-width:280px}}@media(min-width:1400px){[data-w=prince] body[data-v=today] .heroin>:last-child{transform:translateY(-190px)}}}
 [data-w=prince] body.l3:not([data-v=board]) #app{padding-bottom:min(42svh,380px)}
 [data-w=prince] .hero :is(.sub,.motto){text-shadow:0 1px 0 #0b1430,0 2px 12px #0b1430cc}
 [data-w=prince] .hero h1{text-shadow:0 1px 0 #cda762,0 2px 0 #a07a3c,0 3px 0 #6d4f24,0 8px 18px #000a}
