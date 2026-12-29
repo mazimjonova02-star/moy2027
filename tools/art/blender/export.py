@@ -1,4 +1,4 @@
-"""python export.py [prince|fox] — лёгкие сетки для WebGL: m/prince3d.js и m/fox3d.js (вершины, цвет с запечённой тенью; у принца ещё пряди волос)."""
+"""python export.py [prince|fox|hand] — лёгкие сетки для WebGL: m/prince3d.js, m/fox3d.js и m/hand3d.js (вершины, цвет с запечённой тенью; у принца ещё пряди волос)."""
 import sys,os,base64; H_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H_)
 import numpy as np, bpy, rig, prince
 from sdf import *
@@ -8,6 +8,8 @@ S=lambda h:lambda n:np.tile(srgb(h),(n,1))
 def reals(pref): return [o for o in bpy.data.objects if o.name.split('.')[0]==pref]
 if WHAT=='fox':
     import extras; extras.fox(.045,.02); [bpy.data.objects.remove(o) for o in reals('fur')]; J=[(reals('fox')[0],4200,None,0)]+[(o,150,S('#120c0d') if i==0 else S('#2a1206'),1) for i,o in enumerate(reals('Sphere'))]
+elif WHAT=='hand':
+    import hand; a,b,c,d=hand.build(); J=[(a,3200,None,0),(b,420,None,0),(c,420,None,0),(d,360,None,0)]
 else:
   head=prince.head(.045); E=prince.eyes((0,.05)); coat,arm=prince.coat(h=.055); hands=prince.hands(arm,head.data.materials[0],h=.03); tr,bo=prince.legs(.10,.05); sc=prince.scarf(flow=((1,.35),(1,.7))); G_=prince.guides(170,k=8); per=prince.hair(prince.guides(150),30)
 #      объект, доля граней, цвет (None = свой), группа 0 тело / 1 голова / 2 концы шарфа
@@ -43,6 +45,7 @@ V,C,F,Gp=np.concatenate(V),np.concatenate(C),np.concatenate(F),A(Gp)
 if WHAT=='fox':   # у лиса одна шкура на всё тело: голову и хвост отделяем по месту, вершины сортируем по группам
     t=np.linspace(0,1,14); T=np.c_[.15+1.05*np.sin(t*2.7),.95-1.75*t+.35*np.sin(t*3.1),.34+.10*np.sin(t*3.1)]; d=np.min(np.linalg.norm(V[:,None]-T[None],axis=2),1)
     Gp=np.where(V[:,2]>2.72,1,np.where((d<.52)&(V[:,0]>.62)&(V[:,2]<1.0),2,Gp)); od=np.argsort(Gp,kind='stable'); inv=np.zeros(len(V),int); inv[od]=np.arange(len(V)); V,C,Gp,F=V[od],C[od],Gp[od],inv[F]
+if WHAT=='hand': V=V*1.6+A([0,1.2,2.5])   # крупнее и в середину диапазона, m/world.js снимает
 q=lambda v:np.clip(np.round((v+A([4,4,.5]))/9*4095),0,4095).astype(int)   # 12 бит на координату
 def enc(I,cols):
     d=np.diff(I,axis=0,prepend=np.zeros((1,cols),int)); z=(d<<1)^(d>>63); z=z.ravel(); lo,hi=(z&255).astype(np.uint8),(z>>8).astype(np.uint8); return lo.tobytes()+hi.tobytes()

@@ -186,7 +186,7 @@ function start(){
 /* запуск: после заставки (или сразу, если её нет), когда страница уже нарисована */
 let tried=0;
 function boot(){if(L||tried||off()||document.getElementById('intro'))return;tried=1;const k=()=>{K=A.MOD.intro.kit;poses();L=start();if(L)L.sync(A.view())};A.MOD.intro?k():A.need('intro',k,()=>{tried=0})}
-A.reg('live',{css,boot,after(v){if(L)L.sync(v)},star(x,y){if(L)L.star(x,y)},poke(k){if(L)L.poke(k)},get on(){return !!L},
+A.reg('live',{css,boot,after(v){if(L)L.sync(v)},star(x,y){if(L)L.star(x,y)},poke(k){if(L)L.poke(k)},get on(){return !!L},pause(){if(L)L.stop();tried=0},
   set(v){if(v){if(L)L.stop();tried=0}else{tried=0;const D=self.DeviceOrientationEvent;if(D&&D.requestPermission)D.requestPermission().catch(()=>{});boot()}},
   act(a,b){if(a!=='set3d')return false;const v=+b.dataset.v;A.setPrefs({no3d:v});this.set(v);return true},
 i18n:{ru:{l3_nav:'Разделы на планете',l3_t:'Живая 3D-планета',l3_on:'Включена',l3_off:'Выключена',l3_h:'Проведи пальцем по планете, чтобы её повернуть. Тронь лиса, принца или розу.'},
