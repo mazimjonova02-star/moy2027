@@ -1,0 +1,28 @@
+/* Мой 2027 · открытка: снимок своей планеты или вида вокруг, подпись, сохранить или отправить. Кадр рисует движок мира (eng.shot). */
+(function(A){
+const T=(k,v)=>A.t(k,v),esc=A.esc,W=1080,H=1350;let e=null,st=null,blob=null,n=0;
+const TOD=[['cd_d',.12],['cd_s',.022],['cd_n',.66]];
+const font=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'serif';
+/* подпись не шире листа: уменьшаем, потом переносим на вторую строку */
+function lines(x,t,w,s,f){const set=q=>{x.font=`400 ${q}px ${f}`};for(;s>46;s-=4){set(s);if(x.measureText(t).width<=w)return[s,[t]]}set(s=54);const a=t.split(/\s+/),L=[''];for(const q of a){const i=L.length-1,c=(L[i]+' '+q).trim();if(x.measureText(c).width<=w||!L[i])L[i]=c;else if(L.length<2)L.push(q);else{let z=L[1];while(z&&x.measureText(z+'…').width>w)z=z.slice(0,-1);L[1]=z+'…';break}}return[s,L]}
+async function draw(){const w=A.MOD.world.w;if(!w||!e)return;const my=++n,p=st.id&&w.eng.PS.find(p=>p.id===st.id),pic=w.eng.shot({w:984,h:984,p,tod:TOD[st.t][1]});
+  try{await Promise.all([document.fonts.load('60px '+font('--fn'),'Планета'),document.fonts.load('600 28px '+font('--fb'),'Планета')])}catch(q){}
+  if(my!==n||!e)return;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#f7ecd3';x.fillRect(0,0,W,H);
+  /* зерно бумаги */
+  for(let i=0;i<5200;i++){x.fillStyle=i%2?'#c9a86618':'#ffffff30';x.fillRect(Math.random()*W,Math.random()*H,1+Math.random()*3,1)}
+  x.strokeStyle='#c8963f';x.lineWidth=3;x.strokeRect(22,22,W-44,H-44);x.save();x.beginPath();x.roundRect?x.roundRect(48,48,984,984,16):x.rect(48,48,984,984);x.clip();x.drawImage(pic,48,48);x.restore();
+  const name=p?p.g.title:T('cd_me'),[s,L]=lines(x,name,W-150,84,font('--fn'));x.fillStyle='#2b2b45';x.textAlign='center';x.textBaseline='middle';x.font=`400 ${s}px ${font('--fn')}`;const y0=L.length>1?1102:1130;L.forEach((l,i)=>x.fillText(l,W/2,y0+i*s*1.08));
+  x.fillStyle='#6a5a3c';x.font=`600 30px ${font('--fb')}`;x.fillText(p?(p.done?T('cd_done'):T('cd_p',{p:Math.round(p.p*100)})):T('cd_y',{y:A.YEAR}),W/2,1222);
+  x.fillStyle='#8d7343';x.font=`600 26px ${font('--fb')}`;x.fillText('moy2027.pages.dev',W/2,1280);
+  c.toBlob(b=>{if(my!==n||!e||!b)return;blob=b;const i=e.querySelector('img'),u=URL.createObjectURL(b);i.onload=()=>URL.revokeObjectURL(u);i.src=u;i.alt=name;e.classList.add('rdy');e.querySelectorAll('[data-c=save],[data-c=send]').forEach(b=>b.disabled=false)},'image/jpeg',.92)}
+const file=()=>new File([blob],'moy-2027.jpg',{type:'image/jpeg'});
+const can=()=>{try{return!!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]}))}catch(q){return false}};
+function shut(){if(!e)return;e.remove();e=null;blob=null;n++;const w=A.MOD.world.w;if(w&&w.eng)w.eng.cv.focus({preventScroll:true})}
+function open(id){shut();const w=A.MOD.world.w;if(!w)return;st={id,t:0};e=document.createElement('section');e.className='wp wcard';e.setAttribute('role','dialog');e.setAttribute('aria-label',T('cd_t'));
+  e.innerHTML=`<h2>${esc(T('cd_t'))}</h2><div class="cdp"><img alt="" width="270" height="338"></div><div class="cdt" role="group">${TOD.map(([k],i)=>`<button type="button" data-c="t" data-v="${i}" aria-pressed="${!i}">${esc(T(k))}</button>`).join('')}</div><div class="wrow"><button type="button" class="wb go" data-c="save" disabled>${esc(T('cd_save'))}</button>${can()?`<button type="button" class="wb pr" data-c="send" disabled>${esc(T('cd_send'))}</button>`:''}</div><button type="button" class="wx" data-c="x" aria-label="${esc(T('w_close'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+  w.host.appendChild(e);e.addEventListener('keydown',q=>{if(q.key==='Escape'){q.stopPropagation();shut()}});
+  e.addEventListener('click',async q=>{const b=q.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;if(k==='x')shut();else if(k==='t'){st.t=+b.dataset.v;e.querySelectorAll('[data-c=t]').forEach(z=>z.setAttribute('aria-pressed',z===b));draw()}else if(k==='save'&&blob){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='moy-2027.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}else if(k==='send'&&blob){try{await navigator.share({files:[file()]})}catch(z){}}});
+  e.querySelector('.wx').focus({preventScroll:true});requestAnimationFrame(()=>setTimeout(draw,30))}
+A.reg('card',{open,shut,get on(){return!!e},css:`#wrld .wcard{width:min(420px,calc(100vw - 28px))}#wrld .cdp{aspect-ratio:4/5;margin:10px auto 14px;width:min(100%,calc((100vh - 400px)*.8));min-width:180px;border-radius:6px;background:#e9d9b4;box-shadow:0 10px 22px -8px #0007;overflow:hidden}#wrld .cdp img{display:block;width:100%;height:100%;opacity:0;transition:opacity .3s}#wrld .wcard.rdy .cdp img{opacity:1}#wrld .cdt{display:flex;gap:6px;margin:0 0 16px;padding:4px;border-radius:14px;background:#e6d3a6}#wrld .cdt button{flex:1;min-height:44px;border:0;border-radius:11px;background:none;color:#3a2606;font:600 15px/1 var(--fb)}#wrld .cdt button[aria-pressed=true]{background:#fffaf0;box-shadow:0 2px 5px #0003}#wrld .wcard .wb:disabled{opacity:.5}@media(max-width:700px){#wrld .wcard{max-height:calc(100% - 100px)}}`,
+i18n:{ru:{cd_t:'Открытка',cd_d:'День',cd_s:'Закат',cd_n:'Ночь',cd_save:'Сохранить',cd_send:'Отправить',cd_me:'Мой маленький мир',cd_p:'Моя планета, пройдено {p}%',cd_done:'Моя планета, цель достигнута',cd_y:'Мой {y}'},uz:{cd_t:'Otkritka',cd_d:'Kun',cd_s:'Shom',cd_n:'Tun',cd_save:'Saqlash',cd_send:'Yuborish',cd_me:'Mening kichik dunyom',cd_p:'Mening sayyoram, {p}% bosib oʻtildi',cd_done:'Mening sayyoram, maqsadga erishildi',cd_y:'Mening {y}'}}});
+})(self.M27);
