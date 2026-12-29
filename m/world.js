@@ -153,6 +153,8 @@ if(y>-.15){float m=fbm(d.xz*3.+d.y*2.)*smoothstep(.55,.0,abs(dot(d,normalize(vec
 vec3 ld=-S0;float k=dot(d,ld);if(k>.9968){vec2 u=vec2(dot(d,normalize(cross(ld,vec3(0.,1.,0.)))),d.y-ld.y)*13.;float r=(1.-k)/.0032,e=vn(u*3.+4.)*.6+vn(u*8.)*.4;c=mix(c,vec3(1.,.93,.76)*(.62+.5*e)*sqrt(max(0.,1.-r*.6)),smoothstep(1.,.93,r)*smoothstep(-.1,.05,y));}c+=vec3(.45,.45,.75)*pow(max(k,0.),180.)*.4*NT;}
 float s=dot(d,S0);c+=vec3(3.,2.4,1.5)*smoothstep(.99925,.9996,s)*step(-.06,y);
 if(y>.0){vec2 u=d.xz/(y+.16);float f=fbm(u*.85+T*vec2(.010,.006)),g=fbm(u*.85+S0.xz*.14+T*vec2(.010,.006)),o=smoothstep(.47,.78,f)*smoothstep(.0,.22,y)*(1.-.5*NT);vec3 b=mix(AC*.9+LC*.42,LC*.72+AC*.7,clamp((f-g)*3.+.55,0.,1.));b+=SC*pow(max(s,0.),3.)*.5;c=mix(c,b*.86,o*.88);}
+/* под землёй море облаков: край мира не обрывается в пустоту */
+else{vec2 u=d.xz/(.10-y)*.55;float f=fbm(u+T*vec2(.008,.005)),g=fbm(u+S0.xz*.16+T*vec2(.008,.005)),o=smoothstep(.36,.60,f)*smoothstep(-.005,-.13,y);vec3 b=mix(AC*.80+LC*.22,LC*.66+AC*.72,clamp((f-g)*3.2+.5,0.,1.));c=mix(c,b*mix(.92,.70,NT),o*.94);}
 gl_FragColor=vec4(tone(c)+(hh(gl_FragCoord.xy)-.5)*.012,1.);}`;
 const VSw=CM+`attribute vec3 a,n,c;attribute float w;uniform mat4 M;varying vec3 C,P;void main(){P=a;C=c;gl_Position=M*vec4(a,1.);}`;
 const FSw=CM+HM+`varying vec3 C,P;void main(){float d=YWX-land(P.xz).x;if(d<-.02)discard;vec2 p=P.xz,fp=vec2(${(CW[0]+DW[0]*3).toFixed(2)},${(CW[1]+DW[1]*3).toFixed(2)});float r=length(p-fp);vec2 rd=(p-fp)/max(r,.1);
