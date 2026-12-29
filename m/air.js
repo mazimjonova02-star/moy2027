@@ -1,7 +1,7 @@
 /* Мой 2027 · что летает вокруг планеты и новые вещи для неё: облака, луна, звёздная пыль, бабочки; вулкан, роза, барашек, колодец, баобаб, воздушный шар, маяк.
    goal.pl.a — что в небе планеты: сумма 1 облака, 2 луна, 4 пыль, 8 бабочки. Рисует m/world.js, выбирают в m/bench.js. */
 (function(A){
-const{sin,cos,PI,abs,max,min,hypot,sqrt,pow}=Math,TAU=PI*2,KEY=['vol','rosa','well','baob','bal','light','acl','amo','abw'];
+const{sin,cos,PI,abs,max,min,hypot,sqrt,pow}=Math,TAU=PI*2,KEY=['vol','rosa','well','baob','bal','light','lof','lon','acl','amo','abw'];
 function mesh(k){const kit=A.MOD.intro.kit,{mesh,surf,globe,vert,mc,ns,rn}=kit,m=mesh(),
   blob=(p,r,c,f,n)=>{const b=m.n,s=rn()*50;globe(m,[0,0,0],1,d=>(ns(d[0]*2.4+s,d[1]*2.4,d[2]*2.4)-.5)*(f||0),typeof c==='function'?c:()=>c,n||12,((n||12)*.75)|0,1);for(let i=b;i<m.n;i++){const o=i*10;for(let j=0;j<3;j++)m.v[o+j]=p[j]+m.v[o+j]*r[j]}},
   tube=(a,b,r0,r1,c,n)=>{const d=kit.nm(kit.sb(b,a)),x=kit.nm(kit.cx(d,[.31,.2,.93])),y=kit.cx(d,x),L=v=>a.map((q,i)=>q+(b[i]-q)*v);surf(m,(u,v)=>{const q=u*TAU,r=r0+(r1-r0)*v,o=L(v);return o.map((z,i)=>z+x[i]*cos(q)*r+y[i]*sin(q)*r)},n||8,3,c,(u,v)=>L(v))},
@@ -22,6 +22,9 @@ function mesh(k){const kit=A.MOD.intro.kit,{mesh,surf,globe,vert,mc,ns,rn}=kit,m
   if(k==='light'){lathe(v=>[.50-.20*v+.12*pow(1-v,8),-.08+2.1*v],32,30,(u,v)=>((v*5+u*0)|0)%2?[1,.95,.88]:mc([.72,.10,.12],[.92,.22,.18],ns(u*9,v*9,1)));lathe(v=>[.44*(1-abs(v-.5)*.12),2.0+.09*v],26,3,[.36,.32,.42]);lathe(v=>[.20,2.08+.42*v],14,3,[1.6,1.25,.55]);
     for(let i=0;i<6;i++){const a=i/6*TAU;tube([sin(a)*.27,2.06,cos(a)*.27],[sin(a)*.27,2.52,cos(a)*.27],.02,.02,[.28,.24,.32],5)}lathe(v=>[.38*(1-v)+.01,2.50+.36*v],22,5,[.72,.12,.14]);blob([0,2.90,0],[.05,.06,.05],[1,.78,.30],0,7);
     surf(m,(u,v)=>{const s=(u-.5)*.62;return[sin(s)*(.62-.06*v),v*.56*(1-pow(abs(u-.5)*2,3)*.3)-.02,cos(s)*(.62-.06*v)]},8,5,[.34,.20,.14],()=>[0,.2,0])}
+  /* фонарь шага: lof ждёт, lon горит */
+  if(k==='lof'||k==='lon'){const on=k==='lon',ir=[.20,.19,.30],au=[.86,.62,.24];lathe(v=>[.17*(1-v)+.045,-.05+.16*v],16,3,ir);tube([0,.05,0],[0,1.02,0],.032,.026,ir);lathe(v=>[.055,.52+.05*v],12,2,au);lathe(v=>[.03+.11*v,1.0+.07*v],14,2,au);
+    lathe(v=>[.105+.035*sin(v*PI),1.08+.27*v],14,5,on?[1.9,1.42,.55]:[.30,.40,.62]);for(let i=0;i<4;i++){const a=(i+.5)/4*TAU;tube([sin(a)*.125,1.07,cos(a)*.125],[sin(a)*.115,1.36,cos(a)*.115],.012,.012,ir,5)}lathe(v=>[.19*pow(1-v,.8)+.008,1.35+.16*v],16,4,ir);blob([0,1.53,0],[.03,.035,.03],au,0,7)}
   if(k==='acl')for(const[x,y,z,r]of[[0,0,0,.52],[.52,-.06,.05,.38],[-.50,-.05,-.04,.40],[.20,.20,-.10,.38],[-.22,.16,.12,.34],[.88,-.12,0,.22],[-.86,-.12,.03,.24]])blob([x,y,z],[r,r*.72,r*.86],d=>mc([.74,.80,.94],[1.08,1.07,1.05],.5+d[1]*.6),.22,12);
   if(k==='amo'){const Q=Array.from({length:14},(_,i)=>{const y=1-2*(i+.5)/14,a=i*2.4,r=sqrt(1-y*y);return[sin(a)*r,y,cos(a)*r,.93+.05*(i%3)/3]}),dn=d=>{let h=0;for(const q of Q){const e=q[0]*d[0]+q[1]*d[1]+q[2]*d[2];if(e>q[3])h=max(h,min(1,(e-q[3])/(1-q[3])*3))}return h};globe(m,[0,0,0],1,d=>-.07*dn(d),d=>mc([.98,.92,.76],[.60,.56,.58],dn(d)*.75+.2*ns(d[0]*5,d[1]*5,d[2]*5)),40,30,1)}
   if(k==='abw')surf(m,(u,v)=>{const a=-.35+v*2.6,r=u*(v<.55?1:.78)*(.62+.38*sin(v*PI*2.2+.5));return[sin(a)*r,0,cos(a)*r]},4,14,(u,v)=>u>.8?[.20,.14,.22]:v<.55?mc([1,.80,.36],[1,.52,.30],u):mc([1,.88,.5],[.98,.60,.36],u),()=>[0,-1,0]);
