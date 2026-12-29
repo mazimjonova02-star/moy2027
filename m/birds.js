@@ -16,7 +16,7 @@ function steer(d,mx,my,y0){const r=hypot(Q.x,Q.z)||1,gn=g.world.gnd(Q.x,Q.z),tan
   let w=out||!mx?max(-.75,min(.75,wrap(want-h)*.9)):mx*.95;tk=tk+(w-tk)*(1-exp(-d*2.6));h=wrap(h+tk*d);
   const vy=my?my*4.6:max(-2.4,min(3.4,(y0+gn*.4+2.2*sin(g.tm*.23)-Q.y)*.7)),sp=8.4*Q.k;Q.k=min(1,Q.k+d*.45);Q.vy+=(vy-Q.vy)*(1-exp(-d*2.2));
   Q.x+=sin(h)*sp*d;Q.z-=cos(h)*sp*d;Q.y=max(gn+1.6+2.6*Q.k,min(36,Q.y+Q.vy*d));
-  for(const p of g.PS){const a=Q.x-p.c[0],b=Q.y+1-p.c[1],c=Q.z-p.c[2],q=hypot(a,b,c)||1,R=p.r+3.1;if(q<R){const m=(R-q)*(1-exp(-d*5))/q;Q.x+=a*m;Q.y+=abs(b)*m;Q.z+=c*m}}return tk*d}
+  for(const p of g.AP||g.PS){const a=Q.x-p.c[0],b=Q.y+1-p.c[1],c=Q.z-p.c[2],q=hypot(a,b,c)||1,R=p.r+3.1;if(q<R){const m=(R-q)*(1-exp(-d*5))/q;Q.x+=a*m;Q.y+=abs(b)*m;Q.z+=c*m}}return tk*d}
 /* один раз подсказать, что с птицами можно летать */
 const flown=v=>{try{if(v)localStorage.setItem('moy2027.bd','1');return localStorage.getItem('moy2027.bd')}catch(q){return 1}};
 function step(d){const e=eng();if(!e)return;if(g!==e)init(e);const P=e.P;
