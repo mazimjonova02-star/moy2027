@@ -1,5 +1,5 @@
 /* Мой 2027 · планеты, которые лепят руками: рельеф и материалы на сетке 27×27, развёрнутой с шара (октаэдр), шейдеры, наклейки-предметы, скорлупа.
-   Данные планеты живут в goal.pl: c цвет камня, t дерево цели, r кольцо, s рельеф и материалы (base64, 1.5 КБ), o предметы [вид, x, y, z, размер, поворот], v = 1 планету уже раскрыли.
+   Данные планеты живут в goal.pl: c цвет камня, t дерево цели, r кольцо, s рельеф и материалы (base64, 1.5 КБ), o предметы [вид, x, y, z, размер, поворот], v = 1 планету уже раскрыли, a небо планеты (m/air.js).
    Нет s — вид считается из id цели, поэтому старые планеты тоже разные. Рисует m/world.js, мастерская в m/bench.js. */
 (function(A){
 const {sin,cos,PI,abs,max,min,sqrt,pow,floor,round,hypot,acos}=Math,TAU=PI*2;
@@ -46,11 +46,13 @@ function gen(seed,kind){init();const r=rnd(typeof seed==='number'?seed:hsh(seed)
   const T={meadow:['oak','sakura','bush','mush'],peaks:['pine','pine','stone','crystal'],isles:['sakura','bush','house','pine'],dunes:['cactus','cactus','stone','lamp'],autumn:['maple','maple','oak','mush'],winter:['pine','pine','house','crystal'],volcano:['stone','maple','crystal','stone']}[k];
   for(let i=0;i<60&&D.o.length<9;i++){const t=.30+pow(r(),.8)*1.35,p=r()*TAU,d=[sin(t)*sin(p),cos(t),sin(t)*cos(p)],m=at(D,d);if(m===M.sea||m===M.lava||D.o.some(o=>K.dt(o[1],d)>.93))continue;D.o.push([T[r()*T.length|0],d,.8+r()*.5,r()*TAU])}
   return D}
+/* пара сказочных вещей вместо обычных: на примерах и по кнопке «Удиви меня» */
+const spice=(D,r)=>{const L=['vol','rosa','sheep','well','baob','bal','light'];for(const i of[0,2,5])if(D.o[i]){const o=D.o[i]=[...D.o[i]];o[0]=L.splice(r()*L.length|0,1)[0];o[2]=1}return D};
 /* материал под точкой */
 const at=(D,d)=>{const[u,v]=ou(d);return D.m[round((v+1)/2*(N-1))*N+round((u+1)/2*(N-1))]};
 const enc=D=>{const b=new Uint8Array(NN+(NN+1>>1));for(let i=0;i<NN;i++){b[i]=max(0,min(255,round((D.h[i]-H0)/H1*255)));b[NN+(i>>1)]|=D.m[i]<<(i&1?4:0)}let s='';for(const c of b)s+=String.fromCharCode(c);return btoa(s)};
 const encO=D=>D.o.map(([k,d,s,r])=>[k,round(d[0]*200),round(d[1]*200),round(d[2]*200),round(s*100),round(r*50)]);
-function dec(pl,id){init();const base=()=>{const D=gen(id||'x');if(pl&&Array.isArray(pl.o))D.o=decO(pl.o);return D};if(!pl||typeof pl.s!=='string')return base();
+function dec(pl,id){init();const base=()=>{const D=gen(id||'x');if(pl&&Array.isArray(pl.o))D.o=decO(pl.o);else if(A.S.meta.sample)spice(D,rnd(hsh((id||'x')+'s')));return D};if(!pl||typeof pl.s!=='string')return base();
   try{const b=Uint8Array.from(atob(pl.s),c=>c.charCodeAt(0));if(b.length<NN+(NN+1>>1))return base();const D=flat();for(let i=0;i<NN;i++){D.h[i]=H0+b[i]/255*H1;D.m[i]=min(MAT.length-1,b[NN+(i>>1)]>>(i&1?4:0)&15)}D.o=decO(pl.o);return D}catch(e){return base()}}
 const decO=o=>(Array.isArray(o)?o:[]).filter(x=>Array.isArray(x)&&PUT[x[0]]&&x.length>5).slice(0,60).map(x=>[x[0],K.nm([+x[1]||0,+x[2]||.001,+x[3]||0]),max(.3,min(2.5,(+x[4]||100)/100)),(+x[5]||0)/50]);
 /* ---- выпечка: гладкий рельеф с нормалями и карта цвета ---- */
@@ -123,7 +125,7 @@ function blooms5(){const{mesh,surf,vert,globe,ns,mc,rn}=K,M={};FLW.forEach((f,q)
   m=mesh();for(let i=0;i<5;i++)leaf(m,.0,i*TAU/5,.22+.05*(i%2),.05,.5);M.hsp=m;
   m=mesh();surf(m,(u,v)=>{const a=u*TAU,r=v*(.46+.05*sin(u*17)),q=ns(sin(a)*v*6+3,cos(a)*v*6,2);return[sin(a)*r,.11*(1-v*v)+q*.05*(1-v*.6)-.03,cos(a)*r]},28,7,(u,v)=>mc([.17,.10,.07],[.36,.24,.16],ns(sin(u*TAU)*v*9,cos(u*TAU)*v*9,5)),{up:[0,1,0]});for(let i=0;i<11;i++){const a=i/11*TAU,r=.075+.02*(i%3),b=m.n,s=i*3.1;globe(m,[0,0,0],1,d=>(ns(d[0]*2+s,d[1]*2,d[2]*2)-.5)*.4,d=>mc([.50,.47,.58],[.86,.83,.90],ns(d[0]*5+s,d[1]*5,d[2]*5)),9,6,1);for(let k=b;k<m.n;k++){const o=k*10;m.v[o]=sin(a)*.47+m.v[o]*r;m.v[o+1]=.03+m.v[o+1]*r*.7;m.v[o+2]=cos(a)*.47+m.v[o+2]*r}}M.hbd=m;return M}
 /* вид: [сетка, рост относительно поля, цвет кроны] */
-Object.assign(PUT,{sakura:['tree',.30,0],oak:['tree',.30,1],maple:['tree',.30,2],pine:['pine',.44],bush:['bush',.80],mush:['mush',.80],crystal:['crystal',.72],cactus:['cactus',.80],stone:['stone',.90],house:['house',1.0],lamp:['lamp',1.05]});
+Object.assign(PUT,{sakura:['tree',.30,0],oak:['tree',.30,1],maple:['tree',.30,2],pine:['pine',.44],bush:['bush',.80],mush:['mush',.80],crystal:['crystal',.72],cactus:['cactus',.80],stone:['stone',.90],house:['house',1.0],lamp:['lamp',1.05],/* сетки в m/air.js и m/yard.js */vol:['vol',.92],rosa:['rosa',1.1],sheep:['sheep',.72],well:['well',.85],baob:['baob',1.0],bal:['bal',1.05],light:['light',1.05],fence:['fence',.62]});
 
 /* ================= шейдеры (CM — общая часть m/world.js) ================= */
 const OCT=`uniform sampler2D NH,CL;vec3 od(vec2 a){vec3 d=vec3(a.x,1.-abs(a.x)-abs(a.y),a.y);if(d.y<0.)d.xz=(1.-abs(d.zx))*vec2(d.x<0.?-1.:1.,d.z<0.?-1.:1.);return normalize(d);}
@@ -154,7 +156,7 @@ void main(){vec2 g0=fract(a.xy+L.zw)*2.-1.;vec3 d=od(g0);vec2 uv=ou(d);vec4 t=te
 vec3 n=normalize(R*mix(d,normalize(t.xyz*2.-1.),.3)),w=O.xyz+R*d*(O.w*(1.+hg(t))),x=normalize(cross(n,vec3(sin(r*61.),cos(r*47.),sin(r*33.+1.)))),f=cross(n,x);float H=(.17+.16*s)*u*k,z=L.x*(.75+.6*fract(r*7.7))*u*k,y=min(b.y,1.);vec2 gu=gust(w.xz/u*.7);
 w+=vec3(gu.x,0.,gu.y)*H*y*y*.4+(x*b.x+f*b.z)*(b.w<.5?.12*u:z)+n*(H*y+(b.y-1.)*step(1.,b.y)*z);vec3 pc=q<.36+s*.2?vec3(1.,.56,.72):q<.62?vec3(1.,.96,.90):q<.80?vec3(1.,.78,.32):vec3(.72,.54,.94);
 vec3 e=b.w<.5?vec3(.24,.42,.14):b.w>2.5?vec3(1.,.74,.20):mix(pc*.62,pc,smoothstep(1.,1.8,b.w));C=lit(e*e,n,w)+e*e*LC*.22;P=w;K=0.;gl_Position=k<.02?vec4(2.,2.,2.,1.):M*vec4(w,1.);}`;
-A.reg('orb',{N,B,MAT,MI,PUT,KINDS,init,gen,dec,enc,encO,bake,hat,nat,at,brush,wipe,flat,ball,shell,puts,blooms5,DN,VS,FS,VSg,VSf,hsh,
+A.reg('orb',{N,B,MAT,MI,PUT,KINDS,init,gen,spice,dec,enc,encO,bake,hat,nat,at,brush,wipe,flat,ball,shell,puts,blooms5,DN,VS,FS,VSg,VSf,hsh,
   /* раскрыта ли планета: слепленная, раскрытая раньше или пример, который показывает, как всё выглядит */
   open:g=>!!(g.pl&&(g.pl.s||g.pl.v))||!!A.S.meta.sample});
 })(self.M27);
