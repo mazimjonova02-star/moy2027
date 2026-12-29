@@ -72,7 +72,7 @@ const BF={table:bTable,prog:bProg,months:bMonths,pace:bPace,ring:bRing,days:bDay
 
 /* ---------- подсказки ---------- */
 function askCard(){const g=goals().filter(g=>!g.ms.length&&!g.nosplit&&!A.goalDone(g)).slice(-1)[0];if(!g)return '';
-  return `<div class="lask"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#vs-star"/></svg><div><p><b>${esc(t('ask_t',{g:g.title}))}</b><br>${esc(t('ask_p'))}</p><div class="nb"><button type="button" class="btn" data-act="lSplit" data-id="${g.id}">${esc(t('ask_yes'))}</button><button type="button" class="btn ghost" data-act="lSelf" data-id="${g.id}">${esc(t('ask_no'))}</button></div></div></div>`}
+  return `<div class="lask"><img src="assets/ui/star.webp" alt="" width="44" height="44"><div><p><b>${esc(t('ask_t',{g:g.title}))}</b><br>${esc(t('ask_p'))}</p><div class="nb"><button type="button" class="btn" data-act="lSplit" data-id="${g.id}">${esc(t('ask_yes'))}</button><button type="button" class="btn ghost" data-act="lSelf" data-id="${g.id}">${esc(t('ask_no'))}</button></div></div></div>`}
 /* цели в картинках: первое, что видно на экране */
 function gallery(G){return G.length?`<section class="card lgal"><h2>${esc(t('lg_t'))}</h2><ul>${G.map(g=>`<li>${A.phH('goal',g.id,g.im,'lgp',g.title,A.cat(g.cat).color,(g.ims||[]).length)}<button type="button" class="lgo" data-act="lOpen" data-id="${g.id}"><b>${esc(g.title)}</b><small>${pc(A.gProg(g))}%</small></button></li>`).join('')}</ul></section>`:''}
 function view(){const M=D(),G=goals(),bl=blocks();
@@ -200,7 +200,7 @@ i18n:{ru:{l_t:'Цели {y}',l_sub:'Год → месяц → день. Отме
   fc_t:'Prognoz: {g}',fc_now:'Hozir belgilar: {n}',fc_pace:'Sening sur’atingda (haftasiga {w}) 31-dekabrgacha: ≈{n}',fc_daily:'Har kuni belgilasang: {n}',fc_tip:'Prognoz har yangi belgidan keyin qayta hisoblanadi.',fc_tip0:'Hozircha belgi yoʻq: maqsad boʻyicha birinchi ishni belgila, sur’at chizigʻi jonlanadi.'}},
 css:`.lgal{margin:0 0 16px}.lgal ul{list-style:none;margin:0;padding:2px;display:grid;gap:16px 12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.lgal li{min-width:0}.lgp{width:100%;aspect-ratio:4/3}.lgo{display:block;width:100%;min-height:44px;padding:8px 2px 0;text-align:left;color:var(--ink)}.lgo b{display:block;font-size:14px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}.lgo small{color:var(--mute);font-size:13px}
 @media(max-width:600px){.lgal ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}.lgal li{scroll-snap-align:start}}
-.ltool{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}.ltool .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.ltool .btn.ghost{background:var(--card)}.ltool svg{width:18px;height:18px}
+.ltool{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}.ltool .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.ltool .btn.ghost{background:var(--card)}.ltool svg{width:18px;height:18px;flex:none}
 .lgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-items:start}
 .lgrid .lb-table{grid-column:1/-1}
 .lbh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.lbh h2{margin:0}.lbh .hint{margin-top:4px}.lbc{display:flex;flex:none;margin:-8px -8px 0 0}.lbc .icon{color:var(--mute)}.lbc svg{width:18px;height:18px}

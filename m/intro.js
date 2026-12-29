@@ -65,6 +65,7 @@ function world(){const m=mesh(),cs=craters(26);
   leaf(.52,1.15,.52,.15,.5);leaf(.8,-1.75,.46,.13,.55);leaf(.34,-.1,.36,.1,.6);leaf(1.04,2.9,.34,.09,.6);
   for(let i=0;i<5;i++){const a=i*1.2566+.3;surf(m,(u,v)=>{const q=(u-.5)*2,k=.055*(1-v)*(.5+v*1.5),r=.02+.17*sin(v*1.7),an=a+q*k/(r+.03);return[sin(an)*r,HEAD-.05+.02*v-.1*v*v,cos(an)*r]},6,8,[.2,.42,.2],{up:[0,1,0]})}
   return m}
+const pack=m=>({v:new Float32Array(m.v),i:new Uint16Array(m.i)}),memo={},once=(k,f)=>memo[k]||(memo[k]=pack(f())),BEDS=14,bed=i=>once('g'+i,()=>grass(375));
 function glass(){const m=mesh(),H=1.42,r=.6,P=(u,v)=>{const a=u*6.283,k=v<.6?[r,H*v/.6]:[r*cos((v-.6)/.4*PI/2),H+r*sin((v-.6)/.4*PI/2)];return[sin(a)*k[0],k[1]+.01,cos(a)*k[0]]};
   surf(m,P,48,40,[1,1,1],(u,v)=>[0,min(H,P(u,v)[1])-.001,0]);
   const ring=(y,q,w,c)=>surf(m,(u,v)=>{const a=u*6.283,b=v*6.283,k=q+w*cos(b);return[sin(a)*k,y+w*sin(b),cos(a)*k]},48,8,c,(u)=>[sin(u*6.283)*q,y,cos(u*6.283)*q],()=>1);
@@ -72,6 +73,9 @@ function glass(){const m=mesh(),H=1.42,r=.6,P=(u,v)=>{const a=u*6.283,k=v<.6?[r,
 /* ---- шейдеры ---- */
 const LIT=`precision highp float;const vec3 S=vec3(.52,.68,.52);
 vec3 tone(vec3 c){c*=1.12;c=c*(1.+c*.12)/(1.+c*.42);return sqrt(clamp(c,0.,1.));}`;
+/* цвет ночного неба по направлению взгляда: фон и дымка у горизонта (m/live.js) */
+const SKY=`precision highp float;vec3 skyc(vec3 d){float y=d.y;vec3 c=mix(vec3(.030,.030,.135),vec3(.006,.010,.045),smoothstep(-.1,.75,y));c=mix(c,vec3(.23,.075,.19),smoothstep(.22,-.35,y)*.34);c=mix(c,vec3(.022,.018,.085),smoothstep(-.3,-.95,y)*.92);
+float n=sin(d.x*3.1+d.y*4.)*sin(d.z*3.7-d.y*2.+1.)+.5*sin(d.x*7.3-d.z*5.);c+=vec3(.060,.022,.085)*smoothstep(.15,1.3,n)*.8;return sqrt(c)*.86;}`;
 const VS={
 sky:`attribute vec2 a;varying vec2 q;void main(){q=a;gl_Position=vec4(a,.9999,1.);}`,
 obj:`attribute vec3 a,n,c;attribute float w;uniform mat4 M;uniform vec3 O;uniform float T,Q;varying vec3 N,C,P;varying float K;void main(){float cz=cos(Q),sz=sin(Q);mat2 r=mat2(cz,sz,-sz,cz);vec3 p=a,m=n;p.xy=r*p.xy;m.xy=r*m.xy;p+=O;if(O.y==0.&&Q==0.)p+=w*vec3(sin(T*3.+a.x*4.+a.z*3.+w*22.),sin(T*4.3+w*26.)*.7*step(.03,w),cos(T*2.6+a.z*5.));N=m;C=c;P=p;K=w;gl_Position=M*vec4(p,1.);}`,
@@ -92,8 +96,7 @@ spr:`attribute vec3 a;attribute vec4 s,c;uniform mat4 M;uniform vec3 V;uniform v
 if(p.w<.05||e.w<.05){gl_Position=vec4(2.,2.,2.,1.);return;}vec2 d=(e.xy/e.w-p.xy/p.w)*G;float l=length(d);vec2 x=l>.0001?d/l:vec2(0.,1.),y=vec2(-x.y,x.x);float r=z/p.w;if(H<.5&&s.w>0.)r=max(r,.0022);vec2 o=y*s.x*r+x*(s.y*r+(s.y>0.?l:0.));gl_Position=vec4(p.xy/p.w+o/G,p.z/p.w,1.);C.a*=smoothstep(.1,2.5,p.w);}`,
 txt:`attribute vec3 a;attribute vec2 t;uniform mat4 M;varying vec2 q;void main(){q=t;gl_Position=M*vec4(a,1.);}`};
 const FS={
-sky:`precision mediump float;varying vec2 q;uniform vec3 X,Y,Z;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}void main(){vec3 d=normalize(Z+X*q.x+Y*q.y);float y=d.y;vec3 c=mix(vec3(.030,.030,.135),vec3(.006,.010,.045),smoothstep(-.1,.75,y));c=mix(c,vec3(.23,.075,.19),smoothstep(.22,-.35,y)*.34);c=mix(c,vec3(.022,.018,.085),smoothstep(-.3,-.95,y)*.92);
-float n=sin(d.x*3.1+d.y*4.)*sin(d.z*3.7-d.y*2.+1.)+.5*sin(d.x*7.3-d.z*5.);c+=vec3(.060,.022,.085)*smoothstep(.15,1.3,n)*.8;gl_FragColor=vec4(sqrt(c)*.86+(h(gl_FragCoord.xy)-.5)*.012,1.);}`,
+sky:SKY+`varying vec2 q;uniform vec3 X,Y,Z;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}void main(){gl_FragColor=vec4(skyc(normalize(Z+X*q.x+Y*q.y))+(h(gl_FragCoord.xy)-.5)*.012,1.);}`,
 obj:LIT+`varying vec3 N,C,P;varying float K;uniform vec3 E;uniform float B,F;void main(){vec3 n=normalize(N),v=normalize(E-P);vec3 b=C*C;b*=1.-.62*B*smoothstep(1.35,.25,length(P.xz-vec2(-.35,-.2)))*smoothstep(1.2,.5,P.y);float d=dot(n,S),l=smoothstep(-.35,1.,d);vec3 c=b*(l*vec3(1.75,1.5,1.22)+mix(vec3(.16,.10,.26),vec3(.26,.30,.62),n.y*.5+.5));
 float g=exp(-dot(P-vec3(0.,1.5,0.),P-vec3(0.,1.5,0.))*.22);c+=b*g*B*vec3(1.1,.45,.42);float f=pow(1.-max(dot(n,v),0.),3.);c+=f*vec3(.30,.26,.52)*(.3+l)*F;c+=pow(max(dot(n,normalize(S+v)),0.),30.)*.10*l;gl_FragColor=vec4(tone(c),1.);}`,
 rose:LIT+`varying vec3 N,P;varying vec4 D;uniform vec3 E;uniform float B;void main(){vec3 v=normalize(E-P),n=normalize(N);float s=dot(n,v);if(s<0.){n=-n;s=-s;}float u=D.x,w=D.y,k=D.z,o=D.w,e=max(smoothstep(.88,1.,w),smoothstep(.84,1.,abs(u))*smoothstep(.2,.6,w));
@@ -106,6 +109,18 @@ float a=(.035+.62*f+h*.8)*A;vec3 c=mix(vec3(.62,.76,1.),vec3(1.,.90,.80),h);gl_F
 spr:`precision mediump float;varying vec2 q;varying vec4 C;varying float H;void main(){float r=dot(q,q);if(r>1.)discard;float a=(1.-r);a*=a;if(H>.5){float n=sin(q.x*5.+C.a*40.)*sin(q.y*6.+C.r*20.)*.25+.85;a*=a*n;}else a=a*a*.6+smoothstep(.16,.0,r);a*=C.a;gl_FragColor=vec4(C.rgb*a,H>1.5?a:H>.5?a*.35:0.);}`,
 txt:`precision mediump float;varying vec2 q;uniform sampler2D I;uniform vec4 C;void main(){float a=texture2D(I,q).a*C.a;gl_FragColor=vec4(C.rgb*a,a);}`};
 
+/* поза: наклон назад p и поворот y вокруг точки o (координаты модели: x вбок, −y вперёд, z вверх) */
+const rot=(p,y,o)=>{const c=cos(p),s=sin(p),C=cos(y),S=sin(y),r=[[C,S,0],[-S*c,C*c,-s],[-S*s,C*s,c]];return{r,t:[0,1,2].map(i=>o[i]-r[0][i]*o[0]-r[1][i]*o[1]-r[2][i]*o[2])}},
+  mul=(a,b)=>{const f=v=>ad(ad(ad([0,0,0],a.r[0],v[0]),a.r[1],v[1]),a.r[2],v[2]);return{r:b.r.map(f),t:ad(f(b.t),a.t)}},m4=a=>new Float32Array([...a.r[0],0,...a.r[1],0,...a.r[2],0,...a.t,1]);
+const petals=()=>{const rv=[],ri=[];for(let i=0;i<NP;i++)for(let j=0;j<=15;j++)for(let k=0;k<=22;k++){rv.push(k/11-1,1-pow(1-j/15,1.6),i);if(j<15&&k<22){const a=i*368+j*23+k;ri.push(a,a+1,a+23,a+1,a+24,a+23)}}return{rv,ri}};
+/* обвязка WebGL: общая для заставки и живой планеты */
+function glk(g){
+  const prog=(v,f)=>{const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,VS[v]||v],[g.FRAGMENT_SHADER,FS[f||v]||f]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw Error(v+f+g.getShaderInfoLog(h));g.attachShader(p,h)}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(v+g.getProgramInfoLog(p));const l={},a={};return{p,u:n=>l[n]!==undefined?l[n]:l[n]=g.getUniformLocation(p,n),a:n=>a[n]!==undefined?a[n]:a[n]=g.getAttribLocation(p,n)}};
+  const buf=(d,t=g.ARRAY_BUFFER,h=g.STATIC_DRAW)=>{const b=g.createBuffer();g.bindBuffer(t,b);g.bufferData(t,d,h);return b},on=[];
+  const attr=(p,b,st,l)=>{on.splice(0).forEach(i=>g.disableVertexAttribArray(i));g.bindBuffer(g.ARRAY_BUFFER,b);let o=0;for(const[n,k]of l){const i=p.a(n);if(i>=0){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,k,g.FLOAT,false,st*4,o*4);on.push(i)}o+=k}};
+  const up=m=>({b:buf(m.v.buffer?m.v:new Float32Array(m.v)),i:buf(m.i.buffer?m.i:new Uint16Array(m.i),g.ELEMENT_ARRAY_BUFFER),n:m.i.length}),OB=[['a',3],['n',3],['c',3],['w',1]];
+  return{prog,buf,attr,up,OB}}
+
 function play(el,done){
   const cv=document.createElement('canvas'),g=cv.getContext('webgl',{antialias:true,alpha:false,powerPreference:'high-performance'});
   let end=0,raf=0,tm=0,t0=0;
@@ -113,22 +128,16 @@ function play(el,done){
   if(!g){fin();return}
   let W0,H0,dp=min(devicePixelRatio||1,2);function size(){W0=el.clientWidth;H0=el.clientHeight;cv.width=W0*dp;cv.height=H0*dp;g.viewport(0,0,cv.width,cv.height)}
   el.appendChild(cv);size();addEventListener('resize',size);
-  const prog=(v,f)=>{const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,VS[v]],[g.FRAGMENT_SHADER,FS[f||v]]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw Error(v+f+g.getShaderInfoLog(h));g.attachShader(p,h)}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(v+g.getProgramInfoLog(p));const l={},a={};return{p,u:n=>l[n]!==undefined?l[n]:l[n]=g.getUniformLocation(p,n),a:n=>a[n]!==undefined?a[n]:a[n]=g.getAttribLocation(p,n)}};
-  const buf=(d,t=g.ARRAY_BUFFER,h=g.STATIC_DRAW)=>{const b=g.createBuffer();g.bindBuffer(t,b);g.bufferData(t,d,h);return b},on=[];
-  const attr=(p,b,st,l)=>{on.splice(0).forEach(i=>g.disableVertexAttribArray(i));g.bindBuffer(g.ARRAY_BUFFER,b);let o=0;for(const[n,k]of l){const i=p.a(n);if(i>=0){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,k,g.FLOAT,false,st*4,o*4);on.push(i)}o+=k}};
+  const{prog,buf,attr,up,OB}=glk(g);
   let X;try{X={sky:prog('sky'),obj:prog('obj'),boy:prog('boy','obj'),rose:prog('rose'),gls:prog('obj','gls'),spr:prog('spr'),txt:prog('txt')}}catch(e){fin();return}
-  const up=m=>({b:buf(new Float32Array(m.v)),i:buf(new Uint16Array(m.i),g.ELEMENT_ARRAY_BUFFER),n:m.i.length}),OB=[['a',3],['n',3],['c',3],['w',1]];
-  const wd=up(world()),gs=[],gl=up(glass()),mo=mesh(),MO=[-16,87.5,9],mc2=craters(44).map(([c,r])=>[nm([c[0],c[1]+rn()*1.6-.6,c[2]]),r]);
+  const wd=up(once('w',world)),gs=[],gl=up(once('d',glass)),mo=mesh(),MO=[-16,87.5,9],mc2=craters(44).map(([c,r])=>[nm([c[0],c[1]+rn()*1.6-.6,c[2]]),r]);
   globe(mo,[0,0,0],4.2,d=>pit(mc2,d)*.15+(ns(d[0]*5,d[1]*5,d[2]*5)-.5)*.006,d=>mc([.78,.68,.58],[1,.93,.78],cl(ns(d[0]*3,d[1]*3,d[2]*3)*1.2+pit(mc2,d)*2.4)),150,100,1);const moon=up(mo);
   /* принц приезжает отдельным файлом и встаёт на место, пока камера ещё летит среди звёзд */
   let pr=0;if(A.need)A.need('prince3d',()=>{if(!end)try{pr=up(boy(A.MOD.prince3d))}catch(e){}},()=>{});
   const[pu,pg]=spot(...PR),pf=nm(ad([-pu[0],0,-pu[2]],pu,pu[0]*pu[0]+pu[2]*pu[2])),
-  /* поза: наклон назад p и поворот y вокруг точки o (координаты модели: x вбок, −y вперёд, z вверх) */
-  rot=(p,y,o)=>{const c=cos(p),s=sin(p),C=cos(y),S=sin(y),r=[[C,S,0],[-S*c,C*c,-s],[-S*s,C*s,c]];return{r,t:[0,1,2].map(i=>o[i]-r[0][i]*o[0]-r[1][i]*o[1]-r[2][i]*o[2])}},
-  mul=(a,b)=>{const f=v=>ad(ad(ad([0,0,0],a.r[0],v[0]),a.r[1],v[1]),a.r[2],v[2]);return{r:b.r.map(f),t:ad(f(b.t),a.t)}},m4=a=>new Float32Array([...a.r[0],0,...a.r[1],0,...a.r[2],0,...a.t,1]),
   bx=nm(cx(pu,pf)),BW={r:[bx,pf.map(q=>-q),pu].map(v=>v.map(q=>q*PK)),t:ad(pg,pu,-.01)};
   /* роза */
-  const rv=[],ri=[];for(let i=0;i<NP;i++)for(let j=0;j<=15;j++)for(let k=0;k<=22;k++){rv.push(k/11-1,1-pow(1-j/15,1.6),i);if(j<15&&k<22){const a=i*368+j*23+k;ri.push(a,a+1,a+23,a+1,a+24,a+23)}}
+  const{rv,ri}=petals();
   const rb=buf(new Float32Array(rv)),rx=buf(new Uint16Array(ri),g.ELEMENT_ARRAY_BUFFER),fs=buf(new Float32Array([-1,-1,3,-1,-1,3]));
   /* спрайты: звёзды вокруг пути падения, облака, пыльца */
   const sp=[],Q=[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]],add=(a,p,z,w,c)=>{for(const[x,y]of Q)a.push(p[0],p[1],p[2],x,y,z,w,c[0],c[1],c[2],c[3])};
@@ -159,7 +168,7 @@ function play(el,done){
   function frame(now){
     if(!t0)t0=now;const t=(now-t0)/1000;raf=requestAnimationFrame(frame);
     /* траву сажаем по грядке за кадр, пока планета ещё точка: старт без задержки */
-    if(gs.length<14){gs.push(up(grass(375)));last=0}
+    if(gs.length<BEDS){gs.push(up(bed(gs.length)));last=0}
     tune(t);
     /* слабый телефон: сначала снижаем чёткость, а если и так меньше 9 кадров в секунду, сразу открываем сайт */
     if(last&&now-last<1e3){slow=slow*.9+(now-last)*.1;if(++fr>14&&slow>38){if(dp>1){dp=max(1,dp*.72);size();fr=0;slow=0}else if(fr>24&&slow>110){fin();return}}}last=now;
@@ -195,5 +204,5 @@ function play(el,done){
   const ws=i=>{const a=i*1.2566,h=[[0,.74],[.56,.46],[.44,-.60],[-.44,-.60],[-.58,.46]][i];return ad(ad(ad(HC,cT.r,h[0]),cT.u,h[1]),nT,.42)};
   raf=requestAnimationFrame(frame);tm=setTimeout(fin,END*1000-300);el.addEventListener('click',fin);addEventListener('keydown',fin);
 }
-A.reg('intro',{css,play});
+A.reg('intro',{css,play,kit:{VS,FS,SKY,LIT,R,HEAD,PR,PK,BEDS,ad,sb,dt,cx,nm,mix,cl,ss,mc,tr,ns,rn,mesh,vert,globe,craters,pit,spot,gr,boy,bed,rot,mul,m4,petals,glk,world:()=>once('w',world),glass:()=>once('d',glass)}});
 })(self.M27);
