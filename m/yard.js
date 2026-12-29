@@ -51,6 +51,7 @@ function open(){const w=A.MOD.world.w;if(!w||e)return;E=w.eng;Object.keys(V).for
 function shut(){if(!e)return;e.remove();e=null;gh=null;hit=null;const w=A.MOD.world.w;if(w){w.host.classList.remove('inyd');w.eng.cv.focus({preventScroll:true})}}
 A.reg('yard',{open,shut,V,mesh,left,at,get on(){return!!e},
   key(c){if(!e)return false;if(c==='Escape'){shut();return true}if(c==='KeyE'||c==='Enter'){put();return true}if(c==='KeyR'){rot+=PI/6;return true}if(c==='Delete'||c==='Backspace'||c==='KeyX'){away();return true}return false},
+  things(){return E||A.MOD.world.w?land().map(o=>{const p=at(o,A.MOD.world.w&&A.MOD.world.w.eng?A.MOD.world.w.eng.tm:0);return[o[1],p[0],p[1]]}):[]},
   walls(){return land().filter(o=>V[o[1]][4]).map(o=>[o[2],o[3],V[o[1]][4]])},
   lights(){return land().filter(o=>o[1]==='lamp'||o[1]==='fire'||o[1]==='house').map(o=>[o[2],o[3],o[1]==='fire'?3.4:o[1]==='house'?3.6:2.8,o[1]==='house'?.5:1])},
   /* рисование: D даёт движок */
