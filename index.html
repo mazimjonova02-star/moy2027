@@ -14,22 +14,11 @@
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>(function(){var w='prince',p='gold';try{p=localStorage.getItem('moy2027.pal')||p}catch(e){}if(!/^(gold|bord|blue|navy)$/.test(p))p='gold';document.documentElement.setAttribute('data-w',w);document.documentElement.setAttribute('data-pal',p);var s=document.createElement('script');s.src='w/'+w+'.js';s.id='wjs';s.async=true;document.head.appendChild(s)})()</script>
+<script>(function(){var s=document.createElement('script');s.src='w/prince.js';s.id='wjs';s.async=true;document.documentElement.setAttribute('data-w','prince');document.head.appendChild(s)})()</script>
 <style>
 :root{--fb:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--fh:var(--fb);--hs:1;--dw:600;--r:18px;--bad:#d63a12;
 --bg:#07071a;--card:#131433;--ink:#eef0ff;--mute:#a4a8d4;--line:#25275a;--main:#ffd3ea;--onm:#1b1030;--fill:#ff8fc8;--onf:#1b1030;--acc:#8fdcff;--hdr:#0d0f33;--onh:#eef1ff;color-scheme:dark}
-:root[data-w=space]{--fh:Unbounded,var(--fb);--dw:400;--hs:.88}
-:root[data-w=diary]{color-scheme:light;--bg:#e9dcc3;--card:#fbf5e8;--ink:#3a3024;--mute:#7a6c58;--line:#e2d3b5;--main:#556b3a;--onm:#fff;--fill:#6b7f45;--onf:#fff;--acc:#8a6a3a;--hdr:#e9dcc3;--onh:#3a3024;--fh:"Cormorant Garamond",Georgia,serif;--dw:600;--hs:1.22;--r:10px}
-:root[data-w=forest]{color-scheme:dark;--bg:#1d2b2c;--card:#f4ecd8;--ink:#2e2a1f;--mute:#6e6852;--line:#dccfae;--main:#3f6a45;--onm:#fff;--fill:#4d7d4f;--onf:#fff;--acc:#e2c46a;--hdr:#1d2b2c;--onh:#f4ecd8;--fh:Kurale,Georgia,serif;--dw:400;--hs:1.12;--r:16px}
-:root[data-w=romance]{color-scheme:dark;--bg:#1d070d;--card:#2a0e16;--ink:#fbe9e4;--mute:#cfa7a2;--line:#4a222c;--main:#f2a7b3;--onm:#2a0a12;--fill:#b23a4f;--onf:#fff;--acc:#e2b77a;--hdr:#1d070d;--onh:#fbe9e4;--fh:"Cormorant Garamond",Georgia,serif;--dw:600;--hs:1.18;--r:8px}
 :root[data-w=prince]{color-scheme:dark;--bg:#152241;--card:#f7ecd3;--ink:#2b2b45;--mute:#6b6274;--line:#e2cfa6;--main:#f2b84b;--onm:#2a1d05;--fill:#e9a93b;--onf:#2a1d05;--acc:#f6c453;--hdr:#152241;--onh:#f8ecd0;--fh:"Marck Script","Segoe Script",cursive;--dw:400;--hs:1.22;--r:14px}
-:root[data-w=bloom]{color-scheme:light;--bg:#e9e6d6;--card:#fbf8ef;--ink:#2f3524;--mute:#686b55;--line:#ddd6c0;--main:#5e6e3c;--onm:#fff;--fill:#7d8f5a;--onf:#fff;--acc:#c0694a;--hdr:#e9e6d6;--onh:#2f3524;--fh:"Cormorant Garamond",Georgia,serif;--dw:600;--hs:1.2;--r:4px}
-:root[data-w=deja]{color-scheme:dark;--bg:#2b1a17;--card:#f6ead2;--ink:#3b2420;--mute:#7a5c4c;--line:#e0caa4;--main:#7a2335;--onm:#f3e6cc;--fill:#7a2335;--onf:#f3e6cc;--acc:#c9a45c;--hdr:#2b1a17;--onh:#f3e6cc;--fh:Alice,Georgia,serif;--dw:400;--hs:1;--r:4px}
-:root[data-w=nora]{color-scheme:dark;--bg:#241a12;--card:#f3e6c8;--ink:#3a2a1a;--mute:#76624a;--line:#dcc7a0;--main:#2e4a2f;--onm:#f3e6c8;--fill:#3d5f3c;--onf:#fff;--acc:#d99a3c;--hdr:#241a12;--onh:#f3e6c8;--fh:"Old Standard TT",Georgia,serif;--dw:700;--hs:1.04;--r:10px}
-:root[data-w=never]{color-scheme:dark;--bg:#0c1533;--card:#182553;--ink:#eef0fb;--mute:#b4b9d6;--line:#3a4780;--main:#f2cc6b;--onm:#1b1838;--fill:#b8a6e6;--onf:#1b1838;--acc:#f2cc6b;--hdr:#0c1533;--onh:#eef0fb;--fh:"Amatic SC","Segoe Print",cursive;--dw:700;--hs:1.5;--r:20px}
-:root[data-w=emerald]{color-scheme:dark;--bg:#0b2a20;--card:#f7f2e2;--ink:#123326;--mute:#4f6a5c;--line:#d9cfa8;--main:#1f8a5c;--onm:#fff;--fill:#1f8a5c;--onf:#fff;--acc:#d4af37;--hdr:#0b2a20;--onh:#f7f2e2;--fh:"Poiret One",Georgia,serif;--dw:400;--hs:1.18;--r:6px}
-:root[data-w=hygge]{color-scheme:light;--bg:#eee3d2;--card:#fbf5ec;--ink:#3a2a22;--mute:#7a665a;--line:#e5d4bf;--main:#b4532a;--onm:#fff8f0;--fill:#c4663b;--onf:#fff;--acc:#d98c3f;--hdr:#eee3d2;--onh:#3a2a22;--fh:Forum,Georgia,serif;--dw:400;--hs:1.06;--r:10px}
-:root[data-w=calm]{color-scheme:light;--bg:#f5f2ec;--card:#efebe3;--ink:#1d1b18;--mute:#6a645b;--line:#e0dbd1;--main:#1d1b18;--onm:#f5f2ec;--fill:#1d1b18;--onf:#f5f2ec;--acc:#d9774c;--hdr:#f5f2ec;--onh:#1d1b18;--dw:500;--r:6px}
 :root{--on:var(--onm);--nav:color-mix(in srgb,var(--bg) 90%,transparent);--soft:color-mix(in srgb,var(--fill) 15%,var(--bg));--softink:var(--ink);--chip:color-mix(in srgb,var(--bg) 58%,transparent)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -118,13 +107,7 @@ ul.list{list-style:none;margin:0;padding:0}
 .ck.on .s,.ck.on .v,.ck.on .e,.ck.on .c{opacity:1}
 .ck.pop .s{animation:pop .35s cubic-bezier(.2,.8,.2,1.2)}
 @keyframes pop{from{transform:scale(.3)}}
-[data-w=space] .ck .s{fill:#ffd3ea}[data-w=space] .ck.on .o{opacity:.25}
-[data-w=diary] .ck{color:#2b3f8f}[data-w=diary] .ck .s{fill:none;stroke:#2b3f8f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-[data-w=forest] .ck .s{fill:#4f7d43}[data-w=forest] .ck .v{fill:none;stroke:#e6eadb;stroke-width:1.2}[data-w=forest] .ck.on .o{opacity:0}
-[data-w=romance] .ck{color:#e2b77a}[data-w=romance] .ck .s{fill:#9e2a3d}[data-w=romance] .ck .e{fill:none;stroke:#e2b77a;stroke-width:1}[data-w=romance] .ck.on .o{opacity:0}
 [data-w=prince] .ck{color:#b9a487}[data-w=prince] .ck .s{fill:#e9a93b}[data-w=prince] .ck .e{fill:#f2b33d}[data-w=prince] .ck.on .o{opacity:.2}
-[data-w=bloom] .ck{color:#e7a0c0}[data-w=bloom] .ck .s{fill:#ff3d8b}[data-w=bloom] .ck .e{fill:#ffd23f}[data-w=bloom] .ck.on .o{opacity:0}
-[data-w=calm] .ck{color:#b5aea3}[data-w=calm] .ck .s{fill:#1d1b18}[data-w=calm] .ck .c{fill:none;stroke:#f5f2ec;stroke-width:1.8;stroke-linecap:round}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
 .tag{font-size:13px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
 .it .t .tag{white-space:normal}
@@ -343,7 +326,7 @@ ul.list{list-style:none;margin:0;padding:0}
 .arc .k{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .arc p{color:var(--ink)}
 .whl{width:100%;max-width:340px;display:block;margin:0 auto}
-[data-w]{--wn:var(--fill)}[data-w=calm]{--wn:#c8643a}
+[data-w]{--wn:var(--fill)}
 .whl{max-width:420px;overflow:visible;-webkit-tap-highlight-color:transparent}
 .whl .bg{fill:color-mix(in srgb,var(--ink) 6%,var(--card))}
 .whl .g{fill:none;stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-width:.8}
@@ -363,6 +346,7 @@ ul.list{list-style:none;margin:0;padding:0}
 #intro{position:fixed;inset:0;z-index:95;background:#0d1235}
 .rit{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 .rit[hidden]{display:none}
+body.l3w #wbg,body.l3w #wfx,body.l3w #sky{opacity:0}#wbg,#wfx,#sky{transition:opacity .6s}
 .rsky{position:fixed;inset:0;pointer-events:none}
 .rsky svg{width:100%;height:100%;display:block}
 .rsky::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--bg) 10%,transparent),color-mix(in srgb,var(--bg) 55%,transparent) 30%,color-mix(in srgb,var(--bg) 92%,transparent) 62%)}
@@ -436,7 +420,7 @@ input,select,textarea,.datef{background-color:var(--inbg)}.sheet form{background
 .gw{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 12px}
 .gw>h2,.dc h3{font-size:calc(17px*var(--hs))}.gw>h2{align-self:flex-start;margin-bottom:0}
 .pot{width:100%;max-width:150px;height:auto;display:block;overflow:visible}
-.pot .dome{display:none}[data-w=deja] .pot .dome{display:inline}[data-w=deja] .pot .pb{display:none}
+.pot .dome{display:none}
 .pot .can,.pot .drp{opacity:0}.pot .drp{fill:#6fb6e8}
 .pot.wat .can{animation:cn 1.1s ease-in-out}.pot.wat .drp{animation:dp 1.1s ease-in}.pot.wat .pl{animation:gr .9s .5s cubic-bezier(.2,.8,.2,1.4)}
 .pot .pl{transform-box:fill-box;transform-origin:50% 100%}
@@ -511,8 +495,6 @@ a.chip{text-decoration:none;min-height:44px}span.chip{min-height:44px}
 .burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:var(--acc);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:mwBu .75s cubic-bezier(.15,.7,.3,1) var(--d) both}
 .burst i:nth-child(3n){background:var(--main);border-radius:50%;clip-path:none;width:6px;height:6px}
 @keyframes mwBu{0%{transform:translate(0,0) scale(.2);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(var(--s)) rotate(160deg);opacity:0}}
-.vin>*{animation:mwIn .5s cubic-bezier(.2,.8,.2,1) both}.vin>:nth-child(2){animation-delay:.05s}.vin>:nth-child(3){animation-delay:.1s}.vin>:nth-child(4){animation-delay:.15s}.vin>:nth-child(n+5){animation-delay:.2s}
-@keyframes mwIn{from{opacity:0;transform:translateY(14px)}}
 .ck.on:not(.pop)~*{transition:opacity .3s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -604,25 +586,7 @@ img.ui{display:block;flex:none;pointer-events:none}
 .md:hover{opacity:.85}.md.on{opacity:1;transform:scale(1.14);box-shadow:0 0 0 2px var(--fill)}
 .mood .hint{margin:8px 0 0;text-align:center}
 @media(prefers-reduced-motion:reduce){.md{transition:none}}
-/* полка миров */
 .es .esh{width:64px;height:84px;object-fit:contain;flex:none}
-.mws{margin-top:24px}
-.mwh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
-.mwh h2{margin:0}.mwh p{margin:0;flex:1 1 200px}.mwh .mini{color:var(--ib,var(--on));box-shadow:inset 0 0 0 1.5px currentColor;padding:0 14px;min-height:40px}
-.mwl{display:grid;grid-auto-flow:column;grid-auto-columns:128px;gap:12px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
-@media(min-width:1100px){.mwl{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(0,1fr));overflow:visible}}
-.mw{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 12px;border-radius:16px;background:var(--card);color:var(--ink);text-align:center;scroll-snap-align:start;box-shadow:0 0 0 1px var(--line)}
-.mwi{display:grid;place-items:end center;width:100%;aspect-ratio:1/1;border-radius:11px;overflow:hidden;margin-bottom:4px}
-.mwi img{height:84%;max-width:94%;margin-bottom:-2%;transition:transform .3s}
-.mw:hover .mwi img{transform:translateY(-3px)}
-.mw b{font:calc(18px*var(--fns,1))/1.1 var(--fn)}
-.mw small{font-size:12px;line-height:1.25;color:var(--mute)}
-.mw.on{box-shadow:0 0 0 2.5px var(--fill)}
-@media(prefers-reduced-motion:reduce){.mwi img{transition:none}}
-/* ===== 18.12: палитры «Маленького принца» (золото по умолчанию, бордо, ночь) ===== */
-:root[data-w=prince][data-pal=gold]{color-scheme:light;--bg:#fbf6ec;--card:#fffdf8;--ink:#3b2c17;--mute:#76634a;--line:#ead9b6;--main:#9a6b1c;--onm:#fffaf0;--fill:#9a6b1c;--onf:#fffaf0;--acc:#d9879c;--hdr:#fbf6ec;--onh:#3b2c17;--gold:#c9a04a}
-:root[data-w=prince][data-pal=bord]{color-scheme:dark;--bg:#4b1220;--card:#fbf3e6;--ink:#3a1a1f;--mute:#76565a;--line:#e8d3b8;--main:#8f2a3a;--onm:#fff6ea;--fill:#8f2a3a;--onf:#fff6ea;--acc:#e3b45a;--hdr:#4b1220;--onh:#f7e8cf;--gold:#d9a94e}
-:root[data-w=prince][data-pal=blue]{color-scheme:dark;--bg:#1b2840;--card:#f8f3e8;--ink:#1f2a3d;--mute:#5d6577;--line:#e2d6bd;--main:#23406b;--onm:#fff8ea;--fill:#23406b;--onf:#fff8ea;--acc:#c9a04a;--hdr:#1b2840;--onh:#f3e6c9;--gold:#d4ad5c}
 :root[data-w=prince]{--gold:#e3b45a;--sbw:256px}
 /* ===== боковая панель ===== */
 .side{position:fixed;z-index:40;top:0;bottom:0;left:0;width:var(--sbw);display:flex;flex-direction:column;gap:6px;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));background:var(--card) var(--grain,none);color:var(--ink);box-shadow:inset -1px 0 0 var(--line),inset -6px 0 0 var(--card),inset -7px 0 0 var(--gold);overflow-y:auto;overscroll-behavior:contain}
@@ -665,24 +629,14 @@ img.ui{display:block;flex:none;pointer-events:none}
 .rprog{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--gold) 10%,transparent)}
 .rprog svg{width:72px;height:72px;flex:none}.rprog text{font:700 15px var(--fb);fill:var(--ink)}
 .rprog dl{display:grid;grid-template-columns:auto auto;gap:4px 12px;font-size:14px}.rprog dt{color:var(--mute)}.rprog dd{margin:0;font-weight:700;text-align:right}
-.rq{margin:0;position:relative;padding:14px 14px 14px 40px;border-radius:14px;border:1px solid var(--line)}.rq svg{position:absolute;left:10px;top:12px;width:22px;height:22px}
+.rq{margin:0;position:relative;padding:14px 14px 14px 40px;border-radius:14px;border:1px solid var(--line)}.rq img{position:absolute;left:10px;top:12px;width:22px;height:22px}
 .rq blockquote{margin:0;font:calc(17px*var(--fns,1))/1.35 var(--fn,var(--fh));color:var(--ink)}
-/* ===== палитра в настройках ===== */
-.pals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.pal{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);text-align:center;line-height:1.2}
-.pal.on{border-color:var(--fill);box-shadow:0 0 0 2px var(--fill)}
-.pv{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 2px #c9a04a}
-.pv-gold{background:radial-gradient(circle at 70% 30%,#e9b84c 0 18%,transparent 19%),radial-gradient(circle at 30% 72%,#f1a9b9 0 14%,transparent 15%),#fbf6ec}
-.pv-bord{background:radial-gradient(circle at 70% 30%,#e3b45a 0 18%,transparent 19%),#4b1220}
-.pv-blue{background:radial-gradient(circle at 70% 30%,#d4ad5c 0 18%,transparent 19%),radial-gradient(circle at 30% 72%,#f1a9b9 0 12%,transparent 13%),#1b2840}
-.pv-navy{background:radial-gradient(circle at 70% 30%,#f6c453 0 14%,transparent 15%),radial-gradient(circle at 30% 70%,#fff 0 4%,transparent 5%),#152241}
 /* ===== широкий экран: блоки сеткой разного размера ===== */
 @media(min-width:1300px){.grid.tgrid{columns:3}}
 /* ===== 18.12: анимации разделов (только при входе: #app.enter) ===== */
 .hfl{width:26px;height:26px;flex:none;align-self:center;margin-left:-4px}
 .hd .hfl{position:absolute;right:-6px;top:-8px;width:20px;height:20px;margin:0}.hd{position:relative}
-body[data-v=goals] #sky use[href="#vs-sun"]{filter:saturate(calc(.35 + var(--gp,0)*.9)) brightness(calc(.86 + var(--gp,0)*.3))}
-[data-pal=navy] body[data-v=goals] #sky svg{filter:brightness(calc(.78 + var(--gp,0)*.4))}
+body[data-v=goals] #sky svg{filter:brightness(calc(.78 + var(--gp,0)*.4))}
 @media(prefers-reduced-motion:no-preference){
   @keyframes mvGrow{from{transform:scale(0) rotate(-40deg);opacity:0}70%{transform:scale(1.2) rotate(6deg)}to{transform:none;opacity:1}}
   @keyframes mvFade{from{opacity:0}}
@@ -699,7 +653,7 @@ body[data-v=goals] #sky use[href="#vs-sun"]{filter:saturate(calc(.35 + var(--gp,
   /* Год: календарь заполняется по дням */
   #app.enter .mo svg use{animation:mvFade .5s ease-out backwards;animation-delay:calc(var(--i,0)*14ms)}
   /* Цели: солнце (или ночная планета) разгорается до уровня прогресса */
-  body[data-v=goals] #sky use[href="#vs-sun"],[data-pal=navy] body[data-v=goals] #sky svg{animation:mvSun 1.8s ease-out}
+  body[data-v=goals] #sky svg{animation:mvSun 1.8s ease-out}
   #app.enter .lc{animation:mvFade .5s ease-out backwards}
   #app.enter .lbar i,#app.enter .pbar i,#app.enter .track i,#app.enter .yb i{transform-origin:left;animation:mvBarX .9s cubic-bezier(.2,.8,.2,1) backwards .15s}
   /* Итоги и графики целей: линии прорисовываются, столбики растут */
@@ -723,7 +677,6 @@ body[data-v=goals] #sky use[href="#vs-sun"]{filter:saturate(calc(.35 + var(--gp,
 <a class="skip" href="#app" data-act="skip" id="skip">Перейти к содержимому</a>
 <div id="wbg" aria-hidden="true"></div><div id="wfx" aria-hidden="true"></div><div id="sky" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="ydefs"><symbol id="yc0" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2" fill="currentColor" opacity=".3"/></symbol><symbol id="yc1" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.5" fill="currentColor" opacity=".5"/></symbol><symbol id="yc2" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5" fill="currentColor" opacity=".75"/></symbol><symbol id="yc3" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5" fill="currentColor"/></symbol><symbol id="ycf" viewBox="0 0 20 20"><circle cx="10" cy="10" r="1.2" fill="currentColor" opacity=".25"/></symbol></defs></svg>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="vs-sun" viewBox="0 0 100 100"><radialGradient id="vgS" cx=".42" cy=".38" r=".62"><stop offset="0" stop-color="#fff3c2"/><stop offset=".45" stop-color="#e9b84c"/><stop offset="1" stop-color="#a8701c"/></radialGradient><linearGradient id="vgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".5" stop-color="#d9a23c"/><stop offset="1" stop-color="#9c6516"/></linearGradient><path d="M67.8 47.7Q81.1 42.2 86.4 49.1T97.9 47.6Q82.7 57.3 80.4 53.6T67.8 52.3ZM67.2 55.2Q77.9 55.7 79.4 61.5T86.1 67.1Q75 65.7 74.3 62.7T65.9 58.5ZM64.3 61Q77.5 66.4 76.4 75.1T85.6 82.2Q67.9 78.3 69 74T61 64.3ZM58.5 65.9Q65.7 73.8 62.7 78.9T63.4 87.7Q56.5 78.8 58.2 76.2T55.2 67.2ZM52.3 67.8Q57.8 81.1 50.9 86.4T52.4 97.9Q42.7 82.7 46.4 80.4T47.7 67.8ZM44.8 67.2Q44.3 77.9 38.5 79.4T32.9 86.1Q34.3 75 37.3 74.3T41.5 65.9ZM39 64.3Q33.6 77.5 24.9 76.4T17.8 85.6Q21.7 67.9 26 69T35.7 61ZM34.1 58.5Q26.2 65.7 21.1 62.7T12.3 63.4Q21.2 56.5 23.8 58.2T32.8 55.2ZM32.2 52.3Q18.9 57.8 13.6 50.9T2.1 52.4Q17.3 42.7 19.6 46.4T32.2 47.7ZM32.8 44.8Q22.1 44.3 20.6 38.5T13.9 32.9Q25 34.3 25.7 37.3T34.1 41.5ZM35.7 39Q22.5 33.6 23.6 24.9T14.4 17.8Q32.1 21.7 31 26T39 35.7ZM41.5 34.1Q34.3 26.2 37.3 21.1T36.6 12.3Q43.5 21.2 41.8 23.8T44.8 32.8ZM47.7 32.2Q42.2 18.9 49.1 13.6T47.6 2.1Q57.3 17.3 53.6 19.6T52.3 32.2ZM55.2 32.8Q55.7 22.1 61.5 20.6T67.1 13.9Q65.7 25 62.7 25.7T58.5 34.1ZM61 35.7Q66.4 22.5 75.1 23.6T82.2 14.4Q78.3 32.1 74 31T64.3 39ZM65.9 41.5Q73.8 34.3 78.9 37.3T87.7 36.6Q78.8 43.5 76.2 41.8T67.2 44.8Z" fill="url(#vgR)" stroke="#8f5e14" stroke-width=".5" stroke-linejoin="round"/><circle cx="50" cy="50" r="19.5" fill="url(#vgS)" stroke="#8f5e14" stroke-width=".7"/><circle cx="50" cy="50" r="15" fill="none" stroke="#fff0bd" stroke-width=".6" stroke-dasharray="1.4 1.6" opacity=".8"/><ellipse cx="44" cy="43" rx="5" ry="3" fill="#fffbe6" opacity=".55" transform="rotate(-30 44 43)"/></symbol><symbol id="vs-star" viewBox="0 0 100 100"><linearGradient id="vgT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7dc"/><stop offset=".45" stop-color="#e2b456"/><stop offset="1" stop-color="#9a6a1c"/></linearGradient><path d="M50 2C53 34 56 46 98 50 56 54 53 66 50 98 47 66 44 54 2 50 44 46 47 34 50 2Z" fill="url(#vgT)" stroke="#8f5e14" stroke-width=".6" stroke-linejoin="round"/><path d="M50 14C51.5 38 53 46 50 50" stroke="#fffbe8" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/></symbol><symbol id="vs-bfly" viewBox="0 0 100 80"><linearGradient id="vgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#d8a443"/><stop offset="1" stop-color="#94621a"/></linearGradient><path d="M50 40C44 22 30 8 12 8 4 8 2 16 6 26 11 38 24 44 48 44Z" fill="url(#vgB)" stroke="#7d5212" stroke-width=".9"/><path d="M48 46C30 46 16 52 14 64 13 72 20 76 28 72 38 67 46 58 49 48Z" fill="url(#vgB)" stroke="#7d5212" stroke-width=".9"/><path d="M46 40C36 30 24 20 12 14M46 42C34 38 22 34 10 26M47 47C36 52 26 58 20 68" stroke="#7d5212" stroke-width=".7" fill="none" opacity=".7"/><path d="M42 36C34 28 26 22 18 18" stroke="#fff1c2" stroke-width=".9" fill="none" stroke-dasharray="1.2 2"/><circle cx="10" cy="14" r="1.3" fill="#fff1c2" opacity=".9"/><circle cx="16" cy="10" r="1.3" fill="#fff1c2" opacity=".9"/><circle cx="24" cy="9" r="1.3" fill="#fff1c2" opacity=".9"/><circle cx="8" cy="22" r="1.3" fill="#fff1c2" opacity=".9"/><circle cx="20" cy="70" r="1.3" fill="#fff1c2" opacity=".9"/><circle cx="26" cy="73" r="1.3" fill="#fff1c2" opacity=".9"/><circle cx="16" cy="64" r="1.3" fill="#fff1c2" opacity=".9"/><g transform="matrix(-1 0 0 1 100 0)"><path d="M50 40C44 22 30 8 12 8 4 8 2 16 6 26 11 38 24 44 48 44Z" fill="url(#vgB)" stroke="#7d5212" stroke-width=".9"/><path d="M48 46C30 46 16 52 14 64 13 72 20 76 28 72 38 67 46 58 49 48Z" fill="url(#vgB)" stroke="#7d5212" stroke-width=".9"/><path d="M46 40C36 30 24 20 12 14M46 42C34 38 22 34 10 26M47 47C36 52 26 58 20 68" stroke="#7d5212" stroke-width=".7" fill="none" opacity=".7"/><path d="M42 36C34 28 26 22 18 18" stroke="#fff1c2" stroke-width=".9" fill="none" stroke-dasharray="1.2 2"/><circle cx="10" cy="14" r="1.3" fill="#fff1c2" opacity=".9"/><circle cx="16" cy="10" r="1.3" fill="#fff1c2" opacity=".9"/><circle cx="24" cy="9" r="1.3" fill="#fff1c2" opacity=".9"/><circle cx="8" cy="22" r="1.3" fill="#fff1c2" opacity=".9"/><circle cx="20" cy="70" r="1.3" fill="#fff1c2" opacity=".9"/><circle cx="26" cy="73" r="1.3" fill="#fff1c2" opacity=".9"/><circle cx="16" cy="64" r="1.3" fill="#fff1c2" opacity=".9"/></g><path d="M50 30C48 40 48 56 50 66 52 56 52 40 50 30Z" fill="#7d5212"/><path d="M49 31C46 22 42 16 36 12M51 31C54 22 58 16 64 12" stroke="#7d5212" stroke-width="1" fill="none" stroke-linecap="round"/></symbol><symbol id="vs-flw" viewBox="0 0 100 100"><radialGradient id="vgF" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#e48aa0"/><stop offset=".55" stop-color="#f5c3cf"/><stop offset="1" stop-color="#fff1f3"/></radialGradient><path d="M50 50C38 40 34 22 42 12 47 6 53 6 58 12 66 22 62 40 50 50Z" transform="rotate(0 50 50)" fill="url(#vgF)" stroke="#c98a96" stroke-width=".7"/><path d="M50 48C46 36 46 24 50 16" transform="rotate(0 50 50)" stroke="#d78f9f" stroke-width=".7" fill="none" opacity=".6"/><path d="M50 50C38 40 34 22 42 12 47 6 53 6 58 12 66 22 62 40 50 50Z" transform="rotate(72 50 50)" fill="url(#vgF)" stroke="#c98a96" stroke-width=".7"/><path d="M50 48C46 36 46 24 50 16" transform="rotate(72 50 50)" stroke="#d78f9f" stroke-width=".7" fill="none" opacity=".6"/><path d="M50 50C38 40 34 22 42 12 47 6 53 6 58 12 66 22 62 40 50 50Z" transform="rotate(144 50 50)" fill="url(#vgF)" stroke="#c98a96" stroke-width=".7"/><path d="M50 48C46 36 46 24 50 16" transform="rotate(144 50 50)" stroke="#d78f9f" stroke-width=".7" fill="none" opacity=".6"/><path d="M50 50C38 40 34 22 42 12 47 6 53 6 58 12 66 22 62 40 50 50Z" transform="rotate(216 50 50)" fill="url(#vgF)" stroke="#c98a96" stroke-width=".7"/><path d="M50 48C46 36 46 24 50 16" transform="rotate(216 50 50)" stroke="#d78f9f" stroke-width=".7" fill="none" opacity=".6"/><path d="M50 50C38 40 34 22 42 12 47 6 53 6 58 12 66 22 62 40 50 50Z" transform="rotate(288 50 50)" fill="url(#vgF)" stroke="#c98a96" stroke-width=".7"/><path d="M50 48C46 36 46 24 50 16" transform="rotate(288 50 50)" stroke="#d78f9f" stroke-width=".7" fill="none" opacity=".6"/><circle cx="50" cy="50" r="6" fill="#e3b34f" stroke="#a5741d" stroke-width=".6"/><circle cx="60" cy="50" r="1.4" fill="#c99332"/><circle cx="53.2" cy="59.5" r="1.4" fill="#c99332"/><circle cx="42" cy="56" r="1.4" fill="#c99332"/><circle cx="41.8" cy="44.3" r="1.4" fill="#c99332"/><circle cx="52.8" cy="40.4" r="1.4" fill="#c99332"/></symbol><symbol id="vs-book" viewBox="0 0 100 80"><rect x="10" y="56" width="80" height="16" rx="2" fill="#8b3a33"/><rect x="10" y="56" width="80" height="3" fill="#f3e6c9"/><rect x="16" y="40" width="70" height="16" rx="2" fill="#2f5d62"/><rect x="18" y="42" width="66" height="2" fill="#f3e6c9" opacity=".8"/><rect x="12" y="24" width="72" height="16" rx="2" fill="#d9c39a"/><path d="M30 24v16M66 24v16" stroke="#a5741d" stroke-width="1.5"/><path d="M38 60v8M62 44v8M44 28v8" stroke="#e3b34f" stroke-width="2"/></symbol></defs></svg>
 <header class="top">
   <div class="wrap bar">
     <button id="burger" class="icon" type="button" data-act="side" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
@@ -733,10 +686,10 @@ body[data-v=goals] #sky use[href="#vs-sun"]{filter:saturate(calc(.35 + var(--gp,
 </header>
 <aside id="side" class="side" aria-label="Menu">
   <div class="sdh"><span class="sbrand" aria-hidden="true">Мой 2027</span><button type="button" class="icon sdx" data-act="side" id="sdx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <nav id="nav" aria-label="Menu"><a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg><span></span></a><a href="#goals" data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span></span></a><a href="#habits" data-v="habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 15l2.5 2.5 4.5-5"/></svg><span></span></a><a href="#stats" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span></span></a><p class="sdl" id="sdl">Ещё</p><a href="#year" data-v="year"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="20" cy="7.5" r="1" fill="currentColor"/></svg><span></span></a><a href="#wins" data-v="wins" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="2.2"/><path d="M12 5.8C11 3 13 2 12 2M9.8 8C7 7 6 9 6.6 10.4 7.4 12 9.6 10.6 10.4 9.8M14.2 8C17 7 18 9 17.4 10.4 16.6 12 14.4 10.6 13.6 9.8M12 10.2V21M12 17c-2.6-2.6-5-2.4-6-2 .6 2.6 3 3.6 6 2M12 15c2-2.4 4.4-2.6 5.6-2.2-.4 2.4-2.8 3.4-5.6 2.2"/></svg><span></span></a><a href="#board" data-v="board" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg><span></span></a><a href="#mem" data-v="mem" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2"/></svg><span></span></a><a href="#capsule" data-v="capsule" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M7 12h10"/></svg><span></span></a><a href="#letters" data-v="letters" class=n2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span></span></a></nav>
+  <nav id="nav" aria-label="Menu"><a href="#today" data-v="today"><img class="ui" src="assets/ui/home.webp" alt="" width="34" height="34" decoding="async"><span></span></a><a href="#goals" data-v="goals"><img class="ui" src="assets/ui/goal.webp" alt="" width="34" height="34" decoding="async"><span></span></a><a href="#habits" data-v="habits"><img class="ui" src="assets/ui/habit.webp" alt="" width="34" height="34" decoding="async"><span></span></a><a href="#stats" data-v="stats"><img class="ui" src="assets/ui/stats.webp" alt="" width="34" height="34" decoding="async"><span></span></a><p class="sdl" id="sdl">Ещё</p><a href="#year" data-v="year"><img class="ui" src="assets/ui/year.webp" alt="" width="34" height="34" decoding="async"><span></span></a><a href="#wins" data-v="wins" class=n2><img class="ui" src="assets/ui/wins.webp" alt="" width="34" height="34" decoding="async"><span></span></a><a href="#board" data-v="board" class=n2><img class="ui" src="assets/ui/star.webp" alt="" width="34" height="34" decoding="async"><span></span></a><a href="#mem" data-v="mem" class=n2><img class="ui" src="assets/ui/mem.webp" alt="" width="34" height="34" decoding="async"><span></span></a><a href="#capsule" data-v="capsule" class=n2><img class="ui" src="assets/ui/cap.webp" alt="" width="34" height="34" decoding="async"><span></span></a><a href="#letters" data-v="letters" class=n2><img class="ui" src="assets/ui/let.webp" alt="" width="34" height="34" decoding="async"><span></span></a></nav>
   <button type="button" id="acB" class="acb" data-act="acct" hidden></button>
   <div class="sdf"><div class="lang" role="group" aria-label="Til / Язык"><button type="button" data-act="lang" data-l="uz">UZ</button><button type="button" data-act="lang" data-l="ru">RU</button></div><button id="gear" class="icon" type="button" data-act="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
-  <svg class="sdart" viewBox="0 0 220 150" aria-hidden="true"><use href="#vs-sun" x="118" y="6" width="96" height="96"/><use href="#vs-bfly" x="16" y="62" width="58" height="48" transform="rotate(-14 45 86)"/><use href="#vs-book" x="78" y="96" width="62" height="50"/><use href="#vs-flw" x="150" y="92" width="52" height="52"/></svg>
+  <img class="sdart" src="assets/worlds/prince/stickers/scene.webp" alt="" width="216" height="162" loading="lazy" decoding="async">
 </aside>
 <div id="scrim" class="scrim" data-act="side" hidden></div>
 <aside id="rcol" class="rcol" aria-label="Месяц"></aside>
@@ -804,9 +757,9 @@ ru:{
  t_moved:'Перенесено на следующий день',t_pulled:'Просроченные перенесены на сегодня',t_task_del:'Задача удалена',t_ms_del:'Веха удалена',t_goal_add:'Цель добавлена',t_goal_del:'Цель удалена',t_hab_add:'Привычка добавлена',t_hab_del:'Привычка удалена',t_win_add:'Победа записана',t_win_del:'Запись удалена',t_sample:'Примеры удалены',t_need_cat:'Нужна хотя бы одна сфера',t_cat_del:'Сфера удалена',t_copied:'Копия в буфере обмена. Сохрани её в заметки',t_manual:'Скопируй выделенный текст вручную',t_bad:'Не похоже на резервную копию планера',t_restored:'Данные восстановлены',t_wiped:'Всё стёрто',
  no_cat:'Без категории',
  nav_year:'Год',st_world:'Мир',ritual_btn:'Пройти ритуал «Открыть 2027»',
- worlds:{space:['Орбита','Тёмный космос'],diary:['Дневник','Гербарий на старой бумаге'],forest:['Чаща','Тихая долина, река и светлячки'],romance:['Письмо','Романтика при свечах'],calm:['Тишина','Мягкий минимализм'],prince:['Маленький принц','Ночное небо и золотые звёзды'],deja:['Дежавю','Часы, чай и время без смысла'],hygge:['Осеннее хюгге','Тёплая бумага и листья'],bloom:['Гербарий','Тайный сад за старой дверью'],nora:['Нора','Круглая дверь, камин и карты'],never:['Неверленд','Ночь, луна и полёт'],emerald:['Изумрудный мир','Дорога к своему городу']},w_cat:'Каталог миров',
+
  r_later:'Позже',r_next:'Дальше',r_back:'Назад',r_open:'Открыть 2027',r_skip:'Пропустить',r_step:'Шаг {n} из 6',
- r0_t:'Открой свой 2027',r0_p:'Шесть коротких шагов, и год будет готов. Начнём с мира: он будет рядом весь год, поменять можно в настройках.',
+ r0_t:'Открой свой 2027',r0_p:'Шесть коротких шагов, и год будет готов. Принц, лис и роза будут рядом весь год.',
  r1_t:'Как тебя зовут?',r1_name:'Имя',r1_birth:'Дата рождения',r1_h:'Дата нужна только для аркана года и блока «Моя матрица», хранится вместе с твоими записями. Можно пропустить.',
  r2_t:'Аркан твоего 2027',r2_tap:'Нажми на карту, чтобы её открыть',r2_none:'Без даты рождения аркан не посчитать. Вернись на шаг назад или иди дальше.',r2_k:'Аркан {n} из 22',r2_py:'Число личного года {n}: {m}.',r2_how:'Как считается: день и месяц рождения плюс 2+0+2+7. Если вышло больше 22, складываем цифры.',
  r3_t:'Колесо баланса',r3_p:'Оцени каждую сферу от 1 до 10: как она сейчас и какой ты хочешь её видеть к декабрю. Где разрыв больше, с того и стоит начать год.',w_tap:'Нажми на сферу на колесе или в списке, чтобы её оценить',w_nxt:'Дальше: {s}',w_gap:'Больше всего разрыв',w_gapv:'{s}: сейчас {a}, хочешь {b}',w_then:'Следом {s}, разница {n}',w_none:'Разрыва нет: ты довольна всеми сферами. Задача года в том, чтобы это сохранить.',w_ritH:'В конце ритуала я предложу привычку для этой сферы.',w_goal:'Сделать целью',w_gt:'{s}: с {a} до {b} к декабрю',r3_now:'Сейчас',r3_want:'Хочу к декабрю',
@@ -879,9 +832,9 @@ uz:{
  t_moved:'Keyingi kunga koʻchirildi',t_pulled:'Muddati oʻtganlar bugunga koʻchirildi',t_task_del:'Vazifa oʻchirildi',t_ms_del:'Bosqich oʻchirildi',t_goal_add:'Maqsad qoʻshildi',t_goal_del:'Maqsad oʻchirildi',t_hab_add:'Odat qoʻshildi',t_hab_del:'Odat oʻchirildi',t_win_add:'Gʻalaba yozildi',t_win_del:'Yozuv oʻchirildi',t_sample:'Namunalar oʻchirildi',t_need_cat:'Kamida bitta soha kerak',t_cat_del:'Soha oʻchirildi',t_copied:'Nusxa buferda. Uni eslatmalarga saqlang',t_manual:'Belgilangan matnni qoʻlda nusxalang',t_bad:'Bu rejalashtiruvchi nusxasiga oʻxshamaydi',t_restored:'Maʼlumotlar tiklandi',t_wiped:'Hammasi oʻchirildi',
  no_cat:'Sohasiz',
  nav_year:'Yil',st_world:'Dunyo',ritual_btn:'«2027-ni ochish» marosimidan oʻtish',
- worlds:{space:['Orbita','Qorongʻi koinot'],diary:['Kundalik','Eski qogʻozdagi gerbariy'],forest:['Changalzor','Sokin vodiy, daryo va yaltiroq qoʻngʻizlar'],romance:['Maktub','Sham yorugʻidagi romantika'],calm:['Sukunat','Yumshoq minimalizm'],prince:['Kichkina shahzoda','Tungi osmon va oltin yulduzlar'],deja:['Dejavyu','Soat, choy va maʼnosini yoʻqotgan vaqt'],hygge:['Kuzgi hyugge','Iliq qogʻoz va barglar'],bloom:['Gerbariy','Eski eshik ortidagi sirli bogʻ'],nora:['Inicha','Dumaloq eshik, kamin va xaritalar'],never:['Neverlend','Tun, oy va parvoz'],emerald:['Zumrad dunyo','Oʻz shahringga yoʻl']},w_cat:'Dunyolar katalogi',
+
  r_later:'Keyinroq',r_next:'Davom',r_back:'Orqaga',r_open:'2027-ni ochish',r_skip:'Oʻtkazib yuborish',r_step:'{n}/6-qadam',
- r0_t:'2027-yilingizni oching',r0_p:'Oltita qisqa qadam va yil tayyor. Dunyodan boshlaymiz: u butun yil yoningizda boʻladi, sozlamalarda almashtirish mumkin.',
+ r0_t:'2027-yilingizni oching',r0_p:'Oltita qisqa qadam va yil tayyor. Shahzoda, tulki va atirgul butun yil yoningizda boʻladi.',
  r1_t:'Ismingiz nima?',r1_name:'Ism',r1_birth:'Tugʻilgan sana',r1_h:'Sana faqat yil arkani va «Mening matritsam» uchun kerak, yozuvlaringiz bilan birga saqlanadi. Oʻtkazib yuborish mumkin.',
  r2_t:'2027-yil arkaningiz',r2_tap:'Ochish uchun kartani bosing',r2_none:'Tugʻilgan sanasiz arkanni hisoblab boʻlmaydi. Bir qadam orqaga qayting yoki davom eting.',r2_k:'22 tadan {n}-arkan',r2_py:'Shaxsiy yil raqami {n}: {m}.',r2_how:'Qanday hisoblanadi: tugʻilgan kun va oy, ustiga 2+0+2+7. 22 dan oshsa, raqamlari qoʻshiladi.',
  r3_t:'Muvozanat gʻildiragi',r3_p:'Har bir sohani 1 dan 10 gacha baholang: hozir qanday va dekabrgacha qanday boʻlishini xohlaysiz. Farq qayerda kattaroq boʻlsa, yilni shundan boshlash kerak.',w_tap:'Baholash uchun gʻildirakdagi yoki roʻyxatdagi sohaga bosing',w_nxt:'Keyingisi: {s}',w_gap:'Farq eng katta',w_gapv:'{s}: hozir {a}, xohlaysiz {b}',w_then:'Keyin {s}, farq {n}',w_none:'Farq yoʻq: barcha sohalardan mamnunsiz. Yilning vazifasi shuni saqlab qolish.',w_ritH:'Marosim oxirida shu soha uchun odat taklif qilaman.',w_goal:'Maqsad qilish',w_gt:'{s}: dekabrgacha {a} dan {b} ga',r3_now:'Hozir',r3_want:'Dekabrgacha xohlayman',
@@ -917,8 +870,8 @@ uz:{
 }};
 let LANG='ru';
 /* «Сегодня» по образцу: приветствие, акварельные карточки, настроение, миры */
-Object.assign(I18N.ru,{gr:['Доброй ночи','Доброе утро','Добрый день','Добрый вечер'],st_goals:'Цели',st_goals_v:'{n} в работе',st_today:'сегодня',gd_my:'Мой сад',mood_t:'Моё настроение',mood_l:['Тяжело','Грустно','Ровно','Хорошо','Отлично'],pol_cap:'День, в котором я создаю свою мечту ♡',mw_t:'Мои миры',mw_p:'Выбери атмосферу своей вселенной',mw_all:'Все миры'});
-Object.assign(I18N.uz,{gr:['Xayrli tun','Xayrli tong','Xayrli kun','Xayrli kech'],st_goals:'Maqsadlar',st_goals_v:'{n} ta jarayonda',st_today:'bugun',gd_my:'Mening bogʻim',mood_t:'Kayfiyatim',mood_l:['Ogʻir','Gʻamgin','Bir tekis','Yaxshi','Ajoyib'],pol_cap:'Orzuimni yaratadigan kun ♡',mw_t:'Mening olamlarim',mw_p:'Koinotingiz kayfiyatini tanlang',mw_all:'Barcha olamlar'});
+Object.assign(I18N.ru,{gr:['Доброй ночи','Доброе утро','Добрый день','Добрый вечер'],st_goals:'Цели',st_goals_v:'{n} в работе',st_today:'сегодня',gd_my:'Мой сад',mood_t:'Моё настроение',mood_l:['Тяжело','Грустно','Ровно','Хорошо','Отлично'],pol_cap:'День, в котором я создаю свою мечту ♡',});
+Object.assign(I18N.uz,{gr:['Xayrli tun','Xayrli tong','Xayrli kun','Xayrli kech'],st_goals:'Maqsadlar',st_goals_v:'{n} ta jarayonda',st_today:'bugun',gd_my:'Mening bogʻim',mood_t:'Kayfiyatim',mood_l:['Ogʻir','Gʻamgin','Bir tekis','Yaxshi','Ajoyib'],pol_cap:'Orzuimni yaratadigan kun ♡',});
 /* апгрейд 2027: строки ядра для новых блоков (модули m/*.js приносят свои) */
 Object.assign(I18N.ru,{nx_t:'Следующий шаг по целям',nx_do:'Сделано',nx_e:'Незакрытых шагов нет',nav_more:'Ещё',more_t:'Все разделы',m_board_s:'Мечты на одном холсте',m_stats_s:'Графики и итоги',m_wins_s:'Цветы за твои шаги',m_set:'Настройки',m_set_s:'Язык, мир, данные',
  y_in:'День {n} из 365 · до конца года {l} {d}',
@@ -1349,23 +1302,10 @@ function hideToast(){$('#toast').hidden=true}
 
 /* ================= worlds =================
    Each world lives in w/<id>.js (scene, extra css, year-map cells, font) and loads only when chosen. */
-const WORLDS=['deja','bloom','forest','nora','never','emerald','prince','hygge','space','diary','romance','calm'];
-const FAIRY=WORLDS.slice(0,6);
-const WMETA={space:['#0d0f33','radial-gradient(circle at 18% 110%,#3b2f9a 0 36%,#5fd0ff 37% 39%,transparent 40%),radial-gradient(circle at 72% 26%,#ff8fc8 0 6%,rgba(255,79,163,.5) 18%,transparent 42%),radial-gradient(circle at 40% 40%,rgba(123,92,255,.6),transparent 60%),linear-gradient(160deg,#0d0f33,#06060f)'],diary:['#e9dcc3','radial-gradient(circle at 18% 18%,#f6f1e6 0 14%,transparent 15%),radial-gradient(circle at 70% 40%,#e8d59a 0 8%,transparent 9%),linear-gradient(160deg,#f3e8d2 0 72%,#8a6240 72%)'],forest:['#1d2b2c','radial-gradient(circle at 74% 26%,#f4ecd8 0 7%,transparent 8%),radial-gradient(ellipse at 30% 110%,#3f6a45 0 46%,transparent 47%),radial-gradient(ellipse at 80% 120%,#7d9a4e 0 44%,transparent 45%),linear-gradient(180deg,#24384a,#3c5a5a 60%,#1d2b2c)'],romance:['#1d070d','radial-gradient(circle at 65% 35%,#e2b77a 0 8%,transparent 9%),radial-gradient(circle at 40% 70%,#f2a7b3 0 10%,transparent 11%),linear-gradient(160deg,#4a1426,#22080f)'],calm:['#f5f2ec','radial-gradient(circle at 60% 100%,#f0b18e 0 34%,#f5f2ec 35%)'],prince:['#152241','radial-gradient(circle at 70% 64%,#e8b27e 0 13%,transparent 14%),radial-gradient(circle at 70% 64%,#ffcf7a55 0 24%,transparent 34%),radial-gradient(circle at 26% 30%,#f6c453 0 6%,transparent 7%),radial-gradient(circle at 46% 16%,#f6c453 0 3%,transparent 4%),linear-gradient(180deg,#0d1733,#22366b)'],deja:['#2b1a17','radial-gradient(circle at 68% 34%,#f3e6cc 0 14%,#c9a45c 15% 18%,transparent 19%),repeating-conic-gradient(#24140f 0 25%,#8a6a5a 0 50%) 0 100%/12px 12px,linear-gradient(180deg,#6e5363,#3b2420 60%)'],hygge:['#eee3d2','radial-gradient(circle at 70% 70%,#c4663b 0 12%,transparent 13%),radial-gradient(ellipse at 34% 100%,#f3d9a4 0 30%,transparent 31%),linear-gradient(180deg,#eee3d2 0 18%,#b4532a 18% 20%,#eee3d2 20%)'],bloom:['#e9e6d6','radial-gradient(ellipse at 50% 120%,#7d8f5a 0 40%,transparent 41%),radial-gradient(circle at 50% 46%,#c0694a 0 16%,#5e6e3c 17% 24%,transparent 25%),radial-gradient(circle at 26% 30%,#d9a5a0 0 6%,transparent 7%),#e9e6d6'],nora:['#241a12','radial-gradient(circle at 50% 64%,#d99a3c 0 7%,#2e4a2f 8% 17%,#5b3a24 18% 20%,transparent 21%),radial-gradient(ellipse at 50% 100%,#4f7a3e 0 52%,transparent 53%),linear-gradient(180deg,#3a2a40,#b5563a 70%)'],never:['#0c1533','radial-gradient(circle at 70% 30%,#eef0fb 0 13%,#b8a6e655 14% 22%,transparent 23%),radial-gradient(circle at 20% 20%,#f2cc6b 0 2%,transparent 3%),radial-gradient(circle at 40% 70%,#9cc6ee 0 2%,transparent 3%),linear-gradient(180deg,#0c1533,#2b3a7a)'],emerald:['#0b2a20','radial-gradient(ellipse at 50% 48%,#5cc1b0 0 8%,transparent 9%),linear-gradient(90deg,transparent 46%,#d4af37 46% 54%,transparent 54%) 0 70%/100% 30% no-repeat,radial-gradient(circle at 50% 40%,#1f8a5c 0 24%,transparent 25%),linear-gradient(180deg,#0b2a20,#155a40)']};
-const CHK={space:'<circle class="o" cx="14" cy="14" r="10"/><path class="s" d="M14 1C15.2 10 18 12.8 27 14 18 15.2 15.2 18 14 27 12.8 18 10 15.2 1 14 10 12.8 12.8 10 14 1Z"/>',
- diary:'<path class="o" d="M6 5.5C11 4.6 17 5.2 22.6 5.8 23 11 22.4 17 22.8 22.4 17 23 11 22.6 5.4 22.8 5 17 5.6 11 6 5.5Z"/><path class="s" d="M8.5 14.5 13 19.5 25 4"/>',
- forest:'<path class="o" d="M5 23C5 12 12 5 23 5 23 16 16 23 5 23Z"/><path class="s" d="M5 23C5 12 12 5 23 5 23 16 16 23 5 23Z"/><path class="v" d="M5 23 17 11M11 17V12M14 14H18"/>',
- romance:'<circle class="o" cx="14" cy="14" r="10"/><path class="s" d="M26.6 14L24.9 16.9 25.2 20.3 22.3 22 21 25.1 17.6 25.2 14.9 27.3 12 25.5 8.6 25.8 7 22.8 3.9 21.4 4.1 18 2 15.3 3.8 12.5 3.5 9.1 6.6 7.6 8 4.5 11.4 4.4 14 2.2 16.9 4 20.3 3.7 21.9 6.8 25 8.2 24.8 11.6Z"/><g class="e"><circle cx="14" cy="14" r="7.4"/><path d="M14 9.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3Z" fill="#e2b77a"/></g>',
- prince:'<circle class="o" cx="14" cy="14" r="10"/><path class="s" d="M14 2.5 16.7 10.3 24.9 10.4 18.4 15.4 20.8 23.3 14 18.6 7.2 23.3 9.6 15.4 3.1 10.4 11.3 10.3Z"/><g class="e"><circle cx="14" cy="0" r="1.3"/><circle cx="27" cy="9" r="1"/><circle cx="24" cy="26" r="1.2"/><circle cx="3" cy="25" r="1"/><circle cx="1" cy="8" r="1.2"/></g>',
- bloom:'<circle class="o" cx="14" cy="14" r="10"/><path class="s" d="M14 14C11 10 11 4.6 14 3.6 17 4.6 17 10 14 14 18.6 12.4 23.4 14.6 23.6 17.8 21.4 20.4 16.6 18.4 14 14 15.4 18.8 14 24 11 24.4 8.6 22 10.6 17.6 14 14 9.4 15.8 4.6 15 3.8 12 5.6 9.4 10.6 10 14 14Z"/><circle class="e" cx="14" cy="14" r="2.2"/>',
- deja:'<path class="o" d="M3 13C8 18.6 20 18.6 25 13"/><path class="o" d="M6.4 15.8 5 18.4M10.2 17.4 9.6 20.2M14 17.9V20.8M17.8 17.4 18.4 20.2M21.6 15.8 23 18.4"/><path class="s" d="M2.6 14C8 6.4 20 6.4 25.4 14 20 21.6 8 21.6 2.6 14Z"/><circle class="e" cx="14" cy="14" r="4.8"/><circle class="c" cx="14" cy="14" r="2"/>',
- hygge:'<circle class="o" cx="14" cy="14" r="10"/><circle class="s" cx="14" cy="14" r="11"/><path class="e" d="M14 6.4 15.5 9.9 18.3 8.6 17.6 12.3 21 12.5 18.5 15.2 20 16.7 15.1 17 14.7 21.6H13.3L12.9 17 8 16.7 9.5 15.2 7 12.5 10.4 12.3 9.7 8.6 12.5 9.9Z"/>',
- calm:'<circle class="o" cx="14" cy="14" r="10"/><circle class="s" cx="14" cy="14" r="10.8"/><path class="c" d="M9.5 14.3 12.6 17.3 18.6 11"/>'};
+const CHK={prince:'<circle class="o" cx="14" cy="14" r="10"/><path class="s" d="M14 2.5 16.7 10.3 24.9 10.4 18.4 15.4 20.8 23.3 14 18.6 7.2 23.3 9.6 15.4 3.1 10.4 11.3 10.3Z"/><g class="e"><circle cx="14" cy="0" r="1.3"/><circle cx="27" cy="9" r="1"/><circle cx="24" cy="26" r="1.2"/><circle cx="3" cy="25" r="1"/><circle cx="1" cy="8" r="1.2"/></g>'};
 const WH={rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},f:n=>Math.round(n*10)/10};
-/* 18.12: остался один мир «Маленький принц», вид меняется палитрой prefs.pal (gold|bord|navy) */
+/* один мир: «Маленький принц». Старые prefs.world и prefs.pal в данных лежат нетронутыми, просто не читаются */
 const world=()=>'prince';
-/* gold, bord, blue — современный винтаж без принца; navy — «Маленький принц», ночное небо */
-const PALS=['gold','bord','blue','navy'],pal=()=>PALS.includes(S.prefs.pal)?S.prefs.pal:'gold',PALC={gold:'#fbf6ec',bord:'#4b1220',blue:'#1b2840',navy:'#152241'};
 const wDone={};let skyKey='';
 const saveData=()=>{try{return !!(navigator.connection&&navigator.connection.saveData)}catch(e){return false}};
 function loadWorld(w){
@@ -1377,17 +1317,8 @@ function loadWorld(w){
     if(m.font&&!saveData()){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+m.font+'&display=swap';document.head.appendChild(l)}}
   if(w===world()){$('#ydefs').innerHTML=m.cells;skyKey='';bgKey='';paintSky();if(R.open)paintRitSky();if(m.chk&&!wDone[w+'c']){wDone[w+'c']=1;render()}}
 }
-/* сказочные миры ждут общий kit (w/kit.js) и сообщают о готовности сами; каталог миров — w/cat.js, грузится по кнопке */
-self.MWready=w=>{if(w===world())loadWorld(w);dispatchEvent(new CustomEvent('mwready',{detail:w}))};
-function openCat(){if(self.MWC)return MWC.open();const sc=document.createElement('script');sc.src='w/cat.js';sc.onload=()=>self.MWC&&MWC.open();document.head.appendChild(sc)}
-function applyWorld(){
-  const w=world(),r=document.documentElement,pl=pal();r.setAttribute('data-w',w);
-  if(r.getAttribute('data-pal')!==pl){r.setAttribute('data-pal',pl);skyKey=''}
-  try{localStorage.setItem('moy2027.w',w);localStorage.setItem('moy2027.pal',pl)}catch(e){}
-  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=PALC[pl];
-  loadWorld(w);
-}
-function sceneSVG(W,H,pre){const m=self.MW&&self.MW[world()];if(!m)return '';WH.L=LANG;WH.rit=!!pre;try{WH.rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){WH.rm=false}let x=(pal()!=='navy'&&m.vin?m.vin(W,H,WH,pal()):m.scene(W,H,WH));if(pre)x=x.replace(/id="(\w+)"/g,'id="'+pre+'$1"').replace(/url\(#(\w+)\)/g,'url(#'+pre+'$1)').replace(/href="#(\w+)"/g,'href="#'+pre+'$1"');return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice">${x}</svg>`}
+function applyWorld(){document.documentElement.setAttribute('data-w',world());loadWorld(world())}
+function sceneSVG(W,H,pre){const m=self.MW&&self.MW[world()];if(!m)return '';WH.L=LANG;WH.rit=!!pre;try{WH.rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){WH.rm=false}let x=m.scene(W,H,WH);if(pre)x=x.replace(/id="(\w+)"/g,'id="'+pre+'$1"').replace(/url\(#(\w+)\)/g,'url(#'+pre+'$1)').replace(/href="#(\w+)"/g,'href="#'+pre+'$1"');return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice">${x}</svg>`}
 /* полноэкранный фон мира: статичный слой #wbg и лёгкий анимированный #wfx; у мира есть bg(W,H,h) → [static, fx] */
 let bgKey='';
 function paintBg(){const m=self.MW&&self.MW[world()],b=$('#wbg'),x=$('#wfx');if(!b)return;
@@ -1399,15 +1330,11 @@ function paintSky(){paintBg();
   const sky=$('#sky'),hero=$('#app .hero');if(!sky)return;
   const h=hero?hero.offsetTop+hero.offsetHeight+48:340;sky.style.height=h+'px';
   if(!(self.MW&&self.MW[world()]))return;
-  const W=sky.clientWidth||document.documentElement.clientWidth||400,k=Math.min(1.6,Math.max(1,W/400)),VW=Math.round(W/k),VH=Math.round(h/k),key=world()+pal()+VW+'x'+VH;
+  const W=sky.clientWidth||document.documentElement.clientWidth||400,k=Math.min(1.6,Math.max(1,W/400)),VW=Math.round(W/k),VH=Math.round(h/k),key=world()+VW+'x'+VH;
   if(key===skyKey)return;skyKey=key;sky.innerHTML=sceneSVG(VW,VH);
 }
 try{document.fonts.addEventListener('loadingdone',()=>{paintSky()})}catch(e){}
 let rszT=0;addEventListener('resize',()=>{clearTimeout(rszT);rszT=setTimeout(()=>{paintSky();if(R.open)paintRitSky()},150)});
-/* старые темы (hygge, space…) больше не предлагаем, но у кого выбрана — показываем её, чтобы было видно, где ты */
-const wBtns=act=>`<div class="wl cols5">${WORLDS.filter(k=>FAIRY.includes(k)||k==='prince'||k===world()).map(k=>{const on=world()===k,n=D().worlds[k];return `<button type="button" class="wb${on?' on':''}" data-act="${act}" data-w="${k}" aria-pressed="${on}"><i style="background:${WMETA[k][1]}"></i><span><b>${esc(n[0])}</b><small>${esc(n[1])}</small></span></button>`}).join('')}</div>`;
-function setWorld(w){if(!WORLDS.includes(w)||w===world())return;commit(['prefs'],()=>{S.prefs.world=w});applyWorld();hideToast()}
-self.MWapi={set:setWorld,get:world,list:WORLDS,fairy:FAIRY,meta:WMETA,lang:()=>LANG,names:()=>D().worlds,render:()=>render()};
 
 /* ================= arcana (destiny matrix) ================= */
 const dsum=n=>String(n).split('').reduce((a,c)=>a+ +c,0);
@@ -1505,8 +1432,8 @@ function ritPlan(){const d=R.d,M=D(),goals=d.dreams.map((x,i)=>[i,x.trim()]).fil
   return{goals,habs:gs.map(s=>[s,M.hsug[s]])}}
 function ritRender(){
   const d=R.d,st=R.step,M=D(),a=arcana(d.birth);let body='',next=t('r_next');
-  if(st===0)body=`<h2 id="ritT" tabindex="-1">${esc(t('r0_t'))}</h2><p>${esc(t('r0_p'))}</p>${wBtns('rWorld')}`;
-  else if(st===1)body=`<h2 id="ritT" tabindex="-1">${esc(t('r1_t'))}</h2>${field(t('r1_name'),`<input id="rName" data-rc="name" value="${esc(d.name)}" autocomplete="given-name" maxlength="40">`)}${field(t('r1_birth'),`<input id="rBirth" type="date" data-rc="birth" value="${esc(d.birth)}" min="1920-01-01" max="${YEAR}-12-31">`)}<p class="hint" style="color:var(--ink);opacity:.8">${esc(t('r1_h'))}</p>`;
+  if(st===0)body=`<h2 id="ritT" tabindex="-1">${esc(t('r0_t'))}</h2><p>${esc(t('r0_p'))}</p>`;
+  else if(st===1)body=`<h2 id="ritT" tabindex="-1">${esc(t('r1_t'))}</h2>${field(t('r1_name'),`<input id="rName" data-rc="name" value="${esc(d.name)}" autocomplete="given-name" maxlength="40">`)}${field(t('r1_birth'),`<input id="rBirth" type="date" data-rc="birth" value="${esc(d.birth)}" min="1920-01-01" max="${YEAR}-12-31">`)}<p class="hint">${esc(t('r1_h'))}</p>`;
   else if(st===2)body=`<h2 id="ritT" tabindex="-1">${esc(t('r2_t'))}</h2>`+(a?`<div class="rcard arc" style="margin-top:20px">${arcCard(a.n,d.flip)}<div aria-live="polite">${d.flip?(X=>`<p class="k">${esc(t('r2_k',{n:a.n}))}</p><h3>${esc(M.arc[a.n-1][0])}</h3>`+(X?`<p class="ayt">${esc(X.a[a.n-1].t)}</p><p>${esc(X.a[a.n-1].e)}</p><figure class="aff"><blockquote>${esc(X.a[a.n-1].af)}</blockquote></figure><p class="hint">${esc(X.ui.py.replace('{n}',a.p))}: ${esc(X.p[a.p].t.toLowerCase())}. ${esc(X.p[a.p].tip)}</p><p class="hint">${esc(X.ui.later)}</p>`:`<p>${esc(M.arc[a.n-1][1])}</p><p class="hint">${esc(t('r2_py',{n:a.p,m:M.py[a.p]}))}</p>`))(arcX()):`<p class="hint">${esc(t('r2_tap'))}</p>`}</div><p class="ayn">${esc(t('r2_how'))}</p></div>`:`<p>${esc(t('r2_none'))}</p><div class="acts"><button type="button" class="btn ghost" data-act="rBack">${esc(t('r_back'))}</button></div>`);
   else if(st===3){const j=d.mode==='now'?0:1;body=`<h2 id="ritT" tabindex="-1">${esc(t('r3_t'))}</h2><p>${esc(t('r3_p'))}</p><div class="rcard"><div id="rWh">${wheelSVG(d.wheel)}</div>
    <ul class="wl">${SPH.map(wRow).join('')}</ul>${wGap(d.wheel,true)}</div>`}
@@ -1588,16 +1515,8 @@ function yearInfo(){
 }
 const BADGES=[[doneTasks,1],[doneTasks,50],[doneTasks,300],[maxBest,7],[maxBest,30],[maxBest,100],[doneMs,10],[()=>S.goals.filter(g=>g.ms.length&&gProg(g)===1).length,1],[()=>S.wins.length,5]];
 
-/* ================= illustrations for empty states ================= */
-const ILL={
- tasks:`<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="14" y="12" width="56" height="64" rx="10" fill="var(--soft)"/><rect x="14" y="12" width="56" height="16" rx="8" fill="var(--main)"/><circle cx="28" cy="44" r="5" fill="none" stroke="var(--main)" stroke-width="3"/><rect x="38" y="41" width="22" height="6" rx="3" fill="var(--main)" opacity=".35"/><circle cx="28" cy="60" r="5" fill="none" stroke="var(--main)" stroke-width="3"/><rect x="38" y="57" width="16" height="6" rx="3" fill="var(--main)" opacity=".35"/><circle cx="66" cy="66" r="12" fill="var(--acc)"/><path d="M61 66l4 4 7-8" fill="none" stroke="#111322" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
- habits:`<svg viewBox="0 0 84 84" aria-hidden="true"><ellipse cx="42" cy="74" rx="26" ry="5" fill="var(--soft)"/><path d="M30 56h24l-4 18H34z" fill="var(--main)"/><path d="M42 56V34" stroke="#19b26b" stroke-width="4" stroke-linecap="round"/><path d="M42 40c-10 0-16-6-16-16 10 0 16 6 16 16zM42 34c0-10 6-18 18-18 0 12-8 18-18 18z" fill="#19b26b"/><circle cx="66" cy="18" r="6" fill="var(--acc)"/></svg>`,
- goals:`<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M6 74l26-40 14 20 10-12 22 32z" fill="var(--main)"/><path d="M32 34l7 10-7-3-6 4z" fill="var(--soft)"/><path d="M56 42V14" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M56 14h18l-5 6 5 6H56z" fill="var(--acc)"/><circle cx="18" cy="18" r="7" fill="var(--soft)"/></svg>`,
- wins:`<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="32" fill="var(--soft)"/><path d="M42 18l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="var(--main)"/><circle cx="68" cy="16" r="5" fill="var(--acc)"/><circle cx="14" cy="66" r="4" fill="var(--acc)"/></svg>`,
- ms:`<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M10 70h16V56h16V42h16V28h16" fill="none" stroke="var(--main)" stroke-width="5" stroke-linejoin="round"/><circle cx="74" cy="20" r="8" fill="var(--acc)"/><rect x="10" y="70" width="64" height="4" rx="2" fill="var(--soft)"/></svg>`
-};
 /* пустой экран: в сказочном мире вместо значка — его герой акварелью */
-const es=(ill,title,hint,extra='')=>`<div class="es">${WHERO[world()]?wImg(WHERO[world()],'esh'):ILL[ill]}<div><b>${esc(title)}</b><p>${esc(hint)}</p>${extra}</div></div>`;
+const es=(ill,title,hint,extra='')=>`<div class="es">${wImg('prince/characters/prince.webp','esh')}<div><b>${esc(title)}</b><p>${esc(hint)}</p>${extra}</div></div>`;
 
 /* ================= view state ================= */
 const now0=new Date();
@@ -1616,26 +1535,16 @@ const goalLive=g=>!goalDone(g)&&g.st!=='dream'&&g.st!=='pause'&&g.st!=='later';
 function goalTag(id){const g=id&&S.goals.find(x=>x.id===id);return g?`<span class="gl">${GL}${esc(g.title)}</span>`:''}
 const taskTxt=x=>`<button type="button" class="tb" data-act="editTask" data-id="${x.id}">${x.p?'<span class="pri" aria-hidden="true">★</span>':''}${esc(x.title)}<br>${tagH(x.cat)} ${goalTag(x.goal)}</button>`;
 /* акварельные значки (assets/ui) и герои миров (assets/worlds): грузятся картинками, анимация живёт внутри svg */
-const UI=(n,w=44)=>`<img class="ui" src="assets/ui/${n}.svg" alt="" width="${w}" height="${w}" decoding="async">`;
-const WHERO={prince:'prince/characters/prince.webp',deja:'deja/characters/alice',bloom:'bloom/characters/girl',forest:'forest/characters/puff',nora:'nora/characters/host',never:'never/characters/peter',emerald:'emerald/characters/dorothy'};
-/* пара героев для полароида: [рисунок, высота в % кадра] */
-const WPAIR={deja:[['deja/characters/alice',72],['deja/characters/white-rabbit',62]],bloom:[['bloom/characters/girl',72],['bloom/characters/robin',18]],forest:[['forest/characters/puff',46]],nora:[['nora/characters/host',72],['nora/characters/dragon',30]],never:[['never/characters/wendy',70],['never/characters/peter',74]],emerald:[['emerald/characters/dorothy',70],['emerald/characters/toto',22]]};
+const UI=(n,w=44)=>`<img class="ui" src="assets/ui/${n}.webp" alt="" width="${w}" height="${w}" decoding="async">`;
 const wImg=(p,cl='')=>`<img${cl?` class="${cl}"`:''} src="assets/worlds/${p}${/\.webp$/.test(p)?'':'.svg'}" alt="" decoding="async" loading="lazy">`;
 function statsH(){const tk=todayK(),hs=dueHabits(tk),hd=hs.filter(h=>h.log[tk]).length,nh=hs.length,ag=avgGoal();
   const c=(href,ic,lab,v,bar)=>`<a class="st" href="${href}">${UI(ic)}<span class="sx"><span>${esc(lab)}</span><b>${v}</b>${bar!=null?`<i><u style="width:${Math.round(bar*100)}%"></u></i>`:''}</span></a>`;
   return `<div class="sts">${c('#goals','goal',t('st_goals'),esc(t('st_goals_v',{n:S.goals.filter(goalLive).length})))}${c('#habits','habit',t('habits'),`${hd} / ${nh} <small>${esc(t('st_today'))}</small>`)}${c('#wins','flower',t('st_wins'),S.wins.length)}${c('#stats','star',t('st_year'),Math.round(ag*100)+'%',ag)}</div>`}
-/* полароид дня: сцена мира; у старых тем — ночное небо принца */
-function polaroidH(){const w=world(),pr=WPAIR[w];
-  if(pal()!=='navy')return `<figure class="card pol"><span class="clip" aria-hidden="true"></span><div class="pls vpol"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#vs-sun" x="96" y="8" width="96" height="96"/><use href="#vs-book" x="14" y="112" width="130" height="104"/><use href="#vs-flw" x="128" y="140" width="64" height="64"/><use href="#vs-flw" x="150" y="104" width="40" height="40"/><use href="#vs-bfly" x="16" y="28" width="72" height="58" transform="rotate(-12 52 57)"/></svg></div><figcaption>${esc(t('pol_cap'))}</figcaption></figure>`;
-  const art=pr?`<div class="pls" style="background:${WMETA[w][1]}"><i class="plg"></i>${pr.map(([p,h],i)=>wImg(p,'plh plh'+i+(pr.length<2?' solo':'')).replace('<img','<img style="height:'+h+'%"')).join('')}</div>`:`<div class="pls">${wImg('prince/stickers/scene.webp','plsc')}</div>`;
-  return `<figure class="card pol"><span class="clip" aria-hidden="true"></span>${art}<figcaption>${esc(t('pol_cap'))}</figcaption></figure>`}
+/* полароид дня */
+function polaroidH(){return `<figure class="card pol"><span class="clip" aria-hidden="true"></span><div class="pls">${wImg('prince/stickers/scene.webp','plsc')}</div><figcaption>${esc(t('pol_cap'))}</figcaption></figure>`}
 /* настроение дня пишется туда же, где его держит дневник: S.days[день].mood 1..5 */
 function moodH(k){const m=(S.days[k]||{}).mood||0,L=D().mood_l;
   return `<section class="card mood"><h2>${esc(t('mood_t'))}</h2><div class="mds">${L.map((l,i)=>`<button type="button" class="md${m===i+1?' on':''}" data-act="mood" data-k="${k}" data-id="${i+1}" aria-pressed="${m===i+1}" aria-label="${esc(l)}">${UI('mood'+(i+1),40)}</button>`).join('')}</div>${m?`<p class="hint">${esc(L[m-1])}</p>`:''}</section>`}
-/* полка миров внизу «Сегодня»: смена мира прямо отсюда */
-function worldsH(){const cur=world(),ks=WORLDS.filter(k=>FAIRY.includes(k)||k==='prince'||k===cur),N=D().worlds;
-  return `<section class="sec mws"><div class="mwh"><h2>${esc(t('mw_t'))}</h2><p>${esc(t('mw_p'))}</p><button type="button" class="mini" data-act="worlds">${esc(t('mw_all'))}</button></div>
-  <div class="mwl scroll">${ks.map(k=>`<button type="button" class="mw${k===cur?' on':''}" data-act="world" data-w="${k}" aria-pressed="${k===cur}"><span class="mwi" style="background:${WMETA[k][1]}">${WHERO[k]?wImg(WHERO[k]):''}</span><b>${esc(N[k][0])}</b><small>${esc(N[k][1])}</small></button>`).join('')}</div></section>`}
 const FKEYS=[['f0','fc_main','fc_p0'],['f1','fc_main','fc_p1'],['f2','fc_main','fc_p2'],['dev','fc_dev','fc_pd'],['me','fc_me','fc_pm']];
 function focusH(k){const d=S.days[k]||{},fd=d.fd||{},n=FKEYS.filter(([f])=>d[f]).length,dn=FKEYS.filter(([f])=>d[f]&&fd[f]).length;
   const row=([f,lab,ph])=>{const v=d[f]||'',on=!!(v&&fd[f]);return `<li class="it${on?' done':''}">${ck(on,`data-act="fcDo" data-id="${f}" data-k="${k}"`,t('fc_do')+': '+(v||t(lab)))}<input class="fx" id="fc_${f}" data-ch="focus" data-f="${f}" data-k="${k}" value="${esc(v)}" placeholder="${esc(t(ph))}" aria-label="${esc(t(lab))}" autocomplete="off" maxlength="140"></li>`};
@@ -1693,7 +1602,7 @@ function vToday(){
       ${isT&&overdue?`<button type="button" class="btn ghost long" style="margin-top:10px;width:100%" data-act="pullOver">${esc(t('pull',{n:overdue}))}</button>`:''}
     </section>
     <section class="card"><h2>${esc(t('habits'))}<span>${hd}/${HS.length}</span></h2>
-      ${HS.length?`<ul class="list">${HS.map(h=>{const on=!!h.log[V.sel],s=streak(h);return `<li class="it${on?' done':''}">${ck(on,`data-act="hab" data-id="${h.id}" data-k="${V.sel}"`,h.title)}${on?`<svg class="hfl${h.id===V.pop?' gr':''}" viewBox="0 0 100 100" aria-hidden="true"><use href="#vs-flw"/></svg>`:''}<div class="t keep">${h.im?`<img class="hii" data-im="${esc(h.im)}" alt="">`:h.ic?`<span class="hic" aria-hidden="true">${esc(h.ic)}</span> `:''}${esc(h.title)}<br>${tagH(h.cat)}</div><span class="tag">${s?esc(t('streak_n',{n:s,d:pw(s,'day')})):''}</span></li>`}).join('')}</ul>`:es('habits',t('e_habits'),t('e_habits_h'),`<button type="button" class="btn" data-act="addHab">${esc(t('add_hab'))}</button>`)}
+      ${HS.length?`<ul class="list">${HS.map(h=>{const on=!!h.log[V.sel],s=streak(h);return `<li class="it${on?' done':''}">${ck(on,`data-act="hab" data-id="${h.id}" data-k="${V.sel}"`,h.title)}${on?`<img class="hfl${h.id===V.pop?' gr':''}" src="assets/ui/flower.webp" alt="">`:''}<div class="t keep">${h.im?`<img class="hii" data-im="${esc(h.im)}" alt="">`:h.ic?`<span class="hic" aria-hidden="true">${esc(h.ic)}</span> `:''}${esc(h.title)}<br>${tagH(h.cat)}</div><span class="tag">${s?esc(t('streak_n',{n:s,d:pw(s,'day')})):''}</span></li>`}).join('')}</ul>`:es('habits',t('e_habits'),t('e_habits_h'),`<button type="button" class="btn" data-act="addHab">${esc(t('add_hab'))}</button>`)}
     </section>
     <section class="card nxs"><h2>${esc(t('nx_t'))}<span>${nxs.length}</span></h2>
       ${nxs.length?`<ul class="list">${nxs.map(([g,m])=>`<li class="it"><div class="t">${esc(m.title)}<br><span class="tag"><i class="dot" style="background:${esc(cat(g.cat).color)}"></i>${esc(g.title)}${m.m?` · ${esc(M.mshort[m.m-1])}`:''}</span></div><button type="button" class="mini nxd" data-act="ms" data-g="${g.id}" data-id="${m.id}">${esc(t('nx_do'))}</button></li>`).join('')}</ul>`:es('ms',t('nx_e'),t('e_ms_h'),`<a class="btn" href="#goals">${esc(t('to_goals'))}</a>`)}
@@ -1889,7 +1798,7 @@ const dView=n=>{const m=need('diary');return m?m.views[n]():`<section class="her
 const VIEWS={mem:()=>dView('mem'),capsule:()=>dView('capsule'),letters:()=>dView('letters'),today:vToday,year:vYear2,goals:()=>{if(V.lv!=='list'){const l=need('ladder');return l?l.view():`<section class="hero"><div class="wrap"><h1>${esc(t('nav_goals'))}</h1></div></section>${loadH()}`}const m=need('goals');const h=m?m.goals():vGoals();return V.lv==='list'?h.replace('</h1>','</h1><p class="sub"><button type="button" class="bk" data-act="lLadder">← '+esc(t('nav_goals'))+'</button></p>'):h},habits:()=>{const m=need('goals');return m?m.habits():vHabits()},stats:()=>{const m=need('stats');return m?m.view():vStats()},wins:vWins,board:vBoard};
 let vinT=0;
 /* искры при отметке: частицы цвета мира разлетаются от галочки */
-function burst(el){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='burst';d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height/2+'px';
+function burst(el){if(MOD.live){const q=el.getBoundingClientRect();MOD.live.star(q.left+q.width/2,q.top+q.height/2);if(el.dataset.act==='hab')MOD.live.poke('fox')}if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='burst';d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height/2+'px';
   let h='';for(let i=0;i<12;i++){const a=i/12*6.283+Math.random()*.4,R=26+Math.random()*22;h+=`<i style="--x:${(Math.cos(a)*R).toFixed(1)}px;--y:${(Math.sin(a)*R).toFixed(1)}px;--d:${(Math.random()*.08).toFixed(2)}s;--s:${(.6+Math.random()*.7).toFixed(2)}"></i>`}
   d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),900)}
 /* ================= ленивые модули m/<имя>.js =================
@@ -1916,8 +1825,8 @@ VIEWS_LIST.push('mem','capsule','letters');
 function moreSheet(){const v=view(),ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
   sheet(t('more_t'),`<div class="mg">${MORE.filter(m=>!(S.prefs.hide||[]).includes(m[0])).map(([vw,i,lab,mob,sub])=>`<a href="#${vw}" class="${mob?'mob':''}" data-act="close"${v===vw?' aria-current="page"':''}>${ic(i)}<span>${esc(lab?t(lab):TB('Карта желаний','Orzular xaritasi'))}<br><small>${esc(t(sub))}</small></span></a>`).join('')}<a href="#${v}" data-act="settings">${ic('set')}<span>${esc(t('m_set'))}<br><small>${esc(t('m_set_s'))}</small></span></a></div>`)}
 
-Object.assign(I18N.ru,{nav_today:'Главная',nav_stats:'Итоги',nav_board:'Карта желаний',nav_menu:'Меню',rc_t:'Этот месяц',rc_hide:'Свернуть месяц',rc_show:'Показать месяц',rc_steps:'Шаги к целям',rc_tasks:'Дела',st_pal:'Оформление',pal_gold:'Золото и белый',pal_bord:'Бордо',pal_navy:'Маленький принц, ночь',pal_blue:'Тёмно-синий'});
-Object.assign(I18N.uz,{nav_today:'Bosh sahifa',nav_stats:'Natijalar',nav_board:'Orzular xaritasi',nav_menu:'Menyu',rc_t:'Shu oy',rc_hide:'Oyni yigʻish',rc_show:'Oyni koʻrsatish',rc_steps:'Maqsad qadamlari',rc_tasks:'Ishlar',st_pal:'Bezak',pal_gold:'Oltin va oq',pal_bord:'Bordo',pal_navy:'Kichkina shahzoda, tun',pal_blue:'Toʻq koʻk'});
+Object.assign(I18N.ru,{nav_today:'Главная',nav_stats:'Итоги',nav_board:'Карта желаний',nav_menu:'Меню',rc_t:'Этот месяц',rc_hide:'Свернуть месяц',rc_show:'Показать месяц',rc_steps:'Шаги к целям',rc_tasks:'Дела',});
+Object.assign(I18N.uz,{nav_today:'Bosh sahifa',nav_stats:'Natijalar',nav_board:'Orzular xaritasi',nav_menu:'Menyu',rc_t:'Shu oy',rc_hide:'Oyni yigʻish',rc_show:'Oyni koʻrsatish',rc_steps:'Maqsad qadamlari',rc_tasks:'Ishlar',});
 /* ================= 18.12: боковая панель и правая колонка месяца ================= */
 function sideOpen(o){const sd=$('#side');if(!sd||sd.classList.contains('open')===o)return;sd.classList.toggle('open',o);$('#scrim').hidden=!o;$('#burger').setAttribute('aria-expanded',o);
   const mob=!matchMedia('(min-width:960px)').matches;if(mob)document.documentElement.classList.toggle('lock',o);
@@ -1938,7 +1847,7 @@ function rcolH(v){const el=$('#rcol');if(!el)return;let off=false;try{off=localS
   <div class="rcal">${wd.map(w=>`<b>${esc(w)}</b>`).join('')}${cells}</div>
   <div class="rprog"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--fill)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/><text x="36" y="41" text-anchor="middle">${p}%</text></svg>
    <dl><dt>${esc(t('rc_steps'))}</dt><dd>${md}/${ms.length}</dd><dt>${esc(t('rc_tasks'))}</dt><dd>${td}/${tks.length}</dd></dl></div>
-  <figure class="rq"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#vs-flw"/></svg><blockquote>${esc(mo)}</blockquote></figure>`}
+  <figure class="rq"><img src="assets/ui/star.webp" alt=""><blockquote>${esc(mo)}</blockquote></figure>`}
 /* 18.12: анимации разделов. Играют только при входе в раздел (#app.enter), не на каждую галочку; reduced motion — всё стоит */
 let mvLast='',mvT=0;
 function motionIn(v){const app=$('#app'),R=document.documentElement;document.body.dataset.v=v;
@@ -2007,11 +1916,12 @@ function settingsSheet(){
   const p=S.prefs,M=D();
   sheet(t('settings'),
     `${sbOn()?`<div class="sh"><h3>${esc(t('cl_acc'))}</h3><div id="acct">${acctH()}</div></div>`:''}<div class="sh"><h3>${esc(t('st_lang'))}</h3><div class="seg">${[['uz','Oʻzbekcha'],['ru','Русский']].map(([l,n])=>`<button type="button" class="${LANG===l?'on':''}" data-act="lang" data-l="${l}" aria-pressed="${LANG===l}">${n}</button>`).join('')}</div></div>
-    <div class="sh"><h3>${esc(t('st_pal'))}</h3><div class="pals">${PALS.map(k=>`<button type="button" class="pal${pal()===k?' on':''}" data-act="pal" data-p="${k}" aria-pressed="${pal()===k}"><i class="pv pv-${k}" aria-hidden="true"></i>${esc(t('pal_'+k))}</button>`).join('')}</div>
+    <div class="sh">
       ${field(t('st_name'),`<input id="pName" data-ch="pName" value="${esc(p.name)}" placeholder="${esc(t('name_ph'))}" autocomplete="given-name">`)}
       <div class="acts"><button type="button" class="btn ghost" data-act="ritual">${esc(t('ritual_btn'))}</button></div>
     </div>
     <div class="sh"><h3>${esc(t('set_in'))}</h3><div class="seg">${[[0,'in_all'],[2,'in_day'],[1,'in_off']].map(([v,k])=>`<button type="button" class="${(p.nointro||0)===v?'on':''}" data-act="setIn" data-v="${v}" aria-pressed="${(p.nointro||0)===v}">${esc(t(k))}</button>`).join('')}</div><div class="acts"><button type="button" class="btn ghost" data-act="intro">${esc(t('in_play'))}</button></div></div>
+    ${MOD.live?`<div class="sh"><h3>${esc(t('l3_t'))}</h3><p class="hint">${esc(t('l3_h'))}</p><div class="seg">${[[0,'l3_on'],[1,'l3_off']].map(([v,k])=>`<button type="button" class="${(p.no3d||0)===v?'on':''}" data-act="set3d" data-v="${v}" aria-pressed="${(p.no3d||0)===v}">${esc(t(k))}</button>`).join('')}</div></div>`:''}
     <div class="sh"><h3 style="margin-top:0">${esc(t('sn_m'))}</h3><div class="seg">${[[0,'sn_mon'],[1,'sn_moff']].map(([v,k])=>`<button type="button" class="${(p.nomus||0)===v?'on':''}" data-act="setMus" data-v="${v}" aria-pressed="${(p.nomus||0)===v}">${esc(t(k))}</button>`).join('')}</div><h3 style="margin-top:18px">${esc(t('sn_c'))}</h3><div class="seg">${[[0,'sn_con'],[1,'sn_coff']].map(([v,k])=>`<button type="button" class="${(p.noclk||0)===v?'on':''}" data-act="setClk" data-v="${v}" aria-pressed="${(p.noclk||0)===v}">${esc(t(k))}</button>`).join('')}</div></div>
     <div class="sh"><h3>${esc(t('set_ws'))}</h3><div class="seg">${[[0,'set_mon'],[1,'set_sun']].map(([v,k])=>`<button type="button" class="${(p.ws||0)===v?'on':''}" data-act="setWs" data-v="${v}" aria-pressed="${(p.ws||0)===v}">${esc(t(k))}</button>`).join('')}</div></div>
     <div class="sh"><h3>${esc(t('set_secs'))}</h3><p class="hint">${esc(t('set_secs_h'))}</p><div class="rbs chips light" style="margin-top:8px">${MORE.map(([vw,,lab])=>{const on=!(p.hide||[]).includes(vw);return `<button type="button" class="chip${on?' on':''}" style="${on?'':'opacity:.7'}" data-act="togSec" data-v="${vw}" aria-pressed="${on}">${on?'✓ ':''}${esc(lab?t(lab):TB('Карта желаний','Orzular xaritasi'))}</button>`}).join('')}</div></div>
@@ -2069,7 +1979,6 @@ document.addEventListener('click',e=>{
     case 'delWin':commit(['wins'],()=>{S.wins=S.wins.filter(w=>w.id!==id)},'t_win_del');break;
     case 'settings':settingsSheet();break;
     case 'acct':sideOpen(false);acctSheet();break;
-    case 'worlds':closeSheet();openCat();break;
     case 'close':closeSheet();break;
     case 'undo':undo();break;
     case 'lang':{const l=b.dataset.l;if(l===LANG)break;LANG=l;
@@ -2082,11 +1991,8 @@ document.addEventListener('click',e=>{
     case 'setMus':setPrefs({nomus:+b.dataset.v});break;
     case 'setClk':setPrefs({noclk:+b.dataset.v});if(MOD.sound)MOD.sound.fx('done');break;
     case 'intro':closeSheet();introPlay();break;
-    case 'pal':setPrefs({pal:b.dataset.p});break;
-    case 'world':{const fm=$('#sheet form'),sy=fm?fm.scrollTop:0;setWorld(b.dataset.w);if(!$('#sheet').hidden){settingsSheet();$('#sheet form').scrollTop=sy}break}
     case 'ritual':closeSheet();ritual(+b.dataset.s||0);break;
     case 'moGo':V.sel=b.dataset.k;location.hash='#today';break;
-    case 'rWorld':setWorld(b.dataset.w);skyKey='';ritRender();paintRitSky();break;
     case 'rNext':ritGo(R.step+1);break;
     case 'rBack':ritGo(R.step-1);break;
     case 'rLater':ritClose();break;
@@ -2172,15 +2078,18 @@ document.addEventListener('submit',e=>{
   else if(f.classList.contains('msadd')){e.preventDefault();const title=F('title').value.trim();if(!title){F('title').focus();return}const g=f.dataset.g,m=+F('m').value;
     commit(['goals'],()=>find(S.goals,g).ms.push({id:uid(),m,title,done:false}))}
 });
-addEventListener('hashchange',()=>{const hh=location.hash.slice(1);if(sbOn()&&/(^|&)(access_token|error_description)=/.test(hh)){try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){}const go=()=>MOD.cloud&&MOD.cloud.hash(hh);MOD.cloud?go():need('cloud',go,()=>{})}const ap=$('#app');ap.classList.remove('vin');render();void ap.offsetWidth;ap.classList.add('vin');clearTimeout(vinT);vinT=setTimeout(()=>ap.classList.remove('vin'),900);try{window.scrollTo(0,0)}catch(e){}});
+addEventListener('hashchange',()=>{const hh=location.hash.slice(1);if(sbOn()&&/(^|&)(access_token|error_description)=/.test(hh)){try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){}const go=()=>MOD.cloud&&MOD.cloud.hash(hh);MOD.cloud?go():need('cloud',go,()=>{})}const ap=$('#app');ap.classList.remove('vin');render();void ap.offsetWidth;ap.classList.add('vin');clearTimeout(vinT);vinT=setTimeout(()=>ap.classList.remove('vin'),1250);try{window.scrollTo(0,0)}catch(e){}});
 
 /* заставка дня (m/intro.js): подложка встаёт до первой отрисовки; модуль не успел за 3 с или по подложке тапнули — сразу показываем планер */
+/* живая 3D-планета под всеми экранами (m/live.js): после заставки или сразу, когда страница уже показана */
+/* l3w: пока планета собирается, плоская запасная сцена не мелькает; не собралась за 4 с — показываем её */
+function live(){if(S.prefs.no3d||$('#intro'))return;document.body.classList.add('l3w');setTimeout(()=>document.body.classList.remove('l3w'),4e3);const go=()=>MOD.live.boot();MOD.live?go():need('live',go,()=>{})}
 function introPlay(shown){
   if($('#intro'))return;
   const el=document.createElement('div');el.id='intro';el.setAttribute('aria-hidden','true');document.body.appendChild(el);
-  let off=0;const drop=()=>{off=1;el.remove()},tm=setTimeout(drop,3000);el.onclick=drop;
+  let off=0;const drop=()=>{off=1;el.remove();live()},tm=setTimeout(drop,3000);el.onclick=drop;
   const go=()=>{if(off)return;const f=document.fonts&&document.fonts.load?document.fonts.load('600 40px "Cormorant Garamond"','2027 Цели').catch(()=>{}):0;
-    Promise.race([f,new Promise(r=>setTimeout(r,500))]).then(()=>{if(off)return;clearTimeout(tm);el.onclick=null;if(shown)shown();MOD.intro.play(el,()=>{mvLast='';motionIn(view())})})};
+    Promise.race([f,new Promise(r=>setTimeout(r,500))]).then(()=>{if(off)return;clearTimeout(tm);el.onclick=null;if(shown)shown();if(!S.prefs.no3d)setTimeout(()=>{need('live',()=>{},()=>{});need('fox3d',()=>{},()=>{})},1200);MOD.intro.play(el,()=>{mvLast='';motionIn(view());if(!S.prefs.no3d)document.body.classList.add('l3w');setTimeout(live,350)})})};
   if(need('intro',go,()=>{clearTimeout(tm);drop()}))go();
 }
 /* prefs.nointro: 0 — при каждой загрузке, 2 — раз в день, 1 — выключена. Идёт на любом экране и когда вернулись во вкладку, открытую со вчера. День отмечаем, только когда заставка правда пошла */
@@ -2197,12 +2106,12 @@ document.addEventListener('visibilitychange',introBoot);
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* мост для модулей m/*.js (ядро живёт в блоке, наружу только это) */
-self.M27={moodH,phH,shrink,loadBoardImgs,get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,arcana,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,wheelSVG,heatHTML,SB,SBH,cloud,dirty,flush,setSync,SECTIONS,OBJS,LISTS,defPrefs,fixGame,fresh,acBtn,Local,applyPrefs,persist,exportText,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
+self.M27={moodH,phH,shrink,loadBoardImgs,get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,arcana,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,wheelSVG,heatHTML,SB,SBH,cloud,dirty,flush,setPrefs,setSync,SECTIONS,OBJS,LISTS,defPrefs,fixGame,fresh,acBtn,Local,applyPrefs,persist,exportText,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
 applyPrefs();
 introBoot();
 render();
 /* звук касаний (m/sound.js) подгружается, когда всё важное уже на экране */
-(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>need('sound',()=>{},()=>{}));
+(self.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>{need('sound',()=>{},()=>{});live()});
 if(S.habits.some(h=>h.rm))need('goals');
 initCloud();
 if(sbOn()&&(SBH||localStorage.getItem('moy2027.sb')))need('cloud',null,()=>{});
