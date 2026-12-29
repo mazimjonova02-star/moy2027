@@ -239,13 +239,15 @@ function start(host){
   /* запрыгнуть: дуга от ног до макушки планеты */
   /* спрыгнуть на траву так, чтобы вся планета была перед глазами */
   const face=p=>{const a=sideOf(p),D=p.r+7.5,x=p.c[0]+sin(a)*D,z=p.c[2]+cos(a)*D,Y=atan2(p.c[0]-x,z-p.c[2]),y=gnd(x,z),pit=atan2(p.c[1]-y-1.6,D)*.8;go=null;P.on=null;if(rm()){P.x=x;P.z=z;P.y=y;P.yaw=Y;P.pit=pit;return}hop={a:[P.x,P.y,P.z],b:[x,y,z],t:0,d:min(2.4,1.1+hypot(x-P.x,z-P.z)*.03),h:3,p:null,face:[Y,pit]}};
-  const hopTo=(p,then)=>{if(riding())BR().drop();if(rm()){P.x=p.c[0];P.z=p.c[2]+.6;P.y=top(p);P.on=p;if(then)then();return}const d=hypot(p.c[0]-P.x,p.c[2]-P.z);go=null;const a=atan2(P.x-p.c[0],P.z-p.c[2]),e=[p.c[0]+sin(a)*p.r*.12,0,p.c[2]+cos(a)*p.r*.12];e[1]=surf(p,e[0],e[2]);hop={a:[P.x,P.y,P.z],b:e,t:0,d:min(2.2,1.0+d*.03),h:2.2+d*.05,p,then};P.on=null;puff([P.x,P.y+.1,P.z],20);say('joy')};
+  const hopTo=(p,then)=>{if(riding())BR().drop();if(rm()){P.x=p.c[0];P.z=p.c[2]+.6;P.y=top(p);P.on=p;if(then)then();return}const d=hypot(p.c[0]-P.x,p.c[2]-P.z);go=null;const a=atan2(P.x-p.c[0],P.z-p.c[2]),m_=freeN(p,[.12,.3,.5,.68].flatMap(k=>[0,.8,-.8,1.6,-1.6,2.4,-2.4,3.1].map(b=>nm([sin(a+b)*k,sqrt(1-k*k),cos(a+b)*k]))),.75,.012),e=[p.c[0]+m_[0]*p.r,0,p.c[2]+m_[2]*p.r];e[1]=surf(p,e[0],e[2]);hop={a:[P.x,P.y,P.z],b:e,t:0,d:min(2.2,1.0+d*.03),h:2.2+d*.05,p,then};P.on=null;puff([P.x,P.y+.1,P.z],20);say('joy')};
 
   /* ---- размеры ---- */
   let W0=1,H0=1;const size=()=>{W0=host.clientWidth||1;H0=host.clientHeight||1;cv.width=round(W0*dp);cv.height=round(H0*dp)};const round=Math.round;
   /* ---- по планете вокруг всего шара: «вниз» всегда к её середине. gw: n куда смотрит макушка, h куда идёшь, al высота прыжка ---- */
   const c1_=v=>max(-1,min(1,v));let gk=0,gw=null,cu=[0,1,0],ch_=null,tw=1;const flatH=()=>[sin(P.yaw),0,-cos(P.yaw)],tan_=(v,n)=>{const q=ad(v,n,-dt(v,n)),l=hypot(...q);return l>1e-4?q.map(x=>x/l):nm(cx(n,[.3,.1,1]))};
   const rAt=(p,n)=>p.r*(1+(p.D&&p.D.H?Z.hat(p.D,tv(yR(p.q),n)):0)),WD={vol:1.55,well:.72,house:.62,baob:.62,light:.50,rosa:.30,sheep:.42,stone:.45,crystal:.40,fence:.30,tree:.26,pine:.28,lamp:.16,bal:.12};
+  /* что стоит на планете: [направление, радиус]; свободное место из предложенных */
+  const blocks=(p,g_)=>{const Q=yR(p.q);return[...(p.D&&p.D.P||[]).map(o=>[nm(rv(Q,o.p)),(WD[o.m]||.3)*o.s*p.r+g_]),[nm(rv(Q,GT)),.2+g_],...stepsOf(p).map(s=>[s.n,.12+g_])]},freeN=(p,L,g_,w)=>{const ob=blocks(p,g_);let n=null,b=1e9;L.forEach((m,i)=>{const v=ob.reduce((q,o)=>q+max(0,o[1]-Math.acos(c1_(dt(o[0],m)))*p.r),0)+i*w;if(v<b){b=v;n=m}});return n};
   const gwIn=p=>{const n=nm(sb([P.x,P.y,P.z],p.c));gw={p,n,h:tan_(flatH(),n),al:max(0,hypot(P.x-p.c[0],P.y-p.c[1],P.z-p.c[2])-rAt(p,n)),y:P.yaw,a:0,b:0,n0:n,go:0,far:0};ch_=ch_||flatH();tw=0;P.air=0;P.jumps=0;P.vy=0;
     /* после прыжка разворачиваемся туда, где открытее */const Q=yR(p.q),r=cx(gw.h,n),L=[...(p.D&&p.D.P||[]),{p:GT,m:'tree',s:.3}].map(o=>{const e=nm(rv(Q,o.p)),c=Math.acos(c1_(dt(e,n)));return c>1.5?0:{v:tan_(e,n),w:((WD[o.m]||.3)*(o.p===GT?.6:o.s*p.r)+.25)/(p.r*sin(max(.12,c)))}}).filter(Boolean);let b=1e9;for(let i=0;i<16;i++){const a=(i%2?1:-1)*(i+1>>1)*TAU/16,v=ad(gw.h.map(x=>x*cos(a)),r,sin(a)),z=abs(a)*.05+L.reduce((q,o)=>q+max(0,o.w*1.4+.35-Math.acos(c1_(dt(o.v,v)))),0);if(z<b){b=z;gw.tr=a}}},
     gwOut=()=>{if(!gw)return;const h=gw.h;if(hypot(h[0],h[2])>.05)P.yaw=atan2(h[0],-h[2]);gw=null;tw=0};
@@ -264,6 +266,16 @@ function start(host){
     const ph=P.step;if(!P.air){P.step+=d*P.spd*2.1;if(floor(P.step/PI)!==floor(ph/PI)&&P.spd>.8&&W.snd)W.snd.foot(run?1.3:1)}P.bob*=exp(-d*7);
     /* обошла весь шар и вернулась: кругосветка */
     const e=dt(n,w.n0);if(e<-.75)w.far=1;if(w.far===1&&e>.80&&w.go>5){w.far=2;puff(ad(q,n,1),40);say('open');salute(5,ad(p.c,n,p.r*1.6),.3);if(W.ui.round)W.ui.round(p)}};
+  /* лис на планете: прыгает следом по шару. F.g — его место на шаре, F.fl — перелёт на планету и обратно */
+  const foxOn=d=>{const w=gw;if(!w){if(F.g){F.fl={a:[F.x,F.y,F.z],u:F.u,t:0};F.g=null;F.u=null;const a=P.yaw+.8;F.x=P.x+sin(a)*3.4;F.z=P.z-cos(a)*3.4;F.yaw=atan2(P.x-F.x,P.z-F.z);F.hop=0;F.run=false}return false}
+    const p=w.p;if(F.g&&F.g.id!==p.id){F.fl={a:[F.x,F.y,F.z],u:F.u,t:0};F.g=null}
+    if(!F.g){if((w.wt=(w.wt||0)+d)<.9)return false;const r=cx(w.h,w.n),n=freeN(p,[-.42,.42,-.7,.7,0,-1.1,1.1,2,-2,3].flatMap(a=>[3.0,3.5].map(l=>nm(ad(w.n,ad(w.h.map(x=>x*cos(a)),r,sin(a)),l/p.r)))),.45,.02);if(!F.fl)F.fl={a:[F.x,F.y,F.z],u:[0,1,0],t:0};F.g={id:p.id,n,h:tan_(sb(w.n,n),n),w:.4,v:0};F.hop=0;say('tap')}
+    const o=F.g,a=Math.acos(c1_(dt(o.n,w.n)))*p.r,far=a>4.3||F.run&&a>2.7;F.run=far;const to=tan_(sb(w.n,o.n),o.n);
+    if(F.joy>0){F.joy-=d;if(F.joy>1.1){const x=cx(o.h,o.n);o.h=nm(ad(o.h.map(e=>e*cos(d*6)),x,sin(d*6)))}if(!F.hop){F.hop=1;o.v=0}}
+    if(F.hop>0){F.hop=max(0,F.hop-d/.42);if(o.v){o.n=nm(ad(o.n,o.h,o.v*d/p.r));o.h=tan_(o.h,o.n)}if(!F.hop)o.w=far?.03:.5}
+    else if(far&&!(F.fl)){o.w-=d;if(o.w<=0){o.h=to;o.v=min(7,2.2+a*.8);F.hop=1}}
+    if(!(F.hop>0&&o.v)&&!(F.joy>1.1)){const k=1-exp(-d*4);o.h=tan_(ad(o.h.map(e=>e*(1-k)),to,k),o.n)}
+    const q=ad(p.c,o.n,rAt(p,o.n));F.x=q[0];F.y=q[1];F.z=q[2];F.u=o.n;return true};
   /* ---- шаг мира ---- */
   function step(d){
     const s0=sin(tod*TAU);tod=(tod+d*(skip?.16:s0>-.05?1/330:1/210))%1;if(skip){const s=sin(tod*TAU),day=s>0;if((skip===1&&s>.30&&cos(tod*TAU)>0)||(skip===2&&s<-.45))skip=0}
@@ -296,11 +308,12 @@ function start(host){
       P.spd=hypot(P.vx,P.vz);const ph=P.step;if(!P.air){P.step+=d*P.spd*1.75;if(floor(P.step/PI)!==floor(ph/PI)&&P.spd>1&&W.snd)W.snd.foot(P.spd>6?1.3:1)}P.bob*=exp(-d*7)}}
     {/* верх камеры плавно переходит от неба к планете и обратно */const U1=gw?gw.n:[0,1,0],H1=gw?gw.h:flatH();if(tw<1||!ch_){tw=min(1,tw+d/.9);const k=tw>=1?1:1-exp(-d*4.5/(1.02-tw));let u=ad(cu.map(x=>x*(1-k)),U1,k);if(hypot(...u)<.08)u=ad(u,cx(ch_||H1,cu),.3);cu=nm(u);ch_=tan_(ad((ch_||H1).map(x=>x*(1-k)),H1,k),cu)}else{cu=U1;ch_=H1}gk=mix(gk,gw?1:0,1-exp(-d*3))}
     /* лис держится рядом: подбегает прыжками и садится */
-    const fd=hypot(P.x-F.x,P.z-F.z),far=fd>4.2||(F.run&&fd>2.6);F.run=far;let aim=atan2(P.x-F.x,P.z-F.z);
+    if(F.fl&&(F.fl.t+=d/1.15)>=1){F.fl=null;puff([F.x,F.y+.1,F.z],10)}
+    if(!foxOn(d)){const fd=hypot(P.x-F.x,P.z-F.z),far=fd>4.2||(F.run&&fd>2.6);F.run=far;let aim=atan2(P.x-F.x,P.z-F.z);
     if(fd>45){const a=P.yaw+2.6;F.x=P.x+sin(a)*12;F.z=P.z-cos(a)*12}
     if(F.joy>0){F.joy-=d;F.yaw+=d*(F.joy>1.1?6:0);if(!F.hop){F.hop=1;F.hx=F.hz=0}}if(F.hop>0){F.hop=max(0,F.hop-d/.42);F.x+=F.hx*d;F.z+=F.hz*d;if(!F.hop)F.w=far?.03:.5}
     else if(far){F.w=(F.w||0)-d;if(F.w<=0){const v=min(8.5,2.4+fd*.75),j=(Math.random()-.5)*.5;F.hx=sin(aim+j)*v;F.hz=cos(aim+j)*v;for(const t of[[0,0,1.1],[...TEL,.9],[...BOOK,.9]])if(hypot(F.x+F.hx*.42-t[0],F.z+F.hz*.42-t[1])<t[2]){F.hx=cos(aim)*v;F.hz=-sin(aim)*v}F.hop=1}}
-    let da=aim-F.yaw;da=atan2(sin(da),cos(da));F.yaw+=da*(1-exp(-d*(far?9:3)));F.y=max(gnd(F.x,F.z),YW-.3);
+    let da=aim-F.yaw;da=atan2(sin(da),cos(da));F.yaw+=da*(1-exp(-d*(far?9:3)));F.y=max(gnd(F.x,F.z),YW-.3);}
     if(bn){bn.step(d);if(!bn.fly)P.pit=mix(P.pit,-.10,1-exp(-d*4))}hands=mix(hands,P.pit<-.62&&P.spd<1.5&&!P.air?1:0,1-exp(-d*5));act=max(0,act-d*1.5)}
   /* ---- камера ---- */
   let cam0=null,film=null;/* камера открытки и парада */
@@ -321,7 +334,7 @@ function start(host){
   const seen=(x,y,z,r)=>{const d=sb([x,y,z],C.E),q=dt(d,C.f);if(q<-r)return false;const k=C.h*max(1,C.as)*1.25;return hypot(dt(d,C.r),dt(d,C.u))<max(0,q)*k+r*1.6};
   function palette(){const a=tod*TAU,s=sin(a),S0=nm([cos(a)*.92,s,-.42]);let i=0;while(i<DAY.length-2&&s>DAY[i+1][0])i++;const k=cl((s-DAY[i][0])/(DAY[i+1][0]-DAY[i][0])),m=j=>K.mc(DAY[i][j],DAY[i+1][j],k),dl=ss(-.10,.16,s);
     const S=nm(s>-.06?[S0[0],max(.22,S0[1]),S0[2]+.85]:[-S0[0],max(.35,-S0[1]),-S0[2]+.2]);
-    const sh=new Float32Array(24),ky=S[1]>.2?1/S[1]:3,sw=.30+.16*dl;if(skT<.5){const L=PS.concat(PS.new||[]).filter(p=>!bn||bn.id!==p.id).map(p=>[p.c[0]-S[0]*ky*(p.c[1]-gnd(p.c[0],p.c[2]))*.7,p.c[2]-S[2]*ky*(p.c[1]-gnd(p.c[0],p.c[2]))*.7,p.r,sw]).sort((a,b)=>hypot(a[0]-P.x,a[1]-P.z)-hypot(b[0]-P.x,b[1]-P.z)).slice(0,4),up_=max(0,P.y-gnd(P.x,P.z));L.push([P.x,P.z,.42+up_*.10,P.on||land<1?0:max(0,.42-up_*.10)],[F.x,F.z,.50,.40]);L.forEach((v,i)=>sh.set(v,i*4))}
+    const sh=new Float32Array(24),ky=S[1]>.2?1/S[1]:3,sw=.30+.16*dl;if(skT<.5){const L=PS.concat(PS.new||[]).filter(p=>!bn||bn.id!==p.id).map(p=>[p.c[0]-S[0]*ky*(p.c[1]-gnd(p.c[0],p.c[2]))*.7,p.c[2]-S[2]*ky*(p.c[1]-gnd(p.c[0],p.c[2]))*.7,p.r,sw]).sort((a,b)=>hypot(a[0]-P.x,a[1]-P.z)-hypot(b[0]-P.x,b[1]-P.z)).slice(0,4),up_=max(0,P.y-gnd(P.x,P.z));L.push([P.x,P.z,.42+up_*.10,P.on||land<1?0:max(0,.42-up_*.10)],[F.x,F.z,.50,F.u||F.fl?0:.40]);L.forEach((v,i)=>sh.set(v,i*4))}
     const lp=new Float32Array(24);if(dl<1&&YD()&&skT<.5)YD().lights().sort((a,b)=>hypot(a[0]-P.x,a[1]-P.z)-hypot(b[0]-P.x,b[1]-P.z)).slice(0,6).forEach((v,i)=>lp.set(v,i*4));
     return{sh,lp,v:{SN:SEA===4&&!bn?(NY?[NY.XT[0],NY.XT[1],1]:[900,900,1]):[0,0,0],S,S0,ZC:m(1),HC:m(2),SC:m(3),LC:m(4),AC:m(5),GC:m(6),E:C.E},f:{T:tm,G:gst,FG:1/mix(210,420,skT)*(1.15-.25*dl),DL:dl},s,dl}}
   function frame(now){
@@ -392,7 +405,7 @@ function start(host){
     q=use(X.rose);const Mr=mat(Object.assign({},C,{E:sb(E,[0,y0,0])}),.07,460);g.uniformMatrix4fv(q.u('M'),false,Mr);g.uniform3fv(q.u('E'),sb(E,[0,y0,0]));g.uniform1f(q.u('B'),W.avg<.7?.20+.14*W.avg:.6+.4*W.avg);attr(q,rb,3,[['a',3]]);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,rx);g.drawElements(g.TRIANGLES,rn_,g.UNSIGNED_SHORT,0);
     /* лис и принц */
     q=use(X.chr);g.uniform1f(q.u('X'),0);const body=(x,y,z,f,k,h)=>{const u=h||[0,1,0],b=nm(cx(u,f));return{r:[b,f.map(v=>-v),u].map(v=>v.map(w=>w*k)),t:[x,y,z]}},ch=(m,b,h)=>{g.uniformMatrix4fv(q.u('H'),false,m4(b));g.uniformMatrix4fv(q.u('J'),false,m4(h));draw(q,m)};
-    if(fx){const hq=1-F.hop,jy=F.hop>0?sin(hq*PI)*.42:0,b=mul(body(F.x,F.y+jy,F.z,[sin(F.yaw),0,cos(F.yaw)],.25),rot(F.hop>0?cos(hq*PI)*-.25:0,0,[0,0,0])),h=mul(b,rot(.05*sin(t*.9),.18*sin(t*.37),[0,-.2,2.75]));g.uniform1f(q.u('KD'),2);g.uniform1f(q.u('Y'),F.run?9:3.2);ch(fx,b,h)}
+    if(fx){const hq=1-F.hop,jy=F.hop>0?sin(hq*PI)*.42:0;let up=F.u||[0,1,0],fh=F.g?F.g.h:[sin(F.yaw),0,cos(F.yaw)],fp=ad([F.x,F.y,F.z],up,jy);if(F.fl){const e=F.fl.t,k=e*e*(3-2*e);up=ad((F.fl.u||[0,1,0]).map(x=>x*(1-k)),up,k);up=hypot(...up)<.1?[0,1,0]:nm(up);fp=ad(ad([0,0,0],F.fl.a,1-k),fp,k);fp[1]+=sin(PI*e)*2.2;const v=sb([F.x,F.y,F.z],F.fl.a);fh=tan_(ad(ad([0,0,0],nm(v),1-k),fh,k),up)}const b=mul(body(...fp,fh,F.g?.20:.25,up),rot(F.hop>0?cos(hq*PI)*-.25:0,0,[0,0,0])),h=mul(b,rot(.05*sin(t*.9),.18*sin(t*.37),[0,-.2,2.75]));g.uniform1f(q.u('KD'),2);g.uniform1f(q.u('Y'),F.run?9:3.2);ch(fx,b,h)}
     if(pr&&(c3>.12||skT>.3||land<.72)){const tl=gw||tw<1&&ch_,fw=tl?ch_:[sin(P.yaw),0,-cos(P.yaw)],w=P.spd/6,b=mul(body(...ad([P.x,P.y,P.z],tl?cu:[0,1,0],abs(sin(P.step))*.05*min(1,w*2)),fw,PK,tl?cu:0),rot(-.10*min(1,w),0,[0,0,0])),h=mul(b,rot(.06*sin(t*1.3)-P.pit*.5,.03*sin(t),[0,.2,5.05]));g.uniform1f(q.u('KD'),1);g.uniform1f(q.u('LG'),P.air?.7:sin(P.step)*min(1,w*1.6));ch(pr,b,h)}
     /* трава и цветы */
     if(skT<.75){q=use(X.grass);g.uniform3f(q.u('PP'),P.x,P.y,P.z);g.uniform2fv(q.u('BD'),new Float32Array(BED.flatMap((b,i)=>i<=HB.length?b:[999,999])));const G=(i,l,h,c,o)=>{g.uniform4f(q.u('L'),l,h,c,o);const b=gb[i];attr(q,b.b,5,[['a',3],['b',2]]);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,b.i);g.drawElements(g.TRIANGLES,b.n,g.UNSIGNED_SHORT,0)};
@@ -515,7 +528,7 @@ const sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`,btn=(k,a
 function ui(host,eng){
   const $=s=>host.querySelector(s),S=()=>A.S,touch=matchMedia('(pointer:coarse)').matches;
   host.insertAdjacentHTML('beforeend',`<div class="wlb"></div><div class="wtop">${btn('sky','sky',T('w_sky'))}${btn('time','time',T('w_time'))}${btn('cam','cam',T('w_cam'))}${btn('plan','plan',T('w_plan'),'pr')}</div><p class="whint" role="status" hidden></p><div class="wact"><button type="button" class="wb" data-w="act"><kbd>E</kbd><span class="tx"></span></button></div><button type="button" class="wb wbd" data-w="build" title="${esc(T('w_build'))}">${sv('build')}<span class="tx">${esc(T('w_build'))}</span></button><button type="button" class="wb wbd wdn" data-w="down">${sv('down')}<span class="tx">${esc(T('w_down'))}</span></button><button type="button" class="wb wpar" data-w="parade">${sv('sky')}<span class="tx">${esc(T('w_par'))}</span></button>${touch?`<button type="button" class="wb wjp" data-w="jump" aria-label="${esc(T('w_jump'))}">${sv('up')}</button>`:''}<div class="wcv"><span>${esc(T('w_load'))}</span><i><u></u></i></div>`);
-  const lb=$('.wlb'),hint=$('.whint'),actB=$('.wact'),LM=[{k:'rose',p:()=>[0,gnd(0,0)+2.35,0],at:[0,0],r:3.2,t:'w_rose'},{k:'tel',p:()=>[TEL[0],gnd(...TEL)+2.0,TEL[1]],at:TEL,r:2.6,t:'w_tel'},{k:'book',p:()=>[BOOK[0],gnd(...BOOK)+1.6,BOOK[1]],at:BOOK,r:2.6,t:'w_book'},{k:'fox',p:()=>[eng.F.x,eng.F.y+1.25,eng.F.z],r:3,t:'w_fox'}];if(eng.NY0)LM.push({k:'tree',p:()=>[eng.NY0.XT[0],gnd(...eng.NY0.XT)+eng.NY0.H+1.1,eng.NY0.XT[1]],at:eng.NY0.XT,r:4.6,t:'ny_tree',a:'ny_a',lb:()=>eng.NY0.label()});
+  const lb=$('.wlb'),hint=$('.whint'),actB=$('.wact'),LM=[{k:'rose',p:()=>[0,gnd(0,0)+2.35,0],at:[0,0],r:3.2,t:'w_rose'},{k:'tel',p:()=>[TEL[0],gnd(...TEL)+2.0,TEL[1]],at:TEL,r:2.6,t:'w_tel'},{k:'book',p:()=>[BOOK[0],gnd(...BOOK)+1.6,BOOK[1]],at:BOOK,r:2.6,t:'w_book'},{k:'fox',p:()=>eng.F.u?K.ad([eng.F.x,eng.F.y,eng.F.z],eng.F.u,1.25):[eng.F.x,eng.F.y+1.25,eng.F.z],r:3,t:'w_fox'}];if(eng.NY0)LM.push({k:'tree',p:()=>[eng.NY0.XT[0],gnd(...eng.NY0.XT)+eng.NY0.H+1.1,eng.NY0.XT[1]],at:eng.NY0.XT,r:4.6,t:'ny_tree',a:'ny_a',lb:()=>eng.NY0.label()});
   const els=new Map();let pn=null,cur=null,hT=0,ret=null;
   const tell=(s,ms)=>{hint.textContent=s;hint.hidden=false;hint.style.opacity=1;clearTimeout(hT);hT=setTimeout(()=>{hint.style.opacity=0;setTimeout(()=>{if(hint.style.opacity==='0')hint.hidden=true},500)},ms||6000)};
   const el=(k,h,go)=>{let e=els.get(k);if(!e){e=document.createElement('button');e.type='button';e.className='wl';e.dataset.w='lab';e.dataset.k=k;lb.appendChild(e);els.set(k,e)}if(e._h!==h){e._h=h;e.innerHTML='<span>'+h+'</span>'}if(e._g!==go){e._g=go;e.classList.toggle('go',!!go)}return e};
