@@ -47,7 +47,7 @@ function beat(){if(!C||document.hidden||S.muted||C.state!=='running')return;cons
   soft(L.wind.g,.016+.085*g+.03*air+.03*sky,.7);soft(L.wind.f,260+430*g,.8);soft(L.leaf.g,.004+.05*g*g,.6);
   soft(L.fall.g,.30/(1+Math.pow(d/11,2))*(1-sky*.7),.4);soft(L.fall.f,700+2600/(1+d/14),.5);soft(L.deep.g,.42/(1+Math.pow(d/9,2))*(1-sky*.8),.4);if(L.fall.p){soft(L.fall.p,pan,.3);soft(L.deep.p,pan*.6,.3)}
   /* костёр рядом, ветер в ушах в полёте, барашек вдалеке */
-  const Y=A.MOD.yard,it=Y?Y.things():[];let fd=99,fp=0,sd=99,sp=0;for(const[o,x,z]of it){const a=x-P.x,b=z-P.z,h=hypot(a,b),n=max(-.8,min(.8,(a*cos(P.yaw)+b*sin(P.yaw))/max(h,2)));if(o==='fire'&&h<fd){fd=h;fp=n}if(o==='sheep'&&h<sd){sd=h;sp=n}}
+  const Y=A.MOD.yard,it=Y?Y.things():[];if(A.MOD.camp)it.push(['fire',...A.MOD.camp.AT]);let fd=99,fp=0,sd=99,sp=0;for(const[o,x,z]of it){const a=x-P.x,b=z-P.z,h=hypot(a,b),n=max(-.8,min(.8,(a*cos(P.yaw)+b*sin(P.yaw))/max(h,2)));if(o==='fire'&&h<fd){fd=h;fp=n}if(o==='sheep'&&h<sd){sd=h;sp=n}}
   soft(L.fire.g,fd<16?.16/(1+Math.pow(fd/2.6,2)):0,.4);if(L.fire.p)soft(L.fire.p,fp,.3);if(fd<14)for(let i=0;i<3;i++)if(R()<.55)puff(C.currentTime+R()*.5,1400+R()*2600,2.5,.16*R()/(1+fd*.5),.03+R()*.03,fp);
   soft(L.fly.g,(P.glide||0)*.11,.25);soft(L.fly.f,500+(P.glide||0)*700,.4);if(sd<22&&due('baa',9,20))baa(C.currentTime+.05,sp,.030/(1+sd*.18));
   const bd=A.MOD.birds&&A.MOD.birds.ear();if(bd&&bd.d<45&&sky<.5){const v=.018/(1+max(0,bd.d-5)*.09);if(bd.air){for(let i=0;i<3;i++)puff(C.currentTime+.02+i*.165+R()*.04,360+R()*160,.8,.055/(1+max(0,bd.d-5)*.22),.15,R()*.8-.4);if(due('hk',3.5,8)){const n=1+(R()*3|0);for(let i=0;i<n;i++)honk(C.currentTime+.05+i*(.42+R()*.2),i?R()*1.2-.6:bd.pan,v)}}else if(bd.d<16&&due('hq',7,16))honk(C.currentTime+.05,bd.pan,v*.6)}
