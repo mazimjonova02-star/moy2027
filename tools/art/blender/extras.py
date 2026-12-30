@@ -37,6 +37,36 @@ def rose(at=(0,0,0),k=1.0,B=.37,dome=True):
         q=np.linspace(0,2*np.pi,97); O.append(tube('rim',place(np.c_[np.sin(q)*r,np.full(97,.03),np.cos(q)*r]),.034*k,gold,12))
         bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=.075*k,location=tuple(place(A([0,H+r+.06,0])))); fin(bpy.context.object,gold); O.append(bpy.context.object)
     return O
+# ---- бегущий лис: стоит на четырёх лапах, мордой к -Y, суставы гнёт m/world.js (JN) ----
+HD=np.array([0,-1.02,-.50])
+TR=np.array([(0,1.05,1.70),(0,1.45,1.76),(0,1.90,1.72),(0,2.40,1.62),(0,2.90,1.55),(0,3.35,1.60),(0,3.62,1.70)])
+def foxrun(h=.03):
+    g=G((-1.1,-2.6,-.1),(1.1,4.0,4.0),h); sy=lambda c,r:np.minimum(g.ell(c,r),g.ell((-c[0],c[1],c[2]),r))
+    f=g.ell((0,-.50,1.58),(.47,.62,.54)); f=un(f,g.ell((0,.15,1.62),(.41,.85,.44)),.25); f=un(f,g.ell((0,.82,1.62),(.46,.55,.50)),.25)
+    f=un(f,sy((.24,.86,1.42),(.23,.40,.48)),.18); f=un(f,sy((.24,-.62,1.42),(.20,.30,.42)),.18)          # бёдра и плечи
+    for s in(-1,1):
+        f=un(f,g.chain([(s*.27,-.64,1.35),(s*.27,-.72,.70),(s*.27,-.70,.14)],[.21,.135,.125],.08),.12); f=un(f,g.ell((s*.27,-.80,.11),(.15,.22,.12)),.07)
+        f=un(f,g.chain([(s*.28,.78,1.30),(s*.29,.70,.96),(s*.30,1.12,.60),(s*.30,1.00,.14)],[.27,.19,.125,.12],.08),.14); f=un(f,g.ell((s*.30,.90,.11),(.15,.23,.12)),.07)
+    f=un(f,g.cap((0,-.70,1.82),(0,-1.18,2.42),.40,.34),.25)
+    o=HD; e3=lambda c,r:g.ell(tuple(np.array(c)+o),r); s3=lambda c,r:np.minimum(e3(c,r),e3((-c[0],c[1],c[2]),r)); c3=lambda a,b,*q:g.cap(tuple(np.array(a)+o),tuple(np.array(b)+o),*q)
+    f=un(f,e3((0,-.28,3.18),(.60,.55,.50)),.2); f=un(f,c3((0,-.60,3.06),(0,-1.18,2.96),.27,.10),.22); f=un(f,s3((.36,-.42,3.02),(.28,.30,.25)),.2)
+    for s in(-1,1):
+        e=c3((s*.34,-.18,3.45),(s*.50,-.10,4.18),.27,.035,.55); e=np.maximum(e,-(c3((s*.35,-.36,3.52),(s*.49,-.24,4.05),.18,.02,.6))); f=un(f,e,.10)
+    f=np.maximum(f,.0-g.Z); f=un(f,g.chain(TR,[.13,.24,.33,.38,.34,.20,.05],.14),.10)
+    def tint(v):
+        x,y,z=np.abs(v[:,0]),v[:,1],v[:,2]; c=np.tile(srgb('#d9621c'),(len(v),1)); mx=lambda k,h_:(c*(1-k[:,None])+k[:,None]*srgb(h_)); W='#fff0dc'
+        X,Y,Z=x,y-HD[1],z-HD[2]; hd=(z>1.9)&(y<-.75)
+        c=mx(ss(1.35,1.12,z)*(z>.8)*(y>-.6)*(y<.75)*(x<.30)*.9,W)                                            # живот
+        c=mx(ss(.34,.20,x)*(y<-.72)*ss(1.05,1.35,z)*ss(2.62,2.40,z+.35*(y+1.)),W)                                # грудка
+        c=mx(ss(.03,-.05,Z-(3.03-.22*np.abs(Y+.9)+.10*ss(.2,.5,X)))*(Y<-.40)*(Z>2.6)*hd,W)
+        c=mx(ss(3.02,3.14,y+.05*np.sin(z*14)),W)                                                              # кончик хвоста
+        c=mx(ss(.84,.58,z)*(y<1.6),'#2c1a16'); c=mx(ss(3.86,4.02,Z)*hd,'#2c1a16'); q=(Z>3.45)&(Y<-.24)&(Z<3.95)&(np.abs(X-(.35+.2*(Z-3.5)))<.12)&hd; c=mx(q*.85,'#5a2f24')
+        return c
+    ob=to_obj('fox',g,f,tint,mat('foxskin',None,.8,True),3); O=[ob]
+    def ball(l,r,m_): bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=24,radius=1,location=tuple(np.array(l)+HD)); q=bpy.context.object; q.scale=r; fin(q,m_); O.append(q)
+    ball((0,-1.27,3.01),(.095,.075,.075),mat('nose','#120c0d',.22)); ey=mat('foxeye','#2a1206',.05,Coat_Weight=1.0)
+    for s in(-1,1): ball((s*.265,-.745,3.25),(.108,.07,.122),ey)
+    return O
 def fox(h=.03,per=1.0):
     """сидит, мордой к -Y; рост ~4.2"""
     g=G((-1.5,-1.9,-.1),(1.5,1.7,4.7),h); ax=np.abs(g.X); sy=lambda c,r:np.minimum(g.ell(c,r),g.ell((-c[0],c[1],c[2]),r))
