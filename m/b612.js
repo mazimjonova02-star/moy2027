@@ -17,7 +17,7 @@ function make(gnd){const Z=A.MOD.orb,D=Z.gen('b612','meadow');for(let i=0;i<D.m.
   D.o=[['vol',sph(.58,.55),.62,0],['vol',sph(.40,-.75),.62,1],['vol',sph(.12,.0),.40,2],['bush',sph(.1,2.6),.7,0],['stone',sph(-.1,5.3),.7,0]];D.C=A.MOD.world.w.eng.PC[3];
   return{id:'b612',g:{id:'b612',title:T('b6_t'),ms:[],pl:{}},i:2,r:R,c:[AT[0],gnd(...AT)+R+2.1,AT[1]],k:3,t:0,ring:0,air:4,p:.3,pv:.3,done:false,ms:0,md:0,q:0,born:-9,open:true,D,wait:1,home:1}}
 /* ---- что на ней делать ---- */
-const day=()=>A.todayK(),got=()=>{const b=(A.S.year||{}).b6;return b&&b.d===day()?b.g:[]},suns=()=>+(A.S.year||{}).sun||0;let mv=0,run=null;
+const day=()=>A.todayK(),got=()=>{const b=(A.S.year||{}).b6;return b&&b.d===day()&&Array.isArray(b.g)?b.g:[]},suns=()=>+(A.S.year||{}).sun||0;let mv=0,run=null;
 const chairL=()=>sph(.995,-1.1+mv*.7),h=i=>(A.MOD.orb.hsh(day()+'b'+i)%997)/997;
 const spr=()=>[0,1,2].filter(i=>!got().includes(i)).map(i=>({k:'Bs'+i,l:sph([.45,-.15,-.55][i]+.2*(h(i)-.5),.2+i*2.1+h(i+5)*.8),m:'bspr',s:1.5,t:T('b6_spr'),a:T('b6_pull'),up:.95}));
 const spots=()=>[...(run?[]:[{k:'Bc',l:chairL(),m:'bchair',s:.85,t:T('b6_chair'),cnt:suns()?T('b6_n',{n:suns()}):'',a:T(mv?'b6_again':'b6_sit'),up:1.15}]),...spr()],all=()=>run?[{l:chairL(),m:'bchair',s:.85},...spr()]:spots();
