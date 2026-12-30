@@ -1,4 +1,4 @@
-"""python export.py [prince|fox|hand] — лёгкие сетки для WebGL: m/prince3d.js, m/fox3d.js и m/hand3d.js (вершины, цвет с запечённой тенью; у принца ещё пряди волос)."""
+"""python export.py [prince|fox|foxrun|hand] — лёгкие сетки для WebGL: m/prince3d.js, m/fox3d.js и m/hand3d.js (вершины, цвет с запечённой тенью; у принца ещё пряди волос)."""
 import sys,os,base64; H_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H_)
 import numpy as np, bpy, rig, prince
 from sdf import *
@@ -8,6 +8,8 @@ S=lambda h:lambda n:np.tile(srgb(h),(n,1))
 def reals(pref): return [o for o in bpy.data.objects if o.name.split('.')[0]==pref]
 if WHAT=='fox':
     import extras; extras.fox(.045,.02); [bpy.data.objects.remove(o) for o in reals('fur')]; J=[(reals('fox')[0],4200,None,0)]+[(o,150,S('#120c0d') if i==0 else S('#2a1206'),1) for i,o in enumerate(reals('Sphere'))]
+elif WHAT=='foxrun':
+    import extras; extras.foxrun(.045); J=[(reals('fox')[0],4600,None,0)]+[(o,150,S('#120c0d') if i==0 else S('#2a1206'),1) for i,o in enumerate(reals('Sphere'))]
 elif WHAT=='hand':
     import hand; a,b,c,d=hand.build(); J=[(a,3200,None,0),(b,420,None,0),(c,420,None,0),(d,360,None,0)]
 else:
@@ -45,6 +47,9 @@ V,C,F,Gp=np.concatenate(V),np.concatenate(C),np.concatenate(F),A(Gp)
 if WHAT=='fox':   # у лиса одна шкура на всё тело: голову и хвост отделяем по месту, вершины сортируем по группам
     t=np.linspace(0,1,14); T=np.c_[.15+1.05*np.sin(t*2.7),.95-1.75*t+.35*np.sin(t*3.1),.34+.10*np.sin(t*3.1)]; d=np.min(np.linalg.norm(V[:,None]-T[None],axis=2),1)
     Gp=np.where(V[:,2]>2.72,1,np.where((d<.52)&(V[:,0]>.62)&(V[:,2]<1.0),2,Gp)); od=np.argsort(Gp,kind='stable'); inv=np.zeros(len(V),int); inv[od]=np.arange(len(V)); V,C,Gp,F=V[od],C[od],Gp[od],inv[F]
+if WHAT=='foxrun':  # группы: 0 туловище с шеей и головой, 2 хвост, 3 и 4 передние лапы (правая, левая по X), 5 и 6 задние
+    x,y,z=V.T; leg=(z<1.5)&(np.abs(x)>.02)&((z<1.12)|(np.abs(x)>.2)); fr=leg&(y<-.30)&(y>-1.1); hi=leg&(y>.38)&(y<1.6)
+    Gp=np.where(fr,np.where(x<0,3,4),np.where(hi,np.where(x<0,5,6),np.where(y>1.25,2,0))); od=np.argsort(Gp,kind='stable'); inv=np.zeros(len(V),int); inv[od]=np.arange(len(V)); V,C,Gp,F=V[od],C[od],Gp[od],inv[F]
 if WHAT=='hand': V=V*1.6+A([0,1.2,2.5])   # крупнее и в середину диапазона, m/world.js снимает
 q=lambda v:np.clip(np.round((v+A([4,4,.5]))/9*4095),0,4095).astype(int)   # 12 бит на координату
 def enc(I,cols):
