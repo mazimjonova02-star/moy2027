@@ -1040,7 +1040,18 @@ const QUOTES=[
  ['Краткость — сестра таланта.','Qisqalik — isteʼdodning singlisi.','А. Чехов','A. Chexov'],
  ['Нет величия там, где нет простоты, добра и правды.','Soddalik, ezgulik va haqiqat yoʻq joyda buyuklik ham yoʻq.','Л. Толстой','L. Tolstoy'],
  ['Неважно, как медленно ты идёшь, главное — не останавливаться.','Qanchalik sekin yurishing muhim emas, asosiysi — toʻxtamaslik.','Конфуций','Konfutsiy'],
- ['Сила — в единстве.','Kuch — birlikda.','узбекская пословица','oʻzbek maqoli']
+ ['Сила — в единстве.','Kuch — birlikda.','узбекская пословица','oʻzbek maqoli'],
+ ['Хорошо видит только сердце. Главное глазами не увидишь.','Faqat yurak yaxshi koʻradi. Eng muhimini koʻz bilan koʻrib boʻlmaydi.','Сент-Экзюпери, «Маленький принц»','Sent-Ekzyuperi, «Kichkina shahzoda»'],
+ ['Пустыня красива тем, что где-то в ней прячется колодец.','Sahro goʻzal, chunki uning qayeridadir quduq yashiringan.','Сент-Экзюпери, «Маленький принц»','Sent-Ekzyuperi, «Kichkina shahzoda»'],
+ ['Все взрослые сначала были детьми.','Hamma kattalar avval bola boʻlgan.','Сент-Экзюпери, «Маленький принц»','Sent-Ekzyuperi, «Kichkina shahzoda»'],
+ ['Твоя роза так важна, потому что ты отдал ей своё время.','Atirguling shuncha muhim, chunki unga vaqtingni bagʻishlagansan.','Сент-Экзюпери, «Маленький принц»','Sent-Ekzyuperi, «Kichkina shahzoda»'],
+ ['Судить себя гораздо труднее, чем других.','Oʻzingni hukm qilish boshqalarni hukm qilishdan ancha qiyin.','Сент-Экзюпери, «Маленький принц»','Sent-Ekzyuperi, «Kichkina shahzoda»'],
+ ['Следуй своему сердцу, пока живёшь.','Yashar ekansan, yuragingga ergash.','Птаххотеп, Древний Египет','Ptahhotep, Qadimgi Misr'],
+ ['У мастерства нет предела, и ни один мастер не достиг совершенства.','Mahoratning chegarasi yoʻq, hech bir usta kamolga yetmagan.','Птаххотеп, Древний Египет','Ptahhotep, Qadimgi Misr'],
+ ['Мудрое слово спрятано глубже зелёного камня, а найти его можно и у служанки за жерновом.','Dono soʻz yashil toshdan ham chuqur yashiringan, lekin uni tegirmon tortayotgan choʻridan ham topish mumkin.','Птаххотеп, Древний Египет','Ptahhotep, Qadimgi Misr'],
+ ['Нет лёгкой дороги с земли к звёздам.','Yerdan yulduzlarga oson yoʻl yoʻq.','Сенека','Seneka'],
+ ['Кто начал, тот уже сделал половину.','Boshlagan odam ishning yarmini bitirgan.','Гораций','Goratsiy'],
+ ['Они могут, потому что верят, что могут.','Ular qila oladi, chunki qila olishiga ishonadi.','Вергилий','Vergiliy']
 ];
 function pickQuote(force){let last=-1;try{last=+localStorage.getItem('moy2027.q')}catch(e){}
   const N=QUOTES.length+S.lib.qown.length;if(!force&&V.q!=null&&V.q<N)return V.q;let i;do{i=Math.floor(Math.random()*N)}while(i===last&&N>1);
@@ -2123,7 +2134,7 @@ document.addEventListener('visibilitychange',introBoot);
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* мост для модулей m/*.js (ядро живёт в блоке, наружу только это) */
-self.M27={moodH,phH,shrink,loadBoardImgs,get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,arcana,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,wheelSVG,heatHTML,SB,SBH,cloud,dirty,flush,setPrefs,dropSamples:()=>{Object.assign(S,ownLists());S.meta.sample=false;S.game=freshGame(S)},setSync,SECTIONS,OBJS,LISTS,defPrefs,live,fixGame,fresh,acBtn,Local,applyPrefs,persist,exportText,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
+self.M27={quote:{at:quoteAt,key:quoteKey,pick:pickQuote},moodH,phH,shrink,loadBoardImgs,get S(){return S},get V(){return V},get LANG(){return LANG},YEAR,I18N,t,D,pw,esc,pad,key,parse,addDays,todayK,uid,weekStart,fmtDay,fmtDate,commit,quiet,render,sheet,closeSheet,field,toast,find,cat,catName,catOpts,tagH,ck,es,CHECK,GL,gProg,goalDone,goalLive,goalTag,taskTxt,taskSheet,goalSheet,streak,best,rate,isDue,fqOf,hStart,dueHabits,hashK,arcana,landSVG,view,need,reg:regMod,MOD,TB,isObj,burst,monthIdx,habSheet,FS,wheelSVG,heatHTML,SB,SBH,cloud,dirty,flush,setPrefs,dropSamples:()=>{Object.assign(S,ownLists());S.meta.sample=false;S.game=freshGame(S)},setSync,SECTIONS,OBJS,LISTS,defPrefs,live,fixGame,fresh,acBtn,Local,applyPrefs,persist,exportText,get IMG(){return typeof IMG!=='undefined'?IMG:self.IMG}};
 applyPrefs();
 introBoot();
 render();
