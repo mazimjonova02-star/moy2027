@@ -732,7 +732,7 @@ ru:{
  s_local:'В браузере',s_saving:'Сохраняю…',s_ok:'Синхронизировано',s_err:'Нет синхронизации',sy_out:'Записи хранятся только в этом браузере. Войди, и они сохранятся в твоём аккаунте.',sy_new:'Заведи аккаунт, и твои записи будут на телефоне и на компьютере.',cl_enter:'Войти или создать аккаунт',cl_acc:'Аккаунт',sy_err:'Последние изменения пока не попали в аккаунт. В этом браузере они сохранены.',sy_see:'Проверить',s_nosave:'Не сохраняется',
  settings:'Настройки',close:'Закрыть',save:'Сохранить',cancel:'Отмена',undo:'Отменить',del:'Удалить',edit:'Изменить',add:'Добавить',
  hello:'Привет, {n}',today:'Сегодня',
- y_before:'До 2027 осталось {n} {d}. Самое время разложить год по полочкам.',y_after:'2027 позади. Загляни в «Успехи».',y_in:'День {n} из 365 · прошло {p}% года',
+ y_before:'До 2027 осталось {n} {d}. Самое время разложить год по полочкам.',y_last:'Последний день 2027 года. Загляни в «Итоги»: там весь твой путь.',y_after:'2027 позади. Загляни в «Итоги».',y_in:'День {n} из 365 · прошло {p}% года',
  tasks:'Задачи',task_ph:'Что нужно сделать?',task_do:'Выполнить',task_undo:'Вернуть',plus1:'+1 день',plus1_t:'Перенести на следующий день',pull:'Просроченные на сегодня ({n})',
  habits:'Привычки',streak_n:'серия {n} {d}',ms_t:'Вехи: {m}',
  e_tasks:'День пока свободен',e_tasks_h:'Запиши 1–3 главных дела. Мелочи подождут.',
@@ -807,7 +807,7 @@ uz:{
  s_local:'Brauzerda',s_saving:'Saqlanmoqda…',s_ok:'Sinxronlandi',s_err:'Sinxronlash yoʻq',sy_out:'Yozuvlar faqat shu brauzerda saqlanadi. Kiring, shunda ular akkauntingizda saqlanadi.',sy_new:'Akkaunt oching, yozuvlaringiz telefonda ham, kompyuterda ham boʻladi.',cl_enter:'Kirish yoki akkaunt ochish',cl_acc:'Akkaunt',sy_err:'Soʻnggi oʻzgarishlar hali akkauntga yetib bormadi. Ular shu brauzerda saqlangan.',sy_see:'Tekshirish',s_nosave:'Saqlanmayapti',
  settings:'Sozlamalar',close:'Yopish',save:'Saqlash',cancel:'Bekor qilish',undo:'Qaytarish',del:'Oʻchirish',edit:'Tahrirlash',add:'Qoʻshish',
  hello:'Salom, {n}',today:'Bugun',
- y_before:'2027-yilgacha {n} {d} qoldi. Yilni rejalashtirish uchun eng zoʻr payt.',y_after:'2027-yil ortda qoldi. «Yutuqlar»ga qarang.',y_in:'365 kundan {n}-kun · yilning {p}% oʻtdi',
+ y_before:'2027-yilgacha {n} {d} qoldi. Yilni rejalashtirish uchun eng zoʻr payt.',y_last:'2027-yilning soʻnggi kuni. «Natijalar»da butun yoʻlingiz bor.',y_after:'2027-yil ortda qoldi. «Natijalar»ga qarang.',y_in:'365 kundan {n}-kun · yilning {p}% oʻtdi',
  tasks:'Vazifalar',task_ph:'Nima qilish kerak?',task_do:'Bajarish',task_undo:'Qaytarish',plus1:'+1 kun',plus1_t:'Keyingi kunga koʻchirish',pull:'Muddati oʻtganlarni bugunga ({n})',
  habits:'Odatlar',streak_n:'{n} {d}lik seriya',ms_t:'Bosqichlar: {m}',
  e_tasks:'Kun hozircha boʻsh',e_tasks_h:'1–3 ta asosiy ishni yozing. Mayda ishlar kutib turadi.',
@@ -1514,7 +1514,7 @@ function yearInfo(){
   const now=new Date(),s=new Date(YEAR,0,1),e=new Date(YEAR+1,0,1);
   if(now<s){const d=Math.ceil((s-now)/864e5);return{pct:0,line:t('y_before',{n:d,d:pw(d,'day')})}}
   if(now>=e)return{pct:100,line:t('y_after')};
-  const n=Math.floor((now-s)/864e5)+1,l=365-n;return{pct:n/365*100,line:t('y_in',{n,p:Math.round(n/365*100),l,d:pw(l,'day')})};
+  const n=Math.floor((now-s)/864e5)+1,l=365-n;return{pct:n/365*100,line:l?t('y_in',{n,p:Math.round(n/365*100),l,d:pw(l,'day')}):t('y_last')};
 }
 const BADGES=[[doneTasks,1],[doneTasks,50],[doneTasks,300],[maxBest,7],[maxBest,30],[maxBest,100],[doneMs,10],[()=>S.goals.filter(g=>g.ms.length&&gProg(g)===1).length,1],[()=>S.wins.length,5]];
 
@@ -2086,7 +2086,10 @@ document.addEventListener('submit',e=>{
   else if(f.classList.contains('msadd')){e.preventDefault();const title=F('title').value.trim();if(!title){F('title').focus();return}const g=f.dataset.g,m=+F('m').value;
     commit(['goals'],()=>find(S.goals,g).ms.push({id:uid(),m,title,done:false}))}
 });
-addEventListener('hashchange',()=>{const hh=location.hash.slice(1);if(hh==='world'&&!MOD.world)world3d();if(sbOn()&&/(^|&)(access_token|error_description)=/.test(hh)){try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){}const go=()=>MOD.cloud&&MOD.cloud.hash(hh);MOD.cloud?go():need('cloud',go,()=>{})}const ap=$('#app');ap.classList.remove('vin');render();void ap.offsetWidth;ap.classList.add('vin');clearTimeout(vinT);vinT=setTimeout(()=>ap.classList.remove('vin'),1250);try{window.scrollTo(0,0)}catch(e){}});
+/* страница осталась открытой за полночь: «сегодня» переезжает на новый день, если никто не печатает */
+let dayNow=todayK();const newDay=()=>{const k=todayK();if(k===dayNow||document.hidden||!$('#sheet').hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))return;if(V.sel===dayNow)V.sel=k;dayNow=k;const d=new Date();V.gm=d.getFullYear()===YEAR?d.getMonth()+1:0;render()};
+setInterval(newDay,2e4);addEventListener('visibilitychange',newDay);
+addEventListener('hashchange',()=>{newDay();const hh=location.hash.slice(1);if(hh==='world'&&!MOD.world)world3d();if(sbOn()&&/(^|&)(access_token|error_description)=/.test(hh)){try{history.replaceState(null,'',location.pathname+location.search+'#today')}catch(e){}const go=()=>MOD.cloud&&MOD.cloud.hash(hh);MOD.cloud?go():need('cloud',go,()=>{})}const ap=$('#app');ap.classList.remove('vin');render();void ap.offsetWidth;ap.classList.add('vin');clearTimeout(vinT);vinT=setTimeout(()=>ap.classList.remove('vin'),1250);try{window.scrollTo(0,0)}catch(e){}});
 
 /* заставка дня (m/intro.js): подложка встаёт до первой отрисовки; модуль не успел за 3 с или по подложке тапнули — сразу показываем планер */
 /* мир от первого лица (m/world.js): сайт начинается в нём, планер открывается из него. По ссылке на раздел мир сам не встаёт */
