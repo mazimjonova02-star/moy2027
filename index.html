@@ -2117,7 +2117,7 @@ function introPlay(shown){
   const el=document.createElement('div');el.id='intro';el.setAttribute('aria-hidden','true');document.body.appendChild(el);
   let off=0;const drop=()=>{off=1;el.remove();opened()},tm=setTimeout(drop,3000);el.onclick=drop;
   const go=()=>{if(off)return;const f=document.fonts&&document.fonts.load?document.fonts.load('600 40px "Cormorant Garamond"','2027 Цели').catch(()=>{}):0;
-    Promise.race([f,new Promise(r=>setTimeout(r,500))]).then(()=>{if(off)return;clearTimeout(tm);el.onclick=null;if(shown)shown();setTimeout(()=>{const w=wantWorld();for(const n of w?['world','orb','amb','fox3d','hand3d']:S.prefs.no3d?[]:['live','fox3d']){const nop=()=>{};need(n,modW[n]?null:nop,nop)}},1200);MOD.intro.play(el,()=>{mvLast='';motionIn(view());if(wantWorld()&&world3d())return;if(!S.prefs.no3d)document.body.classList.add('l3w');setTimeout(live,350)})})};
+    Promise.race([f,new Promise(r=>setTimeout(r,500))]).then(()=>{if(off)return;clearTimeout(tm);el.onclick=null;if(shown)shown();setTimeout(()=>{const w=wantWorld();for(const n of w?['world','orb','husk','amb','fox3d','hand3d']:S.prefs.no3d?[]:['live','fox3d']){const nop=()=>{};need(n,modW[n]?null:nop,nop)}},1200);MOD.intro.play(el,()=>{mvLast='';motionIn(view());if(wantWorld()&&world3d())return;if(!S.prefs.no3d)document.body.classList.add('l3w');setTimeout(live,350)})})};
   if(need('intro',go,()=>{clearTimeout(tm);drop()}))go();
 }
 /* prefs.nointro: 0 — при каждой загрузке, 2 — раз в день, 1 — выключена. Идёт на любом экране и когда вернулись во вкладку, открытую со вчера. День отмечаем, только когда заставка правда пошла */
