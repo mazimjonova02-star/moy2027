@@ -11,7 +11,7 @@ const CI={moment:'✨',event:'📍',thought:'💭',win:'🏆',grat:'🙏',photo:
 const dg=()=>{const d=S().diary;if(!A.isObj(d))S().diary={};const x=S().diary;if(!Array.isArray(x.caps))x.caps=[];if(!Array.isArray(x.letters))x.letters=[];return x};
 const day=k=>S().days[k]||{};
 /* записи голосового дневника (m/voice.js) за день */
-const vox=k=>(dg().vox||[]).filter(x=>x&&x.d===k);
+const vox=k=>(dg().vox||[]).filter(x=>x&&x.d===k&&!(x.open&&todayK()<x.open));
 const hasMem=d=>!!(d.mood||d.note||d.ev||d.grat||(d.ph&&d.ph.length));
 
 /* ---------- медиа ---------- */
