@@ -45,7 +45,7 @@ function beat(){if(!C||document.hidden||S.muted||C.state!=='running')return;cons
   soft(mu.g,p.nomus?0:W?2.3:1.5,.8);soft(na.g,p.nonat||!e?0:2,W?.8:.5);if(!p.nomus)music();if(!e||!e.ready||p.nonat)return;
   const g=e.gust,P=e.P,dx=20-P.x,dz=-70-P.z,d=hypot(dx,dz),pan=max(-.8,min(.8,(dx*cos(P.yaw)+dz*sin(P.yaw))/max(d,6)));night=e.dl>.4?0:1;const air=min(1,max(0,(P.y+8)/12)),sky=e.skT;
   soft(L.wind.g,.016+.085*g+.03*air+.03*sky,.7);soft(L.wind.f,260+430*g,.8);soft(L.leaf.g,.004+.05*g*g,.6);
-  soft(L.fall.g,.30/(1+Math.pow(d/11,2))*(1-sky*.7),.4);soft(L.fall.f,700+2600/(1+d/14),.5);soft(L.deep.g,.42/(1+Math.pow(d/9,2))*(1-sky*.8),.4);if(L.fall.p){soft(L.fall.p,pan,.3);soft(L.deep.p,pan*.6,.3)}
+  soft(L.rain.g,(A.MOD.voice?A.MOD.voice.rain:0)*.035*(1-sky),1.2);soft(L.fall.g,.30/(1+Math.pow(d/11,2))*(1-sky*.7),.4);soft(L.fall.f,700+2600/(1+d/14),.5);soft(L.deep.g,.42/(1+Math.pow(d/9,2))*(1-sky*.8),.4);if(L.fall.p){soft(L.fall.p,pan,.3);soft(L.deep.p,pan*.6,.3)}
   /* костёр рядом, ветер в ушах в полёте, барашек вдалеке */
   const Y=A.MOD.yard,it=Y?Y.things():[];if(A.MOD.camp)it.push(['fire',...A.MOD.camp.AT]);let fd=99,fp=0,sd=99,sp=0;for(const[o,x,z]of it){const a=x-P.x,b=z-P.z,h=hypot(a,b),n=max(-.8,min(.8,(a*cos(P.yaw)+b*sin(P.yaw))/max(h,2)));if(o==='fire'&&h<fd){fd=h;fp=n}if(o==='sheep'&&h<sd){sd=h;sp=n}}
   soft(L.fire.g,fd<16?.16/(1+Math.pow(fd/2.6,2)):0,.4);if(L.fire.p)soft(L.fire.p,fp,.3);if(fd<14)for(let i=0;i<3;i++)if(R()<.55)puff(C.currentTime+R()*.5,1400+R()*2600,2.5,.16*R()/(1+fd*.5),.03+R()*.03,fp);
@@ -56,7 +56,7 @@ function beat(){if(!C||document.hidden||S.muted||C.state!=='running')return;cons
   else{if(due('b1',2.2,6))BIRD[R()*2|0](t,q());if(due('b2',7,16))BIRD[2+(R()*2|0)](t,q())}
   if(g>.75&&due('ch',3,6))chime(4);if(P.on&&due('hum',5,9))chime(2,.012)}
 function boot(){if(C)return;k=S.kit();if(!k.C)return;C=k.C;nz=noise();const pair=()=>{const d=G(0,k.bus.dry),w=G(0,k.bus.wet);return{dry:d,wet:w,g:{setTargetAtTime(v,t,c){d.gain.setTargetAtTime(v,t,c);w.gain.setTargetAtTime(v,t,c)}}}};mu=pair();na=pair();
-  L={wind:loop('bandpass',400,.7),leaf:loop('highpass',2600,.3),fall:loop('lowpass',1800,.3,1.3),deep:loop('lowpass',260,.4,.7),fire:loop('lowpass',420,.6,.8),fly:loop('bandpass',700,.9,1.2)}}
+  L={wind:loop('bandpass',400,.7),leaf:loop('highpass',2600,.3),fall:loop('lowpass',1800,.3,1.3),rain:loop('highpass',3400,.3,.8),deep:loop('lowpass',260,.4,.7),fire:loop('lowpass',420,.6,.8),fly:loop('bandpass',700,.9,1.2)}}
 A.reg('amb',{world(w){W=w;S.bg(1);S.wake().then(()=>{if(W===w){boot();S.show()}}).catch(()=>{});clearInterval(tm);tm=setInterval(()=>{if(!C&&S.state()==='running')boot();beat()},500)},
   leave(){W=null},stop(){W=null;clearInterval(tm);S.bg(0)},
   foot(v){if(!C||pf().nonat||S.muted||C.state!=='running')return;const t=C.currentTime+.005;puff(t,1500+R()*900,.8,.05*(v||1),.10,R()*.4-.2);puff(t,190,.9,.10*(v||1),.07,0)},splash(){if(C&&C.state==='running'&&!pf().nonat)puff(C.currentTime+.005,2600,.5,.07,.3,0)},

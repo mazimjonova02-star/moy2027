@@ -232,7 +232,8 @@ async function photos(){
     const loc=new Set((await idb('readonly',st=>st.getAllKeys())||[]).filter(okId)),rem=await listRemote();
     const mine=JSON.stringify(A.SECTIONS.map(s=>A.S[s])); /* чужие и забытые фото из этого браузера в аккаунт не отправляем */
     for(const id of loc)if(!rem.has(id)&&mine.includes(id)){const b=await idb('readonly',st=>st.get(id));if(b)await up(id,b)}
-    for(const id of rem)if(!loc.has(id)&&okId(id)){const r=await api('/storage/v1/object/authenticated/photos/'+ses.id+'/'+id);if(r.ok){const blob=new Blob([await r.arrayBuffer()],{type:r.headers.get('content-type')||''});await idb('readwrite',st=>st.put(blob,id));got++}else fine=false}
+    /* голос дневника не качаем заранее: m/voice.js берёт его, когда слушают */const vx=new Set(((A.S.diary||{}).vox||[]).map(x=>x&&x.a));
+    for(const id of rem)if(!loc.has(id)&&okId(id)&&!id.startsWith('vxa_')&&!vx.has(id)){const r=await api('/storage/v1/object/authenticated/photos/'+ses.id+'/'+id);if(r.ok){const blob=new Blob([await r.arrayBuffer()],{type:r.headers.get('content-type')||''});await idb('readwrite',st=>st.put(blob,id));got++}else fine=false}
   }catch(e){fine=false}
   phBusy=false;if(got)A.render();return fine;
 }
@@ -272,6 +273,7 @@ function paint(){const el=document.getElementById('acct');if(!el)return;const f=
 function openAcct(){setTimeout(()=>{const b=document.getElementById('acB');if(b)b.click()},300)}
 
 A.reg('cloud',{token,/* удалить файл из аккаунта (голос дневника) */rm:id=>ses&&okId(id)?api('/storage/v1/object/photos/'+ses.id+'/'+id,{method:'DELETE'}):null,
+  /* скачать один файл из аккаунта */async grab(id){if(!ses||!okId(id))return null;const r=await api('/storage/v1/object/authenticated/photos/'+ses.id+'/'+id);return r.ok?new Blob([await r.arrayBuffer()],{type:r.headers.get('content-type')||''}):null},
   acct,hash:fromHash,
   act(a,b){
     if(a==='clGo'){byPass(val('clMail'),val('clPass'));return true}
