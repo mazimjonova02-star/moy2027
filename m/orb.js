@@ -143,11 +143,11 @@ gl_FragColor=vec4(tone(X>.5?o:fog(o,P)),1.);}`;
 const VSg=OCT+`attribute vec3 a;attribute vec2 b;uniform mat4 M;uniform vec4 O,L;uniform mat3 R;varying vec3 C,P;varying float K;
 void main(){vec2 g0=fract(a.xy+L.zw)*2.-1.;vec3 d=od(g0);vec2 uv=ou(d);vec4 t=texture2D(NH,uv),c=texture2D(CL,uv);float r=a.z,q=fract(r*17.31),s=fract(r*91.7),k=smoothstep(.74,.82,c.a+(q-.5)*.06),u=O.w/4.2;
 vec3 n=normalize(R*mix(d,normalize(t.xyz*2.-1.),.35)),w=O.xyz+R*d*(O.w*(1.+hg(t))),sd=normalize(cross(n,vec3(sin(r*61.),cos(r*47.),sin(r*33.+1.)))),fw=cross(n,sd);
-float H=L.x*u*(.45+.75*q)*k,y=b.y;vec2 gu=gust(w.xz/u*.7)*.9;vec3 z=w-n*.02*u+fw*(H*y*y*(.25+.45*s))+vec3(gu.x,0.,gu.y)*(H*y*y*.45)+sd*b.x*(L.y*u*(.7+.5*q)*(1.-y*.25))+n*H*y;
+float H=L.x*u*(.45+.75*q)*k*low(w),y=b.y;vec2 gu=gust(w.xz/u*.7)*.9;vec3 z=w-n*.02*u+fw*(H*y*y*(.25+.45*s))+vec3(gu.x,0.,gu.y)*(H*y*y*.45)+sd*b.x*(L.y*u*(.7+.5*q)*(1.-y*.25))+n*H*y;
 vec3 li=c.rgb*(1.18+.35*s),dk=c.rgb*.62,e=mix(dk,li,y*(.35+.65*y));vec3 v=normalize(E-z);C=lit(e*e,normalize(n+fw*.3),z)+e*e*LC*y*pow(max(dot(-v,S),0.),3.)*1.2;P=z;K=y;gl_Position=k<.03?vec4(2.,2.,2.,1.):M*vec4(z,1.);}`;
 const VSf=OCT+`attribute vec3 a;attribute vec4 b;uniform mat4 M;uniform vec4 O,L;uniform mat3 R;varying vec3 C,P;varying float K;
 void main(){vec2 g0=fract(a.xy+L.zw)*2.-1.;vec3 d=od(g0);vec2 uv=ou(d);vec4 t=texture2D(NH,uv),c=texture2D(CL,uv);float r=a.z,q=fract(r*17.31),s=fract(r*91.7),u=O.w/4.2,k=c.a>.9?1.:c.a>.78&&q>.88?1.:0.;
-vec3 n=normalize(R*mix(d,normalize(t.xyz*2.-1.),.3)),w=O.xyz+R*d*(O.w*(1.+hg(t))),x=normalize(cross(n,vec3(sin(r*61.),cos(r*47.),sin(r*33.+1.)))),f=cross(n,x);float H=(.17+.16*s)*u*k,z=L.x*(.75+.6*fract(r*7.7))*u*k,y=min(b.y,1.);vec2 gu=gust(w.xz/u*.7);
+vec3 n=normalize(R*mix(d,normalize(t.xyz*2.-1.),.3)),w=O.xyz+R*d*(O.w*(1.+hg(t))),x=normalize(cross(n,vec3(sin(r*61.),cos(r*47.),sin(r*33.+1.)))),f=cross(n,x);k*=low(w);float H=(.17+.16*s)*u*k,z=L.x*(.75+.6*fract(r*7.7))*u*k,y=min(b.y,1.);vec2 gu=gust(w.xz/u*.7);
 w+=vec3(gu.x,0.,gu.y)*H*y*y*.4+(x*b.x+f*b.z)*(b.w<.5?.12*u:z)+n*(H*y+(b.y-1.)*step(1.,b.y)*z);vec3 pc=q<.36+s*.2?vec3(1.,.56,.72):q<.62?vec3(1.,.96,.90):q<.80?vec3(1.,.78,.32):vec3(.72,.54,.94);
 vec3 e=b.w<.5?vec3(.24,.42,.14):b.w>2.5?vec3(1.,.74,.20):mix(pc*.62,pc,smoothstep(1.,1.8,b.w));C=lit(e*e,n,w)+e*e*LC*.22;P=w;K=0.;gl_Position=k<.02?vec4(2.,2.,2.,1.):M*vec4(w,1.);}`;
 A.reg('orb',{N,B,MAT,MI,PUT,KINDS,init,gen,spice,dec,enc,encO,bake,hat,nat,at,brush,wipe,flat,ball,puts,blooms5,DN,VS,FS,VSg,VSf,hsh,
