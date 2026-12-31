@@ -17,7 +17,7 @@ const L=[
   {k:'amber',dt:0,gs:1.6,tn:.05,gl:[1.1,1.1,.7],du:[1,.74,.28],s:'knock'}];
 const tint=(k,c)=>c.map(v=>1+(v-1)*L[k].tn);
 /* соседи по списку всегда в разном: шаг 5 взаимно прост с 8, а каждая восьмёрка ещё сдвинута */
-const kind=id=>{const i=A.S.goals.findIndex(g=>g.id===id);return i<0?0:(i*5+floor(i/8)*3+1)%L.length};
+const kind=id=>{const q=A.S.goals.findIndex(g=>g.id===id),pl=q<0?0:A.S.goals[q].pl,i=pl&&pl.hi!=null?+pl.hi||0:q;/* hi: место до первой перестановки, чтобы скорлупа не менялась (m/order.js) */return i<0?0:(i*5+floor(i/8)*3+1)%L.length};
 
 /* ================= сетка ================= */
 const CEN=[];/* середины осколков, общие для всех видов */
