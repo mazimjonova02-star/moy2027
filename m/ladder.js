@@ -14,7 +14,7 @@ const ym=m=>Y+'-'+pad(m);
 const gTasks=g=>S().tasks.filter(x=>x.goal===g.id);
 const pc=x=>Math.round(x*100);
 const svgI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const IC={plus:'<path d="M12 5v14M5 12h14"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',up:'<path d="M15 18l-6-6 6-6"/>'};
+const IC={sort:'<path d="M10 6h11M10 12h11M10 18h11M5 19V5M3 7l2-2 2 2"/>',plus:'<path d="M12 5v14M5 12h14"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',up:'<path d="M15 18l-6-6 6-6"/>'};
 
 /* ---------- расчёты ---------- */
 function monthStat(g,m){const ms=g.ms.filter(x=>x.m===m),tk=gTasks(g).filter(x=>(x.date||'').slice(0,7)===ym(m));
@@ -77,7 +77,7 @@ function askCard(){const g=goals().filter(g=>!g.ms.length&&!g.nosplit&&!A.goalDo
 function gallery(G){return G.length?`<section class="card lgal"><h2>${esc(t('lg_t'))}</h2><ul>${G.map(g=>`<li>${A.phH('goal',g.id,g.im,'lgp',g.title,A.cat(g.cat).color,(g.ims||[]).length)}<button type="button" class="lgo" data-act="lOpen" data-id="${g.id}"><b>${esc(g.title)}</b><small>${pc(A.gProg(g))}%</small></button></li>`).join('')}</ul></section>`:''}
 function view(){const M=D(),G=goals(),bl=blocks();
   return `<section class="hero"><div class="wrap"><h1>${esc(t('l_t',{y:Y}))}</h1><p class="sub">${esc(t('l_sub'))}</p></div></section>
-  <div class="wrap"><div class="ltool"><button type="button" class="btn" data-act="lGoal">${svgI(IC.plus)}${esc(t('l_add'))}</button><button type="button" class="btn ghost" data-act="lBlocks">${svgI(IC.grid)}${esc(t('l_blocks'))}</button><button type="button" class="btn ghost" data-act="lHelp">${svgI(IC.bulb)}${esc(t('l_help'))}</button><a class="btn ghost" href="#goals" data-act="lList">${svgI(IC.list)}${esc(t('l_list'))}</a></div>
+  <div class="wrap"><div class="ltool"><button type="button" class="btn" data-act="lGoal">${svgI(IC.plus)}${esc(t('l_add'))}</button>${G.length>1?`<button type="button" class="btn ghost" data-act="goalOrder">${svgI(IC.sort)}${esc(t('l_order'))}</button>`:''}<button type="button" class="btn ghost" data-act="lBlocks">${svgI(IC.grid)}${esc(t('l_blocks'))}</button><button type="button" class="btn ghost" data-act="lHelp">${svgI(IC.bulb)}${esc(t('l_help'))}</button><a class="btn ghost" href="#goals" data-act="lList">${svgI(IC.list)}${esc(t('l_list'))}</a></div>
   ${gallery(G)}
   ${askCard()}
   <div class="lgrid">${bl.map(b=>BF[b]()).join('')}</div></div>`}
@@ -160,7 +160,7 @@ function submit(f,e){if(f.id!=='shF')return false;const ae=document.activeElemen
 function after(v){if(v==='goals')reopen();else V().lm=null}
 
 A.reg('ladder',{view,act,submit,after,
-i18n:{ru:{l_t:'Цели {y}',l_sub:'Год → месяц → день. Отмечай шаги и дела, проценты и графики посчитаются сами.',l_add:'Цель',l_blocks:'Добавить блок',l_help:'Подсказка',l_list:'Карточки целей',l_goal:'Цель',lg_t:'Мои цели в фото',
+i18n:{ru:{l_t:'Цели {y}',l_sub:'Год → месяц → день. Отмечай шаги и дела, проценты и графики посчитаются сами.',l_add:'Цель',l_order:'Порядок целей',l_blocks:'Добавить блок',l_help:'Подсказка',l_list:'Карточки целей',l_goal:'Цель',lg_t:'Мои цели в фото',
   lb_table:'Карта года',lb_table_s:'Нажми на месяц напротив цели, чтобы записать шаг месяца и дела на дни.',lb_noG:'Целей пока нет. Начни с одной: чего ты хочешь к декабрю?',
   lg_f:'всё сделано',lg_h:'в процессе',lg_m:'месяц прошёл, не сделано',lg_e:'пусто',lg_done:'сделано',lg_plan:'запланировано',
   lb_prog:'Прогресс целей',lb_prog_s:'Сколько процентов каждой цели уже пройдено.',lb_months:'Месяцы: где двигаюсь, где стою',lb_months_s:'Сделанные шаги и дела по месяцам на фоне плана.',lb_months_n:'Лучше всего шло в месяце «{b}», меньше всего сделано в «{w}».',
@@ -179,7 +179,7 @@ i18n:{ru:{l_t:'Цели {y}',l_sub:'Год → месяц → день. Отме
   ms_m:'Шаги месяца',ms_m_e:'На этот месяц шагов нет.',ms_m_ph:'Шаг на этот месяц',ms_d:'Дела на дни',ms_d_e:'Дел на дни пока нет.',ms_d_ph:'Дело на день',
   fc_q:'Показать прогноз до конца года?',fc_qp:'Посчитаю, что получится, если идти в таком темпе или отмечать эту цель каждый день.',fc_yes:'Да, покажи',fc_no:'Не для этой цели',
   fc_t:'Прогноз: {g}',fc_now:'Сейчас отметок: {n}',fc_pace:'В твоём темпе ({w} в неделю) к 31 декабря: ≈{n}',fc_daily:'Если отмечать каждый день: {n}',fc_tip:'Прогноз пересчитывается от каждой новой галочки.',fc_tip0:'Пока отметок нет: отметь первое дело по цели, и линия темпа оживёт.'},
- uz:{l_t:'{y}-yil maqsadlari',l_sub:'Yil → oy → kun. Qadam va ishlarni belgila, foiz va grafiklar oʻzi hisoblanadi.',l_add:'Maqsad',l_blocks:'Blok qoʻshish',l_help:'Yordam',l_list:'Maqsad kartalari',l_goal:'Maqsad',lg_t:'Maqsadlarim rasmlarda',
+ uz:{l_t:'{y}-yil maqsadlari',l_sub:'Yil → oy → kun. Qadam va ishlarni belgila, foiz va grafiklar oʻzi hisoblanadi.',l_add:'Maqsad',l_order:'Maqsadlar tartibi',l_blocks:'Blok qoʻshish',l_help:'Yordam',l_list:'Maqsad kartalari',l_goal:'Maqsad',lg_t:'Maqsadlarim rasmlarda',
   lb_table:'Yil xaritasi',lb_table_s:'Oy qadami va kunlik ishlarni yozish uchun maqsad qarshisidagi oyni bos.',lb_noG:'Hozircha maqsad yoʻq. Bittasidan boshla: dekabrgacha nimani xohlaysan?',
   lg_f:'hammasi bajarildi',lg_h:'jarayonda',lg_m:'oy oʻtdi, bajarilmagan',lg_e:'boʻsh',lg_done:'bajarildi',lg_plan:'rejalashtirilgan',
   lb_prog:'Maqsadlar progressi',lb_prog_s:'Har bir maqsadning necha foizi bosib oʻtildi.',lb_months:'Oylar: qayerda olgʻa, qayerda toʻxtadim',lb_months_s:'Oylar boʻyicha bajarilgan qadam va ishlar rejaga nisbatan.',lb_months_n:'Eng yaxshi oy: «{b}», eng kam bajarilgan: «{w}».',
