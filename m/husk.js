@@ -100,7 +100,7 @@ function pts(add,a,Y){const p=target();if(!p)return;for(let i=0;i<34;i++){const 
 /* скорлупа раскрылась */
 function opened(p){const g=eng();if(!g)return false;party=5.6;g.F.joy=2.2;const y=A.S.year||{},one=!!p&&!A.S.meta.sample&&!y.first&&g.PS.every(q=>!q.open||q.id===p.id);g.salute(one?12:5,null,.4);if(p&&go&&go.id===p.id)go=null;return one}
 const dayT=k=>{const[,m,d]=String(k).split('-').map(Number);return T('hk_d'+m,{d})};
-A.reg('husk',{L,kind,tint,mesh,fresh,lead,stop,invite,step,pts,opened,shut,get on(){return !!target()},near(P){const p=go&&go.at&&target();return p&&hypot(P.x-p.c[0],P.z-p.c[2])<p.r+9?p:null},get pick(){return pick},set pick(v){pick=v},quit(){go=null;pick=0;party=0},
+A.reg('husk',{L,kind,tint,mesh,fresh,lead,stop,invite,step,pts,opened,shut,get on(){return !!target()},get aim(){const p=target();return p?p.id:''},near(P){const p=go&&go.at&&target();return p&&hypot(P.x-p.c[0],P.z-p.c[2])<p.r+9?p:null},get pick(){return pick},set pick(v){pick=v},quit(){go=null;pick=0;party=0},
   name:k=>T('hk_k_'+L[k].k),
   /* строка в карточке цели и кнопка у Лиса */
   mark:id=>{const f=(A.S.year||{}).first;return f&&f.id===id?`<p>${esc(T('hk_was',{d:dayT(f.d)}))}</p>`:''},
