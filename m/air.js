@@ -43,6 +43,7 @@ function mesh(k){const kit=A.MOD.intro.kit,{mesh,surf,globe,vert,mc,ns,rn}=kit,m
   if(k==='afw'){/* крыло снегиря */surf(m,(u,v)=>{const w=.062*sin(PI*(.12+.80*v));return[u*.16*(1-.15*v),.012*sin(u*PI),.045-w*.2-v*.13*(1-.25*u)]},6,8,(u,v)=>v>.32&&v<.45?[.92,.93,.96]:v>.45?[.13,.13,.19]:[.50,.55,.64],{up:[0,1,0]},()=>.0021);return m}
   return m}
 /* q: {c, r, R (оси планеты), a, d (расстояние), id} ; D: O, draw, need, B, t, dl */
+const CLD=[[0,.05,0,.72],[.55,-.05,.15,.56],[-.55,-.04,-.1,.58],[.22,.26,-.12,.54],[-.24,.22,.1,.50],[.98,-.14,0,.36],[-.98,-.14,.05,.38],[0,-.16,.2,.55]];
 const at=(q,v,k)=>{const R=q.R;return[0,1,2].map(i=>q.c[i]+(R[0][i]*v[0]+R[1][i]*v[1]+R[2][i]*v[2])*q.r*k)},dir=(q,v)=>{const R=q.R;return[0,1,2].map(i=>R[0][i]*v[0]+R[1][i]*v[1]+R[2][i]*v[2])};
 const frame=(n,f)=>{const l=v=>{const m=hypot(...v)||1;return v.map(x=>x/m)},x=l([f[1]*n[2]-f[2]*n[1],f[2]*n[0]-f[0]*n[2],f[0]*n[1]-f[1]*n[0]]);return[x,n,[x[1]*n[2]-x[2]*n[1],x[2]*n[0]-x[0]*n[2],x[0]*n[1]-x[1]*n[0]]]};
 /* одна бабочка: p место, F оси (вбок, вверх, вперёд), z размер, w подъём крыльев, c цвет */
@@ -81,11 +82,12 @@ function finches(D,q,d){const c=q.NY?q.NY.XT:[-3.2,-6.5];if(!BF||BF.x!==c[0])BF=
 const orb=(i,t,w,y)=>{const a=i*2.399+t*w,k=sqrt(1-y*y);return{v:[sin(a)*k,y,cos(a)*k],f:[cos(a),0,-sin(a)]}};
 A.reg('air',{KEY,mesh,field,sits:()=>sit,palm(D,p){D.B(.16);fly(D,p,axes(sit.yw,.12),.026,sit.w,PAL[0])},
   draw(D,q){if(!q.a)return;const t=D.t;
-    if(q.a&1){D.need('acl');D.B(.10);for(let i=0;i<6;i++){const o=orb(i,t,.045,sin(i*2.1+.6)*.52),p=at(q,o.v,1.50+.06*sin(i*3+t*.3));D.O(...p,q.r*(.17+.05*(i%3)),frame(dir(q,o.v),dir(q,[-o.v[1]*o.f[2],o.v[0]*o.f[2]-o.v[2]*o.f[0],o.v[1]*o.f[0]].map(v=>-v))));D.draw('acl')}}
+    if(q.a&1){/* облака мягкие, их рисует pts */}
     if(q.a&2){D.need('amo');D.B(.20);const a=t*.12+.9,p=at(q,[sin(a)*.97,.24*cos(a*1.0),cos(a)*.97],1.86);D.O(...p,q.r*.21,q.R);D.draw('amo')}
     if(q.a&8&&q.d<34){D.need('abw');D.need('abb');D.B(.22);for(let i=0;i<7;i++){const o=orb(i,t,.16+.03*(i%3),.62*sin(i*1.7+t*.21)),p=at(q,o.v,1.30+.07*sin(t*1.9+i*2)),F=frame(dir(q,o.v),dir(q,o.f)),c=cos(.35),e=sin(.35);fly(D,p,[F[0],F[1].map((v,j)=>v*c-F[2][j]*e),F[2].map((v,j)=>v*c+F[1][j]*e)],max(q.r*.052,.004),flap(t,i),PAL[i%6])}}},
   /* огоньки: пыль, искры вулкана, свет маяка */
-  pts(add,l,q,t,dl){if(q.a&4)for(let i=0;i<70;i++){const a=i*2.399+t*(.10+.03*(i%4)),k=1.44+.34*((i*.618)%1),y=.34*sin(a+.7)+.05*sin(i*5);add(l,at(q,[sin(a),y,cos(a)],k),q.r*(.010+.008*(i%3)),0,[...[[1,.86,.52],[.72,.86,1],[1,.70,.86]][i%3],.55+.45*sin(t*2+i*1.9)])}
+  pts(add,l,q,t,dl){if(q.a&1)for(let i=0;i<6;i++){const o=orb(i,t,.045,sin(i*2.1+.6)*.52),k=1.50+.06*sin(i*3+t*.3),z=q.r*(.19+.05*(i%3)),b=.30+.70*(dl==null?1:dl);for(const[x,y,e,s]of CLD)add(l,at(q,o.v.map((v,j)=>v+o.f[j]*x*z/q.r),k+y*z/q.r).map((v,j)=>v+e*z*(j===1?0:.5)),-s*z*1.35,1,[...[.80+.20*(y+.3),.84+.17*(y+.3),.95+.08*(y+.3)].map(v=>Math.min(1,v*b)),.62])}
+    if(q.a&4)for(let i=0;i<70;i++){const a=i*2.399+t*(.10+.03*(i%4)),k=1.44+.34*((i*.618)%1),y=.34*sin(a+.7)+.05*sin(i*5);add(l,at(q,[sin(a),y,cos(a)],k),q.r*(.010+.008*(i%3)),0,[...[[1,.86,.52],[.72,.86,1],[1,.70,.86]][i%3],.55+.45*sin(t*2+i*1.9)])}
     if(q.D&&q.d<40)for(const o of q.D.P||[]){if(o.m!=='vol'&&o.m!=='light')continue;const n=dir(q,o.R[1]),b=at(q,o.p,1),h=o.s*q.r;if(o.m==='vol'){add(l,b.map((v,i)=>v+n[i]*h*1.75),-h*.95,0,[1,.42,.12,.42+.10*sin(t*3)]);for(let i=0;i<9;i++){const k=(t*.42+i/9)%1,w=i*2.4;add(l,b.map((v,j)=>v+n[j]*h*(1.7+1.5*k-1.1*k*k)+(j===0?sin(w):j===2?cos(w):0)*h*.55*k),h*.055*(1-k*.6),0,[1,.62-.3*k,.20,1-k])}}
       else add(l,b.map((v,i)=>v+n[i]*h*2.3),-h*1.5,0,[1,.82,.42,.16+.5*(1-dl)])}},
   i18n:{ru:{ai_1:'Облака',ai_2:'Луна',ai_4:'Звёздная пыль',ai_8:'Бабочки',be_o_vol:'Вулкан',be_o_rosa:'Роза',be_o_sheep:'Барашек',be_o_well:'Колодец',be_o_baob:'Баобаб',be_o_bal:'Воздушный шар',be_o_light:'Маяк',be_o_fence:'Заборчик'},uz:{ai_1:'Bulutlar',ai_2:'Oy',ai_4:'Yulduz changi',ai_8:'Kapalaklar',be_o_vol:'Vulqon',be_o_rosa:'Atirgul',be_o_sheep:'Qoʻzichoq',be_o_well:'Quduq',be_o_baob:'Baobab',be_o_bal:'Havo shari',be_o_light:'Mayoq',be_o_fence:'Panjara'}}});
