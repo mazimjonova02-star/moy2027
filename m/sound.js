@@ -67,6 +67,9 @@ const FX={
   /* лепим планету: глина, треск скорлупы, шлепок */
   clay:(c,t)=>pluck(c,bus,t,hz([57,59,62,64,66][Math.random()*5|0]),.030,WOOD,.35,Math.random()-.5),
   crack:(c,t)=>{for(let i=0;i<3;i++)pluck(c,bus,t+i*.035*Math.random(),hz(45+Math.random()*9),.06,WOOD,.3,Math.random()-.5);pluck(c,bus,t+.02,hz([86,90,93][Math.random()*3|0]),.018,BELL,1)},
+  /* скорлупы: лёд и жемчуг звенят, кора и янтарь стучат глухо */
+  ice:(c,t)=>{for(let i=0;i<4;i++)pluck(c,bus,t+i*.03+Math.random()*.03,hz([88,91,93,95,98,100][Math.random()*6|0]),.026,BELL,.8,Math.random()-.5);pluck(c,bus,t,hz(64),.04,WOOD,.3)},
+  knock:(c,t)=>{pluck(c,bus,t,hz(48+Math.random()*4),.085,WOOD,.3);pluck(c,bus,t+.05,hz(55+Math.random()*4),.04,WOOD,.4,Math.random()-.5)},
   open:(c,t)=>[62,66,69,74,78,81,86,90].forEach((n,i)=>pluck(c,bus,t+i*.06,hz(n),.045,i%2?BOX:HARP,.8,(i-3.5)*.13)),
   /* салют: глухой хлопок издалека и россыпь колокольчиков */
   boom:(c,t)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(34,t+.30);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(g).connect(bus);o.start(t);o.stop(t+.6);for(let i=0;i<6;i++)pluck(c,bus,t+.12+i*.07+Math.random()*.05,hz([86,88,90,93,95,98][Math.random()*6|0]),.014,BELL,1,Math.random()*1.4-.7)},

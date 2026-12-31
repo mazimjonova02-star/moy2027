@@ -1,4 +1,4 @@
-/* Мой 2027 · планеты, которые лепят руками: рельеф и материалы на сетке 27×27, развёрнутой с шара (октаэдр), шейдеры, наклейки-предметы, скорлупа.
+/* Мой 2027 · планеты, которые лепят руками: рельеф и материалы на сетке 27×27, развёрнутой с шара (октаэдр), шейдеры, наклейки-предметы. Скорлупа в m/husk.js.
    Данные планеты живут в goal.pl: c цвет камня, t дерево цели, r кольцо, s рельеф и материалы (base64, 1.5 КБ), o предметы [вид, x, y, z, размер, поворот], v = 1 планету уже раскрыли, a небо планеты (m/air.js).
    Нет s — вид считается из id цели, поэтому старые планеты тоже разные. Рисует m/world.js, мастерская в m/bench.js. */
 (function(A){
@@ -87,12 +87,6 @@ const wipe=D=>{D.h.fill(0);D.m.fill(MI.grass);D.o=[];D.dirty=1};
 
 /* ================= сетки ================= */
 function ball(n){const v=new Float32Array(n*n*2),ix=[];for(let j=0;j<n;j++)for(let i=0;i<n;i++){v[(j*n+i)*2]=i/(n-1)*2-1;v[(j*n+i)*2+1]=j/(n-1)*2-1;if(i<n-1&&j<n-1){const a=j*n+i,x=(i+.5)/(n-1)*2-1,y=(j+.5)/(n-1)*2-1;if(x*y>0)ix.push(a,a+1,a+n,a+1,a+n+1,a+n);else ix.push(a,a+1,a+n+1,a,a+n+1,a+n)}}return{v,i:new Uint16Array(ix)}}
-/* скорлупа: шесть каменных лепестков, сходятся на макушке; op — насколько раскрыты */
-function shell(){const{mesh,vert,ns,mc,ad,nm}=K,m=mesh(),nu=12,nv=26;const S=(u,v,out)=>{const th=.02+v*(PI-.05),e=(u-.5)*2,j=((ns(v*7,3,u>.5?1:9)-.5)*.26+(ns(v*21,8,u>.5?1:9)-.5)*.12)*sin(th),ph=(e*(PI/6-.012)+j*abs(e))*1,d=[sin(th)*sin(ph),cos(th),sin(th)*cos(ph)],n=ns(d[0]*3+2,d[1]*3,d[2]*3),n2=ns(d[0]*9,d[1]*9,d[2]*9),r=out?1.035+(n-.5)*.09+(n2-.5)*.035-pow(abs(e),6)*.035:.965;return[d[0]*r,d[1]*r,d[2]*r]};
-  for(const out of[1,0]){const b=m.n;for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu,v=j/nv,p=S(u,v,out),a=S(min(1,u+.02),v,out),c=S(u,min(1,v+.02),out),a0=S(max(0,u-.02),v,out),c0=S(u,max(0,v-.02),out);let n=nm(K.cx(K.sb(c,c0),K.sb(a,a0)));if((K.dt(n,p)<0)===!!out)n=n.map(x=>-x);const q=ns(p[0]*8,p[1]*8,p[2]*8),e=abs(u-.5)*2,ms=K.ss(.5,.95,p[1]+(q-.5)*.5);
-      const g=mc([.50,.48,.58],[.98,.95,1],q*.75+ns(p[0]*2.5+7,p[1]*2.5,p[2]*2.5)*.35-pow(e,5)*.25);vert(m,p,n,out?ms>.5?mc([.20,.36,.13],[.40,.54,.20],q):g:[.98,.60,.30],out?ms>.5?0:-1:0)}
-    for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=b+j*(nu+1)+i;m.i.push(a,a+1,a+nu+1,a+1,a+nu+2,a+nu+1)}}
-  /* толщина по краям */const w=(nu+1)*(nv+1);for(const i of[0,nu])for(let j=0;j<nv;j++){const a=j*(nu+1)+i,b=a+nu+1;m.i.push(a,b,a+w,b,b+w,a+w)}return m}
 /* предметы: корень в нуле, рост по y, метры как в поле */
 const PUT={};
 function puts(){const{mesh,vert,surf,globe,ns,mc,ad,nm,rn}=K,M={};
@@ -156,7 +150,7 @@ void main(){vec2 g0=fract(a.xy+L.zw)*2.-1.;vec3 d=od(g0);vec2 uv=ou(d);vec4 t=te
 vec3 n=normalize(R*mix(d,normalize(t.xyz*2.-1.),.3)),w=O.xyz+R*d*(O.w*(1.+hg(t))),x=normalize(cross(n,vec3(sin(r*61.),cos(r*47.),sin(r*33.+1.)))),f=cross(n,x);k*=low(w);float H=(.17+.16*s)*u*k,z=L.x*(.75+.6*fract(r*7.7))*u*k,y=min(b.y,1.);vec2 gu=gust(w.xz/u*.7);
 w+=vec3(gu.x,0.,gu.y)*H*y*y*.4+(x*b.x+f*b.z)*(b.w<.5?.12*u:z)+n*(H*y+(b.y-1.)*step(1.,b.y)*z);vec3 pc=q<.36+s*.2?vec3(1.,.56,.72):q<.62?vec3(1.,.96,.90):q<.80?vec3(1.,.78,.32):vec3(.72,.54,.94);
 vec3 e=b.w<.5?vec3(.24,.42,.14):b.w>2.5?vec3(1.,.74,.20):mix(pc*.62,pc,smoothstep(1.,1.8,b.w));C=lit(e*e,n,w)+e*e*LC*.22;P=w;K=0.;gl_Position=k<.02?vec4(2.,2.,2.,1.):M*vec4(w,1.);}`;
-A.reg('orb',{N,B,MAT,MI,PUT,KINDS,init,gen,spice,dec,enc,encO,bake,hat,nat,at,brush,wipe,flat,ball,shell,puts,blooms5,DN,VS,FS,VSg,VSf,hsh,
+A.reg('orb',{N,B,MAT,MI,PUT,KINDS,init,gen,spice,dec,enc,encO,bake,hat,nat,at,brush,wipe,flat,ball,puts,blooms5,DN,VS,FS,VSg,VSf,hsh,
   /* раскрыта ли планета: слепленная, раскрытая раньше или пример, который показывает, как всё выглядит */
   open:g=>!!(g.pl&&(g.pl.s||g.pl.v))||!!A.S.meta.sample});
 })(self.M27);
