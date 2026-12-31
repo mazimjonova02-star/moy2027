@@ -7,7 +7,7 @@ const AC=self.AudioContext||self.webkitAudioContext,hz=n=>440*Math.pow(2,(n-69)/
 const VOL=1.7;
 let C=null,bus=null,idle=0,cur=null,hold=0;
 let V={v:.7,m:0};try{const q=JSON.parse(localStorage.getItem('moy2027.vol'));if(q&&q.v>=0&&q.v<=1)V={v:+q.v,m:q.m?1:0}}catch(e){}
-const gain=()=>V.m?0:1.9*V.v*V.v;
+let hu=0;const gain=()=>V.m||hu?0:1.9*V.v*V.v;
 /* ---- зал: общий выход с мягким эхом ---- */
 function room(c){
   const out=c.createDynamicsCompressor(),dry=c.createGain(),wet=c.createGain(),cv=c.createConvolver(),n=Math.floor(c.sampleRate*2.6),b=c.createBuffer(2,n,c.sampleRate);
@@ -104,6 +104,7 @@ const place=()=>{const f=document.querySelector('.side .sdh'),b=document.querySe
 /* любое первое касание будит звук, если фон его ждёт */
 for(const n of['pointerdown','keydown'])addEventListener(n,()=>{if(hold&&!V.m&&C&&C.state!=='running')wake().then(show).catch(()=>{})},true);
 A.reg('sound',{css,fx,music,wake,score,room,mount,show,after(){place();show()},get muted(){return!!V.m},
+  /* пока пишется или звучит голос дневника (m/voice.js), сайт молчит */hush(v){hu=v?1:0;if(C)bus.m.gain.setTargetAtTime(gain(),C.currentTime,.05)},
   /* фон (m/amb.js): отдаём общий выход и голоса, пока фон играет, звуковую карту не отпускаем */
   bg(v){hold=v?1:0;if(!v)rest(3);show()},kit:()=>({C:ctx(),bus,pluck,strings,hz,BOX,HARP,BELL,KAL,WOOD,SONG}),
   state:()=>{const c=ctx();return c&&!V.m?c.state:''},

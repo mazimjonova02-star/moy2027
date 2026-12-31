@@ -10,6 +10,8 @@ const CATS=['moment','event','thought','win','grat','photo'];
 const CI={moment:'✨',event:'📍',thought:'💭',win:'🏆',grat:'🙏',photo:'📷'};
 const dg=()=>{const d=S().diary;if(!A.isObj(d))S().diary={};const x=S().diary;if(!Array.isArray(x.caps))x.caps=[];if(!Array.isArray(x.letters))x.letters=[];return x};
 const day=k=>S().days[k]||{};
+/* записи голосового дневника (m/voice.js) за день */
+const vox=k=>(dg().vox||[]).filter(x=>x&&x.d===k);
 const hasMem=d=>!!(d.mood||d.note||d.ev||d.grat||(d.ph&&d.ph.length));
 
 /* ---------- медиа ---------- */
@@ -28,7 +30,7 @@ const idsOf=fd=>String(fd.get('ph')||'').split(',').filter(Boolean);
 /* ---------- календарь воспоминаний ---------- */
 const MODES=['day','week','month','year'];
 function cell(k,small){const d=day(k),m=d.mood?MOODS[d.mood-1]:'';const ph=d.ph&&d.ph[0];
-  return `<button type="button" class="dc${k===todayK()?' now':''}${hasMem(d)?' has':''}" data-act="dOpen" data-k="${k}" aria-label="${esc(fmtDay(parse(k)))}${hasMem(d)?' · '+esc(t('dy_has')):''}">${ph&&!small&&ph[0]!=='v'?`<img data-im="${esc(ph)}" alt="">`:''}<b>${+k.slice(8)}</b>${m?`<i>${m}</i>`:''}</button>`}
+  return `<button type="button" class="dc${k===todayK()?' now':''}${hasMem(d)||vox(k).length?' has':''}" data-act="dOpen" data-k="${k}" aria-label="${esc(fmtDay(parse(k)))}${hasMem(d)||vox(k).length?' · '+esc(t('dy_has')):''}">${ph&&!small&&ph[0]!=='v'?`<img data-im="${esc(ph)}" alt="">`:''}<b>${+k.slice(8)}</b>${m?`<i>${m}</i>`:''}</button>`}
 function monthGrid(y,m,small){const first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),ws=(A.S.prefs.ws?1:0),off=ws?first.getDay():(first.getDay()+6)%7,M=D();let h='';
   for(let i=0;i<off;i++)h+='<span></span>';for(let d=1;d<=n;d++)h+=cell(key(new Date(y,m,d)),small);
   return `<div class="dmw">${(ws?[0,1,2,3,4,5,6]:[1,2,3,4,5,6,0]).map(i=>`<span class="wd">${esc(M.wd[i])}</span>`).join('')}${h}</div>`}
@@ -50,12 +52,12 @@ function vMem(){const v=V(),M=D(),mode=v.dm||'month',k=v.dk||todayK(),d0=parse(k
   if(mode==='day'){const d=day(k),tk=S().tasks.filter(x=>x.done&&(x.doneAt||x.date)===k),cp=dg().caps.filter(c=>c.date===k);
     body=nav(fmtDate(k))+`<div class="grid g2"><section class="card"><h2>${d.mood?MOODS[d.mood-1]+' ':''}${esc(fmtDay(d0))}</h2>${hasMem(d)?`${d.ev?`<p class="fk">${esc(t('dy_ev'))}</p><p>${esc(d.ev)}</p>`:''}${d.note?`<p class="fk">${esc(t('dy_note'))}</p><p class="hand">${esc(d.note)}</p>`:''}${d.grat?`<p class="fk">${esc(t('dy_grat'))}</p><p class="hand">${esc(d.grat)}</p>`:''}${phH(d.ph)}`:`<p class="hint">${esc(t('dy_empty'))}</p>`}
       <div class="acts" style="margin-top:12px"><button type="button" class="btn" data-act="dOpen" data-k="${k}">${esc(hasMem(d)?t('edit'):t('dy_write'))}</button></div></section>
-      <section class="card"><h2>${esc(t('dy_also'))}</h2>${d.win?`<p class="hand">🏅 ${esc(d.win)}</p>`:''}${tk.length?`<ul class="list">${tk.map(x=>`<li class="it"><div class="t">✓ ${esc(x.title)}</div></li>`).join('')}</ul>`:''}${cp.map(c=>`<p>${CI[c.cat]||''} ${esc(c.title||c.text)}</p>`).join('')}${!d.win&&!tk.length&&!cp.length?`<p class="hint">${esc(t('dy_also_e'))}</p>`:''}</section></div>`}
+      <section class="card"><h2>${esc(t('dy_also'))}</h2>${d.win?`<p class="hand">🏅 ${esc(d.win)}</p>`:''}${tk.length?`<ul class="list">${tk.map(x=>`<li class="it"><div class="t">✓ ${esc(x.title)}</div></li>`).join('')}</ul>`:''}${cp.map(c=>`<p>${CI[c.cat]||''} ${esc(c.title||c.text)}</p>`).join('')}${vox(k).map(x=>`<button type="button" class="tb dvx" data-act="dVox"><b>${esc(t('dy_vox'))}</b><span class="hand">${esc(x.t||t('dy_vox_a'))}</span></button>`).join('')}${!vox(k).length&&!d.win&&!tk.length&&!cp.length?`<p class="hint">${esc(t('dy_also_e'))}</p>`:''}</section></div>`}
   else if(mode==='week'){const ws=A.weekStart(d0),days=Array.from({length:7},(_,i)=>addDays(ws,i));
-    body=nav(fmtDay(days[0])+' — '+fmtDay(days[6]))+`<div class="card"><ul class="list">${days.map(dd=>{const kk=key(dd),d=day(kk);return `<li class="it"><button type="button" class="tb dwr" data-act="dOpen" data-k="${kk}"><span class="dwd"><b>${dd.getDate()}</b>${esc(M.wd[dd.getDay()])}</span><span>${d.mood?MOODS[d.mood-1]+' ':''}${esc(d.ev||d.note||d.grat||t('dy_tap'))}</span></button></li>`}).join('')}</ul></div>`}
+    body=nav(fmtDay(days[0])+' — '+fmtDay(days[6]))+`<div class="card"><ul class="list">${days.map(dd=>{const kk=key(dd),d=day(kk);return `<li class="it"><button type="button" class="tb dwr" data-act="dOpen" data-k="${kk}"><span class="dwd"><b>${dd.getDate()}</b>${esc(M.wd[dd.getDay()])}</span><span>${d.mood?MOODS[d.mood-1]+' ':''}${esc(d.ev||d.note||d.grat||(vox(kk)[0]||{}).t||(vox(kk).length?t('dy_vox_a'):t('dy_tap')))}</span></button></li>`}).join('')}</ul></div>`}
   else if(mode==='year'){body=nav(String(y))+`<div class="dyr">${M.months.map((mn,i)=>`<section class="card dmy"><h2><button type="button" class="tb" data-act="dMon" data-m="${i}">${esc(mn)}</button></h2>${monthGrid(y,i,true)}</section>`).join('')}</div>`}
   else body=nav(M.months[m]+' '+y)+`<div class="grid g2"><section class="card">${monthGrid(y,m,false)}</section><section class="card"><h2>${esc(t('dy_dg',{m:M.months[m]}))}</h2>${digest(y,m)}</section></div>`;
-  return `<section class="hero"><div class="wrap"><h1>${esc(t('dy_t'))}</h1><p class="sub">${esc(t('dy_sub'))}</p>${tabs}</div></section><div class="wrap">${body}</div>`}
+  return `<section class="hero"><div class="wrap"><h1>${esc(t('dy_t'))}</h1><p class="sub">${esc(t('dy_sub'))}</p><div class="acts"><button type="button" class="btn wh" data-act="dVox">${esc(t('dy_vox_b'))}</button></div>${tabs}</div></section><div class="wrap">${body}</div>`}
 function daySheet(k){const d=day(k);
   sheet(fmtDate(k),`<fieldset class="fl"><legend>${esc(t('dy_mood'))}</legend><div class="rbs">${MOODS.map((e,i)=>`<label class="rb"><input type="radio" name="mood" value="${i+1}"${d.mood===i+1?' checked':''}><span aria-label="${i+1}">${e}</span></label>`).join('')}</div></fieldset>`+
     field(t('dy_ev'),`<input name="ev" value="${esc(d.ev||'')}" placeholder="${esc(t('dy_ev_ph'))}" maxlength="140" autocomplete="off">`)+
@@ -119,6 +121,7 @@ function act(a,b){const v=V(),id=b.dataset.id;
     case 'dMode':v.dm=b.dataset.m;render();return true;
     case 'dNav':{const d=parse(v.dk||todayK()),s=+b.dataset.d,m=v.dm||'month';v.dk=key(m==='day'?addDays(d,s):m==='week'?addDays(d,7*s):m==='year'?new Date(d.getFullYear()+s,0,1):new Date(d.getFullYear(),d.getMonth()+s,1));render();return true}
     case 'dMon':{const d=parse(v.dk||todayK());v.dk=key(new Date(d.getFullYear(),+b.dataset.m,1));v.dm='month';render();return true}
+    case 'dVox':{const f=()=>A.MOD.voice.open();A.MOD.voice?f():A.need('voice',f);return true}
     case 'dOpen':daySheet(b.dataset.k);return true;
     case 'dUpDel':{const h=document.getElementById('dPh');h.value=h.value.split(',').filter(x=>x&&x!==id).join(',');const s=b.closest('.dth');if(s)s.remove();return true}
     case 'cAdd':capSheet();return true;
@@ -146,7 +149,7 @@ function input(el){if(el.id!=='cQ')return false;const q=el.value.trim().toLowerC
 function after(v){loadMedia();if(v==='capsule'){const q=document.getElementById('cQ');if(q&&q.value)input(q)}}
 
 A.reg('diary',{views:{mem:vMem,capsule:vCap,letters:vLet},act,change,input,after,
-css:`.dmw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.dmw .wd{font-size:11px;color:var(--mute);text-align:center;padding-bottom:2px}
+css:`.dvx{display:block;width:100%;min-height:44px;padding:8px 0;text-align:left;color:inherit}.dvx b,.dvx span{display:block}.dvx span{white-space:pre-line;overflow-wrap:anywhere}.dmw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.dmw .wd{font-size:11px;color:var(--mute);text-align:center;padding-bottom:2px}
 .dc{position:relative;aspect-ratio:1;min-height:40px;border-radius:10px;padding:0;overflow:hidden;background:color-mix(in srgb,var(--line) 35%,transparent);display:grid;place-items:center;color:var(--ink)}
 .dc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}.dc b{position:relative;font-size:13px;font-weight:600}.dc i{position:absolute;right:2px;bottom:0;font-size:12px;font-style:normal}
 .dc.has{background:color-mix(in srgb,var(--fill) 22%,transparent)}.dc.now{box-shadow:inset 0 0 0 2px var(--acc)}
@@ -176,7 +179,7 @@ css:`.dmw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.dm
 .paper h2{font-family:var(--fh);margin:8px 0 12px;color:#182957}.paper .hint{color:#7a6c58}.paper .body{font-size:calc(20px*var(--fns));line-height:32px}
 .paper .sign{text-align:right;font-family:var(--fn);font-size:calc(20px*var(--fns));margin-top:16px}`,
 i18n:{
-ru:{dy_t:'Календарь воспоминаний',dy_sub:'Каждый день может хранить настроение, заметку, событие, благодарность и фото. Нажми на день, чтобы записать.',
+ru:{dy_vox:'Личный дневник',dy_vox_a:'Голосовая запись',dy_vox_b:'Записать голосом',dy_t:'Календарь воспоминаний',dy_sub:'Каждый день может хранить настроение, заметку, событие, благодарность и фото. Нажми на день, чтобы записать.',
  dy_m_day:'День',dy_m_week:'Неделя',dy_m_month:'Месяц',dy_m_year:'Весь год',dy_has:'есть запись',dy_mood:'Настроение',dy_ev:'Важное событие',dy_ev_ph:'Что сегодня случилось важного',
  dy_note:'Заметка',dy_note_ph:'Пара строк об этом дне',dy_grat:'Благодарность дня',dy_grat_ph:'За что ты сегодня благодарна или благодарен',dy_add_p:'Добавить фото',dy_add_m:'Фото или видео',
  dy_empty:'В этот день пока нет записи.',dy_write:'Записать день',dy_also:'Ещё в этот день',dy_also_e:'Задачи, победы и моменты капсулы этого дня появятся здесь.',dy_tap:'нажми, чтобы записать',
@@ -190,7 +193,7 @@ ru:{dy_t:'Календарь воспоминаний',dy_sub:'Каждый де
  lt_e:'Писем пока нет',lt_e_h:'Например: «Дорогая я, сегодня 31 декабря 2027 года. Я хочу рассказать тебе, каким был этот год…»',lt_title:'Заголовок',lt_title_ph:'Себе в конце 2027',lt_body:'Письмо',lt_body_ph:'Дорогая я…',
  lt_sign:'Подпись',lt_sign_ph:'Твоя я из декабря 2026',lt_open_d:'Дата открытия',lt_lock:'Запечатать до этой даты',lt_lock_h:'Запечатанное письмо нельзя прочитать раньше срока. Можно только перенести дату.',lt_seal:'Запечатать',
  lt_saved:'Письмо запечатано',lt_early_p:'Письмо ещё не дошло до своей даты. Открыть его сейчас?',lt_wait_b:'Подождать',lt_del:'Письмо исчезнет навсегда, даже если ещё не открыто. Отменить можно кнопкой «Вернуть» сразу после удаления.'},
-uz:{dy_t:'Xotiralar kalendari',dy_sub:'Har bir kun kayfiyat, eslatma, voqea, minnatdorlik va rasmni saqlay oladi. Yozish uchun kunni bosing.',
+uz:{dy_vox:'Shaxsiy kundalik',dy_vox_a:'Ovozli yozuv',dy_vox_b:'Ovoz bilan yozish',dy_t:'Xotiralar kalendari',dy_sub:'Har bir kun kayfiyat, eslatma, voqea, minnatdorlik va rasmni saqlay oladi. Yozish uchun kunni bosing.',
  dy_m_day:'Kun',dy_m_week:'Hafta',dy_m_month:'Oy',dy_m_year:'Butun yil',dy_has:'yozuv bor',dy_mood:'Kayfiyat',dy_ev:'Muhim voqea',dy_ev_ph:'Bugun qanday muhim voqea boʻldi',
  dy_note:'Eslatma',dy_note_ph:'Bu kun haqida bir-ikki qator',dy_grat:'Kunning minnatdorligi',dy_grat_ph:'Bugun nimadan minnatdorsiz',dy_add_p:'Rasm qoʻshish',dy_add_m:'Rasm yoki video',
  dy_empty:'Bu kunda hozircha yozuv yoʻq.',dy_write:'Kunni yozish',dy_also:'Shu kunda yana',dy_also_e:'Shu kungi vazifalar, gʻalabalar va kapsula lahzalari shu yerda chiqadi.',dy_tap:'yozish uchun bosing',
