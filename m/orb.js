@@ -59,11 +59,13 @@ const decO=o=>(Array.isArray(o)?o:[]).filter(x=>Array.isArray(x)&&PUT[x[0]]&&x.l
 const wt=MAT.map(()=>new Float32Array(BB)),one=new Float32Array(NN),HS=new Float32Array(BB),PX=new Float32Array(BB*3);
 function bake(D){init();const h=D.H||(D.H=new Float32Array(BB)),nh=D.nh||(D.nh=new Uint8Array(BB*4)),cl=D.cl||(D.cl=new Uint8Array(BB*4)),ns=D.N||(D.N=new Float32Array(BB*3)),use=[];up(D.h,h);
   for(let m=0;m<MAT.length;m++){let any=0;for(let i=0;i<NN;i++){const q=D.m[i]===m?1:0;one[i]=q;any|=q}if(any){use.push(m);up(one,wt[m])}}
-  const id=D.id||(D.id=new Uint8Array(BB)),hot=use.includes(MI.lava);
-  for(let i=0;i<BB;i++){let b=-9,k=0;for(const m of use){const w=wt[m][i]+(NS2[i]-.5)*(m&1?.30:-.30)+(NS3[i]-.5)*(m&2?.16:-.16);if(w>b){b=w;k=m}}id[i]=k;
+  const id=D.id||(D.id=new Uint8Array(BB)),hot=use.includes(MI.lava),sea=use.includes(MI.sea)?wt[MI.sea]:null,mg=D.mg||(D.mg=new Float32Array(BB));
+  /* кратеры снизу: у каждой планеты свои, на вылепленный верх не заходят */const cr=[];{const r=rnd(1+floor((D.h[0]+D.h[7]+D.h[NN-3]+1)*9e4)+D.m[NN>>1]*77);for(let i=0;i<13;i++){const y=-.16-.80*pow(r(),.8),a=i*2.4+r(),q=sqrt(max(0,1-y*y));cr.push([sin(a)*q,y,cos(a)*q,.13+.20*r()*r()+.05*r()])}}
+  for(let i=0;i<BB;i++){let b=-9,k=0;/* берег: гладкая линия, расстояние до неё в mg (больше нуля — вода) */const sm=sea?sea[i]-.40+(NS1[i]-.5)*.16+(NS2[i]-.5)*.07:-1;mg[i]=sm;for(const m of use){if(m===MI.sea)continue;const w=wt[m][i]+(NS2[i]-.5)*(m&1?.30:-.30)+(NS3[i]-.5)*(m&2?.16:-.16);if(w>b){b=w;k=m}}if(sm>0)k=MI.sea;id[i]=k;
     /* мелкая неровность на камне и песке, вода плоская */
-    if(k===MI.sea)h[i]=min(h[i],-.045+(NS2[i]-.5)*.002);else if(k===MI.rock||k===MI.lava)h[i]+=(NS2[i]-.5)*.034+(NS3[i]-.5)*.014;else h[i]+=(NS2[i]-.5)*.010;
-    const d=DB[i],q=1+h[i];PX[i*3]=d[0]*q;PX[i*3+1]=d[1]*q;PX[i*3+2]=d[2]*q}
+    if(k===MI.sea)h[i]=min(h[i],-.045);else if(sm>-.30&&h[i]>-.045)h[i]=-.045+(h[i]+.045)*(1-pow(1+sm/.30,2)*.92)+(k===MI.rock?(NS2[i]-.5)*.01:0);else if(k===MI.rock||k===MI.lava)h[i]+=(NS2[i]-.5)*.034+(NS3[i]-.5)*.014;else h[i]+=(NS2[i]-.5)*.010;
+    const d=DB[i];if(d[1]<.05&&k===MI.rock)for(const c of cr){const x=acos(min(1,d[0]*c[0]+d[1]*c[1]+d[2]*c[2]))/c[3];if(x<1.35)h[i]+=c[3]*(x<.82?-.30*(1-pow(x/.82,3)*.9):.10*(1-abs(x-1.02)/.33))}
+    const q=1+h[i];PX[i*3]=d[0]*q;PX[i*3+1]=d[1]*q;PX[i*3+2]=d[2]*q}
   for(let j=0;j<B;j++)for(let i=0;i<B;i++){const o=j*B+i,a=wr(i-1,j,B)*3,b=wr(i+1,j,B)*3,c=wr(i,j-1,B)*3,e=wr(i,j+1,B)*3,d=DB[o],x=PX[b]-PX[a],y=PX[b+1]-PX[a+1],z=PX[b+2]-PX[a+2],X=PX[e]-PX[c],Y=PX[e+1]-PX[c+1],Z=PX[e+2]-PX[c+2];
     let n0=y*Z-z*Y,n1=z*X-x*Z,n2=x*Y-y*X,l=hypot(n0,n1,n2);if(l<1e-6){n0=d[0];n1=d[1];n2=d[2];l=1}l=n0*d[0]+n1*d[1]+n2*d[2]<0?-1/l:1/l;n0*=l;n1*=l;n2*=l;
     const sl=n0*d[0]+n1*d[1]+n2*d[2];ns[o*3]=n0;ns[o*3+1]=n1;ns[o*3+2]=n2;nh[o*4]=n0*127+128;nh[o*4+1]=n1*127+128;nh[o*4+2]=n2*127+128;nh[o*4+3]=max(0,min(255,(h[o]-H0)/(H1+.06)*255+.5));
@@ -71,6 +73,9 @@ function bake(D){init();const h=D.H||(D.H=new Float32Array(BB)),nh=D.nh||(D.nh=n
     /* крутой склон обнажает камень, высокая гора сама надевает снег */
     const st=sl+(NS3[o]-.5)*.10;if(k!==MI.sea&&k!==MI.lava&&k!==MI.rock&&st<(k===MI.snow?.70:.80)){k=MI.rock;al=.5}if((k===MI.rock||k===MI.grass)&&hi>.235&&st>.72&&!hot){k=MI.snow;al=.5}
     if(k===MI.rock){const v=.42+.42*t+(NS3[o]-.5)*.22+max(-.18,min(.18,h[o]*1.1)),C=D.C||[.8,.8,.8];r=C[0]*v;g=C[1]*v;b_=C[2]*v}else{const c=MAT[k][1],e=MAT[k][2],q=min(1,max(0,t*1.25-.12+h[o]*.6));r=c[0]+(e[0]-c[0])*q;g=c[1]+(e[1]-c[1])*q;b_=c[2]+(e[2]-c[2])*q;}
+    if(k===MI.rock&&DB[o][1]<.2){/* слои камня снизу: тёплые и холодные полосы */const y=DB[o][1]+(NS1[o]-.5)*.26,b=.5+.5*sin(y*19),q=min(1,(.2-DB[o][1])*2.2)*.85;r*=1+(b*.34-.10)*q;g*=1+(b*.10-.10)*q;b_*=1+(.22-b*.34)*q}
+    if(sea){const s=mg[o];/* у воды песок, в карте цвета под водой тоже песок: саму воду красит шейдер по гладкой границе */if(k===MI.sea||s>-.17&&k!==MI.lava){const q=k===MI.sea?1:pow(max(0,min(1,(s+.17)/.10)),.7),v=.90+.16*t,sn=k===MI.snow?.5:1;r+=(.86*v-r)*q*sn;g+=(.74*v-g)*q*sn;b_+=(.52*v-b_)*q*sn}
+      if(k===MI.sea)al=max(0,.26-s*1.1);else if(k!==MI.lava)al=min(al,.26-s*1.55)}
     cl[o*4]=max(0,min(255,r*255));cl[o*4+1]=max(0,min(255,g*255));cl[o*4+2]=max(0,min(255,b_*255));cl[o*4+3]=al*255}
   D.dirty=0;return D}
 /* высота и нормаль под направлением: ходим по той же поверхности, что видим */
@@ -128,14 +133,14 @@ float hg(vec4 t){return ${H0.toFixed(3)}+t.a*${(H1+.06).toFixed(3)};}`;
 const VS=OCT+`attribute vec2 a;uniform mat4 M;uniform vec4 O;uniform mat3 R;varying vec3 D,P;void main(){vec3 d=od(a);float h=hg(texture2D(NH,ou(d)));D=d;P=O.xyz+R*d*(O.w*(1.+h));gl_Position=M*vec4(P,1.);}`;
 const FS=OCT+`varying vec3 D,P;uniform mat3 R;uniform float X,B;uniform vec4 HP;uniform vec4 O;
 void main(){vec3 d=normalize(D),q=d+7.;mat3 m3=mat3(.36,.48,-.80,-.80,.60,0.,.48,.64,.60);vec3 q1=m3*q,q2=m3*q1,q3=m3*q2;float a=v3(q*5.),b=v3(q1*11.),e=v3(q2*27.)*.62+v3(q3*61.)*.38;vec3 w=vec3(a,b,v3(q1*11.+5.))-.5,w2=vec3(b,v3(q2*23.),v3(q2*23.+5.))-.5;vec4 c=texture2D(CL,ou(normalize(d+w*.055+w2.yxz*.018))),t=texture2D(NH,ou(d));vec3 n=normalize(t.xyz*2.-1.);
-float gr=smoothstep(.60,.76,c.a+(e-.5)*.16),wt=1.-smoothstep(.20,.32,c.a),hot=smoothstep(.45,.62,c.r-c.b)*smoothstep(.62,.45,c.g)*(1.-gr)*(1.-wt),r=(1.-gr)*(1.-wt);vec3 k=c.rgb*c.rgb;
+float gr=smoothstep(.60,.76,c.a+(e-.5)*.16),wt=1.-smoothstep(.235,.285,c.a+(b-.5)*.018),hot=smoothstep(.45,.62,c.r-c.b)*smoothstep(.62,.45,c.g)*(1.-gr)*(1.-wt),r=(1.-gr)*(1.-wt);vec3 k=c.rgb*c.rgb;float dpw=smoothstep(.25,.0,c.a);
 
 /* снег гладкий с искрой, песок в волнах от ветра, камень слоями с трещинами */
 float hh_=hg(t),mn=min(c.r,min(c.g,c.b)),sno=smoothstep(.62,.76,mn)*r,snd=smoothstep(.14,.26,c.r-c.b)*smoothstep(.42,.56,c.g)*r*(1.-sno),rk=r*(1.-sno)*(1.-snd);
 float rp=sin(dot(q,vec3(22.,61.,17.))+a*9.+b*3.)*.5+.5,cr=1.-(1.-smoothstep(.0,.04+.06*e,abs(b-.5+.22*(e-.5))))*smoothstep(.47,.64,a)*(1.-smoothstep(.42,.62,mn)),st=sin((d.y+hh_)*46.+a*7.+b*4.)*.5+.5;
 k*=mix(1.,(.60+.42*st+.38*e)*mix(.62,1.,cr),rk);k*=mix(1.,.80+.24*rp+.14*e,snd);k*=mix(1.,.72+.10*b+.05*e,sno);k*=mix(.70,1.10,smoothstep(-.10,.10,hh_+(b-.5)*.05));k*=mix(1.,.55+.55*b+.35*e,gr);float cl_=smoothstep(10.,2.,length(E-P))*step(1.,O.w)*(1.-wt),g1=v3(q3*95.),g2=v3(q2*210.);k*=1.+((g1-.5)*.42+(g2-.5)*.34)*cl_*(1.-.5*sno);vec3 v=normalize(E-P);n=normalize(n+(vec3(g1,g2,v3(q3*95.+7.))-.5)*.34*cl_+(vec3(e,v3(q2*27.+9.),v3(q2*27.+3.))-.5)*(.42*rk+.14*snd+.08*sno+.25*gr)+(vec3(b,v3(q1*11.+9.),w.z+.5)-.5)*(.40*rk+.12*snd+.10*sno)+vec3(.34,.94,.26)*(rp-.5)*.20*snd);
-if(wt>.01){vec3 z=q*9.;n=normalize(mix(n,normalize(d+(vec3(v3(z+T*.35),v3(z.yzx*1.3-T*.3),v3(z.zxy+T*.4))-.5)*.22),wt));}n=normalize(R*n);
-vec3 o=lit(k,n,P);float f=pow(1.-max(dot(n,v),0.),3.);if(wt>.01){vec3 u=reflect(-v,n);o=mix(o,skyl(vec3(u.x,abs(u.y),u.z)),wt*(.10+.65*f))+LC*pow(max(dot(u,S),0.),70.)*1.6*wt;}float sh=smoothstep(.10,.30,c.a+(b-.5)*.10+.03*sin(T*1.1+a*14.))*smoothstep(.46,.32,c.a);o=mix(o,(LC*.5+AC*.6),sh*.42);o+=LC*sno*pow(v3(q3*150.),14.)*2.5*step(0.,1.);
+if(wt>.01){vec3 wc=mix(vec3(.13,.52,.52),vec3(.012,.15,.30),pow(dpw,.6));k=mix(k,mix(k*vec3(.55,.95,.95),wc,smoothstep(.0,.30,dpw)),wt);vec3 z=q*9.;n=normalize(mix(n,normalize(d+(vec3(v3(z+T*.35),v3(z.yzx*1.3-T*.3),v3(z.zxy+T*.4))-.5)*.22),wt));}n=normalize(R*n);
+vec3 o=lit(k,n,P);float f=pow(1.-max(dot(n,v),0.),3.);if(wt>.01){vec3 u=reflect(-v,n);o=mix(o,skyl(vec3(u.x,abs(u.y),u.z)),wt*(.10+.65*f))+LC*pow(max(dot(u,S),0.),70.)*1.6*wt;}float fw=.262-.030*(.5+.5*sin(T*.9+a*9.)),fo=smoothstep(.022,.0,abs(c.a-fw+(e-.5)*.020))*(.35+.65*b)+smoothstep(.014,.0,abs(c.a-fw+.045+(b-.5)*.03))*.35;o=mix(o,(LC*.42+AC*.62),clamp(fo,0.,1.)*.55);o+=LC*sno*pow(v3(q3*150.),14.)*2.5*step(0.,1.);
 o+=hot*vec3(1.6,.55,.10)*(.55+.55*sin(T*1.2+a*9.)*b+b*.6);o+=k*B+f*AC*.30+pow(1.-max(dot(normalize(R*d),v),0.),4.)*AC*.35;
 if(HP.w>0.){float g=dot(d,HP.xyz),y=smoothstep(.022,.0,abs(acos(min(g,1.))-HP.w));o=mix(o,vec3(1.8,1.35,.6),y*.75);}
 gl_FragColor=vec4(tone(X>.5?o:fog(o,P)),1.);}`;
