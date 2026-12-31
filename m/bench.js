@@ -86,7 +86,7 @@ function open(p){const W=A.MOD.world.w;if(!W||U)return;const eng=W.eng,host=W.ho
   const fly=(id,then)=>{const q=eng.PS.find(x=>x.id===id);off();if(!q){eng.drop();return}say('joy');b.launch(q,()=>{eng.hopTo(q,then)})};
   function done(f){let id=p&&p.id;W.late=1.75;
     if(p)A.commit(['goals'],()=>{const x=A.S.goals.find(y=>y.id===id);if(x)x.pl=look()});
-    else{id=A.uid();const m=String(f.m.value||'').trim(),ng={id,title:String(f.t.value).trim(),ms:m?[{id:A.uid(),m:0,title:m,done:false}]:[],pl:look()};if(U.cat)ng.cat=U.cat;const n=eng.max;A.commit(['goals'],()=>{/* мест в небе ограниченно: новая планета встаёт на видное */const G=A.S.goals;G.length>=n?G.splice(n-1,0,ng):G.push(ng)});b.id=id;eng.planets()}
+    else{id=A.uid();const m=String(f.m.value||'').trim(),ng={id,title:String(f.t.value).trim(),ms:m?[{id:A.uid(),m:0,title:m,done:false}]:[],pl:look()};if(U.cat)ng.cat=U.cat;const n=eng.max;A.commit(['goals'],()=>{/* мест в небе ограниченно: новая планета встаёт на видное */const G=A.S.goals,L=G.filter(x=>x.st!=='dream');L.length>=n?G.splice(G.indexOf(L[n-1]),0,ng):G.push(ng)});b.id=id;eng.planets()}
     W.late=0;fly(id,()=>{W.ui.panel('g'+id);if(nw&&W.ui.made)W.ui.made(id)})}
   e.addEventListener('click',x=>{const t=x.target.closest('[data-b]');if(!t||b.fly)return;const a=t.dataset.b,v=t.dataset.v;
     if(a==='crack')auto=1;else if(a==='tool'){U.tool=v;b.ring=null;redo()}else if(a==='size'){U.size=+v;redo(1)}else if(a==='mat'){U.mat=v;redo(1)}else if(a==='thing'){U.thing=v;redo(1);hintT()}else if(a==='color'){U.n++;b.color(+v);redo(1)}else if(a==='ring'){U.n++;b.hring=!b.hring;redo(1)}else if(a==='air'){U.n++;b.air^=+v;say('drop');redo(1)}else if(a==='gt'){U.n++;U.t=+v;b.gt=U.t;redo(1)}

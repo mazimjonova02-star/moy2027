@@ -1987,6 +1987,8 @@ document.addEventListener('click',e=>{
     case 'cf':V.cf=b.dataset.c;render();break;
     case 'hsel':V.hsel=id;render();break;
     case 'addGoal':goalSheet();break;
+    case 'goalSplit':{const f=()=>MOD.ladder.act('lSplit',{dataset:{id}});if(need('ladder',f))f();break}
+    case 'goalOrder':{const o=need('order',()=>MOD.order.open());if(o)o.open();break}
     case 'idea':goalSheet(null,{title:D().idea[b.dataset.c],cat:b.dataset.c});break;
     case 'editGoal':goalSheet(find(S.goals,id));break;
     case 'delGoal':commit(['goals'],()=>{S.goals=S.goals.filter(g=>g.id!==id)},'t_goal_del');break;
