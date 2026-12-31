@@ -43,10 +43,10 @@ const yaw=()=>{const p=at();return atan2(1-p[0],6-p[1])};
 let shown=0,el=null,tm=0;
 const hide=()=>{if(!el)return;const e=el;el=null;clearTimeout(tm);e.classList.add('off');const w=W();if(w)w.host.classList.remove('wqon');setTimeout(()=>e.remove(),700)};
 function sky(){const w=W();if(!w||shown)return;const e=w.eng,h=w.host;
-  if(e.land<1||e.sky||e.busy()||w.ui.pn||w.sheet()||document.getElementById('intro')||h.querySelector('.wst')||!h.querySelector('.whint').hidden){tm=setTimeout(sky,900);return}
+  if(e.land<1||e.sky||A.MOD.sun&&A.MOD.sun.k>.3||e.busy()||w.ui.pn||w.sheet()||document.getElementById('intro')||h.querySelector('.wst')||!h.querySelector('.whint').hidden){tm=setTimeout(sky,900);return}
   shown=1;const Q=A.quote.at(A.quote.pick()),ru=A.LANG==='ru';el=document.createElement('figure');el.className='wq';el.setAttribute('role','status');
   let i=0;el.innerHTML=`<blockquote>${(ru?Q[0]:Q[1]).split(' ').map(s=>`<span style="--i:${i++}">${esc(s)}</span>`).join(' ')}</blockquote><figcaption style="--i:${i+3}">${esc(ru?Q[2]:Q[3])}</figcaption>`;
-  h.appendChild(el);h.classList.add('wqon');tm=setTimeout(()=>{hide();if(fresh())setTimeout(()=>{const w=W();if(w&&!w.ui.pn&&!w.eng.sky)w.ui.tell(T('ws_call'),7000)},900)},6200+i*230)}
+  h.appendChild(el);h.classList.add('wqon');tm=setTimeout(()=>{hide();if(fresh())setTimeout(()=>{const w=W();if(w&&!w.ui.pn&&!w.eng.sky&&!(A.MOD.sun&&A.MOD.sun.k>.3))w.ui.tell(T('ws_call'),7000)},900)},6200+i*230)}
 A.reg('wise',{KEY,mesh,fresh,wall:()=>[...at(),R+.55],light:()=>{const y=yaw(),p=at();return[p[0]+sin(y)*(R+.7),p[1]+cos(y)*(R+.7),3.4,1]},
   draw(D){const p=at();if(!p||!D.seen(p[0],D.gnd(...p)+1.4,p[1],3.6))return;const y=D.gnd(...p)-.04,a=yaw(),nt=1-D.dl;D.need('pyr');D.need('pglow');
     D.B(.02+.05*nt);D.O(p[0],y,p[1],1,a);D.draw('pyr',...p);D.B(.30+.45*nt+(fresh()?.10*sin(D.t*2.2):0));D.O(p[0],y,p[1],1,a);D.draw('pglow',...p)},
