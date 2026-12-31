@@ -77,7 +77,8 @@ A.reg('birds',{mesh,step,get at(){return AT||(AT=place())},get ride(){return rid
   ear(){if(!g||!B.length)return null;const P=g.P,b=B[0],a=b.x-P.x,c=b.z-P.z,d=hypot(a,b.y-P.y,c);return{d,air:b.up>.5,ride:ride>0,pan:max(-.7,min(.7,(a*cos(P.yaw)+c*sin(P.yaw))/max(d,4)))}},
   shut(){g=null;ride=0;st='home'},
   draw(D){if(!B.length||!g||g.bn)return;vis=0;for(const k of['bbod','bwA','bwB','bfol','bnkF','bnkS','bleg'])D.need(k);D.B(.12);
-    for(const b of B){if(!D.seen(b.x,b.y,b.z,1.6))continue;vis++;const Z=S*b.s,rest=1-b.up,air=b.up>.5,fl=sin(b.f),wd=(b.ws||0)*rest,Q=ax(b.yw,(b.pi||0)*b.up),R=nod(Q,-.24*rest+b.nk[0]*.13*rest+.03*wd*sin(b.wk*2)),y=b.y-fl*.045*b.up,
+    /* «Увидеть себя»: сидящая птица не встаёт между камерой и тобой */const cE=g.cam3&&!ride&&g.C&&g.C.E,cd=cE&&[g.P.x-cE[0],g.P.y+.8-cE[1],g.P.z-cE[2]],cl=cE&&hypot(...cd),shy=b=>{const v=[b.x-cE[0],b.y-cE[1],b.z-cE[2]],k=(v[0]*cd[0]+v[1]*cd[1]+v[2]*cd[2])/cl;return cl<7&&k>-1&&k<cl-.3&&hypot(...v.map((q,i)=>q-cd[i]/cl*k))<1.9};
+    for(const b of B){if(!D.seen(b.x,b.y,b.z,1.6))continue;if(cE&&shy(b))continue;vis++;const Z=S*b.s,rest=1-b.up,air=b.up>.5,fl=sin(b.f),wd=(b.ws||0)*rest,Q=ax(b.yw,(b.pi||0)*b.up),R=nod(Q,-.24*rest+b.nk[0]*.13*rest+.03*wd*sin(b.wk*2)),y=b.y-fl*.045*b.up,
       put=(M,p,k)=>{const o=[0,1,2].map(i=>[b.x,y,b.z][i]+(R[0][i]*p[0]+R[1][i]*p[1]+R[2][i]*p[2])*Z);D.O(o[0],o[1],o[2],Z,M,b.c);D.draw(k,b.x,b.z);return o};
       put(R,[0,0,0],'bbod');
       if(air)put(nod(R,(b.pi||0)*.4+.05*fl),[0,.03,.25],'bnkF');else put(nod(trn(Q,b.nk[1]),b.nk[0]),[0,.05,.22],'bnkS');
