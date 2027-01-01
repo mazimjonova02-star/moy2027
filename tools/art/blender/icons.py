@@ -90,12 +90,31 @@ def make(n):
             for i in range(12,59,1):
                 n_=A([T[i][2],0,-T[i][0]])*s; L=.42*math.sin(pi*min(1,(i-8)/52*.93+.05))**.7; leaf(C[i],C[i]+(n_*.75+T[i]*.75)*L+A([0,-.05,0]),.035,w if i<46 else w2,.05)
         cam=((1.0,-9,1.0),(.05,0,0),84)
+    elif n=='jar':  # баночка гаданий: свитки с лентами, пробка, золотое горлышко. Крупно — jar.py
+        R=np.random.default_rng(5); pp=mat('pp','#fbeccb',.75,Subsurface_Weight=.15); pe=mat('pe','#c99a55',.8); rb=[mat('r%d'%i,c,.35,Coat_Weight=.4) for i,c in enumerate(('#c8283c','#3f62c9','#f0ae2e','#8b4fc0'))]
+        z=np.linspace(0,1,46); r=np.where(z<.07,.72+.16*np.sin(z/.07*pi/2),np.where(z<.74,.88,.88-.26*(.5-.5*np.cos(pi*np.clip((z-.74)/.16,0,1))))); y=-1.15+2.05*z
+        lathe(np.r_[[[.001,-1.15]],np.c_[r,y],np.c_[r[::-1]-.045,np.maximum(y[::-1],-1.08)],[[.001,-1.08]]],glass('#e4f0ff'),96)
+        ring((0,0,.80),.645,.05,gold()); ck=mat('ck','#c08a52',.85); cyl((0,0,1.06),.54,.62,.46,ck,.06)
+        def scroll(c,ax,az,i,L=1.18,q=.165):
+            e=(ax,0,az); o=[]; a=np.linspace(0,2*pi*3.2,110); k=q*(.34+.66*a/a[-1]); u=np.linspace(-L/2,L/2,2)
+            m=grid_obj('roll',np.stack([np.stack([k*cos(a),k*sin(a),0*a+w],-1) for w in u],1),pp,.014); o.append(m)
+            bpy.ops.mesh.primitive_torus_add(major_radius=q+.006,minor_radius=.03,major_segments=48,minor_segments=12); b=bpy.context.object; b.scale=(1,1,2.1); fin(b,rb[i%4]); o.append(b)
+            for s_ in(-1,1):
+                bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=1,location=(s_*.085,-q-.045,.02)); b=bpy.context.object; b.scale=(.085,.035,.055); b.rotation_euler=(0,s_*.35,0); fin(b,rb[i%4]); o.append(b)
+            E=bpy.data.objects.new('e',None); bpy.context.collection.objects.link(E)
+            for b in o: b.parent=E
+            E.location=c; E.rotation_euler=(ax,az,R.random()*.5-.25)
+        scroll((-.36,-.30,-.42),.10,-.16,0); scroll((.06,-.42,-.50),-.02,.05,1,1.02); scroll((.44,-.22,-.40),.06,.20,2); scroll((-.16,.12,-.26),-.06,-.10,3,1.34); scroll((.24,.20,-.22),-.10,.12,0,1.36); scroll((-.50,.20,-.40),-.1,-.08,2)
+        for i in range(9): a=i*2.4; star((.62*cos(a)*(.5+.5*R.random()),.55*sin(a),-.99+.06*R.random()),.10,.04,gold(),a)
+        l=bpy.data.lights.new('in','POINT'); l.energy=34; l.color=(1,.72,.34); l.shadow_soft_size=.3; o=bpy.data.objects.new('in',l); bpy.context.collection.objects.link(o); o.location=(0,-.1,.45); o.visible_camera=False; o.visible_transmission=False; o.visible_glossy=False
+        tube('tw',[(.655*cos(t),.655*sin(t),.70+.012*sin(9*t)) for t in np.linspace(0,2*pi,80)],.022,rb[0]); tube('tg',[(.10,-.66,.70),(.24,-.80,.50),(.30,-.93,.36)],.014,rb[0]); star((.34,-.97,.16),.25,.07,gold(),.15)
+        cam=((1.5,-9,3.0),(0,0,.05),108)
     elif n[:4]=='mood':
         k=int(n[4]); planet((0,0,0),1.0,('#6d7fb8','#8f8fcb','#e8b04a','#f4a63c','#f7c33a')[k-1],k,0); face(k); cam=((.9,-9,1.2),(0,0,0),96)
     elif n=='set':
         g=gold(); t=np.linspace(0,2*pi,240,endpoint=False)[:,None]; f=np.linspace(0,2*pi,24,endpoint=False)[None]; q=.86+.16*np.tanh(4*np.cos(8*t)); r=np.where(np.cos(f)>0,q+.06*np.cos(f),.40-.06*np.abs(np.cos(f))); grid_obj('gear',np.stack(np.broadcast_arrays(r*sin(t),.26*np.sign(sin(f))*np.abs(sin(f))**.4,r*cos(t)),-1)[:, list(range(24))+[0]],g,closed=True); cam=((2.2,-9,1.8),(0,0,0),92)
     return cam
-ALL='home goal habit year stats wins mem cap let star flower can drop lantern feather mood1 mood2 mood3 mood4 mood5 set'.split()
+ALL='home goal habit year stats wins mem cap let star flower can drop lantern feather jar mood1 mood2 mood3 mood4 mood5 set'.split()
 if __name__=='__main__':
     from PIL import Image
     out=os.path.abspath(sys.argv[1]); os.makedirs(out,exist_ok=True); U=os.path.join(H_,'../../../assets/ui')
