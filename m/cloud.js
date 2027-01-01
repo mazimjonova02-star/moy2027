@@ -162,8 +162,9 @@ async function sync(){
       const d=await api('/rest/v1/sections?select=name,ts,data&name=in.('+want.join(',')+')');if(!d.ok)throw new Error('get '+d.status);
       const sample=!!S.meta.sample;
       if(firstHere&&!sample)await backup();
-      for(const row of await d.json()){const s=row.name,rts=+row.ts||0;if(!okType(s,row.data))continue;
-        const loc=S[s],lts=S.stamp[s]||0;
+      const rows=await d.json(),yr=rows.find(r=>r.name==='year'),gone=new Set([S.year,yr&&yr.data].flatMap(y=>(y&&y.gone||[]).flatMap(e=>(e.g||[]).map(g=>g.id))));/* удалённые цели не возвращаются с устройства, где они ещё лежат */
+      for(const row of rows){const s=row.name,rts=+row.ts||0;if(!okType(s,row.data))continue;
+        const loc=s==='goals'&&firstHere&&Array.isArray(S[s])?S[s].filter(g=>!gone.has(g.id)):S[s],lts=S.stamp[s]||0;
         if(firstHere){
           /* образец (демо-данные) не смешиваем с настоящими: списки, сад и настройки берём из аккаунта */
           const take=!loc||sample&&(A.LISTS.includes(s)||s==='game'||s==='prefs')||!lts;
